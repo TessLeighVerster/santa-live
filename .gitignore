@@ -4,3 +4,6 @@ dist
 shots
 .DS_Store
 *.local
+
+# Recordings are added one by one (git add -f), only after both licence checks
+public/audio/*
