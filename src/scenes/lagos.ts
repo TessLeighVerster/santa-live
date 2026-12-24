@@ -4,15 +4,15 @@ import type { SceneApi, SceneCode } from './types'
 // Honk a danfo and the street answers. Three danfos on springs, one of them rolling in, stopping and driving on; a crowd that dances harder when something happens.
 
 /** Where the danfos stand (x, z, heading) and how they sound. The same numbers as DANFO in places/lagos.ts. */
-const BUS = [{ at: [-0.42, 0.14, 0.56], pitch: 1, name: 'danfo-1' }, { at: [0.66, 0.6, Math.PI + 0.04], pitch: 0.8, name: 'danfo-2' }, { at: [-0.74, -2.55, 0.08], pitch: 1.22, name: 'danfo-3' }]
+const BUS = [{ at: [-0.42, 0.14, 0.56], pitch: 1, name: 'danfo-1' }, { at: [0.66, 0.78, Math.PI + 0.04], pitch: 0.8, name: 'danfo-2' }, { at: [-0.74, -2.55, 0.08], pitch: 1.22, name: 'danfo-3' }]
 /** Dancers in the road: x, z, heading, size. The same numbers as DANCERS in places/lagos.ts. */
 const CROWD = [[-0.47, 1.22, 0.5, 1.82], [-0.13, 1.25, 0.15, 1.86], [0.18, 1.2, -0.5, 1.78], [-0.33, 1.55, 0.35, 1.8], [0, 1.6, -0.1, 1.84], [0.31, 1.53, -0.45, 1.86], [0.24, 0.36, 0.1, 1.76], [-0.62, 1.5, 0.9, 1.3]]
 const GONE = -99, BEAT = 1.75, ease = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }
 
 // ---------- the round of the rolling danfo: in from behind us, a stop for passengers, off round the corner
 const LOOP = 50, IN = 3, STOP = 11, GO = 36, OUT = 47
-const way = new THREE.CatmullRomCurve3(([[0.94, 7.6], [0.9, 5], [0.76, 2.6], [0.675, 1.3], [0.66, 0.6], [0.72, 0.28], [1.02, 0.07], [1.5, 0.04], [2.2, 0.05], [2.9, 0.0], [3.3, -0.4], [3.38, -1.4], [3.4, -2.6], [3.42, -4.2]] as [number, number][]).map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal')
-const total = way.getLength(), halt = (() => { let best = 0, d = 9; for (let i = 0; i <= 400; i++) { const p = way.getPointAt(i / 400), e = Math.hypot(p.x - 0.66, p.z - 0.6); if (e < d) { d = e; best = i / 400 } } return best * total })()
+const way = new THREE.CatmullRomCurve3(([[0.94, 7.6], [0.9, 5], [0.76, 2.6], [0.675, 1.5], [0.66, 0.78], [0.71, 0.34], [1.02, 0.07], [1.5, 0.04], [2.2, 0.05], [2.9, 0.0], [3.3, -0.4], [3.38, -1.4], [3.4, -2.6], [3.42, -4.2]] as [number, number][]).map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal')
+const total = way.getLength(), halt = (() => { let best = 0, d = 9; for (let i = 0; i <= 400; i++) { const p = way.getPointAt(i / 400), e = Math.hypot(p.x - 0.66, p.z - 0.78); if (e < d) { d = e; best = i / 400 } } return best * total })()
 /** Distance along the road, seconds after Santa arrived. The first round starts with the danfo already at its stop. */
 const along = (s: number) => { const q = ((s + STOP + 6) % LOOP + LOOP) % LOOP; return q < IN ? GONE : q < STOP ? halt * (1 - Math.pow(1 - (q - IN) / (STOP - IN), 2.2)) : q < GO ? halt : q < OUT ? halt + (total - halt) * Math.pow((q - GO) / (OUT - GO), 1.9) : GONE }
 

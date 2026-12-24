@@ -71,7 +71,7 @@ export class Place {
   pose(rig: Rig, ms: number, t: number, aspect: number, calm: boolean) {
     const m = this.meta, tall = aspect < 0.8, s = this.santa(ms, calm).p, top = tall ? 0.27 : 0.42, watch = ms < CIRCLE_END ? top : ms < LAND_END ? top - (top - 0.15) * smooth((ms - CIRCLE_END) / 9000) : ms > LEAVE ? 0.15 + 0.5 * smooth((ms - LEAVE) / 9000) : 0.15
     const fly = ms < CIRCLE_END ? 1 : ms < LAND_END ? 1 - smooth((ms - CIRCLE_END) / 9000) : ms > LEAVE ? smooth((ms - LEAVE) / 9000) : 0, yaw = rig.yaw + (calm ? 0 : Math.sin(t * 0.07) * 0.2), pitch = Math.max(0.02, Math.min(1.25, m.pitch + rig.pitch)), D = m.dist * (tall ? 1.3 : 1) * Math.min(3, rig.zoom) * (1 + 0.35 * fly)
-    const arrive = calm ? 0 : Math.pow(1 - smooth((ms - DIVE_MS * 0.55) / (DIVE_MS * 0.75)), 2), F = new THREE.Vector3(...m.focus); if (tall) F.y -= 0.13
+    const arrive = calm ? 0 : Math.pow(1 - smooth((ms - DIVE_MS * 0.55) / (DIVE_MS * 0.75)), 2), F = new THREE.Vector3(...m.focus); F.y -= 0.13
     this.cam.pos.set(Math.sin(yaw) * Math.cos(pitch) * D, Math.sin(pitch) * D + arrive * 16, Math.cos(yaw) * Math.cos(pitch) * D + arrive * 6).add(F); this.cam.pos.y = Math.max(0.12, this.cam.pos.y); const free = rig.free ? 0 : 1; this.cam.look.copy(F).lerp(s, watch * free); this.cam.fov = (m.fov ?? 38) * (tall ? 1.24 : 1); this.cam.dist = this.cam.pos.distanceTo(F)
   }
   update(t: number, dt: number, cam: THREE.PerspectiveCamera) {

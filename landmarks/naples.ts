@@ -95,7 +95,7 @@ function scene(k: Kit) {
   // maquis, broom and prickly bushes on the cape; vineyards, chestnut woods and gardens up the lower slopes
   const green = { leaf: ['#4c6b3e', '#5d7748', '#3f5f3c', '#7d7a4a'], blossom: ['#e8b83c', '#d8566a', '#c06ad0'] }
   k.foliage(330, () => { const x = k.rnd(-3.8, -0.5), z = k.rnd(2.0, 3.98), y = G(x, z); return y < 0.08 || Math.hypot(x, z) > 4.1 || (Math.abs(x + 1.62) < 0.66 && z > 2.5 && z < 3.2) || k.noise(x * 2.6, z * 2.6, 2) < -0.22 ? null : [x, z, y - 0.02, k.rnd(0.12, 0.26)] }, { ...green, kinds: ['bush', 'bush', 'tuft', 'fern', 'flower'] })
-  k.foliage(420, () => { const x = k.rnd(-3.7, 3.7), z = k.rnd(-1.5, 1.1), y = G(x, z); return y < 0.1 || y > 1.15 || z > shore(x) - 0.03 || Math.hypot(x, z) > 4 || k.noise(x * 2.2 + 3, z * 2.2) < 0.02 + 0.25 * smooth(0.6, 1.1, y) ? null : [x, z, y - 0.015, k.rnd(0.08, 0.17)] }, { ...green, kinds: ['tree', 'bush', 'bush', 'tuft'], leaf: ['#3f6a3c', '#557a42', '#2f5638', '#6f7d45'] })
+  k.foliage(560, () => { const x = k.rnd(-2.6, 3.7), z = k.rnd(-1.4, 0.8), y = G(x, z); return y < 0.1 || y > 1.15 || z > shore(x) - 0.03 || Math.hypot(x, z) > 4 || k.noise(x * 2.2 + 3, z * 2.2) < 0.02 + 0.25 * smooth(0.6, 1.1, y) ? null : [x, z, y - 0.015, k.rnd(0.08, 0.17)] }, { ...green, kinds: ['tree', 'bush', 'bush', 'tuft'], leaf: ['#3f6a3c', '#557a42', '#2f5638', '#6f7d45'] })
   // ---------- fishing boats, each with its lamp
   for (const [x, z, a, c] of [[0.55, 2.55, 0.4, '#3f7f9a'], [1.35, 3.15, -0.5, '#b5463a'], [2.35, 1.75, 0.9, '#d8c9a4']] as [number, number, number, string][]) k.in({ x, y: 0.035, z, ry: a, s: 1.35 }, () => {
     const m = { color: c, grain: 0.3, anim: 'bobbing' as const }

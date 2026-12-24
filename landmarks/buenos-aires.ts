@@ -48,9 +48,9 @@ export function build(k: Kit) {
   const bloom = (x: number, z: number, r: number) => { const l: P3[] = [], n = 9, o = k.rnd(9); for (let i = 0; i < n; i++) { const a = (i / n) * 6.283, b = ((i + 1) / n) * 6.283, R = (t: number) => r * (0.8 + 0.3 * k.noise(Math.cos(t) * 2 + o, Math.sin(t) * 2)), p: P3 = [x + Math.cos(a) * R(a), 0, z + Math.sin(a) * R(a)], q: P3 = [x + Math.cos(b) * R(i === n - 1 ? 0 : b), 0, z + Math.sin(b) * R(i === n - 1 ? 0 : b)]; for (const v of [p, q]) v[1] = G(v[0], v[2]) + 0.052; l.push([x, G(x, z) + 0.052, z], q, p) } k.add(k.soup(l), { color: '#8a6bc0', grain: 0.9 }) }
   for (const s of [-1, 1]) for (const [z0, z1] of [[0.62, 4.05], [-4.05, -0.62]]) {
     const L = (a: number, b: number, c: number, d: number, h: number, m: M) => ribbon(Math.min(s * a, s * b), Math.max(s * a, s * b), c, d, h, m), lim = (x: number) => Math.sqrt(Math.max(0, 4.12 ** 2 - x * x)), c0 = Math.max(z0, -lim(1.8)), c1 = Math.min(z1, lim(1.8)), d0 = Math.max(z0, -lim(3.0)), d1 = Math.min(z1, lim(3.0))
-    L(1.5, 1.86, c0, c1, 0.035, PAVE); L(1.55, 1.81, c0 + 0.05, c1 - 0.05, 0.045, LAWN); L(2.28, 3.05, d0, d1, 0.035, PAVE); L(3.05, 3.9, Math.max(z0, -lim(3.8)), Math.min(z1, lim(3.8)), 0.035, PAVE)
+    L(1.5, 1.86, c0, c1, 0.035, PAVE); L(1.55, 1.81, c0 + 0.05, c1 - 0.05, 0.057, LAWN); L(2.28, 3.05, d0, d1, 0.035, PAVE); L(3.05, 3.9, Math.max(z0, -lim(3.8)), Math.min(z1, lim(3.8)), 0.035, PAVE)
   }
-  for (const [a, b] of [[1.35, 4.05], [-4.05, -1.35]]) { ribbon(-0.17, 0.17, a, b, 0.035, PAVE); ribbon(-0.12, 0.12, a + 0.05, b - 0.05, 0.045, LAWN) }
+  for (const [a, b] of [[1.35, 4.05], [-4.05, -1.35]]) { ribbon(-0.17, 0.17, a, b, 0.035, PAVE); ribbon(-0.12, 0.12, a + 0.05, b - 0.05, 0.057, LAWN) }
   // lane marks
   { const l: P3[] = [], dash = (x: number, z: number, w: number, d: number) => { const y = (a: number, b: number) => G(a, b) + 0.006; const A: P3 = [x - w, y(x - w, z + d), z + d], B: P3 = [x + w, y(x + w, z + d), z + d], C: P3 = [x + w, y(x + w, z - d), z - d], E: P3 = [x - w, y(x - w, z - d), z - d]; l.push(A, B, C, A, C, E) }
     for (const s of [-1, 1]) for (const x of [0.5, 0.84, 1.18, 2.07]) for (let z = -3.8; z < 3.9; z += 0.36) if (Math.abs(z) > 0.85 && Math.hypot(x, z) < 3.95 && Math.hypot(x, z) > 1.25) dash(s * x, z, 0.011, 0.08)

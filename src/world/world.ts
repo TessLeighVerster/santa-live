@@ -83,10 +83,10 @@ export class World {
     if (lm || stop) {
       const l = (lm ?? stop)!, wgt = (lm ? inFly : 1) * (this.rig.free ? 0 : 1), rr = l.mini.head.meta, side = new THREE.Vector3().crossVectors(l.up, l.view).normalize()
       this.mixView += (wgt - this.mixView) * (1 - Math.exp(-dt * 2.2)); const m = this.film || this.firstView ? wgt : this.mixView
-      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 12 : 11) + (lm ? k * k * 2.5 + (holy ? (tall ? 3.2 : 5) : 0) : 1.5), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
+      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 12 : 11) + (lm ? k * k * 2.5 + (holy ? (tall ? 3.2 : 9.5) : 0) : 1.5), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
       const hh = h + (tall ? 0.7 : 0)
       const c = f.up.clone().multiplyScalar(R).addScaledVector(l.view, Math.cos(a) * (D - rr.radius)).addScaledVector(side, Math.sin(a) * D * 0.85), cu = c.clone().normalize(); c.copy(cu).multiplyScalar(Math.max(R + 1.1, R + hh))
-      const tl = l.mid.clone().lerp(T.position, holy ? 0.44 : lm ? 0.36 : 0.3).addScaledVector(f.up, tall ? 0.75 : 0.25)
+      const tl = l.mid.clone().lerp(T.position, holy ? (tall ? 0.44 : 0.52) : lm ? 0.36 : 0.3).addScaledVector(f.up, tall ? 0.75 : 0.25)
       pos.lerp(c, m); look.lerp(tl, m); upv.lerp(cu, m).normalize(); if (lm && !this.calm) upv.applyAxisAngle(look.clone().sub(pos).normalize(), Math.sin(k * 2.4) * 0.07 * m); fov = fov + ((tall ? 47 : 36) - fov) * m; this.focusK += (0.045 - this.focusK) * m
     } else this.mixView = 0
     if (this.orbit > 0) { const o = f.up.clone().multiplyScalar(R * (asp < 0.8 ? 4.6 : 3.5)).addScaledVector(f.right, 60), e = this.orbit; const pr = pos.length() - R, or = o.length() - R, q = pos.clone().normalize().lerp(o.clone().normalize(), e).normalize(); pos.copy(q).multiplyScalar(R + Math.exp(Math.log(Math.max(0.5, pr)) * (1 - e) + Math.log(or) * e)); look.lerp(new THREE.Vector3(), ease(e)); upv.lerp(new THREE.Vector3(0, 1, 0), ease(e)).normalize() }

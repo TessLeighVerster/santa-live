@@ -5,7 +5,7 @@ import { type Geo, type Kit, type P2, type P3, type Xf, lerp, mix, mtx, smooth }
 
 // ---------- places shared with the actors and the scene code
 /** Danfos: x, z, heading (0 = towards the camera). 1 is the hero with its door open, 2 is parked where the rolling one stops, 3 waits in the queue. */
-export const DANFO: [number, number, number][] = [[-0.42, 0.14, 0.56], [0.66, 0.6, Math.PI + 0.04], [-0.74, -2.55, 0.08]]
+export const DANFO: [number, number, number][] = [[-0.42, 0.14, 0.56], [0.66, 0.78, Math.PI + 0.04], [-0.74, -2.55, 0.08]]
 /** Lamps that light the road where the dancers are: baked into both the street and the dancers. */
 export const STREET_LIGHT: { p: P3; color: string; power: number; reach: number }[] = [
   { p: [-0.02, 0.74, 1.46], color: '#ffc27a', power: 1.25, reach: 0.78 }, { p: [-0.62, 0.42, 1.72], color: '#FFB24A', power: 0.8, reach: 0.5 }, { p: [0.62, 0.62, 1.95], color: '#ff6fae', power: 0.6, reach: 0.6 }, { p: [-0.2, 0.55, 2.4], color: '#ffb765', power: 0.7, reach: 0.65 },
@@ -153,6 +153,16 @@ function car(k: Kit, x: number, z: number, ry: number, c: string) {
 }
 /** One surface from a grid of points, one colour per cell. */
 const sheet = (nu: number, nv: number, f: (i: number, j: number) => P3, paint: Paint | string) => new Clay().grid(nu, nv, f, typeof paint === 'string' ? () => paint : paint).geo()
+type Plant = 'bush' | 'flower' | 'fern' | 'tuft'
+/** Greenery like the kit's, but a flowering shrub costs about 30 points instead of 86. */
+function grow(k: Kit, n: number, place: () => [number, number, number, number] | null, kinds: Plant[] = ['bush', 'bush', 'flower', 'fern', 'tuft'], blossom = ['#ff5a7a', '#ffd24a', '#ff8a3a', '#f4ead2']) {
+  const leaf = ['#2f6b34', '#3f7d3a', '#4c8a3c', '#2a5c30', '#5a8a3a']
+  for (let i = 0; i < n; i++) {
+    const at = place(), kind = k.pick(kinds); if (!at) continue; if (kind !== 'flower') { k.foliage(1, () => at, { kinds: [kind], leaf }); continue }
+    const c = new Clay(), b = k.pick(blossom); c.put(pip(0.44, true), k.pick(leaf), { y: 0.36, sx: k.rnd(0.8, 1.2), sy: k.rnd(0.7, 1), sz: k.rnd(0.8, 1.2), ry: k.rnd(6) }); for (let j = 0; j < 3; j++) { const a = k.rnd(6.28), r = k.rnd(0.15, 0.42); c.put(pip(k.rnd(0.09, 0.14)), b, { x: Math.cos(a) * r, y: k.rnd(0.45, 0.72), z: Math.sin(a) * r }) }
+    k.in({ x: at[0], z: at[1], y: at[2], s: at[3] }, () => k.add(c.geo(), { color: '#ffffff', grain: 0.45, anim: 'sway', vary: 0.12 }))
+  }
+}
 /** Tropical almond: flat layers of big paddle leaves in rosettes, a few of them turning red. */
 function almond(k: Kit, x: number, z: number, s: number, y = 0) {
   k.in({ x, z, y, s, ry: k.rnd(6) }, () => {
@@ -213,13 +223,13 @@ function house(k: Kit, o: House) {
       const cols = [col, AMBER, k.pick([GOLD, PINK, SKY])]; bulbs(k, [bx - bw / 2, y + hR + 0.008, D + 0.006], [bx + bw / 2, y + hR + 0.008, D + 0.006], Math.round(bw * 11), { colors: cols, sag: 0.035, size: 0.0115 }); bulbs(k, [bx - bw / 2, y + FH - 0.06, D - 0.03], [bx + bw / 2, y + FH - 0.06, D - 0.03], Math.round(bw * 9), { colors: [AMBER, col], sag: 0.05, size: 0.0115 })
       // the party
       const m = o.crowd ?? 4; for (let i = 0; i < m; i++) person(k, { x: bx - bw * 0.42 + (bw * 0.84 * (i + k.rnd(0.25, 0.75))) / m, z: k.rnd(0.09, 0.19), y, ry: k.rnd(-0.7, 0.7), s: k.rnd(1.42, 1.62), arms: k.pick(['up', 'one', 'up', 'clap', 'side', 'phone', 'one']), far: true })
-      if (k.rnd() < 0.6) { const px = bx + (k.rnd() < 0.5 ? -1 : 1) * (bw / 2 - 0.05); k.add(k.lathe([[0.022, 0], [0.034, 0.05]], 7), { color: '#b4623c', grain: 0.6 }, { x: px, y, z: 0.2 }); k.foliage(2, () => [px + k.rnd(-0.02, 0.02), 0.21, y + 0.05, k.rnd(0.1, 0.15)], { kinds: ['flower', 'fern'], blossom: ['#e8466b', '#ff8fb0', '#ffd24a'] }) }
+      if (k.rnd() < 0.6) { const px = bx + (k.rnd() < 0.5 ? -1 : 1) * (bw / 2 - 0.05); k.add(k.lathe([[0.022, 0], [0.034, 0.05]], 7), { color: '#b4623c', grain: 0.6 }, { x: px, y, z: 0.2 }); grow(k, 2, () => [px + k.rnd(-0.02, 0.02), 0.21, y + 0.05, k.rnd(0.1, 0.15)], ['flower', 'fern'], ['#e8466b', '#ff8fb0', '#ffd24a']) }
       if (!brazil && k.rnd() < 0.8) { k.add(k.box(0.12, 0.085, 0.05, 0.006), { color: '#d8d4c8', grain: 0.2 }, { x: -w / 2 + 0.09, y: y + 0.4, z: 0.03 }); k.add(k.at(new THREE.CircleGeometry(0.03, 8), {}), { color: '#4a4c50' }, { x: -w / 2 + 0.08, y: y + 0.442, z: 0.0575 }) }
     }
     if (brazil) { // stucco gable with a rosette, and a creeper
       k.add(k.extrude([[-w * 0.36, 0], [w * 0.36, 0], [w * 0.3, 0.06], [w * 0.16, 0.09], [w * 0.1, 0.19], [0, 0.22], [-w * 0.1, 0.19], [-w * 0.16, 0.09], [-w * 0.3, 0.06]], 0.06), wall, { y: H + 0.02, z: -0.01 }); k.add(k.torus(0.05, 0.012, 12), trim, { y: H + 0.12, z: 0.025 }); for (let i = 0; i < 6; i++) k.add(new THREE.OctahedronGeometry(0.014, 0), trim, { x: Math.sin(i * 1.047) * 0.025, y: H + 0.12 + Math.cos(i * 1.047) * 0.025, z: 0.026 })
     }
-    if (o.vine || brazil) { const q = o.vine ?? (o.x > 0 ? 1 : -1); for (let i = 0; i < 34; i++) { const u = k.rnd(); k.foliage(1, () => [q * (w / 2 - 0.02 - 0.26 * (1 - u) * u * 1.6 - k.rnd(0.07)), 0.03 + (i % 3 ? 0 : D_RAIL * k.rnd(0.2, 1) * (u > 0.3 ? 1 : 0)), 0.04 + u * (H - 0.02), k.rnd(0.1, 0.18)], { kinds: ['flower', 'bush', 'bush'], leaf: ['#2f6b3a', '#3f7d3d', '#4c8a3c'], blossom: ['#e02a8a', '#ff7ab0', '#c02a72'] }) } }
+    if (o.vine || brazil) { const q = o.vine ?? (o.x > 0 ? 1 : -1); grow(k, 44, () => { const u = Math.pow(k.rnd(), 1.25), wide = 0.05 + 0.2 * (1 - u) + 0.09 * Math.sin(u * 9), rail = k.rnd() < 0.3; return [q * (w / 2 + 0.015 - k.rnd(wide)), rail ? D_RAIL + 0.01 : 0.015 + k.rnd(0.02), rail ? FH * (1 + Math.floor(k.rnd(o.floors - 1))) + k.rnd(-0.12, 0.16) : 0.02 + u * (H - 0.04), k.rnd(0.06, 0.125)] }, ['flower', 'flower', 'bush'], ['#e02a8a', '#ff7ab0', '#c02a72']) }
     // roof
     for (let i = 0; i < (o.roof === 'party' ? 1 : 2); i++) { const X = w * (i ? 0.26 : -0.28), Z = -d * k.rnd(0.45, 0.7); k.add(k.box(0.2, 0.08, 0.2, 0), { color: '#8a8378', grain: 0.6 }, { x: X, y: H, z: Z }); k.add(new Clay().turn([[0.1, 0], [0.105, 0.05], [0.1, 0.1], [0.105, 0.15], [0.085, 0.19], [0.03, 0.22]], 9, k.pick(['#2a2e35', '#2a2e35', '#1f4f7a'])).geo(), { color: '#ffffff', grain: 0.2 }, { x: X, y: H + 0.08, z: Z }) }
     if (o.roof === 'party') { k.lamp(0.1, H + 0.4, -0.1, { color: PINK, power: 0.9, reach: 0.5 }); for (let i = 0; i < 6; i++) person(k, { x: -w * 0.32 + i * w * 0.13, z: -0.06 - k.rnd(0.1), y: H + 0.01, ry: k.rnd(-0.6, 0.6), s: 1.55, arms: k.pick(['up', 'one', 'side']), far: true }); for (const s of [-1, 1]) k.add(k.bar([s * w * 0.46, H, -0.03], [s * w * 0.46, H + 0.48, -0.03], 0.007, 4), '#3a3d44'); bulbs(k, [-w * 0.46, H + 0.48, -0.03], [w * 0.46, H + 0.48, -0.03], 14, { colors: [GOLD, PINK, SKY, AMBER], sag: 0.07, size: 0.014 }) }
@@ -245,7 +255,7 @@ export function build(k: Kit) {
   // the lagoon starts where the road ends, at the height of the landmark's own water
   { const y = -0.52, l: P3[] = [], Q = (a: P3, b: P3, c: P3, d: P3) => l.push(a, b, c, a, c, d); for (let i = 0; i < 12; i++) for (let j = 0; j < 3; j++) { const X = (u: number, r: number) => (u / 12 - 0.5) * 2 * r, z = [-5.0, -5.8, -6.6, -7.6], r = [5.2, 4.6, 4.2, 3.6]; Q([X(i, r[j]), y, z[j]], [X(i + 1, r[j]), y, z[j]], [X(i + 1, r[j + 1]), y, z[j + 1]], [X(i, r[j + 1]), y, z[j + 1]]) } k.water(k.soup(l), { color: '#0c3a48', foam: 0.04 }) }
   // kerbs, gutter slabs, worn paint on the road, patches
-  for (const s of [-1, 1]) for (let i = 0; i < 25; i++) { const z = 3.3 - i * 0.32; if (s > 0 && z > -0.5 && z < 0.6) continue; k.add(k.box(0.07, 0.05, 0.305, 0), { color: k.pick(['#a79f90', '#b5ac9b', '#968d7e']), grain: 0.75, moss: 0.1 }, { x: s * 1.03, z, rz: k.rnd(-0.03, 0.03) }); if (z < 2.6 && z > -2.6) for (let q = 0; q < 2; q++) if (k.rnd() < 0.84) k.add(k.box(0.2, 0.022, 0.145, 0), { color: k.pick(['#8f8677', '#9d9484', '#837a6c']), grain: 0.8, moss: 0.15 }, { x: s * 1.18, y: 0.016, z: z + (q - 0.5) * 0.158, ry: k.rnd(-0.05, 0.05), rx: k.rnd(-0.03, 0.03) }) }
+  for (const s of [-1, 1]) for (let i = 0; i < 25; i++) { const z = 3.3 - i * 0.32; if (s > 0 && z > -0.5 && z < 0.6) continue; k.add(k.box(0.07, 0.05, 0.305, 0), { color: k.pick(['#a79f90', '#b5ac9b', '#968d7e']), grain: 0.75, moss: 0.1 }, { x: s * 1.03, z, rz: k.rnd(-0.03, 0.03) }); if (z < 2.4 && z > -1.9) for (let q = 0; q < 2; q++) if (k.rnd() < 0.84) k.add(k.box(0.2, 0.022, 0.145, 0), { color: k.pick(['#8f8677', '#9d9484', '#837a6c']), grain: 0.8, moss: 0.15 }, { x: s * 1.18, y: 0.016, z: z + (q - 0.5) * 0.158, ry: k.rnd(-0.05, 0.05), rx: k.rnd(-0.03, 0.03) }) }
   for (let i = 0; i < 15; i++) { const z = 3.1 - i * 0.55; if (k.rnd() < 0.85) k.add(k.box(0.035, 0.004, k.rnd(0.2, 0.3), 0), { color: '#d8ccb0', grain: 0.95, anim: 'twinkle' }, { x: 0.17 + k.rnd(-0.01, 0.01), y: 0.001, z }) }
 
   // houses: two on each side, one that closes the view, two more for wide screens
@@ -287,7 +297,7 @@ export function build(k: Kit) {
   // people along the kerbs, waving, filming, clapping, waiting for the bus
   const wait: [number, number, number, Arms, Folk['wear']?][] = [
     [-0.84, 0.18, 1.1, 'one', 'tee'], [-0.93, -0.06, 0.9, 'carry', 'gown'], [-1.12, 0.3, 1.3, 'phone', 'dress'], [-1.16, 1.02, 0.9, 'clap', 'gown'], [-1.3, 1.12, 1.2, 'down', 'buba'], [-1.1, 0.78, 1.0, 'up', 'tee'], [-1.12, -1.0, 0.7, 'up', 'dress'], [-1.04, -1.22, 0.8, 'clap', 'tee'], [-1.2, -2.5, 0.9, 'phone', 'gown'], [-1.08, -3.2, 0.5, 'one', 'tee'],
-    [0.9, -0.66, -0.4, 'up', 'tee'], [1.02, -0.5, -0.9, 'side', 'dress'], [1.08, -1.5, -0.6, 'phone', 'buba'], [1.18, -1.68, -0.8, 'clap', 'gown'], [1.12, -2.25, -0.9, 'one', 'tee'], [1.2, 0.72, -1.2, 'clap', 'buba'], [1.12, 0.98, -1.4, 'one', 'dress'], [1.16, 1.98, -0.9, 'up', 'tee'], [1.3, 2.12, -0.7, 'clap', 'gown'], [-1.14, 2.02, 0.8, 'up', 'dress'], [-1.3, 2.2, 0.9, 'one', 'tee'], [0.2, -3.6, 0.2, 'side', 'gown'], [0.42, -3.7, -0.3, 'up', 'tee'], [0.72, -3.55, -0.2, 'phone', 'dress'], [-0.18, -3.5, 0.3, 'clap', 'buba'],
+    [0.9, -0.66, -0.4, 'up', 'tee'], [1.02, -0.5, -0.9, 'side', 'dress'], [1.08, -1.5, -0.6, 'phone', 'buba'], [1.18, -1.68, -0.8, 'clap', 'gown'], [1.12, -2.25, -0.9, 'one', 'tee'], [1.2, 0.72, -1.2, 'clap', 'buba'], [1.12, 0.98, -1.4, 'one', 'dress'], [1.16, 1.98, -0.9, 'up', 'tee'], [1.3, 2.12, -0.7, 'clap', 'gown'], [-1.14, 2.02, 0.8, 'up', 'dress'], [-1.3, 2.2, 0.9, 'one', 'tee'], [-0.02, -3.72, 0.25, 'side', 'gown'], [0.17, -3.98, 0.1, 'up', 'tee'], [1.12, -3.2, -0.5, 'phone', 'dress'], [-0.24, -3.5, 0.3, 'clap', 'buba'],
   ]
   for (const [i, [x, z, ry, arms, wear]] of wait.entries()) person(k, { x, z, y: Math.abs(x) > 1.0 ? 0.035 : 0.003, ry: ry + k.rnd(-0.25, 0.25), s: k.rnd(1.5, 1.78), arms, wear, print: PRINT[i % PRINT.length], far: z < -0.9 || Math.abs(x) > 1.29 })
 
@@ -298,15 +308,14 @@ export function build(k: Kit) {
   k.in({ x: 0.92, z: 2.12, ry: -0.5, y: 0.0 }, () => { k.add(k.box(0.2, 0.1, 0.14, 0), { color: '#c8342c', grain: 0.2 }); for (let i = 0; i < 8; i++) k.add(k.cyl(0.006, 0.014, 0.06, 5), { color: k.pick(['#5fae3a', '#ff8a1f', '#2a1a14']), metal: 0.35 }, { x: -0.07 + (i % 4) * 0.046, y: 0.07, z: -0.03 + Math.floor(i / 4) * 0.06 }) })
 
   // green: almond trees, palms at the water, creepers, pots, shore grass
-  almond(k, -1.95, 1.9, 0.95, 0.03); almond(k, 2.25, 0.86, 0.85, 0.03); almond(k, 2.42, -0.78, 1.0, 0.05); almond(k, 3.0, 2.3, 1.05, 0.05); almond(k, 1.2, -3.62, 0.92, 0.02)
+  almond(k, -1.95, 1.9, 0.95, 0.03); almond(k, 2.25, 0.86, 0.85, 0.03); almond(k, 2.42, -0.78, 1.0, 0.05); almond(k, 1.2, -3.62, 0.92, 0.02)
   for (const [x, z, s] of [[0.86, -4.85, 1.2], [-2.0, -4.95, 1.2], [2.0, 2.65, 0.85], [-2.5, 2.8, 1.0], [2.35, -4.95, 1.2]] as const) palm(k, x, z, s, ground(x, z) - 0.02)
-  const grow = { kinds: ['bush', 'bush', 'flower', 'fern', 'tuft'] as ('bush' | 'flower' | 'fern' | 'tuft')[], leaf: ['#2f6b34', '#3f7d3a', '#4c8a3c', '#2a5c30', '#5a8a3a'], blossom: ['#ff5a7a', '#ffd24a', '#ff8a3a', '#f4ead2'] }
-  k.foliage(96, () => { const s = k.rnd() < 0.5 ? -1 : 1, x = s * k.rnd(1.9, 6.2), z = k.rnd(-4.9, 4.4); return spur(x, z) || back(x, z) ? null : [x, z, ground(x, z) - 0.02, k.rnd(0.16, 0.38)] }, grow)
-  k.foliage(46, () => { const x = k.rnd(-2.6, 3.4), z = k.rnd(-5.15, -4.55); return [x, z, ground(x, z) - 0.02, k.rnd(0.14, 0.34)] }, { ...grow, kinds: ['tuft', 'fern', 'bush', 'tuft', 'flower'] })
-  for (const [cx, cz, n] of [[-1.34, 0.52, 7], [-1.3, 1.72, 6], [1.2, 0.62, 6], [1.36, 2.4, 9], [-1.34, 2.5, 9], [-1.32, -0.86, 6], [1.3, -1.32, 6], [-1.36, -2.1, 6], [1.36, -2.95, 7], [-1.7, -0.62, 6]] as const) k.foliage(n, () => [cx + k.rnd(-0.16, 0.16), cz + k.rnd(-0.16, 0.16), 0.02, k.rnd(0.1, 0.22)], grow)
-  for (const [x, z, n] of [[-0.3, -4.3, 8], [0.12, -4.42, 7], [0.6, -4.4, 9], [1.0, -4.1, 5]] as const) k.foliage(n, () => [x + k.rnd(-0.18, 0.18), z + k.rnd(-0.07, 0.07), -0.01, k.rnd(0.12, 0.26)], { ...grow, kinds: ['flower', 'fern', 'bush'] })
+  grow(k, 84, () => { const s = k.rnd() < 0.5 ? -1 : 1, x = s * k.rnd(1.9, 6.2), z = k.rnd(-4.9, 4.4); return spur(x, z) || back(x, z) ? null : [x, z, ground(x, z) - 0.02, k.rnd(0.16, 0.38)] })
+  grow(k, 50, () => { const x = k.rnd(-2.6, 3.4), z = k.rnd(-5.15, -4.55); return [x, z, ground(x, z) - 0.02, k.rnd(0.14, 0.34)] }, ['tuft', 'fern', 'bush', 'tuft', 'flower'])
+  for (const [cx, cz, n] of [[-1.34, 0.52, 7], [-1.3, 1.72, 6], [1.2, 0.62, 6], [1.36, 2.4, 9], [-1.34, 2.5, 9], [-1.32, -0.86, 6], [1.3, -1.32, 6], [-1.36, -2.1, 6], [1.36, -2.95, 7], [-1.7, -0.62, 6]] as const) grow(k, n, () => [cx + k.rnd(-0.16, 0.16), cz + k.rnd(-0.16, 0.16), 0.02, k.rnd(0.1, 0.22)])
+  for (const [x, z, n] of [[-0.3, -4.3, 8], [0.12, -4.42, 7], [0.6, -4.4, 9], [1.0, -4.1, 5]] as const) grow(k, n, () => [x + k.rnd(-0.18, 0.18), z + k.rnd(-0.07, 0.07), -0.01, k.rnd(0.12, 0.26)], ['flower', 'fern', 'bush'])
   // potted plants by the doors
-  for (const [x, z] of [[-1.2, -1.16], [-1.18, -1.76], [1.3, -1.98], [-1.2, 0.04], [1.34, 0.98], [1.12, 1.3], [-1.08, 1.24], [-1.06, -0.9], [1.1, -2.0]] as const) { k.add(k.lathe([[0.035, 0], [0.055, 0.08], [0.06, 0.088]], 8), { color: k.pick(['#b4623c', '#1f7ac0', '#e6b84c']), grain: 0.5 }, { x, z, y: 0.03 }); k.foliage(3, () => [x + k.rnd(-0.025, 0.025), z + k.rnd(-0.025, 0.025), 0.1, k.rnd(0.14, 0.22)], { ...grow, kinds: ['fern', 'flower'] }) }
+  for (const [x, z] of [[-1.2, -1.16], [-1.18, -1.76], [1.3, -1.98], [-1.2, 0.04], [1.34, 0.98], [1.12, 1.3], [-1.08, 1.24], [-1.06, -0.9], [1.1, -2.0]] as const) { k.add(k.lathe([[0.035, 0], [0.055, 0.08], [0.06, 0.088]], 8), { color: k.pick(['#b4623c', '#1f7ac0', '#e6b84c']), grain: 0.5 }, { x, z, y: 0.03 }); grow(k, 3, () => [x + k.rnd(-0.025, 0.025), z + k.rnd(-0.025, 0.025), 0.1, k.rnd(0.14, 0.22)], ['fern', 'flower']) }
 
   // light in pools along the road, and four glows for the lagoon to mirror
   for (const l of STREET_LIGHT) k.lamp(...l.p, l); for (const [x, z, c] of [[-0.5, 0.72, '#ffc27a'], [0.45, 0.1, '#ffb765'], [0.2, -1.15, '#ffc27a'], [-0.3, -2.2, '#ffb765'], [0.55, -3.3, '#ff9f7a'], [2.3, 0.1, '#ffb765'], [0.72, 1.5, '#ffb765']] as const) k.lamp(x, 0.72, z, { power: 0.95, reach: 0.72, color: c })

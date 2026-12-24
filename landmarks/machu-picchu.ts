@@ -89,13 +89,14 @@ function scene(k: Kit) {
     k.add(blob(k, k.rnd(0.07, 0.16), 0, 0.85, 0.5), { color: k.pick(['#28542f', '#356a38', '#1f4a34', '#4a7a3a']), grain: 1, vary: 0.2, moss: 0.3, anim: 'sway' }, { x, y: (y + 0.04 + 0.2 * smooth(3.6, 2, r)) * smooth(1, 0.8, r / 4.5), z, ry: k.rnd(6) })
   }
   // grasses, ferns and orchids that have crept along the terraces, in clumps
-  k.foliage(760, () => { const x = k.rnd(-3.0, 3.0), z = k.rnd(-0.8, 3.7), y = floor(x, z), town = Math.abs(x - axis(z)) < 1.42 && z < 1.75, e = F(x, z) / T; return y < 0.12 || town || Math.abs(x - 0.2 - axis(z)) < 0.2 || Math.hypot(x + 1.05, z - 1.95) < 0.42 || e - Math.floor(e) < 0.2 || k.noise(x * 1.8 + 4, z * 1.8) < 0.04 ? null : [x, z, y - 0.015, k.rnd(0.08, 0.17)] }, { kinds: ['tuft', 'bush', 'fern', 'bush', 'flower'], leaf: ['#4a7a3a', '#6f9a48', '#356a38', '#8a9a50'], blossom: ['#c86ab0', '#f0c03e', '#e0603a'] })
+  k.foliage(760, () => { const x = k.rnd(-3.0, 3.0), z = k.rnd(-0.8, 3.7), y = floor(x, z), town = Math.abs(x - axis(z)) < 1.42 && z < 1.75, e = F(x, z) / T; return y < 0.12 || town || Math.abs(x - 0.2 - axis(z)) < 0.2 || Math.hypot(x + 1.05, z - 1.95) < 0.42 || e - Math.floor(e) < 0.2 || k.noise(x * 1.8 + 4, z * 1.8) < -0.08 ? null : [x, z, y - 0.015, k.rnd(0.08, 0.17)] }, { kinds: ['tuft', 'bush', 'fern', 'bush', 'flower'], leaf: ['#4a7a3a', '#6f9a48', '#356a38', '#8a9a50'], blossom: ['#c86ab0', '#f0c03e', '#e0603a'] })
   // lights: lanterns down the stair, floodlights along the terraces and at the foot of the peak
   for (let i = 0; i < 8; i++) { const z = 3.1 - i * 0.52, x = 0.36 + axis(z); post(k, x, z, floor(x, z), 0.1, 0.7) }
   for (const s of [-1, 1]) for (const z of [-0.6, 0.5, 1.5]) k.lamp(s * 2.0, F(s * 2, z) + 0.25, z, { power: 1.2, reach: 0.6, color: '#ffae52' })
   for (const x of [-1.2, -0.25, 0.9]) k.lamp(x, 2.0, -1.38, { power: 1.4, reach: 0.8, color: '#ffb765' })
   for (const [x, z] of [[-1.25, 2.65], [-0.5, 3.35], [0.95, 3.3], [1.5, 2.55], [-0.4, 2.05]]) k.lamp(x, F(x, z) + 0.24, z, { power: 1.1, reach: 0.55, color: '#ffae52' })
-  // the river far below, a glint on either side
+  // the river far below, a glint on either side (four dim lamps under the ground hold the mirror places, so that it stays blue)
+  for (let i = 0; i < 4; i++) k.lamp(0, -60, 0, { power: 0.3, reach: 10 })
   for (const s of [-1, 1]) k.water(grid(1, 10, (u, v) => { const z = lerp(-2.9, 2.9, v), x = s * (3.35 + 0.14 * Math.sin(z * 2) + (u - 0.5) * 0.36 - 0.1 * z * z * 0.32); return [x, 0.14, z] }, { flip: true }), { color: '#1b5266', foam: 0.5 })
   // cloud drifting round the peak and up out of the gorge
   for (let i = 0; i < 9; i++) { const a = 0.2 + i * 0.75; k.mist(0.5 + Math.cos(a) * 1.05, 2.25 + k.rnd(-0.3, 0.5), -2.1 + Math.sin(a) * 1.0, k.rnd(0.4, 0.7), 0.24, '#c9dcea') }
