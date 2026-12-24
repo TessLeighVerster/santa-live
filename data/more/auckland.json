@@ -1,0 +1,166 @@
+{
+  "id": "auckland",
+  "facts": [
+    {
+      "topic": "nature",
+      "text": "The city of Auckland is built on about 50 small volcanoes. Some of them are now green parks that you can walk around.",
+      "sources": [
+        {
+          "title": "About Auckland Volcanic Field",
+          "publisher": "GeoNet, Earth Sciences New Zealand",
+          "url": "https://geonet.org.nz/about/volcano/aucklandvolcanicfield",
+          "quote": "The Auckland Volcanic Field is made up of 53 volcanic centres scattered across New Zealand's largest city.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "About Auckland Volcanic Field",
+          "publisher": "GeoNet, Earth Sciences New Zealand",
+          "url": "https://geonet.org.nz/about/volcano/aucklandvolcanicfield",
+          "quote": "Many of the volcanoes today have been quarried or become public parks.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Auckland’s volcanoes",
+          "publisher": "Science Learning Hub, University of Waikato",
+          "url": "https://www.sciencelearn.org.nz/resources/655-auckland-s-volcanoes",
+          "quote": "There are over 53 volcanoes within an area of 360 square kilometres, forming the hills, lakes and basins of the city.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "You can take a boat from Auckland to an island that is a sleeping volcano. Walk to the top, then explore the lava caves with a torch.",
+      "sources": [
+        {
+          "title": "Rangitoto Summit Track",
+          "publisher": "Department of Conservation, New Zealand",
+          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/",
+          "quote": "Rangitoto Summit Track takes you up the dormant volcano of Rangitoto to Summit Lookout. You can take a side trip around the crater rim or explore lava caves high up on the volcano – a great option for kids.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Rangitoto Island",
+          "publisher": "Tātaki Auckland Unlimited (aucklandnz.com)",
+          "url": "https://www.aucklandnz.com/visit/destinations/hauraki-gulf-and-islands/rangitoto-and-motutapu",
+          "quote": "all only a 25-minute ferry ride from the city centre",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people in Auckland say hello with the Māori words kia ora. They really mean \"be well\", and you can say them for thank you too.",
+      "sources": [
+        {
+          "title": "Kia ora!",
+          "publisher": "Te Aka Māori Dictionary",
+          "url": "https://maoridictionary.co.nz/word/2608",
+          "quote": "Hello (literal translation - be well) (to any number of people). Kia ora can mean hello, good morning, good afternoon and thank you",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "KIA ORA Definition & Meaning",
+          "publisher": "Dictionary.com",
+          "url": "https://www.dictionary.com/browse/kia-ora",
+          "quote": "Māori, literally: be well!",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "New Zealand's one dollar coin has a kiwi on it. That is a bird that cannot fly. The two dollar coin has a white heron.",
+      "sources": [
+        {
+          "title": "Coin specifications and images by denomination",
+          "publisher": "Reserve Bank of New Zealand Te Pūtea Matua (archived copy)",
+          "url": "https://web.archive.org/web/2025/https://www.rbnz.govt.nz/money-and-cash/banknotes-and-coins/coins-in-circulation/coin-specifications-and-images-by-denomination",
+          "quote": "Kiwi are a flightless bird and are native to Aotearoa.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coin specifications and images by denomination",
+          "publisher": "Reserve Bank of New Zealand Te Pūtea Matua (archived copy)",
+          "url": "https://web.archive.org/web/2025/https://www.rbnz.govt.nz/money-and-cash/banknotes-and-coins/coins-in-circulation/coin-specifications-and-images-by-denomination",
+          "quote": "The $2 coin features the Kotuku/White heron (Egretta alba modesta).",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coin specifications and images by denomination",
+          "publisher": "Reserve Bank of New Zealand Te Pūtea Matua (archived copy)",
+          "url": "https://web.archive.org/web/2025/https://www.rbnz.govt.nz/money-and-cash/banknotes-and-coins/coins-in-circulation/coin-specifications-and-images-by-denomination",
+          "quote": "The 1 dollar coin features 2 of Aotearoa New Zealand’s national symbols: the kiwi (apteryx spp)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coins of the New Zealand dollar",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coins_of_the_New_Zealand_dollar",
+          "quote": "because the new $1 coin depicted a kiwi, the 20c coin reverse design was changed",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A favourite ice cream in New Zealand is called hokey pokey. It is vanilla ice cream with crunchy little lumps of honeycomb toffee.",
+      "sources": [
+        {
+          "title": "Hokey Pokey Ice Cream",
+          "publisher": "CooksInfo",
+          "url": "https://www.cooksinfo.com/hokey-pokey-ice-cream",
+          "quote": "Hokey Pokey Ice Cream is the second most popular ice cream flavour in New Zealand, after vanilla.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "What Is Hokey Pokey Ice Cream And What's In It?",
+          "publisher": "The Daily Meal",
+          "url": "https://www.thedailymeal.com/1383333/what-hokey-pokey-ice-cream-flavor",
+          "quote": "Hokey Pokey ice cream has a vanilla ice cream base with hokey pokey bits strewn throughout.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hokey pokey (ice cream)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hokey_pokey_(ice_cream)",
+          "quote": "plain vanilla ice cream with small, solid lumps of honeycomb toffee",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Auckland is nicknamed the City of Sails, because so many people there love sailing boats. The city has harbours on two different sides.",
+      "sources": [
+        {
+          "title": "Sailing and windsurfing",
+          "publisher": "Te Ara, the Encyclopedia of New Zealand (archived copy)",
+          "url": "https://web.archive.org/web/2025/https://teara.govt.nz/en/sailing-and-windsurfing/print",
+          "quote": "Auckland – the ‘city of sails’ – has more boats per capita than anywhere else in the world.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Auckland",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Auckland",
+          "quote": "is derived from the popularity of sailing in the region",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Auckland, New Zealand",
+          "publisher": "New World Encyclopedia",
+          "url": "https://www.newworldencyclopedia.org/entry/Auckland,_New_Zealand",
+          "quote": "It is one of the few cities in the world to have harbors on two separate major bodies of water.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

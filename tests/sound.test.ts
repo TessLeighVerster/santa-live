@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AMBIENCE } from '../src/audio/ambience'
-import { ambienceFor, recordingFor, type Credit } from '../src/audio/credits'
+import { ambienceFor, isAmbience, isTake, recordingFor, takesOf, type Credit } from '../src/audio/credits'
 import { ceiling, fadeAt, levelGain, loopable, noise, peak, rng, room } from '../src/audio/dsp'
 import { bar, BAR, BARS, DOORS, nextDoor, tune } from '../src/audio/score'
 import { jingle, PEAK, SHOTS, shotWave, celesta, handbell, murmur, finish } from '../src/audio/waves'
@@ -37,6 +37,13 @@ describe('waves', () => {
     const d = shotWave(s, SR); expect(d.every(Number.isFinite)).toBe(true); expect(peak(d)).toBeCloseTo(PEAK[s], 3); expect(d.length / SR).toBeLessThan(2.6); expect(Math.abs(d[0])).toBeLessThan(0.002); expect(Math.abs(d[d.length - 1])).toBeLessThan(0.002)
     let e = 0; for (const v of d) e += v * v; expect(Math.sqrt(e / d.length)).toBeGreaterThan(0.01)
   })
+  it('ho ho ho: three deep notes with a breath before each, the last one longest', () => {
+    const d = shotWave('hoho', SR), w = SR / 100, e = Array.from({ length: Math.floor(d.length / w) }, (_, i) => Math.sqrt(d.slice(i * w, (i + 1) * w).reduce((s, v) => s + v * v, 0) / w)), top = Math.max(...e), runs: [number, number][] = []
+    e.forEach((v, i) => { if (v < top * 0.2) return; const last = runs[runs.length - 1]; if (last && i - last[1] < 8) last[1] = i; else runs.push([i, i]) })
+    const long = runs.map(([a, b]) => (b - a + 1) / 100); expect(long.length).toBe(3); expect(long[2]).toBeGreaterThan(long[0] * 1.4); for (const [a] of runs) expect(peak(d.slice(Math.max(0, a - 4) * w, a * w))).toBeGreaterThan(0.002)
+    const pitch = (at: number) => { let best = 0, hz = 0; for (let L = SR / 260 | 0; L < SR / 75; L++) { let s = 0, x = 0, y = 0; for (let i = at; i < at + 1100; i++) { s += d[i] * d[i + L]; x += d[i] ** 2; y += d[i + L] ** 2 } const c = s / Math.sqrt(x * y); if (c > best + 0.02) { best = c; hz = SR / L } } return hz }
+    const f = runs.map(([a]) => pitch((a + 7) * w)); expect(f[0]).toBeGreaterThan(f[1]); expect(f[1]).toBeGreaterThan(f[2]); expect(f[0]).toBeLessThan(215); expect(pitch((runs[2][0] + 32) * w)).toBeLessThan(f[2] * 0.9)
+  })
   it('bells ring and die away', () => { for (const d of [celesta(SR, 78), handbell(SR, 82), jingle(SR, 1)]) { const n = d.length, a = peak(d.slice(0, n >> 2)), b = peak(d.slice((n * 3) >> 2)); expect(a).toBeGreaterThan(0.3); expect(b).toBeLessThan(a * 0.35) } })
   it('noise loops without a jump at the join', () => {
     for (const kind of ['pink', 'brown'] as const) { const d = loopable(noise(kind, SR * 3, rng(2)), SR / 2); expect(d.length).toBe(SR * 2.5); let m = 0; for (let i = 1; i < d.length; i++) m = Math.max(m, Math.abs(d[i] - d[i - 1])); expect(Math.abs(d[0] - d[d.length - 1])).toBeLessThanOrEqual(m) }
@@ -59,5 +66,9 @@ describe('what plays where', () => {
   it('tells music from recorded ambience, and prefers the one made at the stop', () => {
     const c = (stop: string, file: string) => ({ stop, file }) as Credit, list = [c('naples', 'audio/amb-sea.m4a'), c('naples', 'audio/naples.m4a'), c('honolulu', 'audio/amb-sea-honolulu.m4a'), c('x', 'audio/amb-snow-hush.m4a')]
     expect(recordingFor('naples', list)?.file).toBe('audio/naples.m4a'); expect(recordingFor('honolulu', list)).toBeUndefined(); expect(ambienceFor('sea', 'honolulu', list)?.file).toBe('audio/amb-sea-honolulu.m4a'); expect(ambienceFor('sea', 'praia', list)?.file).toBe('audio/amb-sea.m4a'); expect(ambienceFor('snow-hush', 'nuuk', list)?.file).toBe('audio/amb-snow-hush.m4a'); expect(ambienceFor('wind', 'nuuk', list)).toBeUndefined()
+  })
+  it('keeps Santa’s recorded laugh apart from the music and the sounds of places', () => {
+    const c = (stop: string, file: string) => ({ stop, file }) as Credit, list = [c('all', 'audio/hoho.m4a'), c('all', 'audio/hoho-2.m4a'), c('naples', 'audio/hoho-3.m4a'), c('naples', 'audio/naples.m4a'), c('all', 'audio/amb-sea.m4a')]
+    expect(takesOf('hoho', list).length).toBe(3); expect(takesOf('hoho', [])).toEqual([]); expect(recordingFor('all', list)).toBeUndefined(); expect(recordingFor('naples', list)?.file).toBe('audio/naples.m4a'); expect(list.map(isTake)).toEqual([true, true, true, false, false]); expect(list.map(isAmbience)).toEqual([false, false, false, false, true])
   })
 })

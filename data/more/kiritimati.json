@@ -1,0 +1,180 @@
+{
+  "id": "kiritimati",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Visitors come here to watch huge numbers of seabirds, and to dive among fish, coral and turtles in the sea around the island.",
+      "sources": [
+        {
+          "title": "Kiritimati",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kiritimati",
+          "quote": "Cook Island has a huge number of birds; while scuba diving you can see thousands of species of fish and coral, ship wrecks, turtles, etc.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cruises To Kiritimati (Christmas Island), Kiribati",
+          "publisher": "Holland America Line",
+          "url": "https://www.hollandamerica.com/en/au/cruise-destinations/hawaii-cruises/hawaii-tahiti-ports/kiritimati-christmas-island-kiribati-cxi",
+          "quote": "The entire island is a sanctuary for the widest variety of tropical seabirds anywhere in the world",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Seen from Space: Christmas Island",
+          "publisher": "Live Science / NASA Earth Observatory",
+          "url": "https://livescience.com/30999-christmas-island.html",
+          "quote": "It is particularly important as a seabird nesting site",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "In the language of Kiribati, people say mauri to greet you. To thank one person, they say ko rabwa.",
+      "sources": [
+        {
+          "title": "Kiribati Language Card 2026",
+          "publisher": "Ministry for Pacific Peoples, New Zealand",
+          "url": "https://www.mpp.govt.nz/assets/2026-pacific-language-week-assets/Kiribati-Language-Week-2026/Kiribati-Language-Card-2026.pdf",
+          "quote": "Mauri Greetings / Hello",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kiribati Language Card 2026",
+          "publisher": "Ministry for Pacific Peoples, New Zealand",
+          "url": "https://www.mpp.govt.nz/assets/2026-pacific-language-week-assets/Kiribati-Language-Week-2026/Kiribati-Language-Card-2026.pdf",
+          "quote": "Ko rabwa (singular) Kam rabwa (plural) Thank you",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful phrases in Kiribati",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/kiribati.htm",
+          "quote": "Hello (General greeting) Ko na mauri (sg) Kam na mauri (pl)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful phrases in Kiribati",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/kiribati.htm",
+          "quote": "Ko rab'a",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Some villages here have surprising names. You can visit London, Poland and even Banana without ever leaving the island.",
+      "sources": [
+        {
+          "title": "Why is Kiribati going viral?",
+          "publisher": "NZ Herald",
+          "url": "https://nzherald.co.nz/travel/why-is-kiribati-going-viral-how-the-pacific-nations-city-names-have-the-internet-in-stitches/BTWOQR2FGJHJ5IXNBTIRIZJG7A",
+          "quote": "the strange names of villages on Kiritimati, namely Poland, Paris, London, and - improbably - Banana",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kiritimati",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kiritimati",
+          "quote": "There are five main villages on the island, four populated and one abandoned; Banana, Tabwakea and London",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "People in Kiribati pay with Australian dollars, so the coins in their pockets can have a platypus or a kangaroo on the back.",
+      "sources": [
+        {
+          "title": "Kiribati dollar",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kiribati_dollar",
+          "quote": "The Kiribati coins are pegged at 1:1 ratio to the Australian dollar , the other official currency",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Factsheets about Australian coins",
+          "publisher": "Royal Australian Mint",
+          "url": "https://ramint.gov.au/sites/default/files/2025-04/factsheets-about-australian-coins.pdf",
+          "quote": "The reverse of the 20 cent coin features an image of a platypus",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Image Description: Australian bank coins poster",
+          "publisher": "Victorian Curriculum and Assessment Authority",
+          "url": "https://vcaa.vic.edu.au/curriculum/foundation-10/curriculum-area-resources/economics-and-business/image-description",
+          "quote": "Kangaroos are the world’s largest marsupial",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "About Australian coins",
+          "publisher": "Royal Australian Mint",
+          "url": "https://ramint.gov.au/sites/default/files/2025-04/factsheets-about-australian-coins.pdf",
+          "quote": "image of five kangaroos, designed by Stuart Devlin",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Kiritimati is an atoll, a kind of island built up by tiny coral animals. It has more land than any other atoll in the world.",
+      "sources": [
+        {
+          "title": "Kiritimati, Kiribati (Christmas Island)",
+          "publisher": "NASA Earth Observatory",
+          "url": "https://earthobservatory.nasa.gov/images/2301/kiritimati-kiribati-christmas-island",
+          "quote": "gives it the largest land area (125 square miles, 321 square kilometers) of any atoll in the world",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Largest atoll by land area",
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/66693-largest-atoll-by-land-area",
+          "quote": "Kiritimati, in the Pacific Ocean, is one of a chain of 11 coral islands and atolls that make up the Line Islands.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Are corals animals or plants?",
+          "publisher": "NOAA National Ocean Service",
+          "url": "https://oceanservice.noaa.gov/facts/coral.html",
+          "quote": "made up of hundreds to thousands of tiny coral creatures called polyps",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Largest atoll by land area",
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/66693-largest-atoll-by-land-area",
+          "quote": "Largest atoll by land area",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Coconut palms here give a sweet syrup called kamwaimai. Stir a little into cool water and you have a sweet coconut drink.",
+      "sources": [
+        {
+          "title": "Kiribati",
+          "publisher": "World Sensorium / Conservancy",
+          "url": "https://worldsensorium.com/kiribati/",
+          "quote": "They make a sweet coconut syrup from which a drink is made called kamwaimai",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coconuts and Co-ops: Preserving Culture in a Kiribati Village",
+          "publisher": "National Geographic Society Newsroom",
+          "url": "https://news.nationalgeographic.org/coconuts-and-co-ops-preserving-culture-in-a-kiribati-village/",
+          "quote": "we sip water mixed with his homemade kamwaimai, a sweet coconut syrup",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

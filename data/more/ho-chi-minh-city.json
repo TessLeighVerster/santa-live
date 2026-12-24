@@ -1,0 +1,152 @@
+{
+  "id": "ho-chi-minh-city",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Families can watch a show where wooden puppets dance on a pool of water. The puppeteers hide behind a screen, standing in water up to their waists.",
+      "sources": [
+        {
+          "title": "Water Puppet Show in Ho Chi Minh City: The Golden Dragon Theater",
+          "publisher": "Local Vietnam",
+          "url": "https://localvietnam.com/ho-chi-minh-city/water-puppet-show-in-ho-chi-minh-city/",
+          "quote": "The puppeteers stand hidden behind a screen, waist-deep in the pool",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Water puppetry",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Water_puppetry",
+          "quote": "The shows are performed in a waist-deep pool.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Vietnamese. Good night is “chúc ngủ ngon”, and the last word also means tasty, as if you wish someone a delicious sleep.",
+      "sources": [
+        {
+          "title": "Good Night in Vietnamese",
+          "publisher": "Migaku",
+          "url": "https://migaku.com/blog/language-fun/good-night-in-vietnamese",
+          "quote": "\"Chúc\" means \"to wish,\" \"ngủ\" means \"to sleep,\" and \"ngon\" translates to \"well\" or \"delicious.\"",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "ngon",
+          "publisher": "VDict Vietnamese dictionary",
+          "url": "https://vdict.com/ngon,2,0,0.html",
+          "quote": "Phở này rất ngon. This pho is very delicious. [...] Chúc bạn có một giấc ngủ ngon. Have a good night's sleep.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Vietnamese phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/vietnamese.php",
+          "quote": "Chúc ngủ ngon",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money here is the đồng. The numbers on the notes are huge, up to 500,000, and the bigger notes are made of smooth, bendy plastic.",
+      "sources": [
+        {
+          "title": "Vietnamese Currency",
+          "publisher": "State Bank of Vietnam",
+          "url": "https://sbv.gov.vn/en/money-issuance",
+          "quote": "polymer banknotes have denominations of 500,000 VND, 200,000 VND, 100,000 VND, 50,000 VND, 20,000 VND",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Vietnamese đồng",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vietnamese_%C4%91%E1%BB%93ng",
+          "quote": "Vietnam has replaced cotton banknotes with polymer (plastic) for denominations of 10,000₫ and above",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A favourite snack is bánh mì, a short, crunchy bread roll. It is often filled with meat, herbs, cucumber and pickled carrot.",
+      "sources": [
+        {
+          "title": "The 10 Best Banh Mi in Ho Chi Minh City That Draw Crowds",
+          "publisher": "Vietnam Airlines",
+          "url": "https://www.vietnamairlines.com/en/useful-information/travel-guide/best-banh-mi-ho-chi-minh",
+          "quote": "combines a crispy baguette, savory meats, rich pâté, fresh herbs, tangy pickles and bold sauces",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The 10 Best Banh Mi in Ho Chi Minh City That Draw Crowds",
+          "publisher": "Vietnam Airlines",
+          "url": "https://www.vietnamairlines.com/en/useful-information/travel-guide/best-banh-mi-ho-chi-minh",
+          "quote": "pickled carrots and daikon, cucumber and a touch of chili",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bánh mì",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC",
+          "quote": "It is a short baguette with thin, crisp crust and a soft, airy texture",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Near the sea, the city has a huge mangrove forest. Its trees stand on long, tangled roots in salty water, and wild monkeys live there.",
+      "sources": [
+        {
+          "title": "Can Gio Mangrove Forest",
+          "publisher": "Vietnamtourism.com",
+          "url": "https://www.vietnamtourism.com/en/can-gio-mangrove-forest-the-complete-guide-to-ho-chi-minh",
+          "quote": "hold it in place with stilt roots and breathing roots, and build a forest that stands half in water twice a day [...] where wild macaques and visitors share space",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Can Gio (12054)",
+          "publisher": "Key Biodiversity Areas",
+          "url": "https://www.keybiodiversityareas.org/site/factsheet/12054",
+          "quote": "The major habitat types found at Can Gio are plantation mangrove and naturally regenerating mangrove [...] support a population of Long-tailed Macaque",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cần Giờ Mangrove Forest",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/C%E1%BA%A7n_Gi%E1%BB%9D_Mangrove_Forest",
+          "quote": "40 km southeast away from the centre of Ho Chi Minh City",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In the game đá cầu, players keep a feathered shuttlecock in the air with their feet, knees and heads. No hands allowed.",
+      "sources": [
+        {
+          "title": "10+ Traditional Vietnamese Games: Culture and Childhood Memories",
+          "publisher": "Vietnam Airlines",
+          "url": "https://www.vietnamairlines.com/en/useful-information/travel-guide/traditional-vietnamese-games",
+          "quote": "Players use their feet, knees, or heads (but not hands) to keep a feathered shuttlecock in the air.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Da cau: where Vietnamese athletes put their best foot forward",
+          "publisher": "VnExpress International",
+          "url": "https://e.vnexpress.net/news/sports/da-cau-where-vietnamese-athletes-put-their-best-foot-forward-4174420.html",
+          "quote": "using every part of the body except the arms and hands",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,22 +1,73 @@
 import * as THREE from 'three'
 import { fetchMini, solidMaterial, TONE, type Light, type MiniData } from './mini'
 
-/** Santa, sleigh and nine reindeer. One shape per part; the gallop is worked out on the graphics chip. */
+/** Santa, sleigh and nine reindeer. The reindeer are one shape with a bending skin, drawn nine times. */
 export const DEER = ['Dasher', 'Dancer', 'Prancer', 'Vixen', 'Comet', 'Cupid', 'Donner', 'Blitzen', 'Rudolph']
-const GAIT = /* glsl */ `
-attribute vec4 aDeer; uniform float uRun,uStep; varying float vNose;
-vec3 rotX(vec3 p,vec3 o,float a){ p-=o; float c=cos(a),s=sin(a); return o+vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z); }
-vec3 rotN(vec3 n,float a){ float c=cos(a),s=sin(a); return vec3(n.x,c*n.y-s*n.z,s*n.y+c*n.z); }`
-const POSE = /* glsl */ `
-  vNose=0.; float g=uStep*(1.+aDeer.y*.03)+aDeer.x*6.2831; float R=uRun;
-  if(an>=20.&&an<28.){ float L=floor((an-20.)*.5); float lower=mod(an-20.,2.); float back=step(1.5,L); float sd=mod(L,2.);
-    float f=g+back*2.5+sd*.75; float hip=(sin(f)*.72+.12*(1.-2.*back))*R; float knee=(.35+.75*max(0.,sin(f+1.35)))*R*(back>.5?1.:-1.)*-1.;
-    vec3 H=vec3(0.,.78,back>.5?-.3:.27),K=vec3(0.,.40,back>.5?-.3:.27);
-    if(lower>.5){ p=rotX(p,K,-knee*1.05*(back>.5?1.:1.)); n=rotN(n,-knee*1.05); } p=rotX(p,H,hip); n=rotN(n,hip);
+/** Joints of a standing reindeer as [height, forward], from the shoulder or hip down to the fetlock. The model in actors/reindeer.ts is built around them. */
+const FRONT = [[0.76, 0.255], [0.575, 0.235], [0.315, 0.258], [0.1, 0.255]], BACK = [[0.8, -0.31], [0.605, -0.215], [0.35, -0.4], [0.1, -0.378]], NECK = [0.86, 0.33], POLL = [1.13, 0.51]
+const v2 = (p: number[]) => `vec2(${p[0].toFixed(3)},${p[1].toFixed(3)})`
+const soft = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
+/**
+ * How much each point of the coat follows a joint, from 0 to 1, rising smoothly across the joint so that the skin bends instead of breaking.
+ * aBend: shoulder or hip, elbow or stifle, knee or hock, fetlock. aPart: which leg (0..3), neck, head, and left or right (1) against the middle (0), where the skin follows both legs.
+ */
+function follow(g: THREE.BufferGeometry) {
+  const P = g.getAttribute('position'), M = g.getAttribute('aMat'), n = P.count, bend = new Float32Array(n * 4), part = new Float32Array(n * 4)
+  const bar = (x: number, y: number, z: number, a: number[], b: number[], ra: number, rb: number) => { const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], t = Math.max(0, Math.min(1, ((x - a[0]) * d[0] + (y - a[1]) * d[1] + (z - a[2]) * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]))); return Math.hypot(x - a[0] - d[0] * t, y - a[1] - d[1] * t, z - a[2] - d[2] * t) - ra - (rb - ra) * t }
+  for (let i = 0; i < n; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i), X = Math.abs(x), an = Math.round(M.getW(i) * 255)
+    if (an >= 10 && an < 14) { bend.set([1, 1, 1, 1], i * 4); part.set([an - 10, 0, 0, 1], i * 4); continue }
+    if (an === 14 || an === 15 || an >= 30) { part.set([0, 1, 1, 0], i * 4); continue }
+    const fore = z > -0.05, J = fore ? FRONT : BACK
+    const near = fore ? Math.min(bar(X, y, z, [0.078, 0.86, 0.2], [0.098, 0.705, 0.285], 0.055, 0.08), bar(X, y, z, [0.098, 0.705, 0.285], [0.092, 0.575, 0.235], 0.075, 0.056)) : Math.min(bar(X, y, z, [0.068, 0.815, -0.315], [0.1, 0.605, -0.215], 0.11, 0.078), bar(X, y, z, [0.085, 0.74, -0.4], [0.094, 0.56, -0.325], 0.075, 0.045))
+    const leg = Math.max((1 - soft(0, 0.1, near)) * ((fore ? 0.2 : 0.7) + (fore ? 0.8 : 0.3) * soft(0, 0.055, X)), 1 - soft(fore ? 0.47 : 0.54, fore ? 0.545 : 0.61, y))
+    const across = (j: number, dy: number, dz: number, h: number) => soft(-h, h, (y - J[j][0]) * dy + (z - J[j][1]) * dz)
+    if (leg > 0.002) bend.set(fore ? [leg * (1 - soft(0.63, 0.93, y)), leg * across(1, -1, 0, 0.085), across(2, -1, 0, 0.06), across(3, -1, 0, 0.03)] : [leg * (1 - soft(0.66, 0.96, y)), leg * across(1, -0.92, -0.39, 0.125), across(2, -0.955, -0.296, 0.056), across(3, -1, 0, 0.03)], i * 4)
+    const up = ((y - NECK[0]) * 0.836 + (z - NECK[1]) * 0.548) / 0.347
+    part.set([(fore ? 0 : 2) + (x > 0 ? 1 : 0), z > 0 ? soft(-0.15, 0.8, up) : 0, z > 0.3 ? soft(-0.055, 0.06, (y - POLL[0]) * 0.285 + (z - POLL[1]) * 0.96) * soft(0.96, 1.05, y) : 0, soft(0, 0.055, X)], i * 4)
   }
-  if(an>=30.){ float nod=sin(g*1.+.6)*.10*R+sin(uTime*(.5+aDeer.x*.4)+aDeer.x*20.)*.07*(1.-R)+aDeer.z*1.0; vec3 q=vec3(0.,.9,.34); p=rotX(p,q,nod); n=rotN(n,nod); float yaw=sin(uTime*.37+aDeer.x*31.)*.22*(1.-R*.6); float c=cos(yaw),s=sin(yaw); vec3 r=p-q; p=q+vec3(c*r.x+s*r.z,r.y,-s*r.x+c*r.z); }
-  if(an>30.5) vNose=aDeer.w;
-  float pt=sin(g+1.1)*.075*R; p=rotX(p,vec3(0.,.75,0.),pt); n=rotN(n,pt); p.y+=(.05+.07*sin(g+.2))*R;`
+  g.setAttribute('aBend', new THREE.BufferAttribute(bend, 4)); g.setAttribute('aPart', new THREE.BufferAttribute(part, 4))
+}
+/**
+ * One stride in eight moments, in radians: shoulder, elbow, knee, fetlock, and hip, stifle, hock, fetlock. Minus swings forward, plus swings back.
+ * It starts with the front legs reaching out and the back legs stretched behind.
+ */
+const REACH = [[-0.6, -0.42, 0.08, 0.2], [-0.52, -0.2, 0.02, -0.02], [-0.22, -0.04, 0, -0.1], [0.14, 0.04, 0.06, 0.05], [0.32, 0, 0.45, 0.5], [0.18, -0.24, 1.2, 0.85], [-0.18, -0.52, 1.5, 0.8], [-0.48, -0.56, 0.8, 0.5]]
+const PUSH = [[0.6, -0.28, 0.4, 0.4], [0.5, 0.16, -0.08, 0.6], [0.14, 0.58, -0.62, 0.65], [-0.3, 0.6, -0.72, 0.4], [-0.56, 0.32, -0.42, 0.08], [-0.44, 0, -0.03, -0.08], [-0.05, -0.12, 0.08, -0.08], [0.38, -0.24, 0.28, 0.12]]
+/** A smooth closed curve through the eight moments. */
+function stride(K: number[][], f: number, out: Float32Array, at: number, k: number) {
+  const u = (((f / (Math.PI * 2)) % 1) + 1) % 1 * 8, i = Math.floor(u), t = u - i, a = K[(i + 7) & 7], b = K[i & 7], c = K[(i + 1) & 7], d = K[(i + 2) & 7]
+  for (let j = 0; j < 4; j++) out[at + j] = k * (b[j] + 0.5 * t * (c[j] - a[j] + t * (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j] + t * (3 * (b[j] - c[j]) + d[j] - a[j]))))
+}
+/** Where every joint of the nine is now. leg: 4 angles for each of 4 legs. body: pitch, roll, height (a little extra while he lands, so that no hoof dips into the ground), arch of the back; neck, head, turn of the head, breath; sway, two ears, tail. */
+export function gallop(step: number, run: number, t: number, info: ArrayLike<number>, leg: Float32Array, body: Float32Array) {
+  const { sin, cos } = Math, still = 1 - run
+  for (let i = 0; i < 9; i++) {
+    const row = i >> 1, f = step * 0.72 + row * 4.4 + (i & 1) * 0.6 + 0.22 * sin(t * 0.13 + i * 2.4), own = t + i * 7.31, nod = info[i * 4 + 2]
+    stride(REACH, f, leg, i * 16, run); stride(REACH, f - 0.42, leg, i * 16 + 4, run); stride(PUSH, f - 1.05, leg, i * 16 + 8, run); stride(PUSH, f - 1.4, leg, i * 16 + 12, run)
+    const slow = sin(own * 0.31) + 0.6 * sin(own * 0.173 + i), look = soft(0.35, 1.1, Math.abs(slow)) * Math.sign(slow), rest = sin(own * 0.19 + 1.7) + 0.5 * sin(own * 0.11), lean = soft(0.25, 0.8, Math.abs(rest)) * Math.sign(rest), flick = (s: number) => { const q = (own * 0.23 + s) % 1; return q < 0.09 ? sin((q / 0.09) * 6.2832) * (1 - q / 0.09) : 0 }
+    body.set([(-0.055 * cos(f - 0.25)) * run, 0.035 * sin(f + 0.8) * run, (0.03 + 0.032 * cos(f - 0.7) + 0.15 * still) * run, (0.05 + 0.12 * cos(f - 0.2)) * run,
+      (0.07 + 0.075 * cos(f - 0.9)) * run + (0.03 * sin(own * 0.43) + 0.02 * sin(own * 0.29)) * still + nod * 0.62, (-0.02 + 0.05 * cos(f - 1.5)) * run + 0.04 * sin(own * 0.37 + 1) * still + nod * 0.5, look * (0.34 * still + 0.08 * run), sin(own * 1.35) * still + 0.35 * run * sin(f),
+      lean * 0.016 * still, flick(0) * 0.45 + run * 0.12 * sin(f), flick(0.37) * 0.45 + run * 0.12 * sin(f - 0.5), flick(0.6) * 0.5 * still + run * 0.18 * sin(f * 1 + 2)], i * 12)
+  }
+}
+const GAIT = /* glsl */ `
+attribute vec4 aDeer,aBend,aPart; uniform float uRun; uniform vec4 uLeg[36],uBody[27]; varying float vNose;
+void turn(inout vec3 p,inout vec3 n,vec2 o,float a){ float c=cos(a),s=sin(a); vec2 q=p.yz-o; p.yz=o+vec2(c*q.x-s*q.y,s*q.x+c*q.y); n.yz=vec2(c*n.y-s*n.z,s*n.y+c*n.z); }`
+const POSE = /* glsl */ `
+  int me=int(aDeer.y+4.5); vec4 b0=uBody[me*3],b1=uBody[me*3+1],b2=uBody[me*3+2]; float ahead=p.z;
+  p+=n*b1.w*.0035*smoothstep(.5,.68,p.y)*smoothstep(-.42,-.2,p.z)*(1.-aPart.y);
+  if(an==14.||an==15.){ float s=an>14.5?1.:-1.,a=(s>0.?b2.z:b2.y); vec3 o=vec3(.058*s,1.212,.537); float c=cos(a),d=sin(a); vec3 r=p-o; p=o+vec3(c*r.x+d*r.z,r.y,-d*r.x+c*r.z); n=vec3(c*n.x+d*n.z,n.y,-d*n.x+c*n.z); }
+  p.x+=b2.w*smoothstep(-.48,-.56,p.z)*.06*step(.78,p.y);
+  if(aBend.x>0.){ int L=int(aPart.x+.5); vec4 a=uLeg[me*4+L]; bool fore=L<2; a.x=mix((a.x+uLeg[me*4+(L^1)].x)*.5,a.x,aPart.w); float hip=a.x; a*=aBend; float side=fract(aPart.x*.5)>.25?1.:-1.;
+    turn(p,n,fore?${v2(FRONT[3])}:${v2(BACK[3])},a.w); turn(p,n,fore?${v2(FRONT[2])}:${v2(BACK[2])},a.z); turn(p,n,fore?${v2(FRONT[1])}:${v2(BACK[1])},a.y); turn(p,n,fore?${v2(FRONT[0])}:${v2(BACK[0])},a.x);
+    if(!fore) p.x+=side*.13*max(0.,-hip)*aBend.y; // back feet pass outside the front ones
+    ahead=mix(ahead,fore?${FRONT[0][1]}:${BACK[0][1]},aBend.x); }
+  if(aPart.y>0.){ turn(p,n,${v2(POLL)},b1.y*aPart.z); turn(p,n,${v2(NECK)},b1.x*aPart.y); float a=b1.z*aPart.y,c=cos(a),s=sin(a); vec2 r=vec2(p.x,p.z-${NECK[1]}); p.xz=vec2(c*r.x+s*r.y,${NECK[1]}-s*r.x+c*r.y); n.xz=vec2(c*n.x+s*n.z,-s*n.x+c*n.z); }
+  ahead=clamp(ahead,-.5,.5); turn(p,n,vec2(.8,ahead),-2.*b0.w*ahead); p.y+=b0.w*ahead*ahead;
+  { float c=cos(b0.y),s=sin(b0.y); vec2 q=vec2(p.x,p.y-.8); p.xy=vec2(c*q.x-s*q.y,.8+s*q.x+c*q.y); n.xy=vec2(c*n.x-s*n.y,s*n.x+c*n.y); }
+  turn(p,n,vec2(.8,0.),b0.x); p.y+=b0.z; p.x+=b2.x*smoothstep(.04,.6,p.y);
+  vNose=an>30.5&&an<31.5?aDeer.w:0.;`
 const FLOAT_ = 'uniform float uRun; float wave(float z){ return (sin(uTime*1.25-z*.42)*.075+sin(uTime*.7-z*.21)*.05)*uRun; }'
 
 export class Team {
@@ -31,18 +82,21 @@ export class Team {
   /** The sleigh is lit by whichever scene it is in. */
   relight() { this.group.traverse(o => { const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined; if (m?.uniforms) for (const [k, u] of Object.entries(this.light)) if (k in m.uniforms) m.uniforms[k] = u }) }
   async load(base: string) {
-    const [sl, de, sa, ar, ha] = await Promise.all(['sleigh', 'reindeer', 'santa', 'santa-arm', 'santa-hat'].map(n => fetchMini(`${base}ac/${n}.bin`)))
+    const [sl, first, sa, ar, ha] = await Promise.all(['sleigh', 'reindeer', 'santa', 'santa-arm', 'santa-hat'].map(n => fetchMini(`${base}ac/${n}.bin`)))
+    const de = (first.head.meta as { parts?: number }).parts === 2 ? first : await fetchMini(`${base}ac/reindeer.bin?parts=2`).catch(() => first) // a copy the browser kept from before the reindeer changed
     const rigid = (d: MiniData) => { const m = new THREE.Mesh(d.solid, solidMaterial(this.light, { scale: 2.2, extra: FLOAT_, uniforms: { uRun: this.uRun, uFill: this.uFill } })); m.frustumCulled = false; return m }
     const sleigh = rigid(sl); this.group.add(sleigh)
     this.santa.position.set(0, 0.5, -0.03); this.santa.add(rigid(sa)); this.arm.position.set(-0.22, 0.38, 0.02); this.arm.add(rigid(ar)); this.hat.position.set(0, 0.7, -0.012); this.hat.rotation.x = -0.12; this.hat.add(rigid(ha)); this.santa.add(this.arm, this.hat); this.group.add(this.santa)
     // reindeer
     for (let i = 0; i < 8; i++) this.slots.push(new THREE.Vector3(i % 2 ? 0.36 : -0.36, 0, 2.15 + Math.floor(i / 2) * 1.42)); this.slots.push(new THREE.Vector3(0, 0, 2.15 + 4 * 1.42))
-    const g = de.solid.clone(), info = new Float32Array(9 * 4); for (let i = 0; i < 9; i++) info.set([(i * 0.381) % 1, i - 4, 0, i === 8 ? 1 : 0], i * 4)
+    const g = de.solid.clone(); follow(g); const info = new Float32Array(9 * 4); for (let i = 0; i < 9; i++) info.set([(i * 0.381) % 1, i - 4, 0, i === 8 ? 1 : 0], i * 4)
     this.deerInfo = new THREE.InstancedBufferAttribute(info, 4); g.setAttribute('aDeer', this.deerInfo)
-    const mat = solidMaterial(this.light, { scale: 2.2, extra: GAIT + FLOAT_.replace('uniform float uRun;', ''), pose: POSE, uniforms: { uRun: this.uRun, uStep: this.uStep, uFill: this.uFill } })
-    mat.vertexShader = mat.vertexShader.replace('vec4 w=modelMatrix*instanceMatrix*vec4(p,1.);', 'vec4 lp=instanceMatrix*vec4(p,1.); lp.y+=wave(lp.z); vec4 w=modelMatrix*lp;')
+    const mat = solidMaterial(this.light, { scale: 2.2, extra: GAIT + FLOAT_.replace('uniform float uRun;', ''), pose: POSE, uniforms: { uRun: this.uRun, uLeg: { value: new Float32Array(144) }, uBody: { value: new Float32Array(108) }, uFill: this.uFill } })
+    // the painted grain stays on the coat while it bends, and no two animals have quite the same coat
+    mat.vertexShader = mat.vertexShader.replace('vCol=aCol;', 'vCol=vec4(aCol.rgb*(vec3(1.)+(fract(aDeer.x*vec3(5.3,5.3,8.7))-.5)*vec3(.1,.1,.12)*step(an,.5)),aCol.a);').replace('vP=p; vNo=n;', 'vP=position+aDeer.x*vec3(3.1,1.7,5.3); vNo=normal;').replace('vec4 w=modelMatrix*instanceMatrix*vec4(p,1.);', 'vec4 lp=instanceMatrix*vec4(p,1.); lp.y+=wave(lp.z); vec4 w=modelMatrix*lp;')
     mat.fragmentShader = mat.fragmentShader.replace('varying vec3 vMat;', 'varying vec3 vMat; varying float vNose;').replace('float fd=length(', 'col=mix(col,vec3(9.,.55,.28)*max(1.,vNose),min(vNose,1.)); float fd=length(')
     this.deer = new THREE.InstancedMesh(g, mat, 9); this.deer.frustumCulled = false
+    this.deer.onBeforeRender = () => { const u = mat.uniforms; gallop(this.uStep.value, this.uRun.value, u.uTime.value, info, u.uLeg.value, u.uBody.value); mat.uniformsNeedUpdate = true }
     const m = new THREE.Matrix4(); this.slots.forEach((p, i) => { const s = i === 8 ? 1.02 : 0.95 + ((i * 7) % 5) * 0.022; m.makeScale(s, s, s).setPosition(p); this.deer.setMatrixAt(i, m) }); this.group.add(this.deer)
     // reins: one thin rope each side with bells, following the same wave
     const pts: number[] = [], nor: number[] = [], idx: number[] = []

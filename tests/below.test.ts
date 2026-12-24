@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe as group, expect, it } from 'vitest'
-import { DEPART, HOME, STOPS, santaAt } from '../src/clock/clock'
+import { DEPART, HOME, STOPS, VIAS, santaAt } from '../src/clock/clock'
 import { clockBelow, midnightAt, nextMidnight, offsetBelow, stateAt } from '../src/clock/below'
 import { overAt } from '../src/clock/over'
 import BELOW from '../src/data/below.json'
@@ -36,6 +36,13 @@ group('the province and the clock below him', () => {
       caracas: 'Capital District', bogota: 'Bogotá', 'new-york': 'New York', 'new-orleans': 'Louisiana', oaxaca: 'Oaxaca', 'santa-fe': 'New Mexico', vancouver: 'British Columbia', anchorage: 'Alaska', honolulu: 'Hawaii',
     }
     expect(STOPS.map(s => [s.id, stateAt(s.t + 60_000)])).toEqual(STOPS.map(s => [s.id, none.includes(s.id) ? null : own[s.id]]))
+  })
+  it('names the province of every landmark he passes', () => {
+    const own: Record<string, string> = {
+      'Angkor Wat': 'Siem Reap', 'Taj Mahal': 'Uttar Pradesh', 'Burj Khalifa': 'Dubai', Kilimanjaro: 'Kilimanjaro', 'Great Pyramid of Giza': 'Giza', 'Victoria Falls': 'Southern Province', Colosseum: 'Lazio', 'Eiffel Tower': 'Île-de-France',
+      'Christ the Redeemer': 'Rio de Janeiro', 'Iguazu Falls': 'Misiones', 'Machu Picchu': 'Cusco', 'Angel Falls': 'Bolívar', 'Chichén Itzá': 'Yucatán', 'Grand Canyon': 'Arizona', Denali: 'Alaska',
+    }
+    expect(VIAS.map(p => [p.name, stateAt(p.t)])).toEqual(VIAS.map(p => [p.name, own[p.name] ?? 'missing from this test']))
   })
   it('is right at places worked out by hand', () => {
     const by: [string, string, string | null, string][] = [ // time in UTC, country, province, clock there
@@ -92,6 +99,10 @@ group('names', () => {
   it('uses the everyday names of this site', () => {
     expect(said).toContain('Keralam'); expect(said).not.toContain('Kerala'); expect(said).not.toContain('Kiev'); expect(said).not.toContain('Odessa')
     expect(said.filter(n => /\(|\)|\bRegion [IVX]+|Prefecture|Voivodeship|undefined|null|^(Northern|Southern|Eastern|Western|Central)$/.test(n))).toEqual([])
+  })
+  it('does not read as weather, a river, a people or another country', () => {
+    expect(said.filter(n => /^(Hail|River Nile|Blue Nile|White Nile|Zambezi|Somali|Kurdistan|Niger|Rivers|Delta)$/.test(n))).toEqual([])
+    expect(labels.map(l => l[0])).not.toContain('Kilimanjaro') // the middle of the region is nowhere near the mountain
   })
   it('has labels in order of rank, few enough to load quickly', () => {
     expect(labels.length).toBeLessThanOrEqual(900)

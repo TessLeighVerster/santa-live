@@ -1,0 +1,173 @@
+{
+  "id": "seoul",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "At Gyeongbokgung Palace, visitors can watch guards in bright uniforms march to music. Many people dress up in hanbok, traditional Korean clothes.",
+      "sources": [
+        {
+          "title": "Experience Royal Palace Life",
+          "publisher": "VisitKorea, Korea Tourism Organization",
+          "url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=124533",
+          "quote": "A prime example is the Palace Royal Guard Changing Ceremony held at Gyeongbokgung and Deoksugung Palaces.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Seeing guard changing ceremony at Seoul's Gyeongbokgung Palace",
+          "publisher": "Korea.net",
+          "url": "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=229944",
+          "quote": "followed by the palace guards marching toward the gate in their colorful uniforms",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Seeing guard changing ceremony at Seoul's Gyeongbokgung Palace",
+          "publisher": "Korea.net",
+          "url": "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=229944",
+          "quote": "I saw crowds of people, many of them dressed in Hanbok (traditional clothing)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Gyeongbokgung",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gyeongbokgung",
+          "quote": "The palace hosts a changing of the guard ceremony twice per day.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Korean. To say hello to a friend, say “annyeong”, which is written 안녕.",
+      "sources": [
+        {
+          "title": "Useful Korean phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/korean.php",
+          "quote": "안녕 (annyeong)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "\"Hello\" in Korean",
+          "publisher": "90 Day Korean",
+          "url": "https://www.90daykorean.com/how-to-say-hello-in-korean/",
+          "quote": "Use 안녕 (annyeong) with close friends, family",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money here is the won. The green 10,000-won note shows King Sejong, who gave Korean its own alphabet nearly 600 years ago.",
+      "sources": [
+        {
+          "title": "Introduction to Banknotes",
+          "publisher": "Bank of Korea",
+          "url": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400112",
+          "quote": "King Sejong the Great (1397~1450)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hangul",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hangul",
+          "quote": "was responsible for Hangul's creation, and most scholars believe he was significantly personally involved in creating it",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "South Korean won",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/South_Korean_won",
+          "quote": "Green Sejong the Great",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Gyeongbokgung Palace and Its History",
+          "publisher": "Royal Palaces and Tombs Center, Korea Heritage Service",
+          "url": "https://royal.khs.go.kr/ENG/contents/E101010000.do",
+          "quote": "was the very place where Hunminjeongeum (a script for writing the Korean language) was created and distributed",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A favourite winter snack here is bungeoppang, a warm pastry shaped like a fish. Inside there is no fish, usually just sweet red bean paste.",
+      "sources": [
+        {
+          "title": "Ultimate guide to Seoul's winter street food",
+          "publisher": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/lifestyle/travel-food/20241225/ultimate-guide-to-seouls-winter-street-food-from-fish-bread-to-sweet-pancake",
+          "quote": "a fish-shaped pastry traditionally filled with sweet red bean paste, is a beloved wintertime street food in Korea",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bungeo-ppang",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bungeo-ppang",
+          "quote": "contains no ingredients from its namesake fish or any other fish",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bungeo-ppang: The warm heart of Korean winter",
+          "publisher": "Ministry of Culture, Sports and Tourism, Republic of Korea",
+          "url": "https://www.mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=303",
+          "quote": "the iconic red bean-filled, fish-shaped pastry, has become synonymous with winter in Korea",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Seoul has its own granite mountain, Bukhansan, in a national park. Many people hike up it to look out over the city.",
+      "sources": [
+        {
+          "title": "Six of the best hiking trails in Seoul",
+          "publisher": "National Geographic (with a travel partner)",
+          "url": "https://www.nationalgeographic.com/travel/article/paid-content-best-hiking-trails-seoul",
+          "quote": "Not only is Bukhansan the capital’s highest mountain, but it’s also the only fully-fledged national park",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bukhansan",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bukhansan",
+          "quote": "Bukhansan is a representative granite mountain in the Seoul area",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Exploring Korea: Hiking adventures in Seoul",
+          "publisher": "Stripes Korea",
+          "url": "https://korea.stripes.com/travel/hiking-adventures-in-seoul.html",
+          "quote": "Bukhansan Mountain, the highest mountain in Seoul [...] when they take in the view from the majestic rocky peaks",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In an old Korean custom, children throw a lost baby tooth onto the roof and ask a magpie to bring them a new one.",
+      "sources": [
+        {
+          "title": "Magpies and Baby Teeth",
+          "publisher": "USC Digital Folklore Archives",
+          "url": "https://folklore.usc.edu/magpies-and-baby-teeth/",
+          "quote": "used to toss them on top of roofs, hoping for a magpie to take it and bring back a new, permanent tooth",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Oriental magpie",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Oriental_magpie",
+          "quote": "The bird will hear your song and bring you a new tooth.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

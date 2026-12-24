@@ -1,0 +1,180 @@
+{
+  "id": "barcelona",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "At Park Güell, a big salamander covered in bright bits of broken tile sits on the steps. Some people call it the dragon.",
+      "sources": [
+        {
+          "title": "The Dragon Stairway | Web oficial Park Güell | Barcelona",
+          "publisher": "Park Güell, Barcelona City Council",
+          "url": "https://parkguell.barcelona/en/park-guell/emblematic-features/dragon-stairway",
+          "quote": "the dragon, or salamander, covered with decorative tile-shard mosaic which has become the most popular image of the park",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How to Visit Park Güell in Barcelona",
+          "publisher": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/points-of-interest/park-guell/374905",
+          "quote": "the 2.4-meter-long dragon, or salamander, a fountain covered with Gaudí’s technique of trencadís (broken tiles mosaic)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Catalan as well as Spanish. In Catalan, good night is 'Bona nit' and thank you is 'Gràcies'.",
+      "sources": [
+        {
+          "title": "Catalan | MISTI",
+          "publisher": "Massachusetts Institute of Technology",
+          "url": "https://misti.mit.edu/mit-spain-prep-and-training/living-spain/catalan",
+          "quote": "Bon dia / Bona tarda / Bona nit",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Catalan phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/catalan.php",
+          "quote": "Thank you Gràcies",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Barcelona - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Barcelona",
+          "quote": "Catalan is also very commonly spoken in the city",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Spain's 10, 20 and 50 cent coins show Miguel de Cervantes. In his famous story, the knight Don Quixote first sees the sea at Barcelona.",
+      "sources": [
+        {
+          "title": "National sides of the euro coins: Spain",
+          "publisher": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/euro/coins/html/es.en.html",
+          "quote": "10, 20 and 50-cent coins: Miguel de Cervantes, the father of Spanish literature, is shown on these coins",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Spain | Deutsche Bundesbank",
+          "publisher": "Deutsche Bundesbank",
+          "url": "https://www.bundesbank.de/en/tasks/cash-management/euro-coins/regular-coins/spain-623860",
+          "quote": "50, 20 and 10-cent The writer Miguel de Cervantes",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The Project Gutenberg eBook of Don Quixote, by Miguel de Cervantes",
+          "publisher": "Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/996/pg996-images.html",
+          "quote": "they beheld the sea, a sight until then unseen by them",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The Project Gutenberg eBook of Don Quixote, by Miguel de Cervantes",
+          "publisher": "Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/996/pg996-images.html",
+          "quote": "set out for Barcelona. They reached the strand on Saint John’s Eve during the night",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Don Quixote - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Don_Quixote",
+          "quote": "on the beach in Barcelona",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Barcelona beach on the night of San Juan, Spain",
+          "publisher": "Acción Cultural Española, on Google Arts & Culture",
+          "url": "https://artsandculture.google.com/asset/barcelona-beach-on-the-night-of-san-juan-spain/PwENHbuZCO_JiQ",
+          "quote": "They arrived at the beach on Midsummer night and \"saw the sea which they had not seen before\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A favourite snack here is bread with tomato. You rub a juicy tomato on the bread, then add olive oil and a little salt.",
+      "sources": [
+        {
+          "title": "Catalonia’s Anytime Snack | America's Test Kitchen",
+          "publisher": "America's Test Kitchen",
+          "url": "https://www.americastestkitchen.com/articles/3482-catalonia-s-anytime-snack",
+          "quote": "rub the cut side directly onto the toast",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pa amb tomàquet - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pa_amb_tom%C3%A0quet",
+          "quote": "topped with fresh rubbed-in tomato over the surface and seasoned with olive oil and salt",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Bright green parakeets fly free in Barcelona. They come from South America, and they build big nests out of twigs.",
+      "sources": [
+        {
+          "title": "Birds of a feather: Barcelona's tropical parrots - (barcelona-metropolitan.com)",
+          "publisher": "Barcelona Metropolitan",
+          "url": "https://www.barcelona-metropolitan.com/features/barcelona-tropical-parrots/",
+          "quote": "They like to construct their elaborate twig-nests",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cotorres | Benestar Animal | Ajuntament de Barcelona",
+          "publisher": "Barcelona City Council",
+          "url": "https://ajuntament.barcelona.cat/benestaranimal/ca/cotorres",
+          "quote": "la cotorreta pitgrisa (Myiopsitta monachus), originària de l’Amèrica del Sud",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Monk parakeet - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Monk_parakeet",
+          "quote": "It originates in the temperate to subtropical areas of South America",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In Catalonia, teams build human towers by standing on each other's shoulders. Light, nimble children climb to the very top.",
+      "sources": [
+        {
+          "title": "Human towers - UNESCO Intangible Cultural Heritage",
+          "publisher": "UNESCO",
+          "url": "https://ich.unesco.org/en/RL/human-towers-00364",
+          "quote": "The pom de dalt – the three uppermost levels of the tower – comprises young children.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Castell - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Castell",
+          "quote": "the enxaneta climbs into place at the top and raises one open hand",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Castell",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Castell",
+          "quote": "The topmost casteller , a child.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

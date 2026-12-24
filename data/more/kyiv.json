@@ -1,0 +1,145 @@
+{
+  "id": "kyiv",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Kyiv has a funicular, a little railway built to climb a steep hill. It first ran in 1905 and joins the old Podil district to the Upper Town.",
+      "sources": [
+        {
+          "title": "Funicular",
+          "publisher": "Kyiv City Guide (Kyiv city)",
+          "url": "https://guide.kyivcity.gov.ua/en/places/funikuler",
+          "quote": "This is a unique transport system that has been connecting the Upper Town with Podol since 1905.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kyiv Funicular",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kyiv_Funicular",
+          "quote": "is a steep slope railroad on Kyiv Hills that serves the city of Kyiv, connecting the historic Uppertown, and the lower commercial neighborhood of Podil",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "In Ukrainian, thank you is “diakuiu”, written Дякую. At bedtime you can say “na dobranich”, На добраніч, which means good night.",
+      "sources": [
+        {
+          "title": "Useful Ukrainian phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/ukrainian.php",
+          "quote": "Good night На добраніч (Na dobranič) [...] Thank you Дякую (Diakuju)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ukrainian phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Ukrainian_phrasebook",
+          "quote": "Thank you. Дякую. (DYAH-koo-yoo) [...] Good night (to sleep) Добраніч.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "на добраніч",
+          "publisher": "Wiktionary",
+          "url": "https://en.wiktionary.org/wiki/%D0%BD%D0%B0_%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D1%96%D1%87",
+          "quote": "на добра́ніч • (na dobránič) good night",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Ukraine's money is called the hryvnia. Long ago, the same word meant a piece of jewellery worn around the neck.",
+      "sources": [
+        {
+          "title": "7 Facts about Ukrainian Money — Hryvnia",
+          "publisher": "Ukrainian Lessons",
+          "url": "https://www.ukrainianlessons.com/ukrainian-currency/",
+          "quote": "the meaning of the word “hryvna – neck jewelry” was complemented with the meaning “monetary unit”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "History of the Ukrainian hryvnia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/History_of_the_Ukrainian_hryvnia",
+          "quote": "first meant a decoration worn at the nape of the neck",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Varenyky are soft Ukrainian dumplings shaped like half-moons. For a sweet treat, people often fill them with cherries.",
+      "sources": [
+        {
+          "title": "Ukrainian Cherry Varenyky/Vareniki",
+          "publisher": "Mission Eurovision",
+          "url": "https://www.missioneurovision.co.uk/recipe/cherry-varenyky-vareniki-dumplings",
+          "quote": "Half moons of dough are filled with sweet or sour cherries and topped with a little sugar.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "These Ukrainian Cherry Dumplings Taste Like My Childhood",
+          "publisher": "The Nosher, My Jewish Learning",
+          "url": "https://www.myjewishlearning.com/the-nosher/these-ukrainian-cherry-dumplings-taste-like-my-childhood/",
+          "quote": "Cherry vareniki (half-moon-shaped dumplings) in Ukraine are typically made with sour cherries",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Kyiv is known for its horse chestnut trees. They sleep all winter, then cover themselves in white and pink flowers in spring.",
+      "sources": [
+        {
+          "title": "Chestnut - Blooming symbol of Kyiv",
+          "publisher": "Igor Sikorsky Kyiv Polytechnic Institute",
+          "url": "https://kpi.ua/en/817-13",
+          "quote": "when the Kyiv white-pink chestnuts are blooming in April, because Kyiv is called the city of chestnuts",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Chestnuts blossomed in Kyiv: photos of the city in bloom",
+          "publisher": "UNN",
+          "url": "https://unn.ua/en/news/chestnuts-blossomed-in-kyiv-photos-of-the-city-in-bloom",
+          "quote": "Chestnut trees, a symbol of Kyiv and an integral part of the capital's landscape",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kyiv",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kyiv",
+          "quote": "The horse chestnut tree is one of the symbols of Kyiv.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Arsenalna, a metro station in Kyiv, is one of the deepest in the world. Riding its two long escalators takes about five minutes.",
+      "sources": [
+        {
+          "title": "Kyiv Metro",
+          "publisher": "Subterranea Britannica",
+          "url": "https://www.subbrit.org.uk/sites/kiev-metro/",
+          "quote": "The platforms are reached by two flights of seemingly endless escalators, the journey taking around five minutes.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Arsenalna (Kyiv Metro)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Arsenalna_(Kyiv_Metro)",
+          "quote": "currently the second-deepest station in the world at 105.5 metres",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "port-moresby",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "At Port Moresby Nature Park, families can see tree kangaroos, which live up in the branches, and colourful birds of paradise.",
+      "sources": [
+        {
+          "title": "Port Moresby Nature Park",
+          "publisher": "Papua New Guinea Tourism",
+          "url": "https://www.papuanewguinea.travel/business/port-moresby-nature-park",
+          "quote": "the Tree Kangaroo Trail, offering a close encounter with one of the country’s most unique marsupials [...] Bird of Paradise Precinct",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Port Moresby Nature Park",
+          "publisher": "Botanic Gardens Conservation International",
+          "url": "https://www.bgci.org/garden.php?id=547",
+          "quote": "one of the world's largest collections of birds of paradise, tree kangaroos and cassowaries",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Tok Pisin is a language many people speak in Papua New Guinea. Thank you is “tenkyu” and good night is “gut nait”. Try saying them aloud.",
+      "sources": [
+        {
+          "title": "Useful phrases in Tok Pisin",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/tokpisin.php",
+          "quote": "Good night Gut nait [...] Thank you Tenkyu",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pacific Language Guide: PNG Tok Pisin",
+          "publisher": "Ministry for Pacific Peoples, New Zealand",
+          "url": "https://www.mpp.govt.nz/assets/2026-pacific-language-week-assets/Papua-New-Guinea-Pidgin-Language-Week/2026-MPP-Pacific-Language-Guide-PNG-Tok-Pisin.pdf",
+          "quote": "Tenkyu (tru)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Tok Pisin phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Tok_Pisin_phrasebook",
+          "quote": "Good night (to sleep) Gut nait.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Papua New Guinea's money is called the kina. It is named after a shiny pearl shell that people once used for trading.",
+      "sources": [
+        {
+          "title": "Kina Shell Necklace",
+          "publisher": "Timothy S. Y. Lam Museum of Anthropology, Wake Forest University",
+          "url": "https://lammuseum.wfu.edu/2026/03/kina-shell-necklace/",
+          "quote": "Today, the official currency of Papua New Guinea is the Kina, which takes its name from the kina shell.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Papua New Guinean kina",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Papua_New_Guinean_kina",
+          "quote": "referring to a pearl shell used widely for trading",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A mumu is a feast cooked in the ground. Sweet potatoes and other foods are wrapped in banana leaves and steamed over hot stones.",
+      "sources": [
+        {
+          "title": "Taste of the nation: a look at the cuisine of Papua New Guinea",
+          "publisher": "Business Advantage PNG",
+          "url": "https://www.businessadvantagepng.com/?p=45166",
+          "quote": "a traditional earth oven known as a mumu – a communal cooking method that involves hot stones, banana leaves and hours of slow steaming",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Papua New Guinean cuisine",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine",
+          "quote": "The dish is named after the earth oven used traditionally. Food is wrapped in a parcel of banana leaves",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "The biggest butterfly in the world lives in the rainforests of Papua New Guinea. Its wings can stretch almost the length of a school ruler.",
+      "sources": [
+        {
+          "title": "What’s the world’s biggest butterfly?",
+          "publisher": "BBC Wildlife Magazine (Discover Wildlife)",
+          "url": "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/whats-the-worlds-biggest-butterfly",
+          "quote": "Found in the rainforests of Papua New Guinea, the female Queen Alexandra butterfly has a wingspan in excess of 28cm",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "World's Largest Butterfly Threatened by Shrinking Habitat and Deforestation",
+          "publisher": "Scientific American",
+          "url": "https://www.scientificamerican.com/blog/extinction-countdown/worlds-largest-butterfly-threatened-deforestation/",
+          "quote": "the largest butterfly in the world, the Queen Alexandra's birdwing (Ornithoptera alexandrae) of Papua New Guinea",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "A schoolgirl called Susan Karike designed Papua New Guinea's flag. It has a golden bird of paradise on it, and white stars.",
+      "sources": [
+        {
+          "title": "National Flag, Papua New Guinea",
+          "publisher": "Royal Museums Greenwich",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-573325",
+          "quote": "Papua New Guinea national flag, designed by a local schoolgirl Susan Karike. [...] a gold bird of paradise and in the lower black section the white",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Flag designer finally given a nice place to rest",
+          "publisher": "The National (Papua New Guinea)",
+          "url": "https://www.thenational.com.pg/?p=218248",
+          "quote": "Huhume, who designed the flag when she was a school girl",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "praia",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Praia means 'beach' in Portuguese, and the city really has some. Quebra Canela is a popular one, where many local people go at weekends.",
+      "sources": [
+        {
+          "title": "PRAIA | English translation - Cambridge Dictionary",
+          "publisher": "Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/dictionary/portuguese-english/praia",
+          "quote": "ir à praia to go to the beach",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Beaches on the island of Santiago, five areas where you will feel the rhythm of Cape Verde",
+          "publisher": "Barceló Guía Turismo",
+          "url": "https://www.barcelo.com/guia-turismo/en/cape-verde/praia-cabo-verde/things-to-do/beaches-island-of-santiago/",
+          "quote": "is a popular spot for the Cape Verdeans who visit it on the weekend",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Quebra Canela - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Quebra_Canela",
+          "quote": "It has a popular beach.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Kriolu, a language that grew out of Portuguese and West African languages. Good morning is 'Bon dia'.",
+      "sources": [
+        {
+          "title": "Useful phrases in Cape Verdean Creole",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/capeverdeancreole.htm",
+          "quote": "Good morning (Morning greeting) Bon dia",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Phrases for Cape Verde Holidays | Holiday Hypermarket",
+          "publisher": "Holiday Hypermarket",
+          "url": "https://www.holidayhypermarket.co.uk/destinations/cape-verde-islands/useful-phrases",
+          "quote": "Good morning – Bon dia",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cape Verdean Creole alphabet, prounciation and language",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/writing/kriol.php",
+          "quote": "Cape Verdean Creole is a creole language based mainly on Portuguese, and also on West African languages",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cape Verdean Creole - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cape_Verdean_Creole",
+          "quote": "Portuguese-based creole of Cape Verde",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Money here is called the escudo. The little one escudo coin has a sea turtle on it, and other coins show birds, plants and old ships.",
+      "sources": [
+        {
+          "title": "Cape Verdean escudo - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cape_Verdean_escudo",
+          "quote": "one featuring native animals (Birds and reptiles), the second was of historical ships with their names included, and the last was of native plants and ferns.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coins of Cape Verde",
+          "publisher": "World Coin Gallery",
+          "url": "https://mail.worldcoingallery.com/countries/Capeverde.html",
+          "quote": "1 Escudo (1994) Tartaruga Sea Turtle",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "1 Escudo 1994, Cape Verde",
+          "publisher": "AllNumis",
+          "url": "https://www.allnumis.com/coins-catalog/cape-verde/republic-1975-present/1-escudo-1994-8779",
+          "quote": "Tartaruga Sea Turtle",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Cachupa is a thick stew of corn and beans that bubbles slowly in a big pot. Leftovers are often fried for breakfast with an egg.",
+      "sources": [
+        {
+          "title": "Cape Verdean food, a fusion of Africa and Europe",
+          "publisher": "Barceló Guía Turismo",
+          "url": "https://www.barcelo.com/guia-turismo/en/cape-verde/praia-cabo-verde/things-to-do/typical-cape-green-food/",
+          "quote": "Along with corn, a cachupa also includes pinto beans",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cachupa - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cachupa",
+          "quote": "This dish may be served for breakfast with a fried egg",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cachupa in Lisbon",
+          "publisher": "Roads & Kingdoms",
+          "url": "https://roadsandkingdoms.com/2018/cachupa-in-lisbon/",
+          "quote": "the leftovers are dried and fried into heap of chewy succulence, topped with a fried egg",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cachupa",
+          "publisher": "ReVista, Harvard Review of Latin America",
+          "url": "https://revista.drclas.harvard.edu/cachupa",
+          "quote": "Cachupa is a national dish",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Loggerhead turtles swim in from the Atlantic Ocean to lay their eggs on the sandy beaches of Cabo Verde's islands.",
+      "sources": [
+        {
+          "title": "Loggerhead turtle conservation: empowering NGOs through research - School of Biological and Behavioural Sciences",
+          "publisher": "Queen Mary University of London",
+          "url": "https://www.qmul.ac.uk/sbbs/research/featured-research/loggerhead-turtle-conservation-empowering-ngos-through-research/index.html",
+          "quote": "The islands of Cabo Verde (400 miles west of Senegal) host the third largest population of this species",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cabo Verde: Sea Turtles \"In Abundance\" — The State of the World's Sea Turtles | SWOT",
+          "publisher": "The State of the World's Sea Turtles",
+          "url": "https://www.seaturtlestatus.org/articles/cabo-verde-sea-turtles-in-abundance",
+          "quote": "the loggerhead is the only one that regularly nests in the archipelago",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Loggerhead turtle conservation: empowering NGOs through research",
+          "publisher": "Queen Mary University of London",
+          "url": "https://www.qmul.ac.uk/sbbs/research/featured-research/loggerhead-turtle-conservation-empowering-ngos-through-research/index.html",
+          "quote": "over 110 km of the turtles' nesting beaches",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Cabo Verde's men's football team is nicknamed the Blue Sharks. In 2026 they played in the World Cup for the very first time.",
+      "sources": [
+        {
+          "title": "Cape Verde ready to make history with a first appearance on football’s biggest stage",
+          "publisher": "Confederation of African Football",
+          "url": "https://www.cafonline.com/fifa-world-cup/news/cape-verde-ready-to-make-history-with-a-first-appearance-on-football-s-biggest-stage/",
+          "quote": "after qualifying for the FIFA World Cup for the first time. The Blue Sharks have been",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How Cabo Verde Became A World Cup Darling",
+          "publisher": "OkayAfrica",
+          "url": "https://www.okayafrica.com/how-cabo-verde-became-a-world-cup-darling/1433048",
+          "quote": "Cabo Verde made a stunning entry at the World Cup after managing to earn a 0-0 draw",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

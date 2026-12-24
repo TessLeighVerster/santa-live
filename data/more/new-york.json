@@ -1,0 +1,180 @@
+{
+  "id": "new-york",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "A big orange ferry sails between Manhattan and Staten Island. From its decks, families can wave at the Statue of Liberty.",
+      "sources": [
+        {
+          "title": "Turn Your Staten Island Ferry Ride Into a Day-Trip Adventure",
+          "publisher": "MTA Away (Metropolitan Transportation Authority)",
+          "url": "https://away.mta.info/articles/staten-island-ferry-day-trip-adventure/",
+          "quote": "just ride the large orange vessel there and back. You get great views of the Statue of Liberty",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Staten Island Ferry",
+          "publisher": "Time Out New York",
+          "url": "https://www.timeout.com/newyork/attractions/staten-island-ferry",
+          "quote": "Keep your eyes peeled for Governors Island to the east and Ellis Island and Lady Liberty to the west",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Home",
+          "publisher": "Staten Island Ferry information site (siferry.com)",
+          "url": "https://www.siferry.com/",
+          "quote": "This was changed to municipal orange later so that they could be seen in heavy fog and snow.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "New York stands on the homeland of the Lenape people, who lived here long before the city was built. Their word for thank you is “wanìshi”.",
+      "sources": [
+        {
+          "title": "Detailed Entry View - Thank you!; Thanks!",
+          "publisher": "The Lenape Talking Dictionary",
+          "url": "https://talk-lenape.org/detail?id=10471",
+          "quote": "English:Thank you!; Thanks! Lenape:wanìshi",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Land Acknowledgment",
+          "publisher": "Whitney Museum of American Art",
+          "url": "https://whitney.org/about/land",
+          "quote": "The Whitney is located in Lenapehoking, the ancestral homeland of the Lenape.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lenape",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lenape",
+          "quote": "around much of the current New York City area alone, there may have been about 15,000 Lenape",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "wanìshi",
+          "publisher": "Wiktionary",
+          "url": "https://en.wiktionary.org/wiki/wan%C3%ACshi",
+          "quote": "wanìshi thanks thank you",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The American ten-cent coin is called a dime, from an old French word for a tenth. Ten dimes make one dollar.",
+      "sources": [
+        {
+          "title": "Where do U.S. coin names come from?",
+          "publisher": "The Week",
+          "url": "https://theweek.com/articles/446380/where-coin-names-come-from",
+          "quote": "Disme (pronounced dime) was an old word, from French, for tenth",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Dime (United States coin)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dime_(United_States_coin)",
+          "quote": "The word dime derives from the Old French disme (Modern French dîme), meaning \"tithe\" or \"tenth part\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "New York is famous for bagels, round bread rolls with a hole in the middle. They are boiled in water before baking, which makes them chewy.",
+      "sources": [
+        {
+          "title": "Chew On This: The Science Of Great NYC Bagels (It's Not The Water)",
+          "publisher": "NPR, on GBH News (WGBH)",
+          "url": "https://www.wgbh.org/news/2015-05-26/chew-on-this-the-science-of-great-nyc-bagels-its-not-the-water",
+          "quote": "The secret to the shiny crust and chewy bite prized in New York bagels is boiling.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A Brief History of Bagels",
+          "publisher": "Mental Floss",
+          "url": "https://www.mentalfloss.com/food/bagels-food-history",
+          "quote": "Before they go in the oven, bagels are traditionally boiled.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "In winter, seals swim down from colder seas in the north to visit New York's harbour. They usually stay until about March.",
+      "sources": [
+        {
+          "title": "Winter in New York City Pushes Humans Indoors, but Brings Seals and Seabirds to the Harbor",
+          "publisher": "The Safina Center",
+          "url": "https://www.safinacenter.org/blog/seals-and-seabirds-to-the-harbor",
+          "quote": "Every year, seals and arctic seabirds make their way from more northern latitudes seeking warmth in the New York Harbor.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "I went on a winter wildlife cruise and found NYC’s harbor seal population",
+          "publisher": "Time Out New York",
+          "url": "https://timeout.com/newyork/news/i-went-on-a-winter-wildlife-cruise-and-found-nycs-harbor-seal-population-020325",
+          "quote": "Swimming to the harbor likely from Maine or Canada, they only visit the city from December through March.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "The carousel in Central Park has 57 horses, carved by hand more than 100 years ago. They gallop round to music from a mechanical organ.",
+      "sources": [
+        {
+          "title": "Central Park Carousel",
+          "publisher": "Central Park Conservancy",
+          "url": "https://www.centralparknyc.org/locations/carousel",
+          "quote": "dates to 1908. Well-regarded as an important historic carousel and work of American folk art, it consists of 57 horses and two chariots that “gallop” along to music played by a mechanical organ",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Central Park Carousel",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Central_Park_Carousel",
+          "quote": "It has 57 hand-carved horses",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Hundreds of languages are spoken in New York, from Spanish and Chinese to Seke, which comes from villages high in the Himalayas.",
+      "sources": [
+        {
+          "title": "The city of 700 languages",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/culture/article/new-york-city-700-languages",
+          "quote": "New York is the most linguistically diverse city on the planet. [...] Seke is an endangered language originally spoken in five villages of northern Nepal",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Queens fights to keep its endangered languages alive",
+          "publisher": "CBS New York",
+          "url": "https://www.cbsnews.com/newyork/news/queens-endangered-languages-sherpa",
+          "quote": "More than 700 languages can be heard on the streets of New York",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "There's New Hope For Endangered Languages In NYC",
+          "publisher": "CBS New York",
+          "url": "https://www.cbsnews.com/newyork/news/endangered-language-alliance-seke-nepal-new-york-city",
+          "quote": "It comes from the Mustang district of Nepal.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

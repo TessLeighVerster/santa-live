@@ -31,19 +31,37 @@ function voice(sr: number, secs: number, r: Rnd, o: { f: (x: number) => number; 
     const src = glottis(p) * o.loud(x) + (r() * 2 - 1) * o.breath(x); let y = 0; for (let j = 0; j < 4; j++) y += F[j].run(src) * G[j]; return y + src * 0.05
   })
 }
+/** One "ho" of a big, relaxed man: a breath, then soft pulses of the throat through a mouth saying "oh". f is the pitch from start to end. Its spectrum follows a real recorded laugh, band by band. */
+function ho(sr: number, secs: number, r: Rnd, f: number[]): Float32Array {
+  const long = secs > 0.5, H = 0.055, tilt = filter('low', sr, 1500, 0.6), chest = filter('high', sr, 70), P = noise('pink', Math.round(sr * secs), r), h = filter('band', sr, 1300, 0.5)
+  // the two strong resonances come one after the other, as in a throat; the faint upper ones side by side
+  const low = [90, 105].map(bw => ({ bw, a: 0, b: 0, c: 0, y1: 0, y2: 0 })), high = [[2130, 14, 1], [2620, 16, 1.1], [3240, 14, 0.45], [4080, 18, 0.7]].map(([at, q, g]) => ({ at, g, b: filter('band', sr, at, q) }))
+  let p = 0.99, jit = 1, shim = 1, slow = 0, was = 0
+  return edges(fill(sr, secs, (t, i) => {
+    const v = Math.max(0, (t - H) / (secs - H)), k = v * (f.length - 1), j = Math.min(f.length - 2, Math.floor(k)), e = k - j
+    if (i % 32 === 0) {
+      const open = Math.sin(Math.min(1, v * 3) * Math.PI / 2) * (1 - v * 0.6) // the jaw drops, then closes again
+      low.forEach((q, m) => { const at = m ? 750 + 140 * open : 420 + 120 * open, z = Math.exp((-Math.PI * q.bw * (t < H ? 1.8 : 1)) / sr); q.c = -z * z; q.b = 2 * z * Math.cos((2 * Math.PI * at) / sr); q.a = 1 - q.b - q.c }); for (const x of high) x.b.set(x.at * (1 + 0.03 * v))
+    }
+    // no two pulses are quite the same length or strength: that is what keeps a voice from buzzing
+    slow += (r() - 0.5 - slow) * 0.0012; p += ((f[j] + (f[j + 1] - f[j]) * e * e * (3 - 2 * e)) * jit * (1 + slow * 0.35 + 0.006 * Math.sin(33 * t))) / sr
+    if (p >= 1) { p -= 1; jit = 1 + (r() - 0.5) * 0.035; shim = 1 + (r() - 0.5) * 0.14 }
+    const flow = p < 0.48 ? 0.5 - 0.5 * Math.cos((p / 0.48) * Math.PI) : p < 0.7 ? Math.cos(((p - 0.48) / 0.22) * Math.PI / 2) : 0
+    const loud = swell(Math.max(0, t - H), 9, 0.045, 1) * (long ? 0.08 + 0.92 * (1 - v) ** 1.25 : 1 - 0.45 * v ** 1.5), breath = swell(t, H + 0.045, H * 0.7, 0.05) + (0.05 + 0.2 * flow) * loud
+    const raw = (((flow - was) * sr) / 1000) * shim * loud, pulse = tilt.run(raw), x = pulse * 1.2 + raw * 0.5 + (r() * 2 - 1) * breath * 0.2; was = flow
+    let y = pulse + h.run(P[i]) * breath * 0.35, z = 0; for (const q of high) z += q.b.run(x) * q.g
+    for (const q of low) { const o = q.a * y + q.b * q.y1 + q.c * q.y2; q.y2 = q.y1; q.y1 = o; y = o } return chest.run(y + z)
+  }), sr, 0.01, long ? 0.14 : 0.05)
+}
 const grains = (sr: number, secs: number, r: Rnd, rate: (t: number) => number, f: number, q: number) => { const b = filter('band', sr, f, q); return fill(sr, secs, t => b.run(r() < rate(t) / sr ? (r() * 2 - 1) * 9 : 0)) }
 
 type Make = (sr: number) => Float32Array | Generator<void, Float32Array>
 const make: Record<Shot, Make> = {
   *bells(sr) { const d = new Float32Array(Math.round(sr * 1.15)); let i = 11; for (const [t, a] of [[0, 1], [0.17, 0.62], [0.34, 0.85], [0.51, 0.5], [0.66, 0.32]]) { put(d, jingle(sr, i++), Math.round(t * sr), a); yield } return d },
-  // three warm, low notes, each a breath of "h" that opens into a round "o"
+  // three deep notes, each falling in pitch, the last one long
   *hoho(sr) {
-    const r = rng(12), d = new Float32Array(Math.round(sr * 1.5)), lo = filter('low', sr, 3400)
-    for (const [at, len, f, a] of [[0, 0.36, 139, 0.88], [0.38, 0.36, 129, 1], [0.79, 0.56, 118, 0.94]]) { put(d, edges(voice(sr, len, r, {
-      f: x => f * (1.07 - 0.2 * x + 0.05 * Math.sin(Math.min(1, x * 2.4) * Math.PI)), mouth: x => [530 - 110 * x, 900 - 140 * x, 2350, 3200],
-      loud: x => { const k = Math.max(0, (x - 0.14) / 0.86); return k <= 0 ? 0 : Math.min(1, k * 7) * Math.pow(1 - k, 0.75) * 1.5 }, breath: x => (x < 0.3 ? Math.sin((x / 0.3) * Math.PI) * 0.34 : 0.02 * (1 - x)),
-    }), sr, 0.012, 0.09), Math.round(at * sr), a); yield }
-    for (let i = 0; i < d.length; i++) d[i] = lo.run(d[i]); return d
+    const r = rng(12), d = new Float32Array(Math.round(sr * 1.5)), three: [at: number, secs: number, loud: number, pitch: number[]][] = [[0, 0.28, 1, [172, 197, 190, 158, 112]], [0.33, 0.28, 0.92, [154, 170, 160, 136, 102]], [0.67, 0.74, 0.9, [141, 146, 135, 120, 104, 93, 85]]]
+    for (const [at, secs, loud, pitch] of three) { put(d, ho(sr, secs, r, pitch), Math.round(at * sr), loud); yield } return d
   },
   pop: sr => { let p = 0; return fill(sr, 0.16, t => { p += (330 + 620 * Math.min(1, t / 0.045)) / sr; return Math.sin(p * 2 * Math.PI) * Math.exp(-t * 32) }) },
   crunch: sr => { const r = rng(31), d = new Float32Array(Math.round(sr * 0.56)); [[0, 1], [0.15, 0.75], [0.31, 0.6]].forEach(([at, a], i) => { put(d, edges(grains(sr, 0.13, r, t => 2600 * Math.exp(-t * 24), 1500 + i * 260, 0.8), sr, 0.002, 0.04), Math.round(at * sr), a); put(d, edges(grains(sr, 0.11, r, t => 900 * Math.exp(-t * 26), 480, 1.1), sr, 0.002, 0.04), Math.round(at * sr), a * 0.8) }); return d },

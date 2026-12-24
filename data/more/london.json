@@ -1,0 +1,159 @@
+{
+  "id": "london",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "At the Natural History Museum you can walk underneath the skeleton of a real blue whale. Her name is Hope, and she is 25 metres long.",
+      "sources": [
+        {
+          "title": "Hope the whale at the Natural History Museum",
+          "publisher": "Natural History Museum",
+          "url": "https://www.nhm.ac.uk/discover/news/2017/july/museum-unveils-hope-the-blue-whale-skeleton.html",
+          "quote": "How long is Hope the whale? 25.2 metres",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hintze Hall and Hope the blue whale",
+          "publisher": "Natural History Museum",
+          "url": "https://www.nhm.ac.uk/visit/galleries-and-museum-map/hintze-hall.html",
+          "quote": "a 25-metre blue whale skeleton, suspended in the air",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Natural History Museum, London",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Natural_History_Museum,_London",
+          "quote": "The blue whale skeleton, Hope, that has replaced Dippy, is another prominent display in the museum.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Some Londoners know a playful way of talking called rhyming slang. In it, \"apples and pears\" means stairs, because the words rhyme.",
+      "sources": [
+        {
+          "title": "Up the apples and pears",
+          "publisher": "The Phrase Finder",
+          "url": "https://www.phrases.org.uk/meanings/up-the-apples-and-pears.html",
+          "quote": "Apples and pears is Cockney rhyming slang for stairs.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Rhyming slang",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rhyming_slang",
+          "quote": "The rhyming phrase apples and pears is used to mean 'stairs'.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Britain's money is the pound. Look out for animals on some of the newer coins: there are bees on the pound and a salmon on the 50p.",
+      "sources": [
+        {
+          "title": "King Charles’ £1 coin Featuring British Bees Buzzes into Circulation",
+          "publisher": "The Royal Mint",
+          "url": "https://royalmint.com/aboutus/press-centre/king-charles-1-coin-featuring-british-bees-buzzes-into-circulation",
+          "quote": "The Atlantic Salmon 50p was the first of the eight designs to enter circulation at the end of 2023.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "King Charles’ £1 coin Featuring British Bees Buzzes into Circulation",
+          "publisher": "The Royal Mint",
+          "url": "https://royalmint.com/aboutus/press-centre/king-charles-1-coin-featuring-british-bees-buzzes-into-circulation",
+          "quote": "The latest design, featuring British Bees, has been issued to UK Post Offices and banks",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "First £1 coins to feature King Charles enter circulation",
+          "publisher": "STV News",
+          "url": "https://news.stv.tv/world/first-1-coins-to-feature-king-charles-enter-circulation",
+          "quote": "the first Charles III definitive – the 50p depicting an Atlantic salmon – was released in November 2023",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Fish and chips is a much-loved British supper. One of the first shops to sell them together is said to have opened in east London in the 1860s.",
+      "sources": [
+        {
+          "title": "The History of Fish and Chips",
+          "publisher": "Historic UK",
+          "url": "https://www.historic-uk.com/CultureUK/Fish-Chips/",
+          "quote": "it is said that Joseph Malin, a Jewish immigrant, opened a fish and chip shop in Cleveland Way within the sound of Bow Bells in the 1860s",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fish and chips",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fish_and_chips",
+          "quote": "Joseph Malin, opened the first recorded combined fish-and-chip shop in Bow, East London, circa 1860",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Hundreds of deer roam freely among the old oak trees in Richmond Park in London. Deer have lived in the park since 1637.",
+      "sources": [
+        {
+          "title": "Wildlife in Richmond Park",
+          "publisher": "The Royal Parks",
+          "url": "https://royalparks.org.uk/visit/parks/richmond-park/wildlife",
+          "quote": "The 630 strong herd of wild red and fallow deer roam freely amongst the oaks and grasslands of the park. Introduced by Charles 1 in 1637, the deer are an iconic sight in the park.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Richmond Park",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Richmond_Park",
+          "quote": "Richmond Park has been managed as a royal deer park since the seventeenth century",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Richmond Park",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Richmond_Park",
+          "quote": "When the park was enclosed in 1637",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Big Ben is really the nickname of the giant bell inside London's famous clock tower. The tower itself is called the Elizabeth Tower.",
+      "sources": [
+        {
+          "title": "How did Big Ben get its name?",
+          "publisher": "HISTORY",
+          "url": "https://www.history.com/news/how-did-big-ben-get-its-name",
+          "quote": "but to the enormous 13-ton bell",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Big Ben",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Big_Ben",
+          "quote": "Originally named the Clock Tower, the structure was renamed the Elizabeth Tower in 2012",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Big Ben",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Big_Ben",
+          "quote": "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

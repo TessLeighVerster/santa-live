@@ -1,0 +1,173 @@
+{
+  "id": "kochi",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "In Kochi, even the metro floats. Families can ride electric boats between the islands, the city and the old streets of Fort Kochi.",
+      "sources": [
+        {
+          "title": "A Water Metro for Kochi",
+          "publisher": "KfW Development Bank",
+          "url": "https://www.kfw-entwicklungsbank.de/SDG-portal/SDG-11/Water-metro-Kochi/",
+          "quote": "78 mainly battery-powered catamaran boats will operate between the mainland and the islands.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kochi Water Metro",
+          "publisher": "Kochi Water Metro",
+          "url": "https://watermetro.co.in/",
+          "quote": "Kochi became India's first city to have a Water Metro Project",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kochi water metro service connecting the High Court and Fort Kochi begins",
+          "publisher": "The News Minute",
+          "url": "https://thenewsminute.com/amp/story/kerala/kochi-water-metro-service-connecting-the-high-court-and-fort-kochi-begins",
+          "quote": "Kochi water metro service connecting the High Court and Fort Kochi begins",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Malayalam, a name that reads the same backwards. Say namaskaram for hello and nanni for thank you.",
+      "sources": [
+        {
+          "title": "Useful phrases in Malayalam",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/malayalam.php",
+          "quote": "Hello (General greeting) നമസ്തേ (namastē) നമസ്കാരം (namaskaram)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Malayalam phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Malayalam",
+          "quote": "Thank you. നന്ദി. (Nanni)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Guess the 'palindromes' in these sentences",
+          "publisher": "Khaleej Times",
+          "url": "https://www.khaleejtimes.com/lifestyle/shashi-tharoors-world-of-words/guess-the-palindromes-in-these-sentences",
+          "quote": "Malayalam is a palindromic word, as are Anna, Hannah or Madam",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Visiting Kerala Learn These 35 Short Malayalam Lines With English Meanings",
+          "publisher": "The Daily Jagran",
+          "url": "https://www.thedailyjagran.com/trending/visiting-kerala-learn-these-short-malayalam-lines-with-english-meanings-10247921",
+          "quote": "Nanni – Thank you",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "10 Must-Know Malayalam Words for Visitors to Kerala",
+          "publisher": "Kerala Tourism",
+          "url": "https://www.keralatourism.org/faq/the-must-know-10-malayalam-words-when-you-visit-kerala",
+          "quote": "‘namaskaram' - equivalent to Hello.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "India's money is the rupee. Every banknote has a little panel that spells out its value in 15 different languages.",
+      "sources": [
+        {
+          "title": "Bank Notes - Language Panel",
+          "publisher": "Reserve Bank of India",
+          "url": "https://rbi.org.in/commonman/English/Currency/Scripts/LanguagePanelonNotes.aspx",
+          "quote": "Contemporary Currency notes have 15 languages on the panel which appear on the reverse of the note.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Indian 10-rupee note",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indian_10-rupee_note",
+          "quote": "On the reverse is a language panel which displays the denomination of the note in 15 of the 22 official languages of India.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A favourite breakfast here is puttu: steamed tubes of ground rice layered with fresh coconut. Some people like it sweet, with banana.",
+      "sources": [
+        {
+          "title": "Puttu",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Puttu",
+          "quote": "It is made of steamed cylinders of ground rice layered with coconut shavings, sometimes with a sweet or savory filling on the inside. Puttu is typically a breakfast dish served hot with either sweet side dishes such as palm sugar or banana",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Puttu Is the Breakfast of Champions in Kerala",
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/puttu-is-the-breakfast-of-champions-in-southern-india/",
+          "quote": "layered with freshly grated coconut, and steamed in a piece of bamboo stalk",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Puttu Is the Breakfast of Champions in Southern India",
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/puttu-is-the-breakfast-of-champions-in-southern-india/",
+          "quote": "Want a sweet version? Try it with a steamed plantain and a sprinkling of sugar.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "In March or April, the water near Kochi sometimes glows blue when it is stirred. The light comes from tiny living things in the water.",
+      "sources": [
+        {
+          "title": "Kumbalangi witnesses 'Kavaru' again as bioluminescence appears in Kochi's backwaters",
+          "publisher": "Onmanorama",
+          "url": "https://www.onmanorama.com/travel/travel-news/2023/03/06/kumbalangi-kavaru-witness-bioluminescence-sea-sparkle.html",
+          "quote": "Sea sparkle can be witnessed along the backwaters abutting the sea off Kochi during March-April.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Behind the beauty of Kochi's bioluminescent backwaters lies a looming crisis",
+          "publisher": "Down To Earth",
+          "url": "https://www.downtoearth.org.in/environment/behind-the-beauty-of-kochis-bioluminescent-backwaters-lies-a-looming-crisis",
+          "quote": "this shimmering effect is produced when water is disturbed",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Behind the beauty of Kochi's bioluminescent backwaters lies a looming crisis",
+          "publisher": "Down To Earth",
+          "url": "https://www.downtoearth.org.in/environment/behind-the-beauty-of-kochis-bioluminescent-backwaters-lies-a-looming-crisis",
+          "quote": "One of the primary organisms responsible is Noctiluca scintillans",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Kochi's airport was the first in the world to run fully on sunshine. A sea of solar panels beside it soaks up the light.",
+      "sources": [
+        {
+          "title": "Southern India Boasts World's First Fully Solar-powered Airport",
+          "publisher": "Voice of America",
+          "url": "https://www.voanews.com/a/southern-india-boasts-worlds-first-fully-solar-powered-airport/4760637.html",
+          "quote": "the airport’s status as the world’s first airport fully powered by solar energy",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cochin International Airport",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cochin_International_Airport",
+          "quote": "In 2015, the airport became the world's first fully solar powered airport",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

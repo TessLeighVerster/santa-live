@@ -1,0 +1,159 @@
+{
+  "id": "accra",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Families from Accra often drive up to Aburi Botanical Gardens, where the hill air is cooler and two long rows of tall palms greet you.",
+      "sources": [
+        {
+          "title": "Aburi: Destination Guides",
+          "publisher": "Toone's Travels",
+          "url": "https://www.chris-toone.com/blog/tag/Aburi",
+          "quote": "As you enter the park, you’ll immediately be mesmerized by the leading lines of the Royal Palm Tree Avenue.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Aburi",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Aburi",
+          "quote": "Due to the altitude of Aburi, the climate is a lot cooler than neighbouring Accra.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Aburi Botanical Gardens",
+          "publisher": "Touring Ghana",
+          "url": "https://touringghana.com/?p=815",
+          "quote": "the first thing that graces you is the beautifully lined royal palm trees (roystonea regia) on both sides of the road leading to the car park",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Aburi Botanical Gardens",
+          "publisher": "Time Out Accra",
+          "url": "https://www.timeout.com/accra/attractions/aburi-botanical-gardens",
+          "quote": "The high altitude makes Aburi noticeably cooler than neighboring Accra.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Ga is the language of the Ga people, whose home is Accra. Many people here also speak Twi, and in Twi, medaase means thank you.",
+      "sources": [
+        {
+          "title": "Basic Twi for Going Out and About in Ghana",
+          "publisher": "CIEE",
+          "url": "https://www.ciee.org/go-abroad/high-school-study-abroad/summer/blog/basic-twi-going-out-and-about-ghana",
+          "quote": "Medaase in Twi means, I thank you.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Gã language",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ga_language",
+          "quote": "spoken in Ghana , mainly in and around the capital Accra , by the Gã people",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Twi phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Twi_phrasebook",
+          "quote": "Medaase. Shorter and most common version",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Ghana's money is the cedi. It is named after the cowrie, a small shiny seashell that people here once used as money.",
+      "sources": [
+        {
+          "title": "Evolution of Currency in Ghana",
+          "publisher": "Bank of Ghana",
+          "url": "https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/",
+          "quote": "The name “cedi” was derived from the word “sedie” meaning cowrie, a shell money",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ghanaian cedi",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ghanaian_cedi",
+          "quote": "The word cedi is the Akan word for cowry shell. Cowries (plural of cowry) were formerly used as currency in what is now Ghana",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Waakye, said WAH-chay, is a favourite here. It is rice and beans cooked together with special leaves that give the whole pot a reddish colour.",
+      "sources": [
+        {
+          "title": "Waakye",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Waakye",
+          "quote": "The sorghum leaves and limestone give the dish its characteristic flavor and a red appearance",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Waakye: A popular dish from Ghana made with rice and beans",
+          "publisher": "Rice Today, International Rice Research Institute",
+          "url": "https://ricetoday.irri.org/waakye-a-popular-dish-from-ghana-made-with-rice-and-beans/",
+          "quote": "has now gained national status and is loved by grownups and children alike",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Lots of the world's chocolate begins in Ghana, on cocoa trees. The big pods look odd, because many grow straight out of the trunk.",
+      "sources": [
+        {
+          "title": "Harvesting & Post-harvest",
+          "publisher": "International Cocoa Organization",
+          "url": "https://www.icco.org/harvesting-post-harvest-new/",
+          "quote": "Pods containing cocoa beans grow from the trunk and branches of the cocoa tree.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cocoa production",
+          "publisher": "Farm Radio International",
+          "url": "https://scripts.farmradio.fm/radio-script/backgrounder-cocoa-production/",
+          "quote": "Ghana is the second largest producer of cocoa in the world.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Chocolate's Natural Roots: The Cacao Tree",
+          "publisher": "Field Museum",
+          "url": "https://www.fieldmuseum.org/blog/chocolates-natural-roots-cacao-tree",
+          "quote": "the flowers grow directly out of its trunk and lower branches",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Many people in Ghana have a name for the day they were born. A boy born on a Friday, like this Christmas Day, may be called Kofi.",
+      "sources": [
+        {
+          "title": "Akan name",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Akan_names",
+          "quote": "frequently name their children after the day of the week they were born",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ghanaian Names",
+          "publisher": "Nameberry",
+          "url": "https://nameberry.com/baby-names/4921/ghanan-names",
+          "quote": "Kofi Ghanaian, Akan, Twi · \"born on Friday\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "nuremberg",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Nuremberg has a museum full of toys, with dolls, tin trains and cars from long ago, and a corner where children can play.",
+      "sources": [
+        {
+          "title": "Toy Museum - Tourism Nuremberg",
+          "publisher": "Nuremberg Convention and Tourist Office",
+          "url": "https://tourismus.nuernberg.de/en/discover/museums/location/toy-museum/",
+          "quote": "In an imaginative children's area under trained supervision little visitors can play to their heart's content.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Spielzeugmuseum Nürnberg (Toy Museum Nuremberg) - Museen in Bayern",
+          "publisher": "Museen in Bayern",
+          "url": "https://museen-in-bayern.de/en/museums/museum-details/spielzeugmuseum-nuernberg",
+          "quote": "dolls, toy shops, tin figures and tin toys, traditional wooden toys and a large S-gauge model railway layout",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Toy Museum",
+          "publisher": "Nuremberg Convention and Tourist Office",
+          "url": "https://tourismus.nuernberg.de/en/discover/museums/location/toy-museum/",
+          "quote": "Cars, trains and steam engines are testimony to the outstanding role the Nuremberg toy manufacturer played",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Good night in German is 'Gute Nacht'. In the local Franconian way of speaking, a P often sounds more like a B.",
+      "sources": [
+        {
+          "title": "Useful German phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/german.php",
+          "quote": "Good night Gute Nacht",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "German phrasebook – Travel guide at Wikivoyage",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/German_phrasebook",
+          "quote": "Good night ( to sleep ) Gute Nacht.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Typically Franconian (press text)",
+          "publisher": "Nuremberg Convention and Tourist Office",
+          "url": "https://tourismus.nuernberg.de/fileadmin/dokumente/presse/Allgemeine_Pressetexte/Bausteine/Bausteine_aktuell_Englisch/21__Typically_Franconian.pdf",
+          "quote": "In Franconian dialect, p is softened to b",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "German Dialects: The Franconian Dialect",
+          "publisher": "Babbel Magazine",
+          "url": "https://www.babbel.com/en/magazine/german-franconian-dialect",
+          "quote": "in the Franconian dialect certain consonants are softened: [t] becomes [d], [k] becomes [g], and [p] becomes [b]",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "People here pay with euros. Germany's one, two and five cent coins all have a little oak twig on one side.",
+      "sources": [
+        {
+          "title": "National sides of the euro coins: Germany",
+          "publisher": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/euro/coins/html/de.en.html",
+          "quote": "1, 2 and 5-cent coins: the oak twig, reminiscent of that found on the former German pfennig coins, provides the motif for these coins.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "German euro coins - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/German_euro_coins",
+          "quote": "German oak twig which was also featured on the former pfennig",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Nuremberg sausages are only as long as your finger. People often eat three in a bun, which is called 'Drei im Weggla'.",
+      "sources": [
+        {
+          "title": "Nuremberg Bratwurst - tradition for more than 700 years - christkindlesmarkt.de",
+          "publisher": "christkindlesmarkt.de",
+          "url": "https://www.christkindlesmarkt.de/en/nuremberg-bratwurst-tradition-for-more-than-700-years-1.4814807",
+          "quote": "Only as long as your finger, but simply irresistible – that’s an original Nuremberg Bratwurst.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "\"3 im Weggla\" - Tourism Nuremberg",
+          "publisher": "Nuremberg Convention and Tourist Office",
+          "url": "https://tourismus.nuernberg.de/en/food-drink/nurembergs-specialties/nuremberg-sausages/3-im-weggla/",
+          "quote": "Three small freshly-roasted Nuremberg sausages are placed in a hard roll (\"Weggla\")",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nürnberger Rostbratwurst - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/N%C3%BCrnberger_Rostbratwurst",
+          "quote": "placed three at a time in a Bread roll , seasoned with mustard , also called \"Drei im Weggla\" in Nuremberg",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "A big forest grows beside Nuremberg. Long ago, beekeepers gathered honey there, and some of it went into gingerbread.",
+      "sources": [
+        {
+          "title": "Lebkuchen: Nürnbergs süßes Aushängeschild – Nürnberg – deine Stadt",
+          "publisher": "City of Nuremberg",
+          "url": "https://www.nuernberg.de/internet/stadtportal/nh_97_lebkuchen.html",
+          "quote": "der Honig aus dem Reichswald machten die einstige Reichstadt früh zur Lebkuchen-Hochburg",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Zeidel-Museum (Beekeeping Museum) - Museen in Bayern",
+          "publisher": "Museen in Bayern",
+          "url": "https://museen-in-bayern.de/en/museums/museum-details/zeidel-museum",
+          "quote": "recalls the beekeeping tradition of the Nuremberg Reichswald since the 14th century",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "The oldest globe in the world that still exists is in a Nuremberg museum. It is called the Earth Apple, and America is not on it.",
+      "sources": [
+        {
+          "title": "Behaim Globe - Martin Behaim, Georg Glockendon the Elder — Google Arts & Culture",
+          "publisher": "Germanisches Nationalmuseum, on Google Arts & Culture",
+          "url": "https://artsandculture.google.com/asset/behaim-globe-martin-behaim-georg-glockendon-the-elder/IQEvpj-G9fjNlA?hl=en",
+          "quote": "It is the world’s oldest surviving terrestrial globe: The Erdapfel (earth apple)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Behaim-Globus - Deutsche UNESCO-Kommission",
+          "publisher": "German Commission for UNESCO",
+          "url": "https://www.unesco.de/kultur-und-natur/weltdokumentenerbe/weltdokumentenerbe-deutschland/behaim-globus",
+          "quote": "Behaim-Globus zeigt noch nicht Amerika",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Martin Behaim, “Earth Apple” (c. 1491–94)",
+          "publisher": "German Historical Institute, German History Intersections",
+          "url": "https://germanhistory-intersections.org/en/knowledge-and-education/ghis:image-74",
+          "quote": "is the oldest surviving globe",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Germany's first steam train set off from Nuremberg in 1835. The engine was called Adler, which means eagle.",
+      "sources": [
+        {
+          "title": "DB Museum | The first steam locomotive in Germany",
+          "publisher": "DB Museum, Nuremberg",
+          "url": "https://dbmuseum.de/en/nuremberg/vehicles/the-adler",
+          "quote": "The Adler (German for \"Eagle\") was the first working steam locomotive used in Germany",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bavarian Ludwig Railway - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bavarian_Ludwig_Railway",
+          "quote": "On 7 December 1835 the company opened the first German steam-powered railway line",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

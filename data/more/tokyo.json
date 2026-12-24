@@ -1,0 +1,138 @@
+{
+  "id": "tokyo",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Tokyo's Yurikamome train has no driver. From the front seat you can look straight ahead as it crosses the Rainbow Bridge over Tokyo Bay.",
+      "sources": [
+        {
+          "title": "Yurikamome: Tokyo’s Automated Transportation System",
+          "publisher": "The Government of Japan",
+          "url": "https://www.japan.go.jp/tomodachi/2016/spring-summer2016/yurikamome.html",
+          "quote": "Yurikamome trains cross a section of Tokyo Bay via the Rainbow Bridge [...] Because they are fully automated, with no drivers’ or conductors’ cabins, Yurikamome trains offer sweeping views",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Yurikamome Transit System",
+          "publisher": "Japan Travel",
+          "url": "https://en.japantravel.com/tokyo/yurikamome/3001",
+          "quote": "there is a special seat for the people lucky enough to get it that provides the most spectacular panoramic view through the windshield",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "In Japanese, thank you is “arigatō”, written ありがとう. At bedtime people say “oyasumi nasai”, おやすみなさい, which means good night.",
+      "sources": [
+        {
+          "title": "Useful Japanese phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/japanese.php",
+          "quote": "Good night おやすみなさい (oyasumi nasai) [...] ありがとう (arigatō)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Japanese phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Japanese_phrasebook",
+          "quote": "ありがとう。 Arigatō. [...] Good night (to sleep) お休みなさい。 Oyasuminasai.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Japan's money is the yen. The 5 yen and 50 yen coins have a round hole in the middle, and the 5 yen coin has a rice plant on it.",
+      "sources": [
+        {
+          "title": "Learn About the History of Japan’s Currency, the Yen, and the Types of Money in Use",
+          "publisher": "Good Luck Trip",
+          "url": "https://www.gltjp.com/en/article/item/20721/",
+          "quote": "the 5-yen and 50-yen coins have holes in the center, which is rare even by global standards [...] Its front shows rice ears, water, and a gear",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "5 yen coin",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/5_yen_coin",
+          "quote": "The obverse of the coin depicts a rice plant growing out of the water",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "50 yen coin",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/50_yen_coin",
+          "quote": "Center hole diameter 4 mm",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Onigiri are rice balls, often shaped like triangles and wrapped in seaweed. Many children in Japan take them to school or on picnics.",
+      "sources": [
+        {
+          "title": "Onigiri: the essential rice balls",
+          "publisher": "Japan Experience",
+          "url": "https://www.japan-experience.com/plan-your-trip/to-know/japanese-food/onigiri-japanese-rice-balls",
+          "quote": "they are the essential food for picnics, they accompany children to school",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Onigiri",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Onigiri",
+          "quote": "It is usually formed into triangular or cylindrical shapes, and wrapped in nori (seaweed).",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Winter is the best time to spot Mount Fuji from Tokyo. On a clear day you can see Japan's tallest mountain from high viewing decks.",
+      "sources": [
+        {
+          "title": "Top-Notch Mt. Fuji Viewpoints in Tokyo",
+          "publisher": "GO TOKYO, the Official Tokyo Travel Guide",
+          "url": "https://www.gotokyo.org/en/new-and-now/new-and-trending/221226/topics.html",
+          "quote": "Mt. Fuji is best sighted from Tokyo in the cooler winter months. [...] Catch sight of Mt. Fuji on clear days from the tower's two observation decks",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Seven Spots in Tokyo to Admire Mount Fuji",
+          "publisher": "Nippon.com",
+          "url": "https://www.nippon.com/en/guide-to-japan/gu900037",
+          "quote": "For the clearest looks at Japan’s tallest peak, the morning hours of the winter months are ideal.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Many schoolchildren in Japan carry a sturdy backpack called a randoseru. The youngest often have a bright yellow cover on it, so drivers see them.",
+      "sources": [
+        {
+          "title": "Gearing Up for Class: Essential School Supplies for Japanese Elementary Students",
+          "publisher": "Nippon.com",
+          "url": "https://www.nippon.com/en/articles/-/13018",
+          "quote": "particularly first graders, don bright yellow hats and have matching covers over their randoseru, the distinct school backpacks of elementary children in Japan. The color makes students more visible to motorists.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Randoseru",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Randoseru",
+          "quote": "distribute yellow plastic covers that drape over the back of the randoseru to increase its visibility",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

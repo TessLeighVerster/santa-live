@@ -1,0 +1,159 @@
+{
+  "id": "bogota",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "A cable car and a little mountain train go up Monserrate, a mountain over 3,000 metres high. From the top you can see all over Bogotá.",
+      "sources": [
+        {
+          "title": "What to do? | Cerro de Monserrate",
+          "publisher": "Cerro de Monserrate",
+          "url": "https://monserrate.co/en/about-monserrate/what-to-do/",
+          "quote": "Take the cable car or funicular and enjoy the spectacular views of Bogotá and its surroundings.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Monserrate - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Monserrate",
+          "quote": "is a mountain over 3,000 metres (10,000 feet) high that overlooks the city center of Bogotá",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Meet the cable car and funicular station, Colombia",
+          "publisher": "Colombia.travel, ProColombia",
+          "url": "https://colombia.travel/en/bogota/visit-cable-car-station-and-funicular",
+          "quote": "two cabins take passengers to the top",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people in Bogotá speak Spanish. When something is really good, they might say '¡Qué chévere!', which means 'How cool!'",
+      "sources": [
+        {
+          "title": "Must-Know Colombian Slangs: Part I Uncover Colombia",
+          "publisher": "Uncover Colombia",
+          "url": "https://uncovercolombia.com/blog/must-know-colombian-slangs",
+          "quote": "I’d say the most common is ¡Qué chévere!",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "CHÉVERE in English - Cambridge Dictionary",
+          "publisher": "Cambridge Dictionary",
+          "url": "https://dictionary.cambridge.org/dictionary/spanish-english/chevere",
+          "quote": "fantastic , great música chévere great music",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Colombian Spanish - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Colombian_Spanish",
+          "quote": "chévere : cool , admirable.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Colombia's coins are like a tiny zoo. There is a bear on 50 pesos, a macaw on 200, a frog on 500 and a sea turtle on 1,000.",
+      "sources": [
+        {
+          "title": "El Banco de la Republica exalta la biodiversidad colombiana con el diseño de la nueva familia de monedas | Banco de la República",
+          "publisher": "Banco de la República, Colombia",
+          "url": "https://banrep.gov.co/es/noticias/banrep-exalta-biodiversidad-colombiana-monedas",
+          "quote": "la tortuga caguama ($1.000), la rana de cristal ($500), la guacamaya bandera ($200) y el oso de anteojos ($50)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Colombian peso - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Colombian_peso",
+          "quote": "The glass frog , its popular name, and scientific name.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Some people in Bogotá drop chunks of cheese into their hot chocolate. The cheese melts and goes soft, ready to scoop out and eat.",
+      "sources": [
+        {
+          "title": "In Colombia, Cheese Is A Star Ingredient In Hot Chocolate",
+          "publisher": "Tasting Table",
+          "url": "https://www.tastingtable.com/1412320/colombia-cheese-hot-chocolate/",
+          "quote": "The cheese is cut into chunks and dropped into the bottom of the drinking mug so it can melt. While you can easily scoop out the melted cheese",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Try a cheesy hot chocolate on World Chocolate Day | SBS Food",
+          "publisher": "SBS Food",
+          "url": "https://www.sbs.com.au/food/article/2019/07/05/try-cheesy-hot-chocolate-world-chocolate-day",
+          "quote": "Bogotans have been sipping cheesy hot chocolates regularly",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Bogotá sits high up in the Andes mountains, about 2,600 metres above the sea. It stays cool all year, even though the equator is close.",
+      "sources": [
+        {
+          "title": "Bogotá - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bogot%C3%A1",
+          "quote": "Its altitude averages 2,640 meters (8,660 ft) above sea level",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bogotá, Colombia | Geography and Cartography | Research Starters | EBSCOhost",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://ebsco.com/research-starters/geography-and-cartography/bogota-colombia",
+          "quote": "Bogotá’s climate is shaped by its elevation and equatorial location, resulting in mild, temperate conditions",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bogota climate: seasons, when to go, monthly averages",
+          "publisher": "Climates to Travel",
+          "url": "https://www.climatestotravel.com/climate/colombia/bogota",
+          "quote": "Temperatures are quite cool, spring-like all year round",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In the steep hills of southern Bogotá, cable cars work like flying buses. Some students ride them to get to class.",
+      "sources": [
+        {
+          "title": "Bogotá celebra los siete años de TransMiCable en Ciudad Bolívar | Bogota.gov.co",
+          "publisher": "City of Bogotá",
+          "url": "https://bogota.gov.co/mi-ciudad/movilidad/bogota-celebra-los-siete-anos-de-transmicable-en-ciudad-bolivar",
+          "quote": "estudiantes que ahora tardan menos en llegar a clase",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "TransMiCable - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/TransMiCable",
+          "quote": "connects the Portal del Tunal (TransMilenio) station to Mirador del Paraíso station in the steep hills of Ciudad Bolívar",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Primer día laboral y de estudios sin TransMiCable",
+          "publisher": "El Tiempo",
+          "url": "https://www.eltiempo.com/bogota/primer-dia-laboral-y-de-estudios-sin-transmicable-777178",
+          "quote": "Primer día laboral y de estudios sin TransMiCable",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

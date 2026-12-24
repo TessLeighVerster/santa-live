@@ -1,0 +1,180 @@
+{
+  "id": "santa-fe",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "One museum here is packed with toys and folk art from more than 100 countries. Children can look for tiny villages full of little figures.",
+      "sources": [
+        {
+          "title": "Museum of International Folk Art",
+          "publisher": "Museum of New Mexico Foundation",
+          "url": "https://www.museumfoundation.org/museums/museum-international-folk-art",
+          "quote": "106,000 toys, textiles, and traditional and popular arts from over 100 countries",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Santa Fe Folk Art Museum Celebrates Global Culture",
+          "publisher": "AARP",
+          "url": "https://www.aarp.org/travel/vacation-ideas/history-culture/museum-of-international-folk-art/",
+          "quote": "roughly 136,000 pieces from more than 100 countries [...] figurines populate intricate village dioramas",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Summer Note: Everyman's Art",
+          "publisher": "The American Interest",
+          "url": "https://www.the-american-interest.com/2011/05/01/summer-note-everymans-art/",
+          "quote": "There are very low windows through which whole miniature villages await a visitor’s eye",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Museum of International Folk Art",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Museum_of_International_Folk_Art",
+          "quote": "showcases folk art, popular art, toys and textiles from more than 100 nations",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Spanish has been spoken in New Mexico for about 400 years. Good night is “buenas noches”, and “farolitos” means “little lanterns”.",
+      "sources": [
+        {
+          "title": "UNM professor strives to keep traditional dialect alive",
+          "publisher": "University of New Mexico",
+          "url": "https://asresearch.unm.edu/news-events/2023/06/unm-professor-strives-to-keep-traditional-dialect-alive.html",
+          "quote": "The dialect unique to New Mexico and southern Colorado has survived and thrived for 400 years",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "New Mexican Spanish",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/New_Mexican_Spanish",
+          "quote": "over 400 years of relative geographic isolation",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Spanish phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/spanish.php",
+          "quote": "Good night Buenas noches",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Spanish phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Spanish_phrasebook",
+          "quote": "Buenas noches",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A New Mexico Christmas: Red and green chiles",
+          "publisher": "CBS News",
+          "url": "https://www.cbsnews.com/news/red-and-green-chiles-new-mexico",
+          "quote": "farolitos (\"little lanterns\") line the rooftops",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Luminaria",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Luminaria",
+          "quote": "is a diminutive of the Spanish word farol, meaning \"lantern\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money here is the US dollar. Dollar notes feel like paper, but they are really made of cotton and linen, a bit like clothes.",
+      "sources": [
+        {
+          "title": "The Buck Starts Here: How Money is Made",
+          "publisher": "US Bureau of Engraving and Printing",
+          "url": "https://www.bep.gov/currency/how-money-is-made",
+          "quote": "U.S. currency paper is composed of 25% linen and 75% cotton",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Federal Reserve Note",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Federal_Reserve_Note",
+          "quote": "Federal Reserve Notes are made of 75% cotton and 25% linen fibers",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Many dishes here come with red or green chilli sauce. If you would like both on one plate, you just ask for “Christmas”.",
+      "sources": [
+        {
+          "title": "Tasting New Mexico chiles in Santa Fe",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/travel/article/tasting-new-mexico-chiles-santa-fe",
+          "quote": "“Red, green, or Christmas-style?” he enquires, referring to a dish smothered in both red and green chile sauce.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A New Mexico Christmas: Red and green chiles",
+          "publisher": "CBS News",
+          "url": "https://www.cbsnews.com/news/red-and-green-chiles-new-mexico",
+          "quote": "the first to call the colorful chile combo \"Christmas.\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "New Mexico's state bird is the roadrunner. It can fly, but it prefers to run, and it is quick enough to chase lizards.",
+      "sources": [
+        {
+          "title": "State Bird",
+          "publisher": "New Mexico Secretary of State",
+          "url": "https://www.sos.nm.gov/about-new-mexico/state-symbols/state-bird/",
+          "quote": "The State Bird of New Mexico, the Greater Roadrunner (Geococcyx californianus)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Greater Roadrunner",
+          "publisher": "National Audubon Society",
+          "url": "https://www.audubon.org/field-guide/bird/greater-roadrunner",
+          "quote": "The Greater Roadrunner walks and runs on the ground, flying only when necessary.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Greater roadrunner",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Greater_roadrunner",
+          "quote": "Although capable of limited flight, it spends most of its time on the ground",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Santa Fe is the highest state capital in the United States. It sits about 2,100 metres above the sea, near the mountains.",
+      "sources": [
+        {
+          "title": "Information about Santa Fe for Tourists and Visitors",
+          "publisher": "TOURISM Santa Fe",
+          "url": "https://www.santafe.org/visiting-santa-fe/about-santa-fe/",
+          "quote": "the highest elevation capital city in the United States at more than 7,000 feet",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Santa Fe, New Mexico",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Santa_Fe,_New_Mexico",
+          "quote": "at the highest altitude of any U.S. state capital, with an elevation of 6,998 feet (2,133 m)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

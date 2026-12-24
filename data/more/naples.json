@@ -1,0 +1,173 @@
+{
+  "id": "naples",
+  "facts": [
+    {
+      "topic": "fun",
+      "text": "One metro station in Naples feels like diving into the sea. You ride down past sparkling blue walls, while light shines down from high above.",
+      "sources": [
+        {
+          "title": "Toledo",
+          "publisher": "Italia.it (Italian national tourism website)",
+          "url": "https://italia.it/en/campania/naples/toledo-station",
+          "quote": "Experience the extraordinary illusion of standing in an underwater world, hence the name Galleria del Mare (Sea Gallery).",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Toledo metro station",
+          "publisher": "Archello",
+          "url": "https://archello.com/project/toledo-metro-station",
+          "quote": "The “underwater” areas are entirely faced with blue vitreous mosaic.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Toledo station (Naples)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toledo_(Naples_Metro)",
+          "quote": "This area incorporates aquatic references, such as lighting reminiscent of waves",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "In Naples you can buy a wallet pizza. It is a small pizza folded up like a wallet, so you can eat it while you walk along.",
+      "sources": [
+        {
+          "title": "Best street food in Naples: what to eat",
+          "publisher": "Italia.it (Italian national tourism website)",
+          "url": "https://www.italia.it/en/campania/naples/things-to-do/best-streetfood-naples",
+          "quote": "The pizza a portafoglio (‘wallet pizza’) originated as a take-away pizza and is served folded, ready to eat while walking around the city.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pizza a portafoglio: the ultimate guide to Naples' street food",
+          "publisher": "Pizza DIXIT",
+          "url": "https://en.pizzadixit.com/neapolitan-pizza-a-portafoglio/",
+          "quote": "Its name translates literally to ‘wallet pizza,’ a reference to how it’s folded.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Italy uses the euro, and each Italian coin shows a different work of art. On the 10 cent coin is Venus, from a famous painting by Botticelli.",
+      "sources": [
+        {
+          "title": "Italy",
+          "publisher": "European Central Bank",
+          "url": "https://ecb.europa.eu/euro/coins/html/it.en.html",
+          "quote": "A different design has been selected for each denomination, chosen from masterpieces by Italy's famous artists.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Italy: Euro and cent coins",
+          "publisher": "Deutsche Bundesbank",
+          "url": "https://bundesbank.de/en/tasks/cash-management/euro-coins/regular-coins/italy-623666",
+          "quote": "10 cent Boticelli's \"The Birth of Venus\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "In a museum by the sea near Naples, you can see old steam engines up close. Italy's very first railway line ran along this coast.",
+      "sources": [
+        {
+          "title": "Museo Nazionale Ferroviario di Pietrarsa",
+          "publisher": "Italia.it (Italian national tourism website)",
+          "url": "https://www.italia.it/en/campania/naples/museo-nazionale-ferroviario-di-pietrarsa",
+          "quote": "The first Italian railway line was inaugurated on 3 October 1839, connecting Naples and Portici.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "National Railway Museum of Pietrarsa",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/National_Railway_Museum_of_Pietrarsa",
+          "quote": "26 steam locomotives and 4 three-phase electric locomotives are on display",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Some people in Naples speak Neapolitan as well as Italian. In Neapolitan, a boy is a guaglione. Say it gwal-YOH-nuh.",
+      "sources": [
+        {
+          "title": "Glossary of Neapolitan: the most used and known words in Naples (and beyond)",
+          "publisher": "visitnaples.eu",
+          "url": "https://visitnaples.eu/en/neapolitanity/tales-of-naples/glossary-of-neapolitan-the-most-used-and-known-words-in-naples-and-beyond",
+          "quote": "Guaglione means boy and, often, the young helper of the shop.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "guaglione",
+          "publisher": "Wiktionary",
+          "url": "https://en.wiktionary.org/wiki/guaglione",
+          "quote": "(Naples) boy, rascal",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Napoli or Napule? Unveiling the Fascinating Secrets of the Neapolitan Language",
+          "publisher": "Walks of Italy",
+          "url": "https://www.walksofitaly.com/blog/?p=21633",
+          "quote": "The Neapolitan language, called Nnapulitano, is so strong in the region that it has its own sub-regional dialects.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Guaglione",
+          "publisher": "Treccani, Vocabolario on line",
+          "url": "https://www.treccani.it/vocabolario/guaglione/",
+          "quote": "napol. – Ragazzo; monello.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "The volcano beside Naples has the oldest volcano observatory in the world. It was started in 1841, and scientists still watch Vesuvius today.",
+      "sources": [
+        {
+          "title": "Vesuvius Observatory",
+          "publisher": "Dipartimento della Protezione Civile (Italian Civil Protection Department)",
+          "url": "https://www.protezionecivile.gov.it/en/approfondimento/vesuvius-observatory/",
+          "quote": "Founded in 1841 by King Ferdinand II of Bourbon, the Vesuvius Observatory is the oldest volcanological observatory in the world.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Vesuvius Observatory",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vesuvius_Observatory",
+          "quote": "is the surveillance centre for monitoring the three volcanic areas of Campania, Italy: Mount Vesuvius, the Phlegraean Fields and Ischia",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Naples has a castle by the sea called the Egg Castle. An old legend says the poet Virgil hid a magic egg under it, to keep the castle standing.",
+      "sources": [
+        {
+          "title": "Castel dell'Ovo, the Egg castle, in Naples",
+          "publisher": "Italia.it (Italian national tourism website)",
+          "url": "https://www.italia.it/en/campania/naples/castel-dell-ovo",
+          "quote": "Even today people still believe that the castle can never collapse while the egg is there.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Castel dell'Ovo",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Castel_dell'Ovo",
+          "quote": "In the legend, Virgil put a magical egg into the foundations to support the fortifications.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

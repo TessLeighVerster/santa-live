@@ -1,0 +1,180 @@
+{
+  "id": "anchorage",
+  "facts": [
+    {
+      "topic": "nature",
+      "text": "White beluga whales swim in the sea near Anchorage. They whistle, squeal and chirp so much that they are nicknamed canaries of the sea.",
+      "sources": [
+        {
+          "title": "Wildlife Viewing at Beluga Point",
+          "publisher": "Alaska Department of Fish and Game",
+          "url": "https://www.adfg.alaska.gov/index.cfm?adfg=viewinglocations.belugapoint",
+          "quote": "It’s named for the white whales that are often spotted from this location as they make their way up and down the inlet.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Beluga Whale",
+          "publisher": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/beluga-whale",
+          "quote": "Belugas are known as the \"canaries of the sea\" because they produce many different sounds, including whistles, squeals, moos, chirps, and clicks.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Little planes float on a lake in Anchorage in summer. When the lake freezes, many of them swap their floats for skis and land on the ice.",
+      "sources": [
+        {
+          "title": "Lake Hood History",
+          "publisher": "Ted Stevens Anchorage International Airport, State of Alaska (archived copy)",
+          "url": "https://web.archive.org/web/2023/https://dot.alaska.gov/anc/business/generalAviation/history.shtml",
+          "quote": "replace their summer-season floats with skis and operate on the lake ice",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Alaska",
+          "publisher": "Seaplane Pilots Association",
+          "url": "https://seaplanepilotsassociation.org/info_by_state/alaska/",
+          "quote": "most of the seaplanes based at the lake remove their floats and replace them with skis for the winter months",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lake Hood Seaplane Base",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lake_Hood_Seaplane_Base",
+          "quote": "during the winter months the frozen lake surface is maintained for ski-equipped airplanes",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "The Dena'ina people have lived around Anchorage for thousands of years. Thank you in their language is chin'an.",
+      "sources": [
+        {
+          "title": "Languages: Dena'ina",
+          "publisher": "Alaska Native Language Center, University of Alaska Fairbanks",
+          "url": "https://uaf.edu/anlc/languages-move/denaina.php",
+          "quote": "chin'an thank you",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Dena'ina Word of the Week",
+          "publisher": "Anchorage Museum",
+          "url": "https://anchoragemuseum.org/programs/for-educators/resources/denaina-word-of-the-week",
+          "quote": "Chin’an gheli (Thank you very much)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Embracing Culture and Language to Honor the Past and the Future",
+          "publisher": "Southcentral Foundation",
+          "url": "https://www.southcentralfoundation.com/embracing-culture-and-language-to-honor-the-past-and-the-future/",
+          "quote": "who called this place home for thousands of years",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "In summer you can watch big salmon swim up a creek right in the city of Anchorage. People line up along the banks to go fishing there too.",
+      "sources": [
+        {
+          "title": "Salmon Viewing at Ship Creek",
+          "publisher": "Alaska.org",
+          "url": "https://www.alaska.org/detail/salmon-viewing-at-ship-creek",
+          "quote": "For glimpses of the big Chinook salmon right inside the city’s industrial heart",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Best fishing hole? Check downtown Anchorage",
+          "publisher": "The Associated Press, NBC News",
+          "url": "https://www.nbcnews.com/id/wbna44173130",
+          "quote": "line up along Ship Creek to catch a variety of salmon species all summer long",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Each American state has its own special 25 cent coin. The one for Alaska shows a grizzly bear with a salmon in its mouth.",
+      "sources": [
+        {
+          "title": "2008-D Alaska Statehood Quarter",
+          "publisher": "Littleton Coin Company",
+          "url": "https://www.littletoncoin.com/shop/2008-d-alaska-statehood-quarter-458560",
+          "quote": "Depicts a grizzly bear with a salmon in its jaw",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "50 State quarters",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/50_State_quarters",
+          "quote": "they featured unique designs for each of the 50 US states on the reverse",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "50 State quarters",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/50_State_quarters",
+          "quote": "Grizzly bear with salmon (state fish) and North Star",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Near Anchorage, the summer sun shines so long that vegetables grow huge. One cabbage weighed more than 62 kilograms, as much as many grown-ups.",
+      "sources": [
+        {
+          "title": "Heaviest green cabbage",
+          "publisher": "Guinness World Records",
+          "url": "https://guinnessworldrecords.com/world-records/heaviest-cabbage",
+          "quote": "The heaviest cabbage weighed 62.71 kg (138.25 lb) and was presented at the Alaska State Fair",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Why Vegetables Get Freakish In The Land Of The Midnight Sun",
+          "publisher": "NPR, Alabama Public Radio",
+          "url": "https://www.apr.org/science-health/2014-08-20/why-vegetables-get-freakish-in-the-land-of-the-midnight-sun",
+          "quote": "Basking in as much as 20 hours of sunshine per day, Alaskan crops get a photosynthesis bonus, allowing them to produce more plant material and grow larger.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Giant cabbage sets world record at Alaska State Fair",
+          "publisher": "Anchorage Daily News",
+          "url": "https://adn.com/alaska-beat/article/giant-cabbage-sets-world-record-alaska-state-fair/2012/09/01",
+          "quote": "The gargantuan veggie tipped the scales at 138.25 pounds",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Near Christmas the sun is only up for about five and a half hours a day in Anchorage. It rises after ten o'clock in the morning.",
+      "sources": [
+        {
+          "title": "Alaskans celebrate solstice despite cold, dark day",
+          "publisher": "Alaska's News Source",
+          "url": "https://alaskasnewssource.com/2026/12/22/alaskans-celebrate-solstice-despite-cold-dark-day/",
+          "quote": "In Anchorage, the sun rose at 10:13 a.m. and set at 3:41 p.m.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Winter Solstice in Alaska",
+          "publisher": "Visit Anchorage",
+          "url": "https://www.anchorage.net/blog/post/winter-holiday-traditions-in-anchorage/",
+          "quote": "Even on the shortest day of the year, Anchorage still sees around five and a half hours of daylight.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

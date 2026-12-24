@@ -1,0 +1,180 @@
+{
+  "id": "sydney",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "You can ride a ferry across the harbour to Taronga Zoo. The giraffes there have a view over Sydney Harbour.",
+      "sources": [
+        {
+          "title": "Taronga Zoo Sydney",
+          "publisher": "Destination NSW, Sydney.com",
+          "url": "https://www.sydney.com/destinations/sydney/sydney-north/mosman/attractions/taronga-zoo-sydney",
+          "quote": "Overlooking the magnificent Sydney Harbour, Taronga Zoo is just 12 minutes from the city by ferry.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Giraffe",
+          "publisher": "Taronga Zoo",
+          "url": "https://taronga.org.au/animals/giraffe",
+          "quote": "Get up close and feed a Giraffe at Taronga Zoo Sydney while overlooking Sydney Harbour",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Taronga Zoo",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Taronga_Zoo_Sydney",
+          "quote": "Giraffe in front of Sydney's skyline in African Savannah exhibit",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "The words koala, wallaby and wombat come from Dharug, an Aboriginal language of the Sydney area. \"Warami\" is a Dharug hello.",
+      "sources": [
+        {
+          "title": "Borrowings from Australian Aboriginal Languages",
+          "publisher": "Australian National University",
+          "url": "https://slll.cass.anu.edu.au/centres/andc/borrowings-australian-aboriginal-languages",
+          "quote": "The Dharuk language was spoken in the area around Sydney, and this language provided a large number of very familiar words.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Borrowings from Australian Aboriginal Languages",
+          "publisher": "Australian National University",
+          "url": "https://slll.cass.anu.edu.au/centres/andc/borrowings-australian-aboriginal-languages",
+          "quote": "wallaby (1798) wallaroo (1826) waratah (1788) warrigal (1790) wombat (1798)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Dharug Ngurra Resource",
+          "publisher": "SBS Learn and Wingaru Education",
+          "url": "https://www.sbs.com.au/learn/wp-content/uploads/2025/07/SBS-Learn-x-Wingaru-Dharug-Ngurra-Resource.pdf",
+          "quote": "English Hello/hi. Dharug Warami.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "NSW Aboriginal languages map",
+          "publisher": "Reconciliation NSW",
+          "url": "https://reconciliationnsw.org.au/wp-content/uploads/2025/05/NSWRC-language-map-update-A3-text-boxes-2022-web-1.pdf",
+          "quote": "Hello/good to see you: Warami",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Dharug language",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dharug_language",
+          "quote": "Examples of English words borrowed from Dharug are: Names of animals: dingo, koala, wallaby, wombat",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Australia's coins are full of animals: an echidna on the 5 cents, a lyrebird on the 10, a platypus on the 20 and five kangaroos on the dollar.",
+      "sources": [
+        {
+          "title": "Factsheets about Australian coins",
+          "publisher": "Royal Australian Mint",
+          "url": "https://ramint.gov.au/sites/default/files/2025-04/factsheets-about-australian-coins.pdf",
+          "quote": "The reverse of the 5 cent coin features an image of an echidna.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Factsheets about Australian coins",
+          "publisher": "Royal Australian Mint",
+          "url": "https://ramint.gov.au/sites/default/files/2025-04/factsheets-about-australian-coins.pdf",
+          "quote": "The reverse of the 10 cent coin features an image of a lyrebird.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Factsheets about Australian coins",
+          "publisher": "Royal Australian Mint",
+          "url": "https://ramint.gov.au/sites/default/files/2025-04/factsheets-about-australian-coins.pdf",
+          "quote": "The reverse of the 20 cent coin features an image of a platypus",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Factsheets about Australian coins",
+          "publisher": "Royal Australian Mint",
+          "url": "https://ramint.gov.au/sites/default/files/2025-04/factsheets-about-australian-coins.pdf",
+          "quote": "Its reverse side features an image of five kangaroos",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coins of the Australian dollar",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coins_of_the_Australian_dollar",
+          "quote": "Superb lyrebird",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Fairy bread is a birthday party treat in Australia. It is white bread and butter, covered in hundreds and thousands.",
+      "sources": [
+        {
+          "title": "Bread, butter, hundreds and thousands - fairy bread we love you",
+          "publisher": "SBS Food",
+          "url": "https://www.sbs.com.au/food/article/bread-butter-hundreds-and-thousands-fairy-bread-we-love-you/a2ip2hihn",
+          "quote": "It's the stuff of epic Aussie birthday parties - fairy bread.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fairy bread",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fairy_bread",
+          "quote": "often served at children's parties in Australia and New Zealand",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Some of Sydney's wild cockatoos have worked out how to flip open wheelie bins to find food. Other cockatoos watch and copy them.",
+      "sources": [
+        {
+          "title": "Contact-tracing of Cockatoos reveals spread of foraging culture",
+          "publisher": "Australian Museum",
+          "url": "https://australian.museum/blog/amri-news/contact-tracing-of-cockatoos-reveals-spread-of-foraging-culture/",
+          "quote": "sulphur-crested cockatoos are copy-cats and after one individual solves the lid-flip puzzle, other birds in its social network imitate the new foraging innovation",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "In Australia, cockatoos and humans are in an arms race over garbage access",
+          "publisher": "Max Planck Society",
+          "url": "https://www.mpg.de/19174958/0906-ornr-in-australia-cockatoos-and-humans-are-in-an-arms-race-over-garbage-access-987453-x",
+          "quote": "The sulphur-crested cockatoos that call the area home have a knack for getting into garbage bins",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "The Sydney Harbour Bridge has a funny nickname. Because of its curved shape, many people call it the Coathanger.",
+      "sources": [
+        {
+          "title": "Sydney Harbour Bridge",
+          "publisher": "Destination NSW, Sydney.com",
+          "url": "https://www.sydney.com/destinations/sydney/sydney-city/sydney-harbour/sydney-harbour-bridge",
+          "quote": "Affectionately named the Coathanger by locals",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Sydney Harbour Bridge",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+          "quote": "Nicknamed \"the Coathanger\" because of its arch-based design",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

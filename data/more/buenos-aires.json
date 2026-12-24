@@ -1,0 +1,159 @@
+{
+  "id": "buenos-aires",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Right beside the busy city is a big nature reserve with lagoons. Families can walk or cycle there and look for turtles, lizards and birds.",
+      "sources": [
+        {
+          "title": "Ecological Reserve",
+          "publisher": "Official English Website for the City of Buenos Aires",
+          "url": "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/ecological-reserve",
+          "quote": "You can walk around the park in about an hour, or hire a bike near the entrance.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Birding in Argentina: Buenos Aires City",
+          "publisher": "Buenos Aires Herald",
+          "url": "https://buenosairesherald.com/what-to-do-in-argentina/birding-in-argentina-buenos-aires-city",
+          "quote": "You might come across huge lizards basking in the sun, turtles lazily swimming in the lagoons",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Costanera Sur Ecological Reserve",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Reserva_Ecol%C3%B3gica_Costanera_Sur",
+          "quote": "A number of trails leading to the river are perfect for birdwatching, strolling, cycling and nature lovers",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Spanish. To get a friend's attention they often say “che”, which means something like “hey” or “mate”.",
+      "sources": [
+        {
+          "title": "7 things you'll learn to love about Buenos Aires",
+          "publisher": "Official English Website for the City of Buenos Aires",
+          "url": "https://turismo.buenosaires.gob.ar/en/article/7-things-youll-learn-love-about-buenos-aires",
+          "quote": "learn to say “che” when you want to get someone’s attention",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Che (interjection)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Che_%28interjection%29",
+          "quote": "Che is mainly used as a noun of address to call someone's attention (akin to \"mate!\" or \"buddy!\" in English)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Argentine Spanish Phrases & Slang for Buenos Aires",
+          "publisher": "Buenos Tours",
+          "url": "https://www.buenostours.com/?p=5050",
+          "quote": "Che: Hey, listen, or a way to address someone informally.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money here is the peso. Some notes show animals that live in Argentina, such as a jaguar, a whale and a small brown bird called the hornero.",
+      "sources": [
+        {
+          "title": "El BCRA presenta el documental Nueva familia de billetes: Animales autóctonos de Argentina",
+          "publisher": "Banco Central de la República Argentina",
+          "url": "https://www.bcra.gob.ar/noticias/el-bcra-presenta-el-documental-nueva-familia-de-billetes-animales-autoctonos-de-argentina/",
+          "quote": "Los cortos tienen como protagonistas al hornero, el ave nacional y a su hábitat de la Región Centro; el yaguareté, en Región Noreste; la ballena franca austral, en el Mar Argentino",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Una hornero, una ballena, un yaguareté, un cóndor, un guanaco: los nuevos billetes que emitirá el Banco Central",
+          "publisher": "La Nación",
+          "url": "https://www.lanacion.com.ar/economia/una-hornero-una-ballena-un-yaguarete-un-condor-un-guanaco-los-nuevos-billetes-que-emitira-el-banco-central-nid1862566",
+          "quote": "Billete de $1.000: Hornero (ave nacional) [...] Billete de $500: Yaguareté [...] Billete de $200: Ballena franca austral",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Argentine peso",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Argentine_peso",
+          "quote": "Southern right whale",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A favourite sweet treat here is the alfajor: two biscuits stuck together with thick, creamy caramel, often coated in chocolate.",
+      "sources": [
+        {
+          "title": "The Alfajor, a nation's passion",
+          "publisher": "Official English Website for the City of Buenos Aires",
+          "url": "https://turismo.buenosaires.gob.ar/en/article/alfajor-nation’s-passion",
+          "quote": "The classic version comprises two biscuits sandwiching a filling of dulce de leche, all coated in milk chocolate",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Meet the 'Argentinian Willy Wonka' Crafting Buenos Aires' Beloved Biscuits",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/travel/article/meet-the-argentinians-crafting-buenos-aires-beloved-biscuits-alfajores",
+          "quote": "dulce de leche, a thick, creamy caramel-like spread",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Argentina's national bird, the hornero, builds a round nest of mud that looks like a little oven. Its name comes from the Spanish word for oven.",
+      "sources": [
+        {
+          "title": "Descubren un dato inédito sobre los nidos de los horneros",
+          "publisher": "La Nación",
+          "url": "https://www.lanacion.com.ar/sociedad/descubren-un-dato-inedito-sobre-los-nidos-de-los-horneros-nid12052022/",
+          "quote": "por la manera en que construye su nido, con su particular forma de horno de barro",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Rufous hornero",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rufous_hornero",
+          "quote": "The Spanish word \"hornero\" similarly comes from horno, meaning \"oven\".",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "One of the city's bookshops is inside a grand old theatre. You can read in the old theatre boxes, and the stage is now a café.",
+      "sources": [
+        {
+          "title": "El Ateneo Grand Splendid",
+          "publisher": "Official English Website for the City of Buenos Aires",
+          "url": "https://turismo.buenosaires.gob.ar/en/atractivo/el-ateneo-grand-splendid",
+          "quote": "there is a bar on what was the stage area of the theatre, where you can drink a coffee while reading",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "El Ateneo Grand Splendid",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/El_Ateneo_Grand_Splendid",
+          "quote": "a café has been created at the back of what was once the stage",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Visit the Ateneo Grand Splendid bookshop in Buenos Aires, Argentina",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/travel/article/things-to-see-beautiful-bookshop",
+          "quote": "Former luxury boxes offer quiet nooks, with stunning views, to peruse a book",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "tbilisi",
+  "facts": [
+    {
+      "topic": "fun",
+      "text": "A wobbly-looking clock tower stands beside a puppet theatre in old Tbilisi. Every hour a little door opens and an angel comes out to ring the bell.",
+      "sources": [
+        {
+          "title": "Gabriadze Clock Tower in Tbilisi",
+          "publisher": "Georgia Travel (Georgian National Tourism Administration)",
+          "url": "https://georgia.travel/gabriadze-clock-tower",
+          "quote": "Each hour, this door opens and an angel emerges from within to strike the magical bell.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Clock Tower, a puppeteer's folly",
+          "publisher": "Barceló travel guide",
+          "url": "https://www.barcelo.com/guia-turismo/en/georgia/tbilisi/things-to-do/torre-del-reloj/",
+          "quote": "Every hour, a little angel peeks out onto the building’s upper balcony and rings the bell.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "A little mountain railway climbs up from the streets of Tbilisi to a park with a big Ferris wheel. From the top you can look out over the city.",
+      "sources": [
+        {
+          "title": "The Funicular",
+          "publisher": "Georgia Travel (Georgian National Tourism Administration)",
+          "url": "https://georgia.travel/en_US/shida-kartli/tbilisi/Funicular",
+          "quote": "Visitors can expect to find peaceful picnic spots, bustling cafes and restaurants, the iconic Tbilisi Ferris wheel, and an amusement park full of rides and attractions to entertain young and old alike.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Mtatsminda Amusement Park",
+          "publisher": "In Your Pocket Tbilisi",
+          "url": "https://www.inyourpocket.com/tbilisi/mtatsminda-amusement-park_113925v",
+          "quote": "perched on the edge of the hill provides one of the best views over Tbilisi and to the Caucasus Mountains in the distance.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Hello in Georgian is გამარჯობა. You say it gamarjoba, and it comes from the Georgian word for victory.",
+      "sources": [
+        {
+          "title": "Etymology",
+          "publisher": "ATINATI",
+          "url": "https://atinati.com/news/5f5f70920c342e00381aa1a3?lang=en",
+          "quote": "GAMARJOBA/გამარჯობა means Hello in Georgian. \"GAMARJOBA\" comes from the word “Gamarjveba” (meaning Victory, Triumph).",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Georgian Language and Alphabet",
+          "publisher": "Advantour",
+          "url": "https://www.advantour.com/georgia/population/georgian-language.htm",
+          "quote": "has a close connection with the word gamarjveba, meaning “victory”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Georgian phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/georgian.php",
+          "quote": "Hello (General greeting) გამარჯობა (gamarjoba)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Khinkali are juicy Georgian dumplings that you eat with your hands. Many people leave the doughy top knots on the plate, to count how many they ate.",
+      "sources": [
+        {
+          "title": "Recipe: Khinkali",
+          "publisher": "Explore Parts Unknown",
+          "url": "https://explorepartsunknown.com/tbilisi/recipe-khinkali/",
+          "quote": "In Georgia people eat these dumplings with their hands, grabbing the top knob, which is called “the cap.”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Khinkali (Georgian Dumplings)",
+          "publisher": "Peter's Food Adventures",
+          "url": "https://petersfoodadventures.com/khinkali/",
+          "quote": "Do not eat the knob, keep on your plate to count how many you've eaten.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Khinkali",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Khinkali",
+          "quote": "discarded to the plate so that those eating can count how many they have consumed",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Recipe: Khinkali",
+          "publisher": "Explore Parts Unknown",
+          "url": "https://explorepartsunknown.com/tbilisi/recipe-khinkali/",
+          "quote": "So you leave the caps on your plate to count them.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Tbilisi means something like \"warm place\". The city is named after the hot springs that bubble up from the ground here.",
+      "sources": [
+        {
+          "title": "Strolling Through the Old Tbilisi",
+          "publisher": "Georgia Travel (Georgian National Tourism Administration)",
+          "url": "https://georgia.travel/en_US/shida-kartli/tbilisi/old-tbilisi",
+          "quote": "Due to the naturally warm water flowing through it, the new capital city would be called Tbilisi (meaning “warm place” in Georgian).",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "History in Tbilisi",
+          "publisher": "In Your Pocket Tbilisi",
+          "url": "https://www.inyourpocket.com/tbilisi/history",
+          "quote": "The city stands on numerous sulphuric hot springs and was named after the old Georgian word “tbili” which means warm.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money in Georgia is called the lari, from an old Georgian word for treasure. One lari is made of 100 little tetri.",
+      "sources": [
+        {
+          "title": "Georgia Marks 30th Anniversary of the Lari with International Conference",
+          "publisher": "National Bank of Georgia",
+          "url": "https://nbg.gov.ge/en/media/news/georgia-marks-30th-anniversary-of-the-lari-with-international-conference",
+          "quote": "The term “lari” is derived from an old Georgian word meaning “treasure” or “property,”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Currency",
+          "publisher": "Georgia Travel (Georgian National Tourism Administration)",
+          "url": "https://georgia.travel/coming-to-georgia/currency",
+          "quote": "1 lari consists of 100 tetri.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

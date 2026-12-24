@@ -1,0 +1,138 @@
+{
+  "id": "lagos",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "At the Lekki Conservation Centre, visitors cross a long, swaying walkway high in the treetops. Cheeky mona monkeys live there too.",
+      "sources": [
+        {
+          "title": "Lekki Conservation Centre",
+          "publisher": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/points-of-interest/lekki-conservation-centre/421437",
+          "quote": "Canopy walkways enable you to see monkeys, crocodiles and various birds; early morning is the best time to visit.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lekki Conservation Centre: From Mona monkeys to sky-high walkway, a nature reserve that gives a thrilling experience",
+          "publisher": "The Sun Nigeria",
+          "url": "https://www.sunnewsonline.com/lekki-conservation-centre/",
+          "quote": "The canopy walkway, reputed to be the longest in Africa, swings up, down and sideways.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people in Lagos speak Yoruba. A polite way to say thank you is Ẹ ṣé. To a friend your own age, you can just say O ṣé.",
+      "sources": [
+        {
+          "title": "Useful phrases in Yoruba",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/yoruba.php",
+          "quote": "Thank you O ṣé (inf) O ṣéun (inf) Ẹ ṣé (frm/pl) Ẹ ṣéun (frm/pl)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "55+ Yoruba Phrases That'll Win You Smiles In Nigeria",
+          "publisher": "Ling",
+          "url": "https://ling-app.com/blog/yoruba-phrases/",
+          "quote": "Thank you Ẹ ṣé eh-sheh",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Nigeria's money is the naira, and its name was made from the word Nigeria. One hundred little kobo make one naira.",
+      "sources": [
+        {
+          "title": "History of Nigerian Currency",
+          "publisher": "Central Bank of Nigeria",
+          "url": "https://www.cbn.gov.ng/currency/historycur.html",
+          "quote": "the minor unit was called the kobo, one hundred of which makes one naira.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nigerian naira",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nigerian_naira",
+          "quote": "The name \"naira\" was coined from the word \"Nigeria\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Puff-puff is a favourite treat here: soft, round balls of sweet fried dough, a bit like doughnuts with no hole. They turn up at many parties.",
+      "sources": [
+        {
+          "title": "Gateway to Gastronomy: Nigerian Puff Puff",
+          "publisher": "The Gateway",
+          "url": "https://www.thegatewayonline.ca/2020/03/gateway-to-gastronomy-nigerian-puff-puff/",
+          "quote": "Puff puff is a sweet party snack that is popular in Nigeria.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How to make African puff puff",
+          "publisher": "Chef Lola's Kitchen",
+          "url": "https://cheflolaskitchen.com/african-puff-puff/",
+          "quote": "Puff puff is a deep-fried dough made from a simple batter of flour, sugar, yeast, and water. Similar to the French beignet, the East African Mandazi, and doughnuts , but without a hole.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "In December, a dry wind called the harmattan can blow here all the way from the Sahara Desert. Sometimes it leaves the sky hazy with fine dust.",
+      "sources": [
+        {
+          "title": "Harmattan Season in Nigeria fact sheet",
+          "publisher": "Legit.ng",
+          "url": "https://www.legit.ng/ask-legit/1742780-harmattan-season-nigeria-fact-sheet-starts-ends-what-expect/",
+          "quote": "Harmattan effects are strongest in northern Nigeria and weaken toward the southern coast, though dust haze and dry air can still reach southern cities.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "West Africa's Hazardous Winds",
+          "publisher": "JSTOR Daily",
+          "url": "https://daily.jstor.org/west-africas-hazardous-winds",
+          "quote": "The wind originates from high-pressure systems over the Sahara",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Harmattan season in Nigeria fact sheet",
+          "publisher": "Legit.ng",
+          "url": "https://www.legit.ng/ask-legit/1742780-harmattan-season-nigeria-fact-sheet-starts-ends-what-expect/",
+          "quote": "Coastal (Lagos) 25–33°C 22–25°C Least affected; occasional haze",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In the playground game ten-ten, two players clap hands and kick out their legs to a beat, trying not to match each other's feet.",
+      "sources": [
+        {
+          "title": "Games that school children play around the world",
+          "publisher": "Theirworld",
+          "url": "https://theirworld.org/news/games-that-school-children-play-around-the-world/",
+          "quote": "CLAPPING GAME (Nigeria) Also known as Ten Ten. Players stand facing each other ,clapping their hands and moving their legs to a rhythm. They must ensure they don’t raise a leg directly facing the other opponent",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "7 Games That Prove You Had A Nigerian Childhood",
+          "publisher": "Zikoko",
+          "url": "https://www.zikoko.com/life/7-games-that-prove-you-had-a-nigerian-childhood/",
+          "quote": "clapping your hands against your partner’s in a fast rhythm while moving your legs in a opposite direction to theirs",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

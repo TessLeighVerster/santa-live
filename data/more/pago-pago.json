@@ -1,0 +1,159 @@
+{
+  "id": "pago-pago",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "At the Ocean Center near Pago Pago, visitors can learn about coral reefs and ask to see a film shown on a big round globe.",
+      "sources": [
+        {
+          "title": "Tauese P.F. Sunia Ocean Center",
+          "publisher": "National Marine Sanctuary of American Samoa, NOAA",
+          "url": "https://www.americansamoa.noaa.gov/visit",
+          "quote": "a visitor center for National Marine Sanctuary of American Samoa, featuring exciting exhibits for all ages",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Tauese PF Sunia Ocean Center",
+          "publisher": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/points-of-interest/tauese-pf-sunia-ocean-center/1530813",
+          "quote": "has informative exhibits relating to the region's reefs and ecosystems; if it's not playing when you arrive, ask to see its \"globe show,\" an interactive film shown on a 360-degree screen",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Visit the Ocean Center",
+          "publisher": "National Marine Sanctuary of American Samoa, NOAA",
+          "url": "https://www.americansamoa.noaa.gov/visit",
+          "quote": "to display planetary data onto a six-foot diameter sphere",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people in American Samoa speak Samoan. \"Tālofa\" means hello, and \"fa‘afetai\" means thank you.",
+      "sources": [
+        {
+          "title": "Useful phrases in Samoan",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/samoan.php",
+          "quote": "Thank you Fa'afetai Fa'afetai tele",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A brief guide to using the Samoan language",
+          "publisher": "New Zealand Ministry for Pacific Peoples",
+          "url": "https://mpia.govt.nz/assets/2026-pacific-language-week-assets/Samoa-Language-Week-2026/0107-Language-Card-Refresh-2026-Samoa.pdf",
+          "quote": "Tālofa lava / Mālō le soifua",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A brief guide to using the Samoan language",
+          "publisher": "New Zealand Ministry for Pacific Peoples",
+          "url": "https://mpia.govt.nz/assets/2026-pacific-language-week-assets/Samoa-Language-Week-2026/0107-Language-Card-Refresh-2026-Samoa.pdf",
+          "quote": "Manuia lava, fa’afetai",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "People in American Samoa use US dollars. One special 25-cent coin from 2020 shows a mother fruit bat in a tree with her pup.",
+      "sources": [
+        {
+          "title": "National Park of American Samoa Quarter",
+          "publisher": "United States Mint",
+          "url": "https://kids.usmint.gov/library/america-the-beautiful-quarters/national-park-of-american-samoa",
+          "quote": "Reverse Depicts a Samoan fruit bat mother hanging in a tree with her pup.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "There's A New U.S. Quarter With A Fruit Bat Instead Of An Eagle On The Back",
+          "publisher": "News 5 Cleveland",
+          "url": "https://www.news5cleveland.com/new-us-quarter-has-fruit-bat-back/",
+          "quote": "features a mother bat hanging in a tree with her pup",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "American Samoa",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/American_Samoa",
+          "quote": "Currency United States dollar (US$)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Panikeke are a Samoan treat. They are little round pancakes, fried until golden, and some are made with banana.",
+      "sources": [
+        {
+          "title": "Samoan Panikeke Recipe",
+          "publisher": "Polynesian Cultural Center",
+          "url": "https://www.polynesia.com/blog/panikeke-recipe",
+          "quote": "Samoan panikeke, often referred to in English as “round pancakes.”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Samoan Panikeke Recipe",
+          "publisher": "Polynesian Cultural Center",
+          "url": "https://www.polynesia.com/blog/panikeke-recipe",
+          "quote": "until each piece is a deep golden brown",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Flavors of Samoa: Banana",
+          "publisher": "Edible San Diego",
+          "url": "https://ediblesandiego.com/articles/flavors-of-samoa-banana/",
+          "quote": "this deep-fried, banana-based treat",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Rainmaker Mountain stands beside the harbour. It catches rain clouds, which helps make Pago Pago one of the wettest harbours in the world.",
+      "sources": [
+        {
+          "title": "Rainmaker Mountain",
+          "publisher": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/points-of-interest/rainmaker-mountain/1456093",
+          "quote": "523m-high Rainmaker Mountain traps rain clouds and gives Pago Pago the highest annual rainfall of any harbor in the world",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Rainmaker Mountain",
+          "publisher": "Office of US Representative Aumua Amata Coleman Radewagen",
+          "url": "https://radewagen.house.gov/rainmaker-mountain",
+          "quote": "moist southeast trade winds are forced upward by the steep slopes, causing condensation and heavy precipitation that contribute to Pago Pago’s distinction as one of the wettest harbor locations in the world",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Pago Pago does not sound the way it looks. In Samoan the letter g makes an \"ng\" sound, so you say it \"pahngo pahngo\".",
+      "sources": [
+        {
+          "title": "Pago Pago",
+          "publisher": "Dictionary.com",
+          "url": "https://dictionary.com/browse/pago-pago",
+          "quote": "[pahng-oh pahng-oh",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pago Pago, American Samoa",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pago_Pago",
+          "quote": "The letter \"g\" in Samoan sounds like \"ng\"; thus Pago Pago is pronounced \"pahngo pahngo.\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

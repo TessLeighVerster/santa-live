@@ -1,0 +1,159 @@
+{
+  "id": "caracas",
+  "facts": [
+    {
+      "topic": "nature",
+      "text": "Hundreds of bright macaws fly free over Caracas. Near sunset, some land on roofs and balconies, looking for something to eat.",
+      "sources": [
+        {
+          "title": "Caracas' iconic macaws threatened by vanishing palm trees",
+          "publisher": "NPR / OPB",
+          "url": "https://www.opb.org/article/2026/04/18/macaws-run-out-of-space-in-venezuelas-capital/",
+          "quote": "Every day as the sun comes down, about a dozen blue and gold macaws fly up to Karem Guevara’s apartment. The comical birds perch on a window sill",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Meet the beloved macaws of Venezuela's capital",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/venezuela-beloved-macaws-city-animals",
+          "quote": "Caracas is home to hundreds of the brightly colored parrots, which have become collective mascots of the city.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Meet the beloved macaws of Venezuela's capital",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/venezuela-beloved-macaws-city-animals",
+          "quote": "They frequent rooftops and balconies of countless buildings in search of food.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "Baseball is a huge favourite here, and December is in the season. The Caracas team is called the Leones, which means the Lions.",
+      "sources": [
+        {
+          "title": "La LVBP inicia la temporada 2026-2027",
+          "publisher": "El Diario",
+          "url": "https://eldiario.com/2026/10/11/inicio-temporada-lvbp-2026/",
+          "quote": "la ronda eliminatoria constará de 56 compromisos por equipo (28 en condición de local y 28 como visitante) y concluirá el 27 de diciembre",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Baseball in Venezuela",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Baseball_in_Venezuela",
+          "quote": "Baseball is Venezuela's leading sport",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Leones del Caracas",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Leones_del_Caracas",
+          "quote": "Venezuelan baseball team Leones del Caracas",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Baseball in Venezuela: A Unifying Force and National Identity",
+          "publisher": "Society for American Baseball Research",
+          "url": "https://sabr.org/journal/article/baseball-in-venezuela-a-unifying-force-and-national-identity/",
+          "quote": "baseball is more than just a sport; it’s a cultural phenomenon that unites a diverse nation",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "An arepa is a warm, round corn cake. People often split it open and fill it with cheese, chicken or creamy avocado.",
+      "sources": [
+        {
+          "title": "Guide to Arepas",
+          "publisher": "SpanishDictionary.com",
+          "url": "https://www.spanishdict.com/guide/guide-to-arepas",
+          "quote": "A classic Venezuelan arepa filled with pollo mechado ( shredded chicken ), aguacate ( avocado )",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Arepa",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Arepa",
+          "quote": "It can also be split to make sandwiches.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Arepa",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Arepa",
+          "quote": "served with accompaniments, such as cheese",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "People here speak Spanish. If something is great, many Venezuelans say it is chévere, which sounds like CHEH-veh-reh.",
+      "sources": [
+        {
+          "title": "Venezuelan Slang: 40 Words To Sound Like A True Venezolano",
+          "publisher": "BaseLang",
+          "url": "https://baselang.com/blog/vocabulary/venezuelan-slang/",
+          "quote": "Probably the most common Venezuelan slang word you’ll come across, this is generally a positive word, and can describe something as “nice” to “amazing”.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "chévere",
+          "publisher": "Wiktionary",
+          "url": "https://en.wiktionary.org/wiki/chévere",
+          "quote": "terrific , cool , awesome , nifty",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money here is the bolívar. It is named after Simón Bolívar, a famous leader who was born in Caracas more than 200 years ago.",
+      "sources": [
+        {
+          "title": "Venezuela's Currency, the Bolívar, and Its Dollar Rate",
+          "publisher": "The Rio Times",
+          "url": "https://riotimesonline.com/venezuela-currency-bolivar-explained",
+          "quote": "Venezuela uses the bolívar, named after Simón Bolívar, the 19th-century independence leader.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Simón Bolívar",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Simón_Bolívar",
+          "quote": "Bolívar was born in Caracas",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In 2021, 8,573 musicians in Caracas played together to set a world record for the largest orchestra. Many were children and teenagers.",
+      "sources": [
+        {
+          "title": "Largest orchestra",
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/largest-orchestra",
+          "quote": "The largest orchestra consists of 8,573 musicians and was achieved by El Sistema Nacional de Orquestas y Coros Juveniles e Infantiles de Venezuela",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Venezuelan musicians set world's largest orchestra record",
+          "publisher": "Deccan Herald / AP",
+          "url": "https://www.deccanherald.com/world/venezuelan-musicians-set-worlds-largest-orchestra-record-1053006.html",
+          "quote": "Thousands of Venezuelan musicians, most of them children and adolescents, have earned the title of the world's largest orchestra.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

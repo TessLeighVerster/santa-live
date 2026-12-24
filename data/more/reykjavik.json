@@ -1,0 +1,208 @@
+{
+  "id": "reykjavik",
+  "facts": [
+    {
+      "topic": "money",
+      "text": "Coins in Iceland are full of sea creatures. If you turn them over you can find a cod, two dolphins, a crab and a lumpfish.",
+      "sources": [
+        {
+          "title": "Valid coins in circulation",
+          "publisher": "Central Bank of Iceland (archived copy)",
+          "url": "https://web.archive.org/web/2025/https://cb.is/financial-stability/oversight-of-financial-market-infrastructures/banknotes-and-coin/valid-coins-in-circulation",
+          "quote": "while the reverse shows two dolphins (Delphinus delphis)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Valid coins in circulation",
+          "publisher": "Central Bank of Iceland (archived copy)",
+          "url": "https://web.archive.org/web/2025/https://cb.is/financial-stability/oversight-of-financial-market-infrastructures/banknotes-and-coin/valid-coins-in-circulation",
+          "quote": "The reverse shows a shore crab (Carcinus maenas).",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coins of Iceland",
+          "publisher": "Royal Mint Museum",
+          "url": "https://www.royalmintmuseum.org.uk/journal/curators-corner/icelandic-coins",
+          "quote": "A variety of aquatic life was portrayed on the reverse, including dolphins, cod and northern shrimp.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Icelandic króna",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Icelandic_kr%C3%B3na",
+          "quote": "Lumpfish (Cyclopterus lumpus)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "In Reykjavík you can swim outside in the middle of winter. Hot water from deep under the ground keeps the pools lovely and warm.",
+      "sources": [
+        {
+          "title": "Unwind in Reykjavík’s Hot Springs and Pools",
+          "publisher": "Visit Reykjavík",
+          "url": "https://visitreykjavik.is/index.php/reykjavik-hot-springs-geothermal-pools",
+          "quote": "What you’ll find are geothermal pools, fed by naturally heated water drawn from deep beneath the city.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The 10 Best Swimming Pools in Reykjavík",
+          "publisher": "Perlan",
+          "url": "https://perlan.is/articles/best-pools-in-reykjavik",
+          "quote": "Even in winter, you'll find the pools open and well-frequented.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Reykjavik for kids",
+          "publisher": "Visit Iceland",
+          "url": "https://www.visiticeland.com/article/reykjavik-for-kids/",
+          "quote": "The best pools are, in fact, like neatly structured playgrounds with waterslides of various heights",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Some pavements in the middle of Reykjavík are warmed from underneath with heat from the earth. The snow on them just melts away.",
+      "sources": [
+        {
+          "title": "Heated sidewalks: Iceland has them, Saskatoon wants them",
+          "publisher": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/saskatoon/heated-sidewalks-iceland-has-them-saskatoon-wants-them-1.2459674",
+          "quote": "Geothermally-heated sidewalks in downtown Reykjavik, Iceland.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Unwind in Reykjavík’s Hot Springs and Pools",
+          "publisher": "Visit Reykjavík",
+          "url": "https://visitreykjavik.is/index.php/reykjavik-hot-springs-geothermal-pools",
+          "quote": "It warms homes, clears winter pavements, and fills neighbourhood pools.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "In late December the sun is only up for about four hours a day in Reykjavík. In June it is light almost all night long.",
+      "sources": [
+        {
+          "title": "Reykjavík, Iceland Sunrise & Sunset",
+          "publisher": "Sunrise-Sunset.org",
+          "url": "https://sunrise-sunset.org/is/reykjavik",
+          "quote": "with a daylight length of 4 hours, 7 minutes",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Iceland in December: Weather, Daylight & Travel Tips",
+          "publisher": "Perlan",
+          "url": "https://perlan.is/articles/iceland-in-december",
+          "quote": "Reykjavík receives around four hours of daylight near the winter solstice",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Reykjavík through the seasons",
+          "publisher": "Visit Reykjavík",
+          "url": "https://visitreykjavik.is/reykjavik-through-seasons-what-pack-wear-and-expect",
+          "quote": "June brings almost continuous daylight",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Thank you in Icelandic is takk. Good night is góða nótt. The letter ð sounds like the th in \"gather\".",
+      "sources": [
+        {
+          "title": "Useful Icelandic phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/icelandic.php",
+          "quote": "Good night Góða nótt",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Icelandic Phrases: A Traveler's Guide to Everyday Icelandic",
+          "publisher": "Guide to Iceland",
+          "url": "https://guidetoiceland.is/history-culture/icelandic-phrases",
+          "quote": "Takk (tahk) — \"Thanks.\"",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pronouncing Icelandic",
+          "publisher": "University of California San Diego (D. K. Jordan)",
+          "url": "https://pages.ucsd.edu/~dkjordan/resources/PronouncingIcelandic.html",
+          "quote": "is called “eth” and sounds like TH in “gather.”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Icelandic phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Icelandic_phrasebook",
+          "quote": "Good night. Góða nótt.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Many people in Iceland eat skyr, which is thick and creamy like yoghurt. It has been made there for hundreds of years, and it is good with berries.",
+      "sources": [
+        {
+          "title": "What Is Skyr and How Is It Made?",
+          "publisher": "Guide to Iceland",
+          "url": "https://guidetoiceland.is/best-of-iceland/what-is-skyr-and-how-is-it-made",
+          "quote": "This ancient dairy treat has been a staple in Icelandic cuisine for centuries",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Skyr",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Skyr",
+          "quote": "It has the consistency of strained yogurt, but a milder flavor.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "What is Skyr and How Is It Made?",
+          "publisher": "Guide to Iceland",
+          "url": "https://guidetoiceland.is/best-of-iceland/what-is-skyr-and-how-is-it-made",
+          "quote": "Eat it plain, mix it with berries and honey",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Skyr",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Skyr",
+          "quote": "It has been a part of Icelandic cuisine for centuries.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Many last names in Iceland are made from a parent's first name. If your dad is Jón, you could be Jónsson, Jón's son, or Jónsdóttir, Jón's daughter.",
+      "sources": [
+        {
+          "title": "Finding Björk: Icelandic names",
+          "publisher": "Cambridge University Press",
+          "url": "https://www.cambridge.org/core/product/identifier/CBO9780511657450A035/type/BOOK_PART",
+          "quote": "your ‘last name’ is made up of your father's first name and a suffix that signals whether you are a son or a daughter",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How Icelandic Names Work: Iceland’s Unique Naming System",
+          "publisher": "Guide to Iceland",
+          "url": "https://guidetoiceland.is/history-culture/icelandic-names-and-their-meanings",
+          "quote": "Children form their last name by taking a parent’s first name and adding -son or -dóttir.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

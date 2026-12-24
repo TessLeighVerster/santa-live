@@ -1,0 +1,152 @@
+{
+  "id": "nairobi",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "At Nairobi's Giraffe Centre, visitors stand on a raised wooden platform, high enough to feed the tall giraffes by hand.",
+      "sources": [
+        {
+          "title": "Giraffe Centre",
+          "publisher": "Lonely Planet",
+          "url": "https://lonelyplanet.com/points-of-interest/giraffe-centre/1461028",
+          "quote": "You can observe, hand-feed or even kiss one of the giraffes from a raised wooden structure",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Giraffe Centre",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Giraffe_Centre",
+          "quote": "The main attraction for both school children and visitors is feeding giraffes from a raised observation platform.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people in Nairobi speak Swahili and English. In Swahili, \"asante\" means thank you, and \"asante sana\" means thank you very much.",
+      "sources": [
+        {
+          "title": "Swahili Greetings",
+          "publisher": "University of Wisconsin-Madison Language Institute",
+          "url": "https://wisc.pb.unizin.org/lctlresources/chapter/swahili-greetings/",
+          "quote": "To say thank you, “Asante” and thank you very much, “Asante sana.”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Swahili phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/swahili.php",
+          "quote": "Thank you Asante Asante sana (sg) Asanteni (pl)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Languages of Kenya",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Languages_of_Kenya",
+          "quote": "The two official languages of Kenya, Swahili and English, are widely spoken as lingua francas",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Kenya's money is the shilling. Look for animals on the coins: a giraffe on the 1, a rhino on the 5, a lion on the 10 and an elephant on the 20.",
+      "sources": [
+        {
+          "title": "Kenya has four new circulating coins with wildlife images",
+          "publisher": "Coin World",
+          "url": "https://www.coinworld.com/news/world-coins/kenya-has-four-new-circulating-coins.html",
+          "quote": "The 1-shilling coin depicts a giraffe while the 5-shilling coin bears the image of a rhino. A lion appears on the 10-shilling coin, and the 20-shilling coin shows an elephant.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kenyan shilling",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kenyan_shilling",
+          "quote": "Giraffe; denomination in English and Swahili",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Mandazi are puffy Kenyan doughnuts with no hole in the middle. They are often served hot, with a cup of tea.",
+      "sources": [
+        {
+          "title": "Mahamri",
+          "publisher": "Smithsonian Folklife Festival",
+          "url": "https://festival.si.edu/2014/kenya/mahamri/smithsonian",
+          "quote": "This is a dessert made all over Kenya, generally served hot with morning or evening tea.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kenyan Food Overview: 20 of Kenya's Best Dishes",
+          "publisher": "Migrationology",
+          "url": "https://www.migrationology.com/kenyan-food/",
+          "quote": "Mandazi’s make a great snack or a light breakfast with a cup of sweet chai.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "RECIPE: How to prepare soft mandazi",
+          "publisher": "The Star, Kenya",
+          "url": "https://www.the-star.co.ke/counties/north-eastern/2022-10-10-recipe-how-to-prepare-soft-mandazi",
+          "quote": "It is our African doughnut, that is truly addictive.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Wild lions live in a national park right beside Nairobi. In some places you can see animals with skyscrapers behind them.",
+      "sources": [
+        {
+          "title": "Nairobi National Park",
+          "publisher": "Kenya Wildlife Service",
+          "url": "https://kws.go.ke/park/nairobi-national-park/",
+          "quote": "breathtaking landscapes where roaming wildlife is framed by skyscrapers on the horizon",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nairobi National Park",
+          "publisher": "Lonely Planet",
+          "url": "https://lonelyplanet.com/points-of-interest/nairobi-national-park/415774",
+          "quote": "Lions and hyenas are also commonly sighted within the park",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nairobi National Park",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+          "quote": "Species found in the park include lion , leopard , African buffalo",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Nairobi's name comes from words in the Maasai language that mean \"cool water\".",
+      "sources": [
+        {
+          "title": "History",
+          "publisher": "Nairobi City County",
+          "url": "https://nairobi.go.ke/history",
+          "quote": "The name “Nairobi” comes from the Maasai phrase ‘Enkare Nyrobi’, which translates to “cool water”.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nairobi",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nairobi",
+          "quote": "Its name originates from the Maasai phrase Enkare Nyirobi, meaning \"place of cool waters\".",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

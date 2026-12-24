@@ -1,0 +1,159 @@
+{
+  "id": "suva",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Just outside Suva is a rainforest park called Colo-i-Suva. Paths lead through tall trees to waterfalls and clear pools where people swim.",
+      "sources": [
+        {
+          "title": "Colo-i-Suva Forest Park | Fiji | Attractions - Lonely Planet",
+          "publisher": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/points-of-interest/colo-i-suva-forest-park/441056",
+          "quote": "The 6.5km of walking trails navigate clear natural pools and gorgeous vistas.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Colo-i-Suva Park",
+          "publisher": "The Fiji Times",
+          "url": "https://www.fijitimes.com.fj/colo-i-suva-park/",
+          "quote": "some of the most spectacular forest trails for enthusiastic hikers, as well as rock pools and waterfalls for those looking to cool off and relax",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Exploring Fiji’s Colo-i-Suva Forest Park",
+          "publisher": "Fiji Sun",
+          "url": "https://fijisun.com.fj/living/travel/exploring-fijis-colo-i-suva-forest-park",
+          "quote": "many families and friends have flocked down to the Colo-i-Suva natural forest park as an alternative spot for a refreshing swim",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "In Fijian, hello is 'Bula', a word that also means life. Thank you is 'Vinaka', and good night is 'Moce', said 'mo-they'.",
+      "sources": [
+        {
+          "title": "Useful Fijian phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/fijian.php",
+          "quote": "Good night Moce Ni sa moce",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "13 things you should know before visiting Fiji - Lonely Planet",
+          "publisher": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-fiji",
+          "quote": "Bula means \"hello, \" vinaka means \"thank you, \" and moce (pronounced \"mo-they\") means \"see you later.\"",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fijian phrasebook – Travel guide at Wikivoyage",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Fijian_phrasebook",
+          "quote": "literally means \"life\"",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Fiji's coins are full of animals. There is a flying fox, which is a kind of bat, on 10 cents and a bright parrot on 20 cents.",
+      "sources": [
+        {
+          "title": "Press Release No. 37 - Fiji's New Flora and Fauna Design Banknotes and Coins Officially Unveiled by His Excellency the President, Ratu Epeli Nailatika",
+          "publisher": "Reserve Bank of Fiji",
+          "url": "https://www.rbf.gov.fj/?p=2418",
+          "quote": "A Beka Mirimiri (Fiji Flying Fox) is featured on the 10 cents.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fijian dollar - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fijian_dollar",
+          "quote": "20c Kakã (Kadavu Shining Parrot)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Press Release No. 37: Fiji's New Flora and Fauna Design Banknotes and Coins",
+          "publisher": "Reserve Bank of Fiji",
+          "url": "https://www.rbf.gov.fj/?p=2418",
+          "quote": "The 20 cent features a Kakā (Kadavu Shining Parrot)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A roti parcel is a favourite lunch in Fiji. It is a soft, flat bread folded around warm curry, a bit like a sandwich.",
+      "sources": [
+        {
+          "title": "Lami service station tin fish curry roti parcel recipe | SBS Food",
+          "publisher": "SBS Food",
+          "url": "https://www.sbs.com.au/food/recipe/curry-roti-parcel/y9zdhgr77",
+          "quote": "Where Australia has sandwiches, Fiji has roti parcels: rich curries folded into soft flatbread",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Rise of street foods — roti parcels - The Fiji Times",
+          "publisher": "The Fiji Times",
+          "url": "https://www.fijitimes.com.fj/?p=168045",
+          "quote": "ONE of the easiest and convenient snack foods commonly found in Fiji is the ubiquitous roti parcel.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Bright green iguanas live in Fiji's forests and spend most of their time up in the trees. The males have pale blue stripes.",
+      "sources": [
+        {
+          "title": "Fiji banded iguana | Smithsonian's National Zoo and Conservation Biology Institute",
+          "publisher": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/fiji-banded-iguana",
+          "quote": "They are arboreal, spending most of their time in trees.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fiji banded iguana at Belfast Zoo",
+          "publisher": "Belfast Zoo",
+          "url": "https://www.belfastcity.gov.uk/zoo/our-animals/reptiles/fiji-banded-iguana",
+          "quote": "He has light blue to white bands on a bright green background.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Fiji once made a seven dollar note. It celebrates the rugby sevens team who won Fiji's first Olympic medal, and it was gold.",
+      "sources": [
+        {
+          "title": "Press Release No 8 - $7 Banknotes and 50 Cents Coins - Reserve Bank of Fiji",
+          "publisher": "Reserve Bank of Fiji",
+          "url": "https://www.rbf.gov.fj/?p=3052",
+          "quote": "an iconic and unique $7 banknote, the only such circulating banknote in the world",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fiji issues $7 note to commemorate Oly win | SBS News",
+          "publisher": "SBS News",
+          "url": "https://www.sbs.com.au/news/article/fiji-issues-7-note-to-commemorate-oly-win/6v2qexjvz",
+          "quote": "Fiji has issued a $7 banknote to mark the country's rugby Sevens side's Olympic gold medal win.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fiji at the 2016 Summer Olympics - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fiji_at_the_2016_Summer_Olympics",
+          "quote": "Fiji earned its first ever Olympic medal at these Games, with a gold from the men's rugby sevens team",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "kingston",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Hope Gardens is the biggest public green space in Kingston. People go for picnics and walks, and there is a whole garden of cacti.",
+      "sources": [
+        {
+          "title": "Hope Botanical Gardens",
+          "publisher": "Kingston and St Andrew Municipal Corporation",
+          "url": "https://www.ksamc.gov.jm/attractions/hope-botanical-gardens",
+          "quote": "Today the gardens are the largest public green space in the Kingston metropolitan region",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hope Gardens",
+          "publisher": "Caribbean Birding Trail",
+          "url": "https://caribbeanbirdingtrail.org/?p=3642",
+          "quote": "Hope Gardens is within easy reach of the population of Kingston who enjoy picnics, walks, exercise, and concerts all year round.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hope Botanical Gardens",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hope_Botanical_Gardens",
+          "quote": "Attractions at the gardens include a palm grove, a cactus garden, an orchid house, and ornamental ponds.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hope Royal Botanic Gardens to host 'Roots of Jamaica' festival",
+          "publisher": "Jamaica Observer",
+          "url": "https://www.jamaicaobserver.com/2026/10/07/hope-royal-botanic-gardens-host-roots-jamaica-festival/",
+          "quote": "members of the public to spend the day at Hope Gardens",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hope Botanical Gardens",
+          "publisher": "Kingston and St Andrew Municipal Corporation",
+          "url": "https://www.ksamc.gov.jm/attractions/hope-botanical-gardens",
+          "quote": "notably the cacti garden, with its rare varietals",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people in Kingston speak Jamaican Patois. A friendly way to say hello is \"Wah gwaan?\", which means \"What's going on?\"",
+      "sources": [
+        {
+          "title": "Jamaican Greetings 101",
+          "publisher": "Jamaican Patwah",
+          "url": "https://jamaicanpatwah.com/b/jamaican-greetings",
+          "quote": "Wah gwaan „ English Translation: What’s going on or What’s up",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful phrases in Jamaican",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/jamaican.htm",
+          "quote": "Waa gwaan? (What's going on?)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "wagwan",
+          "publisher": "Dictionary.com",
+          "url": "https://www.dictionary.com/culture/slang/wagwan",
+          "quote": "Wagwan is a way to say What’s going on? in Jamaican English",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Jamaica has its own dollars. The newest notes are made of thin, bendy plastic that is hard to tear and does not mind getting wet.",
+      "sources": [
+        {
+          "title": "About Polymer Banknotes: 1000 New Banknote",
+          "publisher": "Bank of Jamaica",
+          "url": "https://e2gobqetsqs.exactdn.com/wp-content/uploads/2023/05/New-1000-features.pdf",
+          "quote": "Polymer banknotes are produced from a thin, transparent and flexible plastic film",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Longer Lifespan for New Banknotes",
+          "publisher": "Jamaica Information Service",
+          "url": "https://jis.gov.jm/features/longer-lifespan-for-new-banknotes/",
+          "quote": "Polymer is known for its durability. Unlike paper, it’s not easily torn",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "About polymer banknotes",
+          "publisher": "Bank of Jamaica",
+          "url": "https://e2gobqetsqs.exactdn.com/wp-content/uploads/2023/05/New-1000-features.pdf",
+          "quote": "they are resistant to dirt, moisture, water and other liquids",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A favourite Jamaican lunch is a patty, a hot pasty with a flaky crust, tucked inside soft and slightly sweet coco bread.",
+      "sources": [
+        {
+          "title": "How to Make Jamaican Coco Bread",
+          "publisher": "Taste of Home",
+          "url": "https://www.tasteofhome.com/article/how-to-make-jamaican-coco-bread/",
+          "quote": "This bread is one half of the most popular lunch in Jamaica: patty and cocoa bread.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "In praise of a humble, enduring and distinctive food item",
+          "publisher": "Jamaica Observer",
+          "url": "https://www.jamaicaobserver.com/2012/03/02/in-praise-of-a-humble-enduring-and-distinctive-food-item/",
+          "quote": "As a schoolboy, my lunch often consisted of a hot patty squeezed between the folds of a coco bread",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Coco bread",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coco_bread",
+          "quote": "soft and slightly sweet in taste. It is made to be split in half, and is often stuffed with a Jamaican patty",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Jamaica's national bird is a shiny hummingbird called the doctor bird. The male has two long tail feathers that stream behind him as he flies.",
+      "sources": [
+        {
+          "title": "The Doctor Bird",
+          "publisher": "Jamaica Information Service",
+          "url": "https://jis.gov.jm/information/symbols/jamaican-national-bird-the-doctor-bird/",
+          "quote": "the mature male has two long tails which stream behind him when he flies",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Red-billed streamertail",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Red-billed_streamertail",
+          "quote": "It is endemic to Jamaica and is the national bird of the country.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Jamaica is warm all year, but in 1988 a Jamaican team raced a bobsleigh down an icy track at the Winter Olympics for the first time.",
+      "sources": [
+        {
+          "title": "The Real Story Behind the 1988 Jamaican Bobsled Team",
+          "publisher": "HISTORY",
+          "url": "https://www.history.com/articles/jamaican-bobsled-team-1988-sensation",
+          "quote": "The Jamaican four-man bobsled team speeds down the track during the first run of the men's competition on February 27, 1988, at the Calgary Winter Olympic Games.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Jamaica national bobsleigh team",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team",
+          "quote": "The men's team debut in the 1988 Winter Olympic Games four-man bobsleigh in Calgary was received as underdogs in a cold weather sport represented by a nation with a tropical environment.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

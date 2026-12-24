@@ -1,0 +1,152 @@
+{
+  "id": "san-juan",
+  "facts": [
+    {
+      "topic": "nature",
+      "text": "A tiny frog called the coquí sings all over Puerto Rico at night. It sings its own name: ko-KEE, ko-KEE.",
+      "sources": [
+        {
+          "title": "The Puerto Rican Coqui",
+          "publisher": "Welcome to Puerto Rico",
+          "url": "https://www.topuertorico.org/coqui",
+          "quote": "The coquí earned its common name from the two-note call sung by the male",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Common coquí",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Common_coqu%C3%AD",
+          "quote": "The species is named for the loud call the males make at night",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Puerto Rican Coqui",
+          "publisher": "National Wildlife Federation",
+          "url": "https://nwf.org/Educational-Resources/Wildlife-Guide/Amphibians/Puerto-Rican-Coqui",
+          "quote": "Puerto Rican coquis are one to two inches (2.5 to 5 centimeters) long",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "Outside the old fort of El Morro there is a huge green lawn by the sea. Many families fly kites there, because the sea breeze is so good.",
+      "sources": [
+        {
+          "title": "Things To Do",
+          "publisher": "San Juan National Historic Site, U.S. National Park Service",
+          "url": "https://www.nps.gov/saju/planyourvisit/things2do.htm",
+          "quote": "The esplanade of Castillo San Felipe del Morro is a perfect spot for plenty of family activities and flying kites are one of those.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kite Flying at El Morro: A Colorful San Juan Tradition",
+          "publisher": "Discovering Puerto Rico",
+          "url": "https://www.discoveringpuertorico.com/?p=8030",
+          "quote": "the sky fills with color as kites of every shape and size catch the steady coastal winds",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Annual Kite Festival at San Felipe de El Morro",
+          "publisher": "San Juan National Historic Site, U.S. National Park Service",
+          "url": "https://www.nps.gov/saju/annual-kite-festival-at-san-felipe-de-el-morro.htm",
+          "quote": "the brisk ocean breeze and beautiful green grounds of El Morro make it a very popular local site for kite flying",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A piragua is a pointy heap of shaved ice with fruity syrup poured over it. Its name mixes the Spanish words for pyramid and water.",
+      "sources": [
+        {
+          "title": "What Is Piragua? A Guide to Puerto Rico's Favorite Treat",
+          "publisher": "Remitly",
+          "url": "https://www.remitly.com/blog/food/what-is-piragua-puerto-rican-shaved-ice",
+          "quote": "The word itself is a combination of two Spanish words: pirámide (pyramid) and agua (water)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Piragua (food)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Piragua_(food)",
+          "quote": "the piragua is pointy and shaped like a pyramid",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "People in Puerto Rico use US dollars. One special 25 cent coin shows a little lookout tower on San Juan's old sea walls, and a flower.",
+      "sources": [
+        {
+          "title": "2009-P Puerto Rico Territories Quarter",
+          "publisher": "Littleton Coin Company",
+          "url": "https://www.littletoncoin.com/shop/2009-p-puerto-rico-territories-quarter-595460",
+          "quote": "Depicts a sentry box on one of San Juan's great walls of stone",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Puerto Rico",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Puerto_Rico",
+          "quote": "Puerto Rico uses the U.S. dollar",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "District of Columbia and United States Territories quarters",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/District_of_Columbia_and_United_States_Territories_quarters",
+          "quote": "A sentry box at Castillo San Felipe del Morro and a maga flower.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "The word hammock comes from the Taíno people of the Caribbean. In Spanish, which many people speak in San Juan, it is una hamaca.",
+      "sources": [
+        {
+          "title": "Hammock",
+          "publisher": "Dictionary.com",
+          "url": "https://www.dictionary.com/browse/Hammock",
+          "quote": "from Spanish hamaca, from Taíno (Hispaniola)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Spanish Words of Taino Origin",
+          "publisher": "SpanishDictionary.com",
+          "url": "https://www.spanishdict.com/guide/spanish-words-of-taino-origin",
+          "quote": "Spanish words of Taino origin, such as barbacoa (barbecue) and hamaca (hammock)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Some streets in Old San Juan are blue. They are paved with cobblestones that turned blue little by little over the years.",
+      "sources": [
+        {
+          "title": "Colony of Cobblestone",
+          "publisher": "Contingent Magazine",
+          "url": "https://contingentmagazine.org/2021/04/25/colony-of-cobblestone/",
+          "quote": "The blue cobblestones (the slag turns blue over time from exposure) lining the streets",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Old San Juan",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Old_San_Juan",
+          "quote": "The city is characterized by its narrow, blue cobblestone streets",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

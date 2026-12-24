@@ -1,0 +1,166 @@
+{
+  "id": "san-fernando",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "San Fernando has a giant Ferris wheel more than 60 metres tall. At Christmas it is lit up like an enormous glowing lantern.",
+      "sources": [
+        {
+          "title": "Lantern of Hope brings light amid challenges",
+          "publisher": "SunStar Pampanga",
+          "url": "https://www.sunstar.com.ph/pampanga/lantern-of-hope-bringslight-amid-challenges",
+          "quote": "SM City Pampanga’s 65-meter Pampanga Eye Ferris transformed into a giant Christmas lantern on Saturday, November 21.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "SM Pampanga lights 'Biggest Lantern of Hope'",
+          "publisher": "Daily Tribune",
+          "url": "https://tribune.net.ph/2025/11/30/sm-pampanga-lights-biggest-lantern-of-hope",
+          "quote": "The event transforms the iconic Ferris wheel into a massive lantern display",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "At 200 feet, the Pampanga Eye is PHL's tallest Ferris wheel",
+          "publisher": "GMA News Online",
+          "url": "https://www.gmanetwork.com/news/lifestyle/content/390082/at-200-feet-the-pampanga-eye-is-phl-s-tallest-ferris-wheel/story/",
+          "quote": "is some 200 feet high",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Sky Ranch",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sky_Ranch",
+          "quote": "It also hosts the Pampanga Eye, a 65-meter (213 ft) tall Ferris wheel.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pampanga Eye shines, glows with hope anew",
+          "publisher": "SunStar Pampanga",
+          "url": "https://www.sunstar.com.ph/pampanga/local-news/pampanga-eye-shinesglows-with-hope-anew",
+          "quote": "turning the giant wheel into a carousel of stories, colors, and Christmas joy",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Kapampangan as well as Filipino. To say thank you very much, you can say “dakal a salamat”.",
+      "sources": [
+        {
+          "title": "Kapampangan Common Greetings",
+          "publisher": "Let's Go Pampanga",
+          "url": "https://www.letsgopampanga.com/kapampangan-common-greetings-5962/",
+          "quote": "with “Dakal a Salamat” or “Many thanks” being a phrase frequently used to show appreciation",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "dakal a salamat",
+          "publisher": "Wiktionary",
+          "url": "https://en.wiktionary.org/wiki/dakal_a_salamat",
+          "quote": "Literally, “many thanks”, or more loosely translated as “thanks a lot”.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money here is the Philippine peso. The newest notes show local animals, such as a spotted deer, a leopard cat and a peacock-pheasant.",
+      "sources": [
+        {
+          "title": "BSP unveils new polymer banknotes",
+          "publisher": "GMA News Online",
+          "url": "https://www.gmanetwork.com/news/money/economy/930435/bsp-unveils-new-polymer-banknotes/story/",
+          "quote": "the P500 will have the Visayan spotted deer, the P100 will boast the Palawan peacock-pheasant, and the P50 will showcase the Visayan leopard cat",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Philippine peso",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Philippine_peso",
+          "quote": "Visayan leopard cat (Prionailurus bengalensis rabori)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A sweet treat from here is tibok-tibok, a creamy pudding made with water buffalo milk. Its name comes from the word for a heartbeat.",
+      "sources": [
+        {
+          "title": "Pampanga's Tibok-tibok: its traditional process operation, inherent problems and improvements",
+          "publisher": "University of the Philippines Diliman, Digital Archives",
+          "url": "https://digitalarchives.upd.edu.ph/item/44381/971/home",
+          "quote": "sweet carabao milk pudding, is a native delicacy unique to the Province of Pampanga",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Authentic Tibok Tibok (Carabao's Milk Pudding)",
+          "publisher": "Foxy Folksy",
+          "url": "https://www.foxyfolksy.com/tibok-tibok-carabaos-milk-pudding/",
+          "quote": "which is the translation in Tagalog and Kapampangan of the word 'pulse' or 'beat' as in heartbeat",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Tibok-tibok",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tibok-tibok",
+          "quote": "The name tibok-tibok literally means \"[like a] heartbeat\".",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Not far away is a big wetland called Candaba. From about October, birds from much colder countries fly there to spend the winter in the warm.",
+      "sources": [
+        {
+          "title": "Flyway Candaba",
+          "publisher": "Philippine Daily Inquirer",
+          "url": "https://newsinfo.inquirer.net/825684/flyway-candaba",
+          "quote": "the arrival of birds from all over to escape the Siberian winter and seek refuge in the marshes and ponds in this town in Pampanga province [...] the globe-trotting birds begin arriving in October",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Candaba Swamp",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://ebsco.com/research-starters/biology/candaba-swamp",
+          "quote": "Candaba Swamp is known as an important wintering and stopover site for a host of migratory birds [...] wintering from October to April",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Many people here ride in jeepneys, long buses with open windows and bright, colourful paint. The first ones were made from old jeeps.",
+      "sources": [
+        {
+          "title": "Jeepney",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jeepney",
+          "quote": "the vehicles were decorated in vibrant colours with chrome-plated ornaments on the sides and hood",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "GUIDE: How to Ride the Iconic Jeepney in the Philippines",
+          "publisher": "Philippine Primer",
+          "url": "https://primer.com.ph/tips-guides/?p=1663",
+          "quote": "Decked out in eye-catching colors and adorned with ornate decorations",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "GUIDE: How to Ride the Iconic Jeepney in the Philippines",
+          "publisher": "Philippine Primer",
+          "url": "https://primer.com.ph/tips-guides/?p=1663",
+          "quote": "Imagine the open windows and entrance [...] it evolved from military jeeps remodeled to have a more practical use",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

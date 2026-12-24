@@ -1,0 +1,194 @@
+{
+  "id": "nuuk",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Visitors to Nuuk can take a boat trip on the huge fjord beside the city. In summer, some of them see humpback whales feeding there.",
+      "sources": [
+        {
+          "title": "Discover Nuuk: The Capital of Greenland",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/destinations/nuuk/",
+          "quote": "By far the most popular way to explore the Nuuk Fjord, however, is on one of the many boat tours that operate all year round.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Whale watching disturb humpback whales",
+          "publisher": "Greenland Institute of Natural Resources",
+          "url": "https://natur.gl/year-en-2/2010-en/whale-watching-disturb-humpback-whales/?lang=en",
+          "quote": "the feeding dives of humpback whales in Nuuk were shorter in the presence of whale watching boats",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Whale watching in Greenland",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/activities/whale-watching/",
+          "quote": "a special dozen humpbacks make Nuuk Fjord their summer home year after year",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people in Nuuk speak Greenlandic. \"Aluu\" is a friendly hello, and \"qujanaq\" means thank you.",
+      "sources": [
+        {
+          "title": "Useful Greenlandic phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/greenlandic.php",
+          "quote": "Hello (General greeting) Aluu (inf)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Greenlandic phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/greenlandic.php",
+          "quote": "Thank you Qujan Qujanaq Qujanarsuaq",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Greenlandic phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Greenlandic_phrasebook",
+          "quote": "Thank you. Qujanaq.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Language",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/activities/language/",
+          "quote": "you can start by learning the words “hello”, which is called “aluu”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Learn your first words in the Greenlandic language",
+          "publisher": "Guide to Greenland",
+          "url": "https://guidetogreenland.com/about-greenland/greenlandic-culture-art/learn-your-first-words-in-the-greenlandic-language/",
+          "quote": "Aluu = Hello",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "People in Greenland use Danish money called the krone, which means crown. The 1, 2 and 5 krone coins have a hole in the middle.",
+      "sources": [
+        {
+          "title": "The new coins in the Danish coin set",
+          "publisher": "Danmarks Nationalbank",
+          "url": "https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/danish-coins-today/the-coin-sequence",
+          "quote": "nowadays, the 5-, 2- and 1-krone coins have the hole",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Currency and payment in Greenland",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/plan-your-trip/currency-and-payment-in-greenland/",
+          "quote": "The currency used in Greenland is the Danish Krone (DKK), the same currency used in Denmark.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Danish krone",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Danish_krone",
+          "quote": "sometimes named the \"Danish crown\"",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Danish krone",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Danish_krone",
+          "quote": "The 1, 2 and 5 krone coins have a hole in the middle.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A Greenlandic party with coffee and lots of homemade cakes is called a kaffemik. Many families hold one for a birthday or a new baby.",
+      "sources": [
+        {
+          "title": "Experience Kaffemik in Nuuk",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/activities/kaffemik/",
+          "quote": "Greenlanders hold kaffemik to celebrate special events of all kinds – births and birthdays, first days of school and confirmations",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Northern Exposure in Greenland",
+          "publisher": "TIME",
+          "url": "https://content.time.com/time/specials/2007/article/0,28804,1642444_1807186_1807179,00.html",
+          "quote": "The best way to get a sense of the place and its people, though, is through the warm, friendly custom of Kaffemik.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A Good Old Greenlandic Kaffemik",
+          "publisher": "HX Hurtigruten Expeditions",
+          "url": "https://travelhx.com/en/stories/a-good-old-greenlandic-kaffemik",
+          "quote": "a social and festive gathering to celebrate special events, like newly born babies, birthdays, and confirmations",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kaffemik",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/activities/kaffemik/",
+          "quote": "Kaffemik goodies run the gamut of homemade cakes and sweets",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "On clear, dark winter nights, the northern lights can sometimes be seen glowing right above the middle of Nuuk.",
+      "sources": [
+        {
+          "title": "Experience Greenland's Northern Lights",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/activities/northern-lights/",
+          "quote": "Nuuk, Greenland’s capital, offers the unique experience of seeing the Northern Lights right from the city center.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The northern lights in Greenland: everything you need to know",
+          "publisher": "Bradt Guides",
+          "url": "https://www.bradtguides.com/northern-lights-in-greenland/",
+          "quote": "Even in the capital, it is possible to walk to the edges of the city and catch a glimpse of nature’s greatest light-show.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "You cannot drive from Nuuk to another town, because no roads join the towns of Greenland. People travel by boat, plane or helicopter instead.",
+      "sources": [
+        {
+          "title": "How to get around in Greenland",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/plan-your-trip/how-to-get-around-in-greenland/",
+          "quote": "There are no roads connecting two towns in Greenland",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "No Two Communities in Greenland Are Connected by Road",
+          "publisher": "Wilson Center",
+          "url": "https://www.wilsoncenter.org/blog-post/no-two-communities-greenland-are-connected-road",
+          "quote": "No Two Communities in Greenland Are Connected by Road",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "No Two Communities in Greenland Are Connected by Road",
+          "publisher": "Wilson Center",
+          "url": "https://www.wilsoncenter.org/blog-post/no-two-communities-greenland-are-connected-road",
+          "quote": "In other cases, helicopters are relied upon. In summer months, when sufficient ice is melted, passenger and dingy boats are used",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

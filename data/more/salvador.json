@@ -1,0 +1,152 @@
+{
+  "id": "salvador",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Salvador has a giant public lift called the Elevador Lacerda. In about 30 seconds it carries people between the Lower City and the Upper City.",
+      "sources": [
+        {
+          "title": "Lacerda Elevator: History, Height and How to Visit",
+          "publisher": "Bahia.ws travel guide",
+          "url": "https://bahia.ws/en/conheca-a-historia-e-construcao-do-elevador-lacerda/",
+          "quote": "links the Upper City to the Lower City in about 30 seconds",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Elevador Lacerda completa 150 anos",
+          "publisher": "Bahia Notícias",
+          "url": "https://www.bahianoticias.com.br/noticia/286954-patrimonio-cultural-e-cartao-postal-de-salvador-elevador-lacerda-completa-150-anos-nesta-sexta-feira",
+          "quote": "O elevador mais famoso da Bahia chega a transportar 900 mil passageiros por mês ou, em média, 28 mil pessoas por dia, num percurso de trinta segundos de duração.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Elevador Lacerda completa 30 dias de funcionamento após reforma",
+          "publisher": "Bahia Notícias",
+          "url": "https://www.bahianoticias.com.br/noticia/303226-elevador-lacerda-completa-30-dias-de-funcionamento-apos-reforma-com-250-mil-pessoas-transportadas",
+          "quote": "um mês de funcionamento após ser restaurado",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "People in Brazil speak Portuguese. For thank you, a boy usually says “obrigado” and a girl says “obrigada”.",
+      "sources": [
+        {
+          "title": "Obrigado - how to express your gratitude in Portuguese",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/articles/obrigado.htm",
+          "quote": "The \"o\" ending is used by males when giving thanks, e.g. obrigado. Females use the \"a\" ending, e.g. obrigada.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Portuguese phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Portuguese_phrasebook",
+          "quote": "Men say obrigado, and women say obrigada.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Brazil's money is called the real, and its notes have animals on them. A sea turtle is on the 2 reais note and a jaguar is on the 50.",
+      "sources": [
+        {
+          "title": "Perguntas e respostas - segunda família de cédulas do Real",
+          "publisher": "Banco Central do Brasil",
+          "url": "https://www.bcb.gov.br/Pre/ASIMP/faq2familiareal.asp?frame=1",
+          "quote": "figura da República e animais da fauna brasileira",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Veja as notas e moedas da era do real",
+          "publisher": "CNN Brasil",
+          "url": "https://www.cnnbrasil.com.br/economia/veja-as-notas-e-moedas-da-era-do-real/",
+          "quote": "tartaruga-marinha (R$ 2), garça (R$ 5), arara (R$ 10), mico-leão dourado (R$ 20), onça-pintada (R$ 50)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Brazilian real",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Brazilian_real",
+          "quote": "2 reais Hawksbill turtle (Eretmochelys imbricata) [...] 50 reais Jaguar (Onça pintada, Panthera onca)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Cocada is a chewy sweet made from grated coconut and sugar. In this part of Brazil, people often buy it from stalls in the street.",
+      "sources": [
+        {
+          "title": "Cocada, coconut tabuleiro sweets",
+          "publisher": "Instituto Brasil a Gosto, Google Arts & Culture",
+          "url": "https://artsandculture.google.com/story/cocada-coconut-tabuleiro-sweets-institutobrasilagosto/LAVxklE8ZoOgeQ?hl=en",
+          "quote": "it is accompanied by other traditional recipes which are also part of the Baianas \"de tabuleiro\" (a type of table or tray for the display of food) [...] finely grated dried coconut and sugar",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cocada",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cocada",
+          "quote": "cocada are a traditional confectionery originating from the north-east of the country. They are often long and thin rather than round, and are sold in the streets. [...] served at room temperature to provide their chewy and soft texture",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Sea turtles lay their eggs on beaches north of Salvador from September to March. Weeks later, the tiny babies hatch and head for the sea.",
+      "sources": [
+        {
+          "title": "Projeto Tamar: what it is, where it is and how to visit",
+          "publisher": "Bahia.ws travel guide",
+          "url": "https://bahia.ws/en/projeto-tamar/",
+          "quote": "In Bahia, the nesting season generally runs from September to March. Then, after 45 to 60 days of incubation, the hatchlings emerge and head out to sea",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "10 mil ninhos esperados: temporada de desova de tartarugas marinhas começa no Litoral Norte da Bahia",
+          "publisher": "Muita Informação",
+          "url": "https://muitainformacao.com.br/cidades/10-mil-ninhos-esperados-temporada-de-desova-de-tartarugas-marinhas-comeca-no-litoral-norte-da-bahia/",
+          "quote": "O Litoral Norte da Bahia inicia, neste mês de setembro, a temporada de reprodução das tartarugas marinhas, que se estende até março de 2026.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Salvador is famous for capoeira, an Afro-Brazilian game that looks like a dance, with kicks and cartwheels. A one-string bow plays along.",
+      "sources": [
+        {
+          "title": "Capoeira: From Occult Martial Art to International Dance",
+          "publisher": "Smithsonian Folklife Festival",
+          "url": "https://festival.si.edu/blog/capoeira-from-occult-martial-art-to-international-dance",
+          "quote": "the berimbau, a single-stringed bow-shaped instrument",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Follow a Capoeirista’s Journey From the Bay Area to Brazil",
+          "publisher": "PBS",
+          "url": "https://www.pbs.org/video/follow-a-capoeiristas-journey-from-the-bay-area-to-brazil-d50xhl/",
+          "quote": "Travel to Salvador, Bahia, capoeira’s birthplace and mecca for the Afro-Brazilian art form",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Capoeira",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Capoeira",
+          "quote": "Other moves include kicks, handstrikes, sweeps (rasteira) and cartwheels",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

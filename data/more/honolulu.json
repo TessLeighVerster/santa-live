@@ -1,0 +1,208 @@
+{
+  "id": "honolulu",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Diamond Head is an old volcano in Honolulu. Families can walk up a trail from inside the crater and see the beach at Waikīkī from the top.",
+      "sources": [
+        {
+          "title": "In Hawaii, climbing Diamond Head is the height of delight - CSMonitor.com",
+          "publisher": "The Christian Science Monitor",
+          "url": "https://www.csmonitor.com/Arts-Culture/2026/0113/honolulu-hawaii-diamond-head",
+          "quote": "The hike begins on the crater floor. From there, visitors follow a gradually inclining – and then steep – path up 560 feet.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Diamond Head Summit Trail – Division of State Parks",
+          "publisher": "Hawaiʻi Division of State Parks",
+          "url": "https://dlnr.hawaii.gov/dsp/hiking/oahu/diamond-head-summit-trail/",
+          "quote": "The trail to the summit of Leʻahi (Hawaiian name for Diamond Head Crater)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Diamond Head, Hawaii - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Diamond_Head,_Hawaii",
+          "quote": "it provides panoramic views of Waikiki and the south shore of Oahu",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "In Hawaii, climbing Diamond Head is the height of delight",
+          "publisher": "The Christian Science Monitor",
+          "url": "https://www.csmonitor.com/Arts-Culture/2026/0113/honolulu-hawaii-diamond-head",
+          "quote": "Tourists take in a view of Waikiki Beach from the top of Diamond Head State Monument in Honolulu.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "In Hawaiian, 'aloha' can mean hello, goodbye and love, all in one word. To say thank you, people say 'mahalo'.",
+      "sources": [
+        {
+          "title": "Useful Hawaiian phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/hawaiian.php",
+          "quote": "Goodbye (Parting phrases) A hui hou Aloha",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Hawaiian phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/hawaiian.php",
+          "quote": "Thank you Mahalo",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Aloha - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aloha",
+          "quote": "It can also be used to welcome or bid farewell to someone.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Mahalo - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mahalo",
+          "quote": "Mahalo is a Hawaiian word meaning thanks",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Aloha",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aloha",
+          "quote": "is the Hawaiian word for love",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "People here use US dollars. One 25 cent coin shows Hawaii's King Kamehameha the First beside the eight main islands.",
+      "sources": [
+        {
+          "title": "State quarter design features Kamehameha | The Honolulu Advertiser | Hawaii's Newspaper",
+          "publisher": "The Honolulu Advertiser",
+          "url": "https://honoluluadvertiser.com/article/2007/Apr/24/ln/FP704240361.html",
+          "quote": "A 25-cent piece featuring the mighty profile of King Kamehameha, the eight main islands",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Say \"Aloha\" To The State Quarter - CBS News",
+          "publisher": "CBS News",
+          "url": "https://www.cbsnews.com/news/say-aloha-to-the-state-quarter",
+          "quote": "The rear shows Hawaii's King Kamehameha the First, along with the eight Hawaiian Islands.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Shave ice is a favourite treat in Hawaii. A block of ice is shaved as fine as powder, then soaked in bright, fruity syrup.",
+      "sources": [
+        {
+          "title": "The Best Shave Ice on Every Hawaiian Island",
+          "publisher": "Matador Network",
+          "url": "https://matadornetwork.com/read/hawaiian-shave-ice/",
+          "quote": "Shave ice is finely shaved, almost powdery, and just melt in your mouth",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hawaiian shave ice - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shave_ice",
+          "quote": "is an ice-based dessert made by shaving a block of ice and flavoring it with syrup",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The Shave Iceman Cometh: The Story (and Family) Behind the Matsumoto Shave Ice Empire - HAWAIʻI Magazine",
+          "publisher": "HAWAIʻI Magazine",
+          "url": "https://www.hawaiimagazine.com/the-shave-iceman-cometh-the-story-and-family-behind-the-matsumoto-shave-ice-empire/",
+          "quote": "There were 10 syrup flavors to choose from, including pineapple, coconut, strawberry, lime",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Thousands of humpback whales swim from Alaska to the warm sea around Hawaii each winter. Some people spot them from the shore.",
+      "sources": [
+        {
+          "title": "Hawaiian Islands Humpback Whale National Marine Sanctuary | Earth Is Blue Magazine Vol. 4 | Office of National Marine Sanctuaries",
+          "publisher": "NOAA Office of National Marine Sanctuaries",
+          "url": "https://sanctuaries.noaa.gov/magazine/4/hawiian-islands",
+          "quote": "From December to March, visitors to the sanctuary can see whales from shore and at sea.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Humpback Whales Slow to Arrive in Hawaii",
+          "publisher": "NBC News",
+          "url": "https://www.nbcnews.com/news/us-news/humpback-whales-slow-arrive-hawaii-n489096",
+          "quote": "More than 10,000 humpback whales make the winter journey from Alaska to the warm waters off Hawaii",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Hawaii's state fish is the humuhumunukunukuāpuaʻa. Its very long name means a triggerfish with a snout like a pig.",
+      "sources": [
+        {
+          "title": "Hawaii Revised Statutes 5-11.5, State fish",
+          "publisher": "Hawaiʻi State Legislature",
+          "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0005/HRS_0005-0011_0005.htm",
+          "quote": "is established and designated as the official fish of the State",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Reef triggerfish - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Reef_triggerfish",
+          "quote": "meaning 'triggerfish with a snout like a pig'",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "What Is The State Fish Of Hawaii? - Maui Hawaii",
+          "publisher": "Maui Hawaii",
+          "url": "https://www.mauihawaii.org/?p=13237",
+          "quote": "The name Humuhumunukunukuapuaʻa means fish with a snout like a pig.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Try a shaka, Hawaii's friendly hand sign. Stick out your thumb and little finger, curl the other three down, and give it a wiggle.",
+      "sources": [
+        {
+          "title": "Talk to the hand: Hawaii makes shaka state’s official gesture - Yahoo News UK",
+          "publisher": "The Guardian, on Yahoo News UK",
+          "url": "https://uk.news.yahoo.com/talk-hand-hawaii-makes-shaka-212941053.html",
+          "quote": "is a friendly hand signal made by extending the thumb and little finger while curling the three middle fingers",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Hawaii Revised Statutes 5-23, State gesture",
+          "publisher": "Hawaiʻi State Legislature",
+          "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0005/HRS_0005-0023.htm",
+          "quote": "The shaka is adopted, established, and designated as the official gesture of the State.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Shaka sign - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shaka_sign",
+          "quote": "the wrist may be rotated back and forth",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

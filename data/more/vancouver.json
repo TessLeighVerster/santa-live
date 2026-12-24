@@ -1,0 +1,159 @@
+{
+  "id": "vancouver",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Tiny rainbow-coloured ferries, called Aquabuses, putter across False Creek. Families can hop on to reach the market at Granville Island.",
+      "sources": [
+        {
+          "title": "A Very Kid Friendly Vancouver Round-Up",
+          "publisher": "Destination Vancouver",
+          "url": "https://www.destinationvancouver.com/inspirations/family-and-kids/a-very-kid-friendly-vancouver-round-up",
+          "quote": "families can hop on a rainbow branded boat with ferry service to Granville Island, downtown, Yaletown and around False Creek.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Aquabus",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aquabus",
+          "quote": "all along False Creek of central Vancouver",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Playful river otters live in Stanley Park, right beside the city centre. On cold days, people sometimes spot them sliding on the ice.",
+      "sources": [
+        {
+          "title": "River Otters Revealed",
+          "publisher": "Stanley Park Ecology Society",
+          "url": "https://stanleyparkecology.ca/2017/02/28/river-otters-revealed/",
+          "quote": "chances are you’ve come across Stanley Park’s playful river otters sliding on the ice, or rolling in the mud.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "River otters play, groom each other on frozen Lost Lagoon",
+          "publisher": "CBC News",
+          "url": "https://amp.cbc.ca/news/canada/british-columbia/river-otters-lost-lagoon-1.3399295",
+          "quote": "If you want to catch a glimpse of river otters frolicking, head to Stanley Park's Lost Lagoon.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Canada's one-dollar coin has a water bird called a loon on it, so people call it a loonie. The two-dollar coin is a toonie.",
+      "sources": [
+        {
+          "title": "A Tale of Two Designs: How Canada's 1-dollar Coin Became the Loonie",
+          "publisher": "Royal Canadian Mint",
+          "url": "https://mint.ca/en/blog/2022-07-a-tale-of-two-designs-loonie",
+          "quote": "The coin’s scene, one that is familiar across the Canadian Shield, is of a common loon floating past an island on a calm lake.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "loonie",
+          "publisher": "Dictionary of Canadianisms on Historical Principles, University of British Columbia",
+          "url": "https://dchp.arts.ubc.ca/entries/loonie",
+          "quote": "almost immediately acquired this nickname (see the three 1987 quotations) because it has a loon on one side",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "toonie",
+          "publisher": "Dictionary of Canadianisms on Historical Principles, University of British Columbia",
+          "url": "https://dchp.arts.ubc.ca/entries/toonie",
+          "quote": "the nickname for the Canadian two-dollar coin",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Nanaimo bars come from an island near Vancouver. They have a crumbly base, a custardy middle and a chocolate top, and need no baking.",
+      "sources": [
+        {
+          "title": "Nanaimo Bar",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://thecanadianencyclopedia.ca/en/article/nanaimo-bar",
+          "quote": "The Nanaimo bar is a no-bake dessert bar that traditionally consists of three layers: a graham wafer crumb and shredded coconut base, custard-flavoured butter icing in the middle",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nanaimo bar",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nanaimo_bar",
+          "quote": "is a bar dessert that requires no baking and is named after the Canadian city of Nanaimo in British Columbia",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Skookum is an old word from this coast that means strong or great. It comes from Chinook Jargon, a language Indigenous people and traders shared.",
+      "sources": [
+        {
+          "title": "skookum",
+          "publisher": "Dictionary of Canadianisms on Historical Principles, University of British Columbia",
+          "url": "https://dchp.arts.ubc.ca/entries/skookum",
+          "quote": "good, great, strong, big or brave",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Chinook Jargon",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://thecanadianencyclopedia.ca/en/article/chinook-jargon",
+          "quote": "ideal for communication between diverse communities, especially those engaged in trade",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Chinook Jargon",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://thecanadianencyclopedia.ca/en/article/chinook-jargon",
+          "quote": "Skookum [fr Salish] = robust, strong.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Chinook Jargon",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://thecanadianencyclopedia.ca/en/article/chinook-jargon",
+          "quote": "the trade language Chinook Jargon that originated amongst western Aboriginal Peoples",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In Gastown there is a clock that puffs steam. Every quarter of an hour its whistles toot a tune, like a tiny steam train.",
+      "sources": [
+        {
+          "title": "The Gastown Steam Clock",
+          "publisher": "Amusing Planet",
+          "url": "https://www.amusingplanet.com/2017/07/the-gastown-steam-clock.html",
+          "quote": "every quarter hour it plays the Westminster chimes on four whistles with steam shooting out of the top just like in a locomotive.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Steam clock",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Steam_clock",
+          "quote": "announces the quarter hours with a whistle chime that plays the Westminster Quarters",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "No timeline to fix Gastown Steam Clock",
+          "publisher": "Daily Hive",
+          "url": "https://dailyhive.com/vancouver/gastown-steam-clock-time-wrong-broken",
+          "quote": "continues to play its signature melody at regular intervals on the quarter hour",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

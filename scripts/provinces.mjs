@@ -94,21 +94,21 @@ const SHOWN = {
   UKR: { name: { Kiev: 'Kyiv', 'Kiev City': 'Kyiv', Odessa: 'Odesa', Mykolayiv: 'Mykolaiv', Transcarpathia: 'Zakarpattia', "Ivano-Frankivs'k": 'Ivano-Frankivsk', Vinnytsya: 'Vinnytsia', "L'viv": 'Lviv', "Khmel'nyts'kyy": 'Khmelnytskyi', "Ternopil'": 'Ternopil', "Dnipropetrovs'k": 'Dnipropetrovsk' },
     skip: ["Luhans'k", "Donets'k", 'Kherson', 'Zaporizhzhya'], noLine: ["Luhans'k", "Donets'k", 'Kherson', 'Zaporizhzhya'] },
   ZAF: {},
-  NAM: { name: { Caprivi: 'Zambezi' }, skip: ['Kavango'] },
+  NAM: { name: { Caprivi: 'Zambezi Region' }, skip: ['Kavango'] },
   BWA: { end: 'District', skip: ['North-West', 'South-East', 'Gaborone', 'Jwaneng', 'Francistown', 'Lobatse', 'Selebi-Phikwe', 'Sowa'], noLine: ['Gaborone', 'Jwaneng', 'Francistown', 'Lobatse', 'Selebi-Phikwe', 'Sowa'] },
   ZWE: { end: 'Province' },
   ZMB: { end: 'Province' },
   NGA: { name: { Niger: 'Niger State', Delta: 'Delta State', Rivers: 'Rivers State', Plateau: 'Plateau State', 'Cross River': 'Cross River State', Nassarawa: 'Nasarawa', 'Federal Capital Territory': 'Abuja' } },
   NER: {},
-  ETH: { name: { Oromiya: 'Oromia', 'Benshangul-Gumaz': 'Benishangul-Gumuz', 'Gambela Peoples': 'Gambela', 'Harari People': 'Harari' }, skip: ['Southern Nations, Nationalities and Peoples'], noLine: ['Southern Nations, Nationalities and Peoples'], noPair: [['Tigray', 'Amhara']] },
-  SDN: { end: 'State', name: { 'North Kordufan': 'North Kordofan', Gedarif: 'Gedaref' }, skip: ['Red Sea', 'South Kordufan', 'Southern Darfur', 'Western Darfur', 'Eastern Darfur', 'Central Darfur', 'North Darfur'], noLine: ['South Kordufan', 'Southern Darfur', 'Western Darfur', 'Eastern Darfur', 'Central Darfur'] },
+  ETH: { name: { Oromiya: 'Oromia', 'Benshangul-Gumaz': 'Benishangul-Gumuz', 'Gambela Peoples': 'Gambela', 'Harari People': 'Harari', Somali: 'Somali Region' }, skip: ['Southern Nations, Nationalities and Peoples'], noLine: ['Southern Nations, Nationalities and Peoples'], noPair: [['Tigray', 'Amhara']] },
+  SDN: { end: 'State', name: { 'North Kordufan': 'North Kordofan', Gedarif: 'Gedaref', 'River Nile': 'River Nile State', 'Blue Nile': 'Blue Nile State', 'White Nile': 'White Nile State' }, skip: ['Red Sea', 'South Kordufan', 'Southern Darfur', 'Western Darfur', 'Eastern Darfur', 'Central Darfur', 'North Darfur'], noLine: ['South Kordufan', 'Southern Darfur', 'Western Darfur', 'Eastern Darfur', 'Central Darfur'] },
   EGY: { lines: false, labels: false, // the middle of Giza is far out in the desert, nowhere near its pyramids
     only: ['Giza', 'New Valley', 'Matrouh', 'Aswan'], name: { 'Al Jizah': 'Giza', 'Al Wadi at Jadid': 'New Valley', Matruh: 'Matrouh' } },
   GHA: { lines: false, only: ['Greater Accra', 'Ashanti'] },
-  TZA: { lines: false, only: ['Kilimanjaro'] },
-  SAU: { name: { 'Ash Sharqiyah': 'Eastern Province', 'Al Hudud ash Shamaliyah': 'Northern Borders', 'Al Jawf': 'Al Jouf', '`Asir': 'Asir', Jizan: 'Jazan', 'Ar Riyad': 'Riyadh', 'Al Quassim': 'Qassim', "Ha'il": 'Hail' }, skip: ['Makkah', 'Al Madinah'] },
+  TZA: { lines: false, labels: false, only: ['Kilimanjaro'] }, // the middle of the region is 130 km from the mountain
+  SAU: { name: { 'Ash Sharqiyah': 'Eastern Province', 'Al Hudud ash Shamaliyah': 'Northern Borders', 'Al Jawf': 'Al Jouf', '`Asir': 'Asir', Jizan: 'Jazan', 'Ar Riyad': 'Riyadh', 'Al Quassim': 'Qassim' }, skip: ['Makkah', 'Al Madinah'] },
   ARE: { lines: false, only: ['Dubai', 'Sharjah', 'Abu Dhabi'], name: { Dubay: 'Dubai' } },
-  IRN: { name: { 'West Azarbaijan': 'West Azerbaijan', 'East Azarbaijan': 'East Azerbaijan', Ardebil: 'Ardabil', Kordestan: 'Kurdistan', Esfahan: 'Isfahan', 'Chahar Mahall and Bakhtiari': 'Chaharmahal and Bakhtiari', 'Kohgiluyeh and Buyer Ahmad': 'Kohgiluyeh and Boyer-Ahmad' } },
+  IRN: { name: { 'West Azarbaijan': 'West Azerbaijan', 'East Azarbaijan': 'East Azerbaijan', Ardebil: 'Ardabil', Kordestan: 'Kurdistan Province', Esfahan: 'Isfahan', 'Chahar Mahall and Bakhtiari': 'Chaharmahal and Bakhtiari', 'Kohgiluyeh and Buyer Ahmad': 'Kohgiluyeh and Boyer-Ahmad' } },
   IND: { name: { Kerala: 'Keralam', 'Andaman and Nicobar': 'Andaman and Nicobar Islands' }, skip: ['Jammu and Kashmir', 'Ladakh', 'Arunachal Pradesh', 'Chandigarh', 'Puducherry', 'Dadra and Nagar Haveli and Daman and Diu'], noLine: ['Jammu and Kashmir', 'Ladakh', 'Arunachal Pradesh', 'Puducherry', 'Dadra and Nagar Haveli and Daman and Diu'] },
   BGD: { name: { Chittagong: 'Chattogram', Barisal: 'Barishal' }, skip: ['Dhaka'] },
   MMR: { name: { Kayin: 'Kayin State', Chin: 'Chin State', Mon: 'Mon State', Kayah: 'Kayah State', Kachin: 'Kachin State', Shan: 'Shan State', Rakhine: 'Rakhine State' } },
@@ -205,7 +205,7 @@ const OVER = JSON.parse(readFileSync(new URL('src/data/over.json', ROOT), 'utf8'
 const countryAt = s => { let n = OVER[0][1]; for (const [t, name] of OVER) if (t <= s) n = name; else break; return n }
 const isSea = n => /^the .*(Ocean|Sea|Gulf|Bay|Channel)\b/.test(n) || /^the (Bay|Gulf|Sea) of /.test(n)
 /** Natural Earth's codes for the names in over.json. */
-const CODE = { 'the USA': 'USA', 'the UK': 'GBR', 'the United Arab Emirates': 'ARE', 'the Philippines': 'PHL', 'the Democratic Republic of the Congo': 'COD', 'the Central African Republic': 'CAF', 'South Sudan': 'SDS', 'Cabo Verde': 'CPV' }
+const CODE = { 'the USA': 'USA', 'the UK': 'GBR', 'the United Arab Emirates': 'ARE', 'the Philippines': 'PHL', 'the Democratic Republic of the Congo': 'COD', 'the Central African Republic': 'CAF', 'South Sudan': 'SDS', 'Cabo Verde': 'CPV', Tanzania: 'TZA', Czechia: 'CZE' }
 
 const units = (await layer('ne_10m_admin_1_states_provinces')).map(({ p, g }) => {
   const c = SHOWN[p.ADM0_A3], raw = c?.by ? p[c.by] : p.NAME
@@ -223,6 +223,7 @@ const ofCountry = new Map()
 for (const n of new Set(OVER.map(o => o[1]))) {
   if (isSea(n)) continue
   const mine = units.filter(u => CODE[n] ? u.code === CODE[n] : u.admin === n || u.admin === n.replace(/^the /, ''))
+  if (!mine.length) throw new Error(`No provinces on the map for ${n}: its code belongs in CODE`)
   ofCountry.set(n, mine)
 }
 const SHORE_KM = 150
@@ -320,6 +321,7 @@ const simplify = line => {
   return line.filter((_, i) => keep[i])
 }
 /** A province line is an edge that two different provinces of one country share, so a country's own border and its coast never appear. */
+const DISPUTED = (await layer('ne_10m_admin_0_disputed_areas')).flatMap(f => shapes(f.g))
 const edges = new Map(), key = ([x, y]) => `${x.toFixed(5)},${y.toFixed(5)}`
 const group = u => u.name ?? `?${u.raw}`
 for (const u of units) {
@@ -333,11 +335,13 @@ for (const u of units) {
   }
 }
 const pairs = new Map()
+let left = 0
 for (const e of edges.values()) {
   const [a, b] = e.units
   if (!b || a.code !== b.code || group(a) === group(b)) continue
   const c = SHOWN[a.code], both = [a.raw, b.raw]
   if (c.lines === false || c.noLine?.some(n => both.includes(n)) || c.noPair?.some(p => p.every(n => both.includes(n)))) continue
+  if (contains(DISPUTED, (e.ends[0][0] + e.ends[1][0]) / 2, (e.ends[0][1] + e.ends[1][1]) / 2)) { left++; continue } // the last stretch of a line may run into one
   const id = `${a.code}|${[group(a), group(b)].sort().join('|')}`
   if (!pairs.has(id)) pairs.set(id, [])
   pairs.get(id).push(e)
@@ -397,7 +401,7 @@ const RANK_1 = new Set(['California', 'Texas', 'Alaska', 'Florida', 'New York', 
   'England', 'Scotland', 'Wales', 'Catalonia', 'Andalusia', 'Tuscany', 'Sicily', 'Normandy', 'Amazonas BRA', 'Bahia', 'Minas Gerais', 'São Paulo', 'Mato Grosso', 'Yucatán', 'Oaxaca', 'Hokkaido', 'Cusco'])
 const RANK_2 = new Set(['Louisiana', 'Colorado', 'Utah', 'Nevada', 'New Mexico', 'Georgia', 'Tennessee', 'Virginia', 'Massachusetts', 'Pennsylvania', 'Goa', 'Delhi', 'West Bengal', 'Punjab', 'Gujarat', 'Rio de Janeiro', 'Lombardy', 'Campania', 'Lazio',
   'Sardinia', 'Galicia', 'Brittany', "Provence-Alpes-Côte d'Azur", 'Île-de-France', 'Tyrol', 'Saxony', 'Gauteng', 'Eastern Cape', 'Free State', 'Limpopo', 'Tokyo', 'Kyoto', 'Osaka', 'Nagano', 'Okinawa', 'Jeju', 'Gangwon', 'Dubai',
-  'Kilimanjaro', 'Lagos', 'Buenos Aires', 'Northern Ireland', 'Nova Scotia', 'Newfoundland and Labrador', 'Mendoza', 'Corsica', 'Balearic Islands', 'Canary Islands', 'Basque Country', 'Siem Reap', 'Otago', 'Auckland', 'Canterbury',
+  'Lagos', 'Buenos Aires', 'Northern Ireland', 'Nova Scotia', 'Newfoundland and Labrador', 'Mendoza', 'Corsica', 'Balearic Islands', 'Canary Islands', 'Basque Country', 'Siem Reap', 'Otago', 'Auckland', 'Canterbury',
   'Isfahan', 'Fars', 'Riyadh', 'Lesser Poland', 'Greater Accra', 'Ashanti', 'Central Luzon', 'Kyiv', 'Amhara', 'Quintana Roo'])
 /** Small ones would only crowd the map: the cities that are provinces of their own, and a few long names. */
 const NO_LABEL = new Set(['Metro Manila', 'Port Moresby', 'Capital District', 'Federal District', 'Bogotá', 'Mexico City', 'Seoul', 'Busan', 'Incheon', 'Daejeon', 'Sejong', 'Gwangju', 'Daegu', 'Ulsan', 'Berlin', 'Bremen', 'Hamburg', 'Vienna',
@@ -512,7 +516,7 @@ writeFileSync(new URL('src/data/midnights.json', ROOT), '[\n' + midnights.map(m 
 const size = f => readFileSync(new URL(f, ROOT)).length
 const clock = s => new Date(DEPART + s * 1000).toISOString().slice(11, 19)
 console.log(`below.json       ${below.length} pieces (from ${raw}), ${new Set(below.map(b => b[1]).filter(Boolean)).size} names, ${size('src/data/below.json')} bytes`)
-console.log(`states.bin       ${lines.length} lines (from ${whole}), ${points} points, ${bin.length} bytes`)
+console.log(`states.bin       ${lines.length} lines (from ${whole}), ${points} points, ${bin.length} bytes; ${left} edges left out in disputed areas`)
 console.log(`state-names.json ${names.length} names (${outside} too far away), ${size('src/data/state-names.json')} bytes; by rank ${[1, 2, 3, 4].map(r => names.filter(n => n[3] === r).length).join(', ')}`)
 console.log(`midnights.json   ${midnights.length} midnights`)
 if (process.argv.includes('--list')) {

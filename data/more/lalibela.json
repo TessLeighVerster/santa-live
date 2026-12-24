@@ -1,0 +1,187 @@
+{
+  "id": "lalibela",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Saturday is market day in Lalibela. Villagers come in from the hills with donkeys, and people trade grain, coffee and honey.",
+      "sources": [
+        {
+          "title": "Lalibela – Ethiopia-Canada Educational Research Collaborative",
+          "publisher": "Ethiopia-Canada Educational Research Collaborative, University of British Columbia",
+          "url": "https://blogs.ubc.ca/ecerc/?p=77",
+          "quote": "we traversed the market, observing bartering over grains, coffee, honey, livestock, etc.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lalibela Ethiopia: Churches, 3-Day Itinerary & Tips",
+          "publisher": "Museum of Wander",
+          "url": "https://museumofwander.com/?p=5921",
+          "quote": "Villagers pour in with donkeys and handmade goods",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Saturday Market | Ethiopia | Attractions - Lonely Planet",
+          "publisher": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/points-of-interest/saturday-market/1424785",
+          "quote": "Lalibela’s Saturday Market is quite large.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak Amharic. To say hello, you can say 'selam', written ሰላም. It also means peace.",
+      "sources": [
+        {
+          "title": "Useful Amharic phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/amharic.php",
+          "quote": "ሰላም። (sälam) [ peace ]",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Greetings in Ethiopia: What You Should Know | Remitly",
+          "publisher": "Remitly",
+          "url": "https://www.remitly.com/blog/lifestyle-culture/how-to-greet-people-in-ethiopia/",
+          "quote": "The best and most common greeting is “Selam.” It means “peace.”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Amharic - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Amharic",
+          "quote": "Amharic is the largest, most widely spoken language in Ethiopia",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "Money here is called birr, a word that also means silver. Long ago, people in Ethiopia used blocks of salt as money too.",
+      "sources": [
+        {
+          "title": "Bank Notes - National Bank of Ethiopia",
+          "publisher": "National Bank of Ethiopia",
+          "url": "https://nbe.gov.et/about-us/bank-notes/",
+          "quote": "Maria Theresa thalers and blocks of salt called amole tchew (አሞሌ) served as currency in Ethiopia. The thaler was known locally as the birr (literally ‘silver’ in Geʽez and Amharic)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ethiopia, Amole Salt Bar",
+          "publisher": "MoneyMuseum, Zurich",
+          "url": "https://www.moneymuseum.com/en/moneymuseum/archive/coin-catalogue?&id=409",
+          "quote": "Amole salt bar money from Ethiopia owes its popularity to its double use as means of exchange and as raw material.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "ብር - Wiktionary, the free dictionary",
+          "publisher": "Wiktionary",
+          "url": "https://en.wiktionary.org/wiki/ብር",
+          "quote": "silver birr ( unit of currency )",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Injera is a big, soft, spongy flatbread. People tear off pieces and scoop up their stew with it, so the bread is the spoon.",
+      "sources": [
+        {
+          "title": "Ethiopian Injera Recipe | Exploratorium",
+          "publisher": "Exploratorium, San Francisco",
+          "url": "https://annex.exploratorium.edu/cooking/bread/recipe-injera.html",
+          "quote": "Injera is not only a kind of bread—it’s also an eating utensil. In Ethiopia and Eritrea, this spongy, sour flatbread is used to scoop up meat and vegetable stews.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ethiopian cuisine - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ethiopian_cuisine",
+          "quote": "Ethiopians usually eat with their right hands, using pieces of injera to pick up bites",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Gelada monkeys live only in Ethiopia, high up in the mountains. They eat almost nothing but grass.",
+      "sources": [
+        {
+          "title": "Where the World’s Only Grass-Eating Monkeys Thrive | National Geographic",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/magazine/article/gelada-monkeys-grass-eating-guassa-ethiopia-bleeding-heart",
+          "quote": "Geladas live only in Ethiopia",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Geladas: the extraordinary monkeys bringing tourists to Ethiopia | African Wildlife Foundation",
+          "publisher": "African Wildlife Foundation",
+          "url": "https://www.awf.org/node/7199",
+          "quote": "Their diet is almost entirely grass",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Where the World’s Only Grass-Eating Monkeys Thrive",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/magazine/article/gelada-monkeys-grass-eating-guassa-ethiopia-bleeding-heart",
+          "quote": "world’s only grass-eating monkeys",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Geladas: the extraordinary monkeys bringing tourists to Ethiopia",
+          "publisher": "African Wildlife Foundation",
+          "url": "https://www.awf.org/node/7199",
+          "quote": "Found only in Ethiopia, this iconic species",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Ethiopia's calendar has 13 months. Twelve of them have 30 days each, and the last one has only five or six.",
+      "sources": [
+        {
+          "title": "Ethiopia: The country where a year lasts 13 months - MyJoyOnline",
+          "publisher": "BBC News, on MyJoyOnline",
+          "url": "https://www.myjoyonline.com/ethiopia-the-country-where-a-year-lasts-13-months/",
+          "quote": "The year lasts 13 months",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ethiopian calendar - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ethiopian_calendar",
+          "quote": "has twelve months, all thirty days long, and five or six epagomenal days , which form a thirteenth month.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In Ethiopia, many people start counting the hours at dawn. So when the sun is high at midday, it is six o'clock.",
+      "sources": [
+        {
+          "title": "Ethiopia: The country where a year lasts 13 months - MyJoyOnline",
+          "publisher": "BBC News, on MyJoyOnline",
+          "url": "https://www.myjoyonline.com/ethiopia-the-country-where-a-year-lasts-13-months/",
+          "quote": "with the day divided into two 12-hour slots starting from 06:00, which would make both midday and midnight six o'clock in Ethiopian time.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Time in Ethiopia - Wikipedia",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Ethiopia",
+          "quote": "The daytime cycle begins at dawn 12:00 (6:00:00 AM EAT)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

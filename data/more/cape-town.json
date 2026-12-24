@@ -1,0 +1,145 @@
+{
+  "id": "cape-town",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "The cable cars up Table Mountain have a floor that slowly turns, so each passenger gets a view of the mountain and the city below.",
+      "sources": [
+        {
+          "title": "A trip to the top of Table Mountain by cableway",
+          "publisher": "South African Tourism",
+          "url": "https://www.southafrica.net/au/en/travel/article/a-trip-to-the-top-of-table-mountain-by-cableway",
+          "quote": "The floor of each car rotates, giving everyone a 360-degree view on the way up.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Table Mountain cable car: 5 fascinating facts to know",
+          "publisher": "Cape Town Etc",
+          "url": "https://www.capetownetc.com/lifestyle/table-mountain-cable-car-5-fascinating-facts-to-know/",
+          "quote": "The cable cars complete a full 360-degree rotation, allowing everyone on board to enjoy changing views of the mountain and the city below",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "African penguins live on Boulders Beach, near Cape Town. Visitors watch them from wooden walkways and hear them bray like donkeys.",
+      "sources": [
+        {
+          "title": "Penguins at Boulders Beach, Simon's Town",
+          "publisher": "South African Tourism",
+          "url": "https://southafrica.net/au/en/travel/article/boulders-beach-penguins",
+          "quote": "Penguin viewing is made easier by boardwalks that lead vistors across the beaches",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Best facts about the iconic African penguin",
+          "publisher": "Two Oceans Aquarium Foundation",
+          "url": "https://www.aquarium.co.za/foundation/news/best-facts-about-african-penguins",
+          "quote": "They used to be called jackass penguins because they make a braying sound like a donkey.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Many people here speak isiXhosa, a language with click sounds. Say molo to greet one friend and molweni to greet a whole group.",
+      "sources": [
+        {
+          "title": "How to learn Xhosa",
+          "publisher": "Preply",
+          "url": "https://preply.com/en/blog/how-to-learn-xhosa",
+          "quote": "Molo – “Hello” (to one person) Molweni – “Hello” (to multiple people)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Useful Xhosa phrases",
+          "publisher": "Omniglot",
+          "url": "https://omniglot.com/language/phrases/xhosa.php",
+          "quote": "Hello (General greeting) Molo (sg) Molweni (pl)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "'Black Panther' Language Is Real",
+          "publisher": "CBS News",
+          "url": "https://www.cbsnews.com/chicago/news/black-panther-language-is-real/",
+          "quote": "they do speak a language that is very much real, with distinctive click sounds",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cape Town",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cape_Town",
+          "quote": "Afrikaans 35.7% • Xhosa 29.2%",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "South Africa's money is the rand. Turn over one of the newest banknotes and you meet a family of rhinos, elephants, lions, buffaloes or leopards.",
+      "sources": [
+        {
+          "title": "Banknotes and coin",
+          "publisher": "South African Reserve Bank",
+          "url": "https://www.resbank.co.za/en/home/what-we-do/banknotes-and-coin",
+          "quote": "the Big 5 animals are depicted as a family",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "South Africa's upgraded banknotes and coins showcase Big Five 'family bonds' and 'deep ecology'",
+          "publisher": "Daily Maverick",
+          "url": "https://www.dailymaverick.co.za/article/2023-05-03-south-africas-upgraded-banknotes-and-coins-showcase-big-five-family-bonds-and-deep-ecology.md",
+          "quote": "The Big Five – leopard, lion, elephant, Cape buffalo and rhino – will get a family makeover.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "A Gatsby is a giant Cape Town sandwich. It is a long bread roll stuffed with chips and fillings, and friends often share one.",
+      "sources": [
+        {
+          "title": "Gatsby (sandwich)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gatsby_(sandwich)",
+          "quote": "The sandwich is typically large and shared by several people.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "In search of Cape Town's own Great Gatsby",
+          "publisher": "Daily Maverick",
+          "url": "https://www.dailymaverick.co.za/article/2013-10-09-in-search-of-cape-towns-own-great-gatsby/",
+          "quote": "traditionally a French loaf halved and filled with slap chips, meat and variables ranging from egg to fried calamari",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "Small, furry dassies love to sunbathe on Table Mountain's rocks. One of their closest living relatives is, surprisingly, the elephant.",
+      "sources": [
+        {
+          "title": "Head for the table top via the Platteklip Gorge hiking route",
+          "publisher": "South African Tourism",
+          "url": "https://southafrica.net/za/en/travel/article/head-for-the-table-top-via-the-platteklip-gorge-hiking-route",
+          "quote": "he dassie (or hyrax), which hikers are likely to encounter on Table Mountain, is the closest living relative of the elephant.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Dassie's Relation to Elephant Finally Makes Sense",
+          "publisher": "CapeTownMagazine.com",
+          "url": "https://www.capetownmagazine.com/wildlife-nature/Dassies-Relation-to-Elephant-Finally-Makes-Sense/119_22_11321",
+          "quote": "With a favourite pastime like basking in the sun on large rocks",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

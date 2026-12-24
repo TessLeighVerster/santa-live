@@ -1,0 +1,180 @@
+{
+  "id": "krakow",
+  "facts": [
+    {
+      "topic": "fun",
+      "text": "A trumpeter plays from a church tower in Kraków every hour, day and night. The tune always stops suddenly, before it is finished.",
+      "sources": [
+        {
+          "title": "New trumpets for buglers in Poland's Kraków",
+          "publisher": "Polskie Radio (Polish Radio)",
+          "url": "https://polskieradio.pl/395/7791/Artykul/3671972,new-instruments-for-krakow-trumpeters",
+          "quote": "the bugle call is played every hour on the hour in four directions",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "New trumpets for buglers in Poland's Kraków",
+          "publisher": "Polskie Radio (Polish Radio)",
+          "url": "https://polskieradio.pl/395/7791/Artykul/3671972,new-instruments-for-krakow-trumpeters",
+          "quote": "Two buglers are on duty during each 24-hour shift.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Krakow Bugle Call (Hejnał Mariacki) Guide",
+          "publisher": "Walkative!",
+          "url": "https://freewalkingtour.com/blog/krakow-bugle-call-hejnal-mariacki/",
+          "quote": "Every hour on the hour, a live trumpet melody echoes from the taller tower of St. Mary's Basilica, only to stop mid-note.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "A bronze dragon stands at the foot of the castle hill in Kraków. Every so often it breathes real fire.",
+      "sources": [
+        {
+          "title": "Fire-breathing dragon sculpture not allowed to breathe fire",
+          "publisher": "Popular Science",
+          "url": "https://www.popsci.com/science/krakow-dragon-sculpture/",
+          "quote": "A bronze statue of a standing dragon that breathes actual fire. It was created by Polish sculptor Bronislaw Chromy and is at the foot of Wawel Castle in Krakow, Poland.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kraków’s iconic dragon sculpture breathes fire again after three week ‘diet’",
+          "publisher": "TVP World",
+          "url": "https://tvpworld.com/85245042/krakows-iconic-dragon-sculpture-breathes-fire-again-after-three-week-diet-",
+          "quote": "Kraków’s iconic dragon sculpture breathes fire again after three week ‘diet’",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Wawel Dragon (statue)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)",
+          "quote": "the statue is capable of letting out fire from its mouth on demand. Usually it does so every 15 minutes.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Little carts in Kraków sell obwarzanki, which are twisted rings of bread. The dough is dipped in hot water, sprinkled with salt or seeds, then baked.",
+      "sources": [
+        {
+          "title": "Kraków Culinary Heritage",
+          "publisher": "In Your Pocket Kraków",
+          "url": "https://www.inyourpocket.com/78498f",
+          "quote": "Sold cheaply from sidewalk food carts all over town, the obwarzanek is Kraków’s first street food",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Obwarzanek krakowski",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Obwarzanek_krakowski",
+          "quote": "is a braided ring-shaped bread that is boiled and sprinkled with salt and sesame or poppy seeds before being baked",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money in Poland is called the złoty, which means golden. One złoty is made of 100 groszy.",
+      "sources": [
+        {
+          "title": "Zloty",
+          "publisher": "Internet Encyclopedia of Ukraine",
+          "url": "https://www.encyclopediaofukraine.com/pages%5CZ%5CL%5CZloty.htm",
+          "quote": "Zloty (Polish: złoty ‘golden’). A Polish monetary unit",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Polish złoty",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Polish_z%C5%82oty",
+          "quote": "It is subdivided into 100 groszy (gr).",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Thank you in Polish is dziękuję. Say it jen-KOO-yeh. And good night is dobranoc, which sounds like doh-BRAH-nots.",
+      "sources": [
+        {
+          "title": "Useful Polish phrases",
+          "publisher": "Omniglot",
+          "url": "https://www.omniglot.com/language/phrases/polish.php",
+          "quote": "Good night Dobranoc",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Handy Everyday Phrases in Polish",
+          "publisher": "Dummies (Polish For Dummies)",
+          "url": "https://www.dummies.com/article/academics-the-arts/language-language-arts/learning-languages/polish/handy-everyday-phrases-in-polish-178405/",
+          "quote": "Dziękuję (dj’yen- koo -ye) (Thank you)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Polish phrasebook",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Polish_phrasebook",
+          "quote": "Good night Dobranoc. (doh-brah-nots)",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "do",
+      "text": "Near Kraków you can climb down into an old salt mine. Deep underground there are lakes, statues carved from salt and chandeliers of salt crystals.",
+      "sources": [
+        {
+          "title": "Tourist Route",
+          "publisher": "Wieliczka Salt Mine",
+          "url": "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
+          "quote": "You will admire landscapes that can’t be found on the surface: as saline lakes and beautiful underground chambers",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The underground salt kingdom that became one of Europe’s strangest attractions",
+          "publisher": "Yahoo",
+          "url": "https://www.yahoo.com/lifestyle/articles/underground-salt-kingdom-became-one-111431639.html",
+          "quote": "chandeliers made from salt crystals",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Wieliczka Salt Mine",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine",
+          "quote": "numerous statues carved by miners out of the rock salt",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "A long green park goes all the way around the old middle of Kraków. It grows where the city walls once stood.",
+      "sources": [
+        {
+          "title": "'Planty' Park",
+          "publisher": "In Your Pocket Kraków",
+          "url": "https://www.inyourpocket.com/krakow/planty-park_60717v",
+          "quote": "we can thank the Austrians for replacing them with this lovely strollway of greenery encircling the centre of the Old Town",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Planty Park (Kraków)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Planty_Park_(Krak%C3%B3w)",
+          "quote": "It was built on the site of the destroyed Medieval defensive walls of the city.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "oaxaca",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "On a flat mountaintop above the city, visitors can explore Monte Albán. It is an ancient Zapotec city with a huge plaza and an old ball court.",
+      "sources": [
+        {
+          "title": "Zapotecs Build Monte Albán",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/anthropology/zapotecs-build-monte-alban",
+          "quote": "New construction included the 8-acre (3-hectare) Main Plaza and a ball court",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Con tu tarjeta INAPAM entras gratis a Monte Albán en Oaxaca",
+          "publisher": "adn Noticias",
+          "url": "https://www.adn40.mx/mexico/2026-09-26/con-tu-tarjeta-inapam-entras-gratis-a-monte-alban-en-oaxaca-asi-se-llega-desde-el-centro-y-esto-cuesta-si-no-tienes-la-credencial-en-septiembre-2026/",
+          "quote": "La zona arqueológica recibe visitantes todos los días de 8:00 a 17:00 horas.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Zona arqueológica Monte Albán",
+          "publisher": "Routard",
+          "url": "https://www.routard.com/guide_voyage_lieu/5379-zona_arqueologica_monte_alban.htm",
+          "quote": "dont le sommet a été artificiellement nivelé par ses bâtisseurs",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Monte Albán",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Monte_Alb%C3%A1n",
+          "quote": "The Main Plaza was created through artificial levelling of the mountaintop",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Monte Albán",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Monte_Alban",
+          "quote": "Ball court (Juego de Pelota Grande).",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "In the valleys around the city, many people speak Zapotec as well as Spanish. After dark, one way to say good evening is “zac wxiny”.",
+      "sources": [
+        {
+          "title": "S-4. Valley Zapotec Greetings and Useful Expressions",
+          "publisher": "Haverford College, Cali Chiu: A Course in Valley Zapotec",
+          "url": "https://oer.haverford.edu/cali-chiu/?p=167",
+          "quote": "The fourth greeting is used after dark. Zac wxiny! \"Good evening!\"",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "1. Lecsyony Teiby: An Introduction to Zapotec",
+          "publisher": "Haverford College, Cali Chiu: A Course in Valley Zapotec",
+          "url": "https://oer.haverford.edu/cali-chiu/?p=33",
+          "quote": "in San Lucas the majority of people still speak the language, which is used in many aspects of daily life in the town",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Teotitlán del Valle Zapotec Talking Dictionary",
+          "publisher": "Swarthmore College",
+          "url": "https://talkingdictionary.swarthmore.edu/teotitlan/?q=hello",
+          "quote": "Good evening! Hello! (said in the evening)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Zapotec languages",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zapotec_languages",
+          "quote": "Valley Zapotec languages are spoken in the Valley of Oaxaca",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "The money here is the Mexican peso. The purple 50-peso note has an axolotl on it, a small salamander that can grow back a lost leg.",
+      "sources": [
+        {
+          "title": "50-peso banknote (G-Type)",
+          "publisher": "Banco de México",
+          "url": "https://www.banxico.org.mx/banknotes-and-coins/50-peso-banknote-g-circulat.html",
+          "quote": "The predominant color of the banknote is purple. [...] The ecosystem of rivers and lakes is represented with a Mexican salamander (known as ajolote)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Mexican peso",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mexican_peso",
+          "quote": "driven primarily by the inclusion of an axolotl on the reverse",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Axolotl",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Axolotl",
+          "quote": "Entire lost appendages, such as the limbs and tail, can regrow over a period of weeks to months.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Axolotl",
+          "publisher": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/axolotl",
+          "quote": "they can regenerate their limbs",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Oaxaca is known for quesillo, a soft, stringy cheese. It is stretched into long ribbons, then rolled up like a ball of wool.",
+      "sources": [
+        {
+          "title": "Oaxaca cheese",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Oaxaca_cheese",
+          "quote": "involves stretching the cheese into long ribbons and rolling it up like a ball of yarn",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The Story of Queso Oaxaca and Where to Try the Original Cheese",
+          "publisher": "Matador Network",
+          "url": "https://matadornetwork.com/read/queso-oaxaca-cheese/",
+          "quote": "the threads are rolled up to form the characteristic cheese balls that are a common sight in every market around Mexico",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Near the city stands the Tule Tree, a giant cypress with the widest trunk of any tree we know. It is more than nine metres across.",
+      "sources": [
+        {
+          "title": "Greatest circumference trunk on a living tree",
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/living-tree-with-greatest-girth",
+          "quote": "which translates to a functional diameter of 953.8 cm",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "America's largest diameter tree",
+          "publisher": "Oregon State University Extension Service",
+          "url": "https://extension.oregonstate.edu/forests/tree-care/americas-largest-diameter-tree",
+          "quote": "The Tule Tree is the largest tree by girth in the Americas, and perhaps the world",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Árbol del Tule",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/%C3%81rbol_del_Tule",
+          "quote": "It has the stoutest tree trunk in the world.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "In villages near the city, artists carve wooden animals and make-believe creatures, then paint them in bright patterns. They are called alebrijes.",
+      "sources": [
+        {
+          "title": "Alebrijes of Oaxaca, Mexico",
+          "publisher": "University of Kentucky",
+          "url": "https://uknowledge.uky.edu/world_mexico_alebrijes",
+          "quote": "Alebrijes are whimsical carvings depicting animals, people, objects",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "San Martín Tilcajete",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/San_Mart%C3%ADn_Tilcajete",
+          "quote": "wood carvings of real or fantastic creatures painted in bright colors and intricate patterns",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

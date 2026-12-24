@@ -1,0 +1,152 @@
+{
+  "id": "new-orleans",
+  "facts": [
+    {
+      "topic": "do",
+      "text": "Families can ride the old green streetcars along St Charles Avenue in New Orleans. The line first opened in 1835.",
+      "sources": [
+        {
+          "title": "St. Charles Avenue Streetcar Line",
+          "publisher": "ASME (American Society of Mechanical Engineers)",
+          "url": "https://www.asme.org/about-asme/engineering-history/landmarks/101-st-charles-avenue-streetcar-line",
+          "quote": "service began in 1835",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "St. Charles Streetcar Line",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/St._Charles_Streetcar_Line",
+          "quote": "Running since 1835, it is the oldest continuously operating streetcar line in the world. [...] it is denoted in green, which is also the color of the streetcars on this line",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "RTA Restores Streetcar Service Through Harmony Circle",
+          "publisher": "New Orleans Regional Transit Authority",
+          "url": "https://www.norta.com/news-list/rta-restores-streetcar-service-through-harmony-circle",
+          "quote": "The New Orleans Regional Transit Authority (RTA) has restored streetcar service through Harmony Circle",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "language",
+      "text": "Some people in Louisiana speak Louisiana Creole, also called Kouri-Vini. Hello is “bonjou” and good evening is “bonswa”.",
+      "sources": [
+        {
+          "title": "Greetings & Expressions",
+          "publisher": "Louisiana Creole Dictionary",
+          "url": "https://louisianacreoledictionary.com/lessons/greetings",
+          "quote": "Bonjou Good morning / Hello Used any time of day as a general greeting. Bonswa Good evening",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Louisiana Creole",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Louisiana_Creole",
+          "quote": "Bonjou! Bonjour! Hello! [...] Bonswa. Bonsoir. Good evening.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kouri-Vini 101",
+          "publisher": "CODOFIL (Council for the Development of French in Louisiana)",
+          "url": "https://codofil.org/kouri-vini-101/",
+          "quote": "demystifying Kouri-Vini, the endangered Creole language of Louisiana",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "money",
+      "text": "People here pay with US dollars. Long ago, some American coins were made in New Orleans, and you can spot them by a tiny letter O.",
+      "sources": [
+        {
+          "title": "Collector Basics: New Orleans Mint authorized in 1835",
+          "publisher": "Coin World",
+          "url": "https://www.coinworld.com/news/us-coins/new-orleans-mint-authorized-in-1835.html",
+          "quote": "The first coins to bear the O Mint mark of the Branch Mint of the United States at New Orleans were the 1838-O Seated Liberty dimes.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "New Orleans Mint",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/New_Orleans_Mint",
+          "quote": "The New Orleans Mint, whose coins can be identified by the \"O\" mint mark",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Money, Money, Money!",
+          "publisher": "The Historic New Orleans Collection",
+          "url": "https://hnoc.org/virtual-exhibitions/money-money-money/",
+          "quote": "early twentieth-century coins minted in New Orleans",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "food",
+      "text": "Beignets are puffy squares of hot fried dough, buried under a snowy heap of icing sugar. In New Orleans, people often eat them for breakfast.",
+      "sources": [
+        {
+          "title": "Beignets",
+          "publisher": "64 Parishes (Louisiana Endowment for the Humanities)",
+          "url": "https://64parishes.org/entry/beignets",
+          "quote": "Beignets are arguably the sweet treat most associated with New Orleans. [...] piled with snowy sugar",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Beignet",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Beignet",
+          "quote": "Louisiana-style beignets are generally square or rectangular shaped [...] In New Orleans, they are often consumed as a breakfast item served with powdered sugar",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "nature",
+      "text": "Louisiana's state bird is the brown pelican. It dives into the sea from high in the air and scoops up fish in its big throat pouch.",
+      "sources": [
+        {
+          "title": "Brown Pelican",
+          "publisher": "64 Parishes (Louisiana Endowment for the Humanities)",
+          "url": "https://64parishes.org/entry/brown-pelican",
+          "quote": "plunging from thirty to seventy feet in the air to prey on fish like menhaden, which it catches in its prodigious gular pouch",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Brown pelican",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Brown_pelican",
+          "quote": "the official state bird of Louisiana [...] Diving California brown pelican half-submerged after a dive",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "topic": "fun",
+      "text": "People in New Orleans have a word for a little extra treat: lagniappe, said LAN-yap. It could be a free biscuit from the baker.",
+      "sources": [
+        {
+          "title": "Lagniappe",
+          "publisher": "64 Parishes (Louisiana Endowment for the Humanities)",
+          "url": "https://64parishes.org/entry/lagniappe",
+          "quote": "Lagniappe is a vernacular word (pronounced LAN-yap) used in New Orleans [...] when New Orleans grocers or bakers present candy or an extra cookie to customers’ children, they call the custom “lagniappe.”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lagniappe",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lagniappe",
+          "quote": "a small gift given to a customer by a merchant at the time of a purchase",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}
