@@ -74,10 +74,10 @@ export class World {
     if (lm || stop) {
       const l = (lm ?? stop)!, wgt = (lm ? inFly : 1) * (this.rig.free ? 0 : 1), rr = l.mini.head.meta, side = new THREE.Vector3().crossVectors(l.up, l.view).normalize()
       this.mixView += (wgt - this.mixView) * (1 - Math.exp(-dt * 2.2)); const m = this.film || this.firstView ? wgt : this.mixView
-      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 13 : 11.5) + (lm ? k * k * 2.5 : 1.5), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
-      const hh = h + (tall ? 1.5 : 0)
+      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 12 : 11) + (lm ? k * k * 2.5 : 1.5), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
+      const hh = h + (tall ? 0.7 : 0)
       const c = f.up.clone().multiplyScalar(R).addScaledVector(l.view, Math.cos(a) * (D - rr.radius)).addScaledVector(side, Math.sin(a) * D * 0.85), cu = c.clone().normalize(); c.copy(cu).multiplyScalar(Math.max(R + 1.1, R + hh))
-      const tl = l.mid.clone().lerp(T.position, lm ? 0.36 : 0.3).addScaledVector(f.up, tall ? -0.55 : 0.1)
+      const tl = l.mid.clone().lerp(T.position, lm ? 0.36 : 0.3).addScaledVector(f.up, tall ? 0.75 : 0.25)
       pos.lerp(c, m); look.lerp(tl, m); upv.lerp(cu, m).normalize(); if (lm && !this.calm) upv.applyAxisAngle(look.clone().sub(pos).normalize(), Math.sin(k * 2.4) * 0.07 * m); fov = fov + ((tall ? 47 : 36) - fov) * m; this.focusK += (0.045 - this.focusK) * m
     } else this.mixView = 0
     if (this.orbit > 0) { const o = f.up.clone().multiplyScalar(R * (asp < 0.8 ? 4.6 : 3.5)).addScaledVector(f.right, 60), e = this.orbit; const pr = pos.length() - R, or = o.length() - R, q = pos.clone().normalize().lerp(o.clone().normalize(), e).normalize(); pos.copy(q).multiplyScalar(R + Math.exp(Math.log(Math.max(0.5, pr)) * (1 - e) + Math.log(or) * e)); look.lerp(new THREE.Vector3(), ease(e)); upv.lerp(new THREE.Vector3(0, 1, 0), ease(e)).normalize() }
@@ -85,6 +85,32 @@ export class World {
     this.focusDist = pos.distanceTo(T.position); g.uClear.value = Math.max(0, 1 - dc / 60); this.firstView = false
     if (this.wantTiles && this.orbit < 0.2) this.globe.sharpen(f.up, this.wantTiles, tileTex)
   }
+  /** Sets up the picture behind a city card: the city in the middle, the golden trail, and the sleigh large enough to see. */
+  poseCard(ms: number, city: [number, number, number], aspect: number) {
+    this.update(ms, 0, this.light.uTime.value); const f = this.frame, v = new THREE.Vector3(...city), s = f.up.clone(), ang = v.angleTo(s), tall = aspect < 0.8, sq = !tall && aspect < 1.2
+    // at his closest the city is straight out to one side: stand behind it and look across at him
+    const lm = ang < 0.02 ? this.landmarkOf(f.state.stop ?? f.state.from) : undefined, side = lm ? lm.view.clone() : ang < 0.004 ? f.right.clone() : v.clone().addScaledVector(s, -v.dot(s)).normalize(); side.addScaledVector(s, -side.dot(s)).normalize()
+    const gap = ang * R, back = (tall ? 21 : sq ? 18 : 16) + gap * 0.35, a = (gap + back) / R, cu = s.clone().multiplyScalar(Math.cos(a)).addScaledVector(side, Math.sin(a)), high = 5.2 + gap * 0.3 + back * (sq ? 0.24 : tall ? 0.18 : 0.12)
+    const landed = !!f.state.stop, D = gap + back, half = (deg: number) => Math.tan((deg * Math.PI) / 360), base = cu.clone().multiplyScalar(R + high), cityAt = v.clone().multiplyScalar(R), T = this.team.group
+    // the team faces across the picture, a touch towards us
+    let fw = f.fwd.clone(); fw.addScaledVector(side, -fw.dot(side)).normalize(); const up = s.clone(); fw = fw.addScaledVector(side, 0.3).addScaledVector(up, 0.16).normalize(); const rt = new THREE.Vector3().crossVectors(up, fw).normalize(); up.crossVectors(fw, rt)
+    // choose the lens so that the team and the city land where the layout wants them, whatever the distance between them
+    const yT = tall ? 0.5 : sq ? 0.55 : 0.29, yC = tall ? 0.79 : sq ? 0.8 : 0.79; let fov = 40, k = 1, pitch = 0; const c = new THREE.Vector3(), at = new THREE.Vector3(), flat = new THREE.Vector3(), t0 = new THREE.Vector3()
+    const el = (q: THREE.Vector3) => Math.asin(t0.copy(q).sub(c).normalize().dot(cu))
+    for (let i = 0; i < 6; i++) {
+      k = (2 * half(fov) * aspect * D * (tall ? 0.8 : sq ? 0.69 : 0.41)) / 9.2; const hgt = landed ? 2.2 + k * 1.15 : Math.max(f.h, 1.6 + k); at.copy(s).multiplyScalar(R + hgt); if (landed) at.addScaledVector(side, 4.5); else at.addScaledVector(fw, 3.3 * k)
+      c.copy(base); if (!landed) c.addScaledVector(f.fwd.clone().addScaledVector(side, -f.fwd.dot(side)).normalize(), 1.9 * k)
+      const eT = el(at), eC = el(cityAt); let lo = 16, hi = 58; for (let j = 0; j < 22; j++) { const m = (lo + hi) / 2, q = eT - Math.atan((1 - 2 * yT) * half(m)), y = 0.5 - Math.tan(eC - q) / half(m) / 2; if (y > yC) lo = m; else hi = m } fov = (lo + hi) / 2; pitch = eT - Math.atan((1 - 2 * yT) * half(fov))
+    }
+    T.scale.setScalar(k); T.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rt, up, fw)); T.position.copy(at).addScaledVector(fw, -3.3 * k); T.updateMatrixWorld()
+    this.team.lampAt(this.light.uSanta.value); this.team.noseAt(this.light.uNose.value); this.light.uSantaCol.value.multiplyScalar(k); this.team.uRun.value = 1; this.team.uStep.value = 2.1; this.team.uFill.value = 0.75
+    flat.copy(at).sub(c).addScaledVector(cu, -at.clone().sub(c).dot(cu)).normalize(); this.cam.position.copy(c); this.cam.up.copy(cu); this.cam.lookAt(c.clone().addScaledVector(flat, Math.cos(pitch)).addScaledVector(cu, Math.sin(pitch))); this.cam.fov = fov; this.cam.aspect = aspect; this.cam.near = 0.5
+    const F = 1000, G = F / aspect; if (!tall && !sq) this.cam.setViewOffset(F, G, -F * 0.25, 0, F, G)
+    this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld(); this.puffs.visible = false; this.focusDist = D; this.globe.uniforms.uClear.value = 1
+    const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1.4; tr.uAhead.value = 0
+  }
+  unposeCard(aspect: number) { this.team.group.scale.setScalar(SLEIGH); this.team.uFill.value = 0.42; this.puffs.visible = true; this.cam.clearViewOffset(); this.cam.aspect = aspect; const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1; tr.uAhead.value = 0.35; this.cam.updateProjectionMatrix() }
+  screenOf(v: THREE.Vector3) { const p = v.clone().project(this.cam); return { x: p.x * 0.5 + 0.5, y: 0.5 - p.y * 0.5, front: p.z < 1 } }
   private mixView = 0; private firstView = true
   setPixels(h: number) { const k = h / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); this.team.setPixels(k); (this.lamps.material as THREE.ShaderMaterial).uniforms.uPx.value = h / 900; (this.globe.stars.material as THREE.ShaderMaterial).uniforms.uPx.value = Math.max(1, h / 900) }
 }

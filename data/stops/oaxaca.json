@@ -2,28 +2,42 @@
   "id": "oaxaca",
   "facts": [
     {
-      "text": "On 24 December, church groups parade round Oaxaca's main square with glowing lanterns on poles, music and giant dancing paper figures.",
+      "text": "On Christmas Eve, church groups parade round Oaxaca's main square with glowing lanterns, music and giant dancing puppets.",
       "kind": "tradition",
       "sources": [
         {
+          "title": "What's on in Oaxaca in December",
+          "publisher": "Mexico News Daily",
+          "url": "https://mexiconewsdaily.com/lifestyle/whats-on-in-oaxaca-in-december",
+          "quote": "For Christmas Eve, known as La Noche Buena, churches in central Oaxaca organize parades known as calendas.",
+          "checked": "2026-12-24"
+        },
+        {
           "title": "December in Oaxaca",
           "publisher": "MexConnect",
-          "url": "https://mexconnect.com/?p=9340",
-          "quote": "On December 24, the Good Night, the processions form in churchyards throughout the city, march through the streets, eventually circling the Zócalo several times",
+          "url": "https://www.mexconnect.com/articles/1395-december-in-oaxaca/",
+          "quote": "marmotas (translucent paper spheres lighted within and carried aloft on poles), and “giants” introduced in the 18th century",
           "checked": "2026-12-24"
         },
         {
           "title": "Calendas de Oaxaca",
           "publisher": "Guide du Routard",
           "url": "https://www.routard.com/fr/agenda/a/calendas-de-oaxaca",
-          "quote": "les processions de tous les quartiers de Oaxaca se rassemblent au centre-ville",
+          "quote": "Le cortège est magnifique : poupées géantes de papier et de draps, lanternes, paniers de fleurs, etc.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Calendas en Oaxaca",
+          "publisher": "Programa Destinos México",
+          "url": "https://programadestinosmexico.com/calendas-en-oaxaca/",
+          "quote": "Muñecos gigantes de cartonería y papel maché manejados por personas que giran y bailan de forma divertida entre la multitud.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On 23 December, Oaxaca holds the Night of the Radishes. Artists carve giant radishes into tiny figures and whole scenes. It became official in 1897.",
+      "text": "On 23 December, Oaxaca holds the Night of the Radishes. Artists carve giant radishes into figures and whole scenes. It became official in 1897.",
       "kind": "tradition",
       "sources": [
         {
@@ -44,39 +58,39 @@
           "title": "Oaxaca alista la 129ª edición de la Noche de Rábanos",
           "publisher": "Milenio",
           "url": "https://amp.milenio.com/estados/oaxaca-alista-129-edicion-noche-rabanos",
-          "quote": "miércoles 23 de diciembre se celebre en la capital del estado la 129ª edición de la Noche de Rábanos",
+          "quote": "Esculturas y escenas elaboradas exclusivamente con esta raíz",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "From 16 to 24 December, many families in Mexico hold evening parties called posadas. They often end with breaking a piñata full of treats.",
+      "text": "From 16 to 24 December, many families in Mexico gather in the evenings for posadas, with carols, food and often a piñata full of treats to break.",
       "kind": "tradition",
       "sources": [
         {
-          "title": "December in Oaxaca",
-          "publisher": "MexConnect",
-          "url": "https://mexconnect.com/?p=9340",
-          "quote": "finishing with the breaking of a treat-filled piñata",
-          "checked": "2026-12-24"
-        },
-        {
           "title": "Posadas in Mexico: a traditional Christmas celebration",
           "publisher": "El Universal",
-          "url": "https://eluniversal.com.mx/english/posadas-mexico-traditional-christmas-celebration",
+          "url": "https://www.eluniversal.com.mx/english/posadas-mexico-traditional-christmas-celebration/",
           "quote": "During the posadas , children and adults hit and break the piñata",
           "checked": "2026-12-24"
         },
         {
-          "title": "Una Navidad en Oaxaca con alma de alebrije y palma",
-          "publisher": "Excélsior",
-          "url": "https://www.excelsior.com.mx/cultura/navidad-oaxaca-con-alma-alebrije-y-palma",
-          "quote": "decenas de piñatas elaboradas de manera artesanal están inspiradas en los 16 grupos indígenas",
+          "title": "December in Oaxaca",
+          "publisher": "MexConnect",
+          "url": "https://www.mexconnect.com/articles/1395-december-in-oaxaca/",
+          "quote": "There is music and conviviality, and as a finale the piñata is broken.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Posadas mexicanas: ¿cuál es su origen y qué necesitas para organizarlas?",
+          "publisher": "Chilango",
+          "url": "https://www.chilango.com/que-hacer/posadas-mexicanas-origen-que-necesitas/",
+          "quote": "Piñatas, villancicos, ponche y aguinaldos.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -85,10 +99,10 @@
     "meaning": "Happy Christmas",
     "sources": [
       {
-        "title": "Christmas greetings around the world",
-        "publisher": "Dictionary.com",
-        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
-        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "title": "“¡Feliz Navidad, México!”: políticos envían felicitaciones y buenos deseos",
+        "publisher": "Milenio",
+        "url": "https://amp.milenio.com/politica/politicos-envian-felicitaciones-y-buenos-deseos-para-navidad",
+        "quote": "¡Feliz Navidad, México!",
         "checked": "2026-12-24"
       },
       {
@@ -99,7 +113,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

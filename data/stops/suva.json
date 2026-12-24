@@ -2,7 +2,7 @@
   "id": "suva",
   "facts": [
     {
-      "text": "Early on Christmas morning, smoke rises over Fiji as many families cook a feast in a lovo, an oven dug into the ground.",
+      "text": "Early on Christmas morning in Fiji, smoke rises as many families cook a feast in a lovo, an oven dug into the ground.",
       "kind": "tradition",
       "sources": [
         {
@@ -27,7 +27,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "At Christmas, some Fijian families dress to match, in clothes cut from the same bright, patterned cloth. The custom is called kalavata.",
@@ -55,7 +55,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "In recent years, families have come to Suva's sea front after dark in December to see the Christmas lights and visit the food stalls.",
@@ -74,9 +74,16 @@
           "url": "https://www.fijivillage.com/news/Nasese-Buses-transport-Nausori-and-Tailevu-families-to-Suva-foreshore-to-witness-Christmas-lights-48fx5r/",
           "quote": "Many families from Tailevu, Nausori and Suva got a chance to enjoy and experience the lights, stalls and Christmas spirit at the Suva foreshore",
           "checked": "2026-12-24"
+        },
+        {
+          "title": "Unique Vodafone Christmas in the Park",
+          "publisher": "Vodafone Fiji (event sponsor), 2018",
+          "url": "https://www.vodafone.com.fj/about/about-us/media-releases/media-release-2018/unique-vodafone-christmas-in-the-park",
+          "quote": "More than 10,000 people are expected to converge at the My Suva Park for the annual ritual culminating into the lighting of the Christmas tree at 8 pm.",
+          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -97,9 +104,16 @@
         "url": "https://worldmethodist.org/christmas-in-the-south-pacific/",
         "quote": "Me nomuni na marau ni siganisucu",
         "checked": "2026-12-24"
+      },
+      {
+        "title": "We wish you a Mere Kiritimiti",
+        "publisher": "Pacific Media Network",
+        "url": "https://pmn.co.nz/read/summer/summer-xmas-day-we-wish-you-a-mere-kiritimiti",
+        "quote": "Fiji: Kalougata nomuni siga ni sucu",
+        "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

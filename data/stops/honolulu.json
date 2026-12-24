@@ -15,12 +15,19 @@
         {
           "title": "Honolulu City Lights",
           "publisher": "Hawaii.com",
-          "url": "https://hawaii.com/blog/honolulu-city-lights-at-honolulu-hale",
+          "url": "https://hawaii.com/oahu/things-to-do/honolulu-city-lights",
           "quote": "Shaka Santa has slipped off his snow boots while Mrs. Claus, also known as Tūtū Mele, is dressed in her favorite muʻumuʻu",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Making Shaka Santa and Mele Claus",
+          "publisher": "FLUX Hawaii",
+          "url": "https://fluxhawaii.com/making-shaka-santa-hawaii/",
+          "quote": "Mele Claus has tucked up her aloha print mu‘umu‘u to dip her toes in the fountain water",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "Early in December, Santa visits Waikīkī Beach by outrigger canoe instead of sleigh, with a crew of paddlers to bring him through the waves.",
@@ -36,12 +43,12 @@
         {
           "title": "Only in Hawaii: Santa arrives by outrigger canoe to Waikiki",
           "publisher": "HAWAIʻI Magazine",
-          "url": "https://www.hawaiimagazine.com/?p=26569",
+          "url": "https://www.hawaiimagazine.com/only-in-hawaii-santa-arrives-by-outrigger-canoe-to-waikiki/",
           "quote": "Santa Claus traded in his trusty sled and reindeer for a crew of paddlers",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -64,7 +71,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -91,7 +98,7 @@
     "crowd": "some",
     "hero": {
       "name": "Shaka Santa and Tūtū Mele",
-      "describe": "Two giant smiling statues sit side by side on the rim of a round stone fountain, each about 6.4 m tall. Santa has a white beard, a red hat and rolled-up red trousers, and his big bare feet dangle over the water with his black boots left beside him. He holds up one hand in a shaka, with thumb and little finger out and the three middle fingers curled. Tūtū Mele, with white hair in a bun, wears a long loose flowered dress, a muʻumuʻu, and a bracelet. They look smooth and painted, like huge toys. Floodlights in the fountain shine up through the water and ripple over them. Behind are palm trees and a tall pine wrapped in coloured lights."
+      "describe": "Two giant smiling statues sit side by side on the low stone edge of a fountain, each about 6.4 m tall. Santa has a curly white beard, a red hat and a shiny red coat with short sleeves, thick white fur trim and a wide black belt. His legs are bare from the knee and his big bare feet dangle over the water, with his huge wrinkled black boots standing beside him. He holds up one hand in a shaka, with thumb and little finger out and the three middle fingers curled. Tūtū Mele, with white hair, wears a long flowered dress, a muʻumuʻu, tucked up so she can dip her toes in the water, and a bracelet. They look smooth and painted, like huge toys. Floodlights shine up through the water and ripple over them. Behind are palm trees and a tall pine wrapped in coloured lights."
     }
   },
   "ambience": [

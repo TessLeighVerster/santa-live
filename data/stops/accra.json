@@ -1,0 +1,125 @@
+{
+  "id": "accra",
+  "facts": [
+    {
+      "text": "Young people in Ghana used to build Christmas huts from palm branches, where friends met in the evenings to share food, tell stories, drum and dance.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Where are the Christmas huts, courtesies?",
+          "publisher": "Graphic Online (Daily Graphic, Ghana)",
+          "url": "https://www.graphic.com.gh/features/features/where-are-the-christmas-huts-courtesies.html",
+          "quote": "huts were built with palm fronds where both the young and old gathered in the evenings to tell stories, drum and dance the whole night.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "From palm branches to pine trees: The evolution of Christmas celebrations in Ghana",
+          "publisher": "The Ghana Report",
+          "url": "https://theghanareport.com/from-palm-branches-to-pine-trees-the-evolution-of-christmas-celebrations-in-ghana",
+          "quote": "young people cut palm branches and wove them into simple shelters where friends gathered.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "In December, Oxford Street in Osu fills with lights and music, and the night market nearby grills kebabs and fish over glowing charcoal.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "December in Ghana 2025: A celebration of culture, music, food, unity that brings the world home",
+          "publisher": "Citi Newsroom, Ghana",
+          "url": "https://www.citinewsroom.com/?p=1274332",
+          "quote": "The neighbourhood’s famous Oxford Street becomes a corridor of lights, music, street food, gatherings and movement.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Osu Night Market: Where Accra comes alive after dark",
+          "publisher": "Graphic Online (Daily Graphic, Ghana)",
+          "url": "https://www.graphic.com.gh/features/opinion/ghana-news-osu-night-market-where-accra-comes-alive-after-dark.html",
+          "quote": "Vendors roll in carts, grills spark to life and the air thickens with the aroma of sizzling kebabs",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Christmas Eve is a big concert night in Accra. The singer Stonebwoy holds his yearly BHIM Festival in a stadium on 24 December.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "December in GH 2026: from KiDi to Stonebwoy, Accra's events",
+          "publisher": "Benin Web TV",
+          "url": "https://beninwebtv.bj/en/december-in-gh-2026-from-kidi-to-stonebwoy-accras-key-events/",
+          "quote": "On December 24, the BHIM Festival by Stonebwoy will take place at the University of Ghana stadium.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Where to go this X'Mas",
+          "publisher": "Graphic Online (Graphic Showbiz, Ghana)",
+          "url": "https://www.graphic.com.gh/entertainment/showbiz-news/where-to-go-this-xmas.html",
+          "quote": "Stonebwoy is taking it a notch higher at the Accra Sports Stadium, on Christmas Eve.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Afehyia pa",
+    "language": "Twi",
+    "meaning": "A good wish for Christmas and the New Year",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Afenhyia pa",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Here are 25 African ways of saying Merry Christmas",
+        "publisher": "Face2Face Africa",
+        "url": "https://face2faceafrica.com/article/here-are-25-african-ways-of-saying-merry-christmas/amp",
+        "quote": "Ashanti/Asante/Asante Twi (Ghana) – afehyia pa",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFB000",
+    "#FF4D5E",
+    "#1FCF7A"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "tropical",
+    "houses": "tin-roof",
+    "houseColours": [
+      "#E9C46A",
+      "#D9764A",
+      "#6FB7B0",
+      "#F1E3C4",
+      "#A8C66C"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "market-stalls",
+      "traffic"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "A Christmas hut made of palm branches",
+      "describe": "A small open-fronted hut about 2 m wide, 2 m deep and 2 m tall, standing on bare reddish earth beside a street. The frame is four bamboo poles tied with rope. The roof and three sides are long green palm fronds woven together, with the leaf tips hanging loose like a fringe. A string of small coloured bulbs loops round the doorway and one warm lantern hangs from the roof, so light leaks through the gaps in the leaves and makes stripes on the ground. Inside, six children sit on low wooden stools and a mat, sharing a bowl of rice and a plate of biscuits. One plays a waist-high wooden drum with a skin top, and one stands up to dance. A tin-roofed house painted yellow and a tall palm tree stand behind. Hot, still night, bare feet, bright cotton clothes."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "crickets",
+    "sea"
+  ]
+}

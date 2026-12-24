@@ -23,14 +23,14 @@
           "title": "Christmastime in Argentina",
           "publisher": "SpanishDictionary.com",
           "url": "https://www.spanishdict.com/guide/christmastime-in-argentina",
-          "quote": "lasts at least until 12 am, when it’s time to brindar ( to toast )",
+          "quote": "Argentinians usually have dinner late in the evening on December 24.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "The city of Buenos Aires has banned noisy fireworks. One reason is that the bangs upset dogs and cats, whose hearing is much sharper than ours.",
+      "text": "The city of Buenos Aires has banned noisy fireworks. Loud bangs upset many people and pets, and dogs and cats have especially sensitive ears.",
       "kind": "modern",
       "sources": [
         {
@@ -41,35 +41,21 @@
           "checked": "2026-12-24"
         },
         {
-          "title": "Menos ruido, más respeto",
-          "publisher": "La Nación",
-          "url": "https://www.lanacion.com.ar/editoriales/menos-ruido-mas-respeto-nid30122025/",
-          "quote": "El gobierno de la ciudad de Buenos Aires prohibió el uso de artículos de pirotecnia con efecto audible en todo el territorio porteño.",
-          "checked": "2026-12-24"
-        }
-      ],
-      "verified": null
-    },
-    {
-      "text": "In Argentina, some families light a white paper balloon at Christmas and watch it float up into the night sky, carrying their wishes with it.",
-      "kind": "tradition",
-      "sources": [
-        {
-          "title": "6 tradiciones navideñas que tenés que vivir sí o sí en Argentina",
-          "publisher": "Visit Argentina (national tourism institute)",
-          "url": "https://www.argentina.travel/novedades/6-tradiciones-navidenas-que-tenes-que-vivir-si-o-si-en-argentina",
-          "quote": "en Navidad es un clásico prender un globo blanco que se adentra en el cielo cargado de aspiraciones de cada uno de los invitados",
+          "title": "Fuegos artificiales en Año Nuevo: qué precauciones tomar para proteger a perros y gatos",
+          "publisher": "Vistazo",
+          "url": "https://www.vistazo.com/mascotas/testimonios/2025-12-29-ano-nuevo-fuegos-artificiales-precauciones-proteger-perros-gatos-CG10616455",
+          "quote": "Perros y gatos perciben sonidos a frecuencias mucho más altas que los humanos.",
           "checked": "2026-12-24"
         },
         {
-          "title": "Christmas in Argentina",
-          "publisher": "WhyChristmas.com",
-          "url": "https://www.whychristmas.com/cultures/argentina",
-          "quote": "Another Christmas Eve night tradition are 'globos', paper decorations with a light inside that float into the sky",
+          "title": "Pirotecnia: sanciones, multas y clausuras en Navidad y Año Nuevo",
+          "publisher": "Perfil",
+          "url": "https://www.perfil.com/sociedad/pirotecnia-sanciones-multas-y-clausuras-en-navidad-y-ano-nuevo-aPZlb9V5XK40",
+          "quote": "En la Ciudad de Buenos Aires, el Gobierno porteño prohibió desde el año pasado el uso de pirotecnia con efecto audible.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -92,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -115,14 +101,12 @@
     "treeAccent": null,
     "glow": [
       "string-lights",
-      "lanterns",
-      "fireworks",
       "traffic"
     ],
     "crowd": "some",
     "hero": {
       "name": "Midnight dinner on the terrace",
-      "describe": "A flat city rooftop about 8 m by 5 m, with a red-tiled floor, a low white parapet and big clay pots of leafy green plants. In the middle is a long table for ten under a white cloth: cold summer dishes on oval plates, a round domed sweet bread, a bowl of cherries and slim glasses of pale golden cider held up for a toast. The chairs do not match, as if borrowed from neighbours. In one corner stands a whitewashed brick grill about 1.5 m wide with a sloping metal grate over glowing orange embers and a thin curl of smoke. Two strings of round amber bulbs cross overhead between poles. Above the table one white tissue-paper balloon, about 70 cm tall and shaped like a rounded lantern, drifts upwards with a small warm light inside, and a few more are pale dots high in the sky. Behind are dark apartment blocks with lit balconies. People wear summer clothes. Any fireworks are distant, soft and silent."
+      "describe": "A flat city rooftop about 8 m by 5 m, with a red-tiled floor, a low white parapet and big clay pots of leafy green plants. In the middle is a long table for ten under a white cloth: cold summer dishes on oval plates, a round domed sweet bread, a bowl of cherries and slim glasses of pale golden cider held up for a toast. The chairs do not match, as if borrowed from neighbours. In one corner stands a whitewashed brick grill about 1.5 m wide with a sloping metal grate over glowing orange embers and a thin curl of smoke. Two strings of round amber bulbs cross overhead between poles. Behind are dark apartment blocks with lit balconies. People wear summer clothes."
     }
   },
   "ambience": [

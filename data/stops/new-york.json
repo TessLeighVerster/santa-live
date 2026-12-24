@@ -2,7 +2,7 @@
   "id": "new-york",
   "facts": [
     {
-      "text": "In Dyker Heights, Brooklyn, some families cover their homes in Christmas lights. One garden is famous for toy soldiers as tall as a house.",
+      "text": "In Dyker Heights, Brooklyn, some families cover their homes in Christmas lights. One house is famous for toy soldiers over seven metres tall.",
       "kind": "modern",
       "sources": [
         {
@@ -20,24 +20,24 @@
           "checked": "2026-12-24"
         },
         {
-          "title": "NYC Dyker Heights Christmas Lights 2022: A Look at the Extreme Decorations",
-          "publisher": "NBC New York",
-          "url": "https://www.nbcnewyork.com/entertainment/holidays/dyker-heights-christmas-lights-illuminate-decked-out-homes/3978157/",
-          "quote": "The elaborate decorating started in 1986 by Bensonhurst native, Lucy Spata, and her husband, Angelo.",
+          "title": "Dyker Heights Christmas lights 2026: Everything to know before you go",
+          "publisher": "Brooklyn Paper",
+          "url": "https://www.brooklynpaper.com/dyker-heights-christmas-lights-2026/",
+          "quote": "Other notably decorated houses include Polizitto Toyland (1145 84th St.)",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Just before Christmas, people walk with lanterns in upper Manhattan to remember the poet of 'Twas the Night Before Christmas. It began in 1911.",
+      "text": "Each December, people in upper Manhattan carry lanterns to honour the poet who wrote 'Twas the Night Before Christmas. The event began in 1911.",
       "kind": "tradition",
       "sources": [
         {
           "title": "Church of the Intercession",
           "publisher": "St. Nicholas Center",
           "url": "https://www.stnicholascenter.org/events/189",
-          "quote": "followed by a lantern procession along Broadway",
+          "quote": "The annual event, the oldest and best-known Christmas tradition in northern Manhattan, began in 1911.",
           "checked": "2026-12-24"
         },
         {
@@ -46,9 +46,16 @@
           "url": "https://trinitychurchnyc.org/stories-news/so-you-think-you-know-santa",
           "quote": "In 1911, the adjacent Church of the Intercession — at the time a Trinity chapel — began hosting a festive reading of “A Visit from St. Nicholas” on Christmas Eve.",
           "checked": "2026-12-24"
+        },
+        {
+          "title": "'Twas the Night Before Christmas: Carols & A Reading",
+          "publisher": "Young People's Chorus of New York City",
+          "url": "https://ypc.org/ypc-events/twas-night-before-christmas-reading/",
+          "quote": "followed by a magical lantern procession with St. Nicholas",
+          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -71,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -100,7 +107,7 @@
     "crowd": "busy",
     "hero": {
       "name": "Giant toy soldiers of Dyker Heights",
-      "describe": "Two toy soldiers, each about 8 m tall, stand either side of the front steps of a two-storey brick house, their hats level with the roof. They look like painted wooden toys: tall black hats, round pink cheeks, red coats with gold buttons and white crossed belts, blue trousers and shiny black boots. The house behind is outlined in thousands of tiny warm white bulbs along the roof, windows and railings, and the bare trees in the garden are wrapped in red and green lights. Small floodlights on the lawn shine up at the soldiers. Families in coats look up from the pavement."
+      "describe": "Two toy soldiers, each about 8 m tall, stand either side of the front steps of a big white house with tall white columns and a wide triangular gable. They look like painted wooden toys: tall black drum-shaped hats, pink faces with round red cheeks, red jackets with a white V on the chest, straight red arms with white cuffs, blue legs, and a round red-and-white drum as a base. Between them sits a giant smiling Santa, about 5 m tall, in a shiny red suit with a white beard, black belt, black boots and white mittens held out wide. The balcony, hedges and little fir trees are covered in thousands of tiny warm white bulbs with red bows. Small floodlights shine up at the soldiers. Families in coats look up from the pavement."
     }
   },
   "ambience": [

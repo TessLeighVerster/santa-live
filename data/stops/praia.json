@@ -1,0 +1,110 @@
+{
+  "id": "praia",
+  "facts": [
+    {
+      "text": "In Praia, the night of 24 December is for a big family supper. Many tables have salt cod, a habit brought long ago from Portugal, along with roast chicken.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Cabaz de Natal à moda crioula (issue 956, 25 December 2025)",
+          "publisher": "A Nação, Cabo Verde",
+          "url": "https://www.anacao.cv/wp-content/uploads/2025/12/J_Anacao_956.pdf",
+          "quote": "Importado da tradição portuguesa, o bacalhau ganhou lugar de destaque na tradição de Natal também em Cabo Verde.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Natal sob pressão: Preços altos transformam ceia em desafio para famílias cabo-verdianas",
+          "publisher": "Expresso das Ilhas / Inforpress, Cabo Verde",
+          "url": "https://expressodasilhas.cv/economia/2025/12/22/natal-sob-pressao-precos-altos-transformam-ceia-em-desafio-para-familias-cabo-verdianas/100563",
+          "quote": "O bacalhau, estrela da ceia, disparou para 3.500 a 4.000 escudos o quilo, afastando muitas famílias da tradição que marcou gerações.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Entre o bacalhau e o funaná, o Natal cabo-verdiano não é distante do português",
+          "publisher": "Diário de Notícias, Portugal",
+          "url": "https://www.dn.pt/videos-dn/entre-o-bacalhau-e-o-funan-o-natal-cabo-verdiano-no-distante-do-portugus",
+          "quote": "Cabo Verde, principalmente Ilha de Santiago, foi colonizado por portugueses. Então, esse hábito já foi levado para lá há muito tempo",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Santiago, Praia's island, groups of women play music called batuku. They sit in a circle and beat the rhythm with their palms on a cushion or a bundle of cloth.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Festival of American Folklife 1995 program book, article on Cape Verdean music (batuku)",
+          "publisher": "Smithsonian Institution",
+          "url": "https://folklife-media.si.edu/docs/festival/program-book-articles/FESTBK1995_08.pdf",
+          "quote": "by striking their palms on a bundled-up pano (sash cloth) held between their thighs",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Batuku and Finason",
+          "publisher": "Cabo Verde & Its Music, A Virtual Museum",
+          "url": "https://eng.caboverdeamusica.online/?p=1",
+          "quote": "Nowadays the instrument is a synthetic leather cushion, but in the past, it was a rolled-up cloth or simply the performer’s legs.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Boas Festas",
+    "language": "Cape Verdean Creole and Portuguese",
+    "meaning": "Happy holidays",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Boas Festas",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Cabaz de Natal à moda crioula (issue 956, 25 December 2025)",
+        "publisher": "A Nação, Cabo Verde",
+        "url": "https://www.anacao.cv/wp-content/uploads/2025/12/J_Anacao_956.pdf",
+        "quote": "A Praiatur deseja Boas Festas",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFB52E",
+    "#FF5A5F",
+    "#22B8CF"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "tropical",
+    "houses": "colonial",
+    "houseColours": [
+      "#F4C95D",
+      "#EE8A78",
+      "#8CC7DB",
+      "#F7F1E3",
+      "#9CCB9A"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "lanterns"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "The family supper table",
+      "describe": "A long wooden table, about 3 m by 1 m, set in the open courtyard of a one-storey house with sun-yellow walls, white window frames and blue shutters. It has a white cloth and mixed chairs and stools for nine people, from a grandmother to a toddler. In the middle is a big oval clay dish of salt cod in white flakes with potatoes, onion rings, black olives and halved boiled eggs. Round it are a golden roast chicken, a bowl of rice, a plate of small cakes and jugs of juice. Two strings of warm bulbs cross above the table from the wall to a palm tree, and a lantern stands at each end, so the food and faces glow gold. An uncle in a short-sleeved shirt plays a guitar at the corner. Dry, warm night with a sea breeze moving the edge of the cloth."
+    }
+  },
+  "ambience": [
+    "sea",
+    "wind",
+    "crowd"
+  ]
+}

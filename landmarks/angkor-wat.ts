@@ -1,10 +1,10 @@
 import * as THREE from 'three'
-import { type Kit, type P2, type P3, mix, smooth, lerp } from '../tools/kit.ts'
+import { type Kit, type P2, type P3, mix, smooth } from '../tools/kit.ts'
 
 // Angkor Wat, which faces west. Seen from the west-north-west across the north pond, the angle at which all five lotus-bud towers stand clear.
 // Three galleries, each higher and smaller; the steep upper level (Bakan) carries four corner towers and the central one.
 export const meta = { viewFrom: 288, height: 4.4, radius: 4.5, sacred: true }
-export const bakeOptions = { fine: 0.34, coarse: 1.5 }
+export const bakeOptions = { fine: 0.42, coarse: 1.6 }
 
 /** Smooth grid surface from a function of u and v, both 0 to 1. */
 function sheet(nu: number, nv: number, f: (u: number, v: number) => P3, col?: (p: P3, u: number, v: number) => string, uv?: (u: number, v: number, p: P3) => [number, number]) {
@@ -31,57 +31,60 @@ export function build(k: Kit) {
   for (let i = 0; i < 22; i++) { const a = (i / 22) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.1, 0.12, Math.sin(a) * 4.1, k.rnd(0.6, 1.0), 0.18) }
 }
 
-const STONE = ['#8d7c62', '#978569', '#82735c', '#a08c6c'], ROOF = '#6f675a'
+const STONE = ['#9a8767', '#a69072', '#8f7e63', '#ad966f'], ROOF = '#8b8472'
 function temple(k: Kit) {
-  const stone = (g = 0.95, moss = 0.4) => ({ color: k.pick(STONE), grain: g, moss, vary: 0.08 }), roofM = { color: ROOF, grain: 1, moss: 0.55 }
-  const plan: P2[] = [], q: P2[] = [[1, -0.45], [1, 0.45], [0.8, 0.45], [0.8, 0.8], [0.45, 0.8]]
-  for (let i = 0; i < 4; i++) for (const [x, y] of q) { const c = [1, 0, -1, 0][i], s = [0, 1, 0, -1][i]; plan.push([x * c - y * s, x * s + y * c]) }
-  /** a notched square block, radius r0 below and r1 above */
-  const block = (r0: number, r1: number, y0: number, y1: number, cap = true) => {
-    const l: P3[] = []
-    plan.forEach(([x, z], i) => { const [u, w] = plan[(i + 1) % plan.length], a: P3 = [x * r0, y0, -z * r0], b: P3 = [u * r0, y0, -w * r0], c: P3 = [u * r1, y1, -w * r1], d: P3 = [x * r1, y1, -z * r1]; l.push(a, b, c, a, c, d); if (cap) l.push(d, c, [0, y1, 0]) })
-    return k.soup(l)
-  }
-  const leaf = (x: number, y: number, z: number, w: number, h: number): P3[] => { const d = Math.hypot(x, z) || 1, nx = x / d, nz = z / d, A: P3 = [x - nz * w, y, z + nx * w], B: P3 = [x + nz * w, y, z - nx * w], C: P3 = [x - nx * w, y, z - nz * w], T: P3 = [x + nx * w * 0.25, y + h, z + nz * w * 0.25]; return [A, B, T, B, C, T, C, A, T] }
+  const stone = (g = 0.95, moss = 0.22) => ({ color: k.pick(STONE), grain: g, moss, vary: 0.08 }), roofM = { color: ROOF, grain: 1, moss: 0.28 }
+  const plan: P2[] = []
+  for (let i = 0; i < 4; i++) for (const [x, y] of [[1, -0.5], [1, 0.5], [0.83, 0.83]] as P2[]) { const c = [1, 0, -1, 0][i], s = [0, 1, 0, -1][i]; plan.push([x * c - y * s, x * s + y * c]) }
+  const quad = (l: P3[], a: P3, b: P3, c: P3, d: P3) => { l.push(a, b, c, a, c, d) }
+  /** a notched round-square block, radius r0 below and r1 above */
+  const block = (l: P3[], r0: number, r1: number, y0: number, y1: number, cap = true) => plan.forEach(([x, z], i) => { const [u, w] = plan[(i + 1) % plan.length], c: P3 = [u * r1, y1, -w * r1], d: P3 = [x * r1, y1, -z * r1]; quad(l, [x * r0, y0, -z * r0], [u * r0, y0, -w * r0], c, d); if (cap) l.push(d, c, [0, y1, 0]) })
   /** corbelled vault along x, base at y 0 */
-  const vault = (len: number, w: number, h: number) => k.at(k.extrude([[-w / 2, 0], [w / 2, 0], [w * 0.47, h * 0.36], [w * 0.31, h * 0.76], [0, h], [-w * 0.31, h * 0.76], [-w * 0.47, h * 0.36]], len), { ry: Math.PI / 2 })
-  /** flame-shaped gable end facing +z */
-  const fronton = (w: number, h: number) => k.extrude([[-w / 2, 0], [w / 2, 0], [w * 0.52, h * 0.2], [w * 0.36, h * 0.5], [w * 0.17, h * 0.78], [0, h * 1.12], [-w * 0.17, h * 0.78], [-w * 0.36, h * 0.5], [-w * 0.52, h * 0.2]], 0.035)
-  /** a doorway porch reaching out along +z */
-  const porch = (w: number, h: number, d: number, lit = 0) => {
-    k.add(k.box(w, h, d, 0), stone(), { z: d / 2 }); k.add(k.at(vault(d, w * 1.12, w * 0.62), { ry: Math.PI / 2 }), roofM, { y: h, z: d / 2 }); k.add(fronton(w * 1.12, w * 0.74), stone(1, 0.3), { y: h * 0.98, z: d + 0.01 })
-    for (const s of [-1, 1]) k.add(k.box(w * 0.13, h, w * 0.13, 0), stone(), { x: s * w * 0.4, z: d + w * 0.12 })
-    k.add(k.box(w * 0.48, h * 0.8, 0.012, 0), lit ? { color: '#FFB25a', emit: lit, anim: 'flicker' } : '#2a231c', { z: d + 0.004 })
+  const vault = (len: number, w: number, h: number) => sheet(1, 6, (u, v) => { const [z, y] = ([[1, 0], [0.94, 0.36], [0.62, 0.76], [0, 1], [-0.62, 0.76], [-0.94, 0.36], [-1, 0]] as P2[])[Math.round(v * 6)]; return [(u - 0.5) * len, y * h, z * w / 2] })
+  /** a doorway porch reaching out along +z, with a vaulted roof and a flame-shaped gable */
+  const porch = (w: number, h: number, d: number, lit = 0, pillars = false) => {
+    const l: P3[] = [], x = w / 2, g: P2[] = [[-0.56, -0.02], [0.56, -0.02], [0.58, 0.16], [0.4, 0.42], [0.19, 0.64], [0, 0.9], [-0.19, 0.64], [-0.4, 0.42], [-0.58, 0.16]], F = d + 0.02
+    quad(l, [x, 0, d], [x, 0, 0], [x, h, 0], [x, h, d]); quad(l, [-x, 0, 0], [-x, 0, d], [-x, h, d], [-x, h, 0]); quad(l, [-x, 0, d], [x, 0, d], [x, h, d], [-x, h, d])
+    g.forEach(([a, b], i) => { const [c, e] = g[(i + 1) % 9]; l.push([0, h + 0.25 * w, F], [a * w, h + b * w, F], [c * w, h + e * w, F]) })
+    k.add(k.soup(l), stone()); k.add(k.at(vault(d, w * 1.1, w * 0.62), { ry: Math.PI / 2 }), roofM, { y: h, z: d / 2 })
+    if (pillars) for (const s of [-1, 1]) k.add(k.box(w * 0.12, h, w * 0.12, 0), stone(), { x: s * w * 0.42, z: d + w * 0.1 })
+    const D = (m: number, z: number, y: number): P3[] => { const q: P3[] = []; quad(q, [-w * m, 0, z], [w * m, 0, z], [w * m, h * y, z], [-w * m, h * y, z]); return q }
+    k.add(k.soup(D(0.27, d + 0.004, 0.84)), '#30271e'); if (lit) k.add(k.soup(D(0.17, d + 0.008, 0.7)), { color: '#F08A35', emit: lit, anim: 'flicker' })
   }
   /** a lotus-bud tower */
-  const tower = (R: number, H: number, lit = 0.5) => {
-    k.add(block(R * 1.12, R * 1.08, 0, H * 0.05), stone()); k.add(block(R * 0.94, R * 0.94, H * 0.05, H * 0.24, false), stone())
-    for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => { k.in({ z: R * 0.86 }, () => porch(R * 0.78, H * 0.17, R * 0.34, lit)) })
-    const n = 8, prof = [1.06, 1.05, 1.0, 0.92, 0.81, 0.67, 0.5, 0.32]; let y = H * 0.24
-    const points: P3[] = []
+  const tower = (R: number, H: number, n: number, lit = 0.3) => {
+    const body: P3[] = [], leaves: P3[] = []
+    block(body, R * 0.96, R * 0.96, 0, H * 0.16, false)
+    const prof = (t: number) => 1.08 * Math.pow(1 - Math.pow(t, 2.3) * 0.8, 1.15); let y = H * 0.16
     for (let i = 0; i < n; i++) {
-      const r = R * prof[i], h = H * (0.105 - i * 0.0045)
-      k.add(block(r * 0.88, r, y, y + h * 0.62), stone(1)); k.add(block(r, r * 0.86, y + h * 0.62, y + h), stone(1))
-      for (let j = 0; j < 12; j++) { const a = (j / 12) * 6.28319, corner = j % 3 === 0 ? 0.95 : 1.0; points.push(...leaf(Math.sin(a) * r * corner, y + h * 0.7, Math.cos(a) * r * corner, r * (j % 3 === 0 ? 0.17 : 0.11), h * (j % 3 === 0 ? 1.0 : 0.8))) }
+      const t = i / n, r = R * prof(t), h = (H * 0.73 / n) * (1.18 - 0.36 * t); block(body, r * 0.9, r, y, y + h)
+      for (let j = 0; j < 12; j++) { const a = ((j + 0.5) / 12) * 6.28319, w = r * 0.2, C = Math.cos(a), N = Math.sin(a), q = r * 1.03; leaves.push([N * q - C * w, y + h * 0.88, C * q + N * w], [N * q + C * w, y + h * 0.88, C * q - N * w], [N * q * 0.97, y + h * 1.62, C * q * 0.97]) }
       y += h
     }
-    k.add(k.soup(points), { color: '#94836a', grain: 0.8, moss: 0.25 })
-    k.add(k.lathe([[R * 0.2, 0], [R * 0.26, H * 0.02], [R * 0.13, H * 0.045], [R * 0.17, H * 0.065], [R * 0.05, H * 0.1], [0, H * 0.15]], 8), stone(), { y: y - 0.01 })
+    k.add(k.soup(body), stone(1)); k.add(k.soup(leaves), { color: '#b39c78', grain: 0.8, moss: 0.1 })
+    const f: P2[] = [[0.24, 0], [0.3, 0.03], [0.15, 0.05], [0.2, 0.075], [0.05, 0.11], [0.0, 0.17]]
+    k.add(sheet(7, 5, (u, v) => { const [r, e] = f[Math.round(v * 5)], a = u * 6.28319; return [Math.sin(a) * r * R, y + e * H, Math.cos(a) * r * R] }), stone())
+    for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => k.in({ z: R * 0.86 }, () => porch(R * 0.84, H * 0.16, R * 0.38, i % 3 === 0 ? lit : 0)))
   }
+  const pillar = (h: number, r = 0.024) => sheet(2, 1, (u, v) => [(u - 0.5) * 2 * r, v * h, u === 0.5 ? r : -r * 0.3])
   /** a pillared gallery along x, open side towards +z */
   const gallery = (len: number, h: number, w: number, n: number, aisle = true) => {
-    k.add(k.box(len, h, 0.04, 0), { color: '#5d5140', grain: 0.9, moss: 0.2 }, { z: -w * 0.1 }); k.add(vault(len, w, w * 0.62), roofM, { y: h })
-    for (let i = 0; i < n; i++) k.add(k.cyl(0.022, 0.022, h * (aisle ? 0.74 : 1), 4, true), stone(0.7, 0.1), { x: (i + 0.5) / n * len - len / 2, z: aisle ? w * 0.92 : w * 0.42, ry: Math.PI / 4 })
-    if (aisle) k.add(sheet(1, 3, (u, v) => { const a = v * 1.35; return [(u - 0.5) * len, h * 0.74 + Math.sin(a) * w * 0.36, w * 1.08 - (1 - Math.cos(a)) * w * 0.82] }), roofM)
-    k.add(k.box(len, 0.03, 0.02, 0), stone(), { y: h + w * 0.6 })
+    k.add(sheet(1, 1, (u, v) => [(u - 0.5) * len, v * h, -w * 0.12]), { color: '#7a6a50', grain: 0.9 }); k.add(sheet(1, 1, (u, v) => [(0.5 - u) * len, v * h, -w * 0.4]), stone()); k.add(vault(len, w, w * 0.62), roofM, { y: h })
+    for (let i = 0; i < n; i++) k.add(pillar(h * (aisle ? 0.74 : 1)), stone(0.7, 0.1), { x: (i + 0.5) / n * len - len / 2, z: aisle ? w * 0.95 : w * 0.42 })
+    if (aisle) k.add(sheet(1, 2, (u, v) => [(u - 0.5) * len, h * (0.72 + [0, 0.17, 0.26][Math.round(v * 2)]), w * (1.1 - [0, 0.28, 0.66][Math.round(v * 2)])]), roofM)
   }
-  /** stepped, moulded base */
+  /** stepped, moulded base swept round a rectangle */
   const base = (w: number, d: number, y0: number, y1: number, n: number, lean: number) => {
-    for (let i = 0; i < n; i++) { const t = i / n, h = (y1 - y0) / n, g = lean * (1 - t), out = i % 2 ? 0 : 0.045; k.add(k.box(w + g + out, h, d + g + out, 0), stone(1, 0.45), { y: y0 + i * h }) }
+    const pr: P2[] = []; for (let i = 0; i < n; i++) { const g = lean * (1 - i / n) / 2, a = y0 + (y1 - y0) * i / n, b = y0 + (y1 - y0) * (i + 1) / n; pr.push([g + 0.03, a], [g, a + (b - a) * 0.3], [g + 0.03, b]) } pr.push([-0.35, y1])
+    const l: P3[] = []
+    for (let i = 0; i < pr.length - 1; i++) { const [a, y] = pr[i], [b, v] = pr[i + 1], X = w / 2, Z = d / 2; quad(l, [-X - a, y, Z + a], [X + a, y, Z + a], [X + b, v, Z + b], [-X - b, v, Z + b]); quad(l, [X + a, y, -Z - a], [-X - a, y, -Z - a], [-X - b, v, -Z - b], [X + b, v, -Z - b]); quad(l, [X + a, y, Z + a], [X + a, y, -Z - a], [X + b, v, -Z - b], [X + b, v, Z + b]); quad(l, [-X - a, y, -Z - a], [-X - a, y, Z + a], [-X - b, v, Z + b], [-X - b, v, -Z - b]) }
+    k.add(k.soup(l), stone(1, 0.3))
   }
   const stairs = (w: number, y0: number, y1: number, run: number, n: number) => {
-    for (let i = 0; i < n; i++) { const h = (y1 - y0) / n; k.add(k.box(w, h, run * (1 - i / n), 0), stone(0.8, 0.15), { y: y0 + i * h, z: run * (1 - i / n) / 2 }) }
-    for (const s of [-1, 1]) k.add(k.hull([[s * w * 0.5, y0, 0], [s * w * 0.66, y0, 0], [s * w * 0.5, y0, run * 0.92], [s * w * 0.66, y0, run * 0.92], [s * w * 0.5, y1 + 0.03, 0], [s * w * 0.66, y1 + 0.03, 0]]), stone())
+    const l: P3[] = [], x = w / 2, h = (y1 - y0) / n, r = run / n
+    for (let i = 0; i < n; i++) { const y = y0 + i * h, z = run - i * r; quad(l, [-x, y, z], [x, y, z], [x, y + h, z], [-x, y + h, z]); quad(l, [-x, y + h, z], [x, y + h, z], [x, y + h, z - r], [-x, y + h, z - r]) }
+    for (const s of [-1, 1]) { const a = s * x, b = s * (x + w * 0.18), t = 0.05; quad(l, [a, y0 + t, run], [b, y0 + t, run], [b, y1 + t, 0], [a, y1 + t, 0]); l.push([b, y0, run], [b, y0, 0], [b, y1 + t, 0], [a, y0, run], [b, y0, run], [b, y0 + t, run]) }
+    k.add(k.soup(l), stone(0.8, 0.1))
   }
   const glow = (x: number, y: number, z: number, power = 1.5, reach = 0.75, color = '#FFAE58') => k.lamp(x, y, z, { power, reach, color })
 
@@ -91,28 +94,28 @@ function temple(k: Kit) {
     base(W + 0.3, D + 0.3, 0, 0.24, 3, 0.18)
     k.in({ y: 0.24 }, () => {
       for (const [ry, len, off] of [[0, W, D / 2], [Math.PI, W, D / 2], [Math.PI / 2, D, W / 2], [-Math.PI / 2, D, W / 2]] as P3[]) k.in({ ry }, () => k.in({ z: off - 0.28 }, () => {
-        const back = ry === Math.PI || ry === Math.PI / 2; gallery(len - 0.55, h1, 0.26, back ? 8 : Math.round(len * 5), true)
-        for (const s of ry === 0 ? [-0.72, 0, 0.72] : [0]) k.in({ x: s }, () => { k.in({ z: 0.02 }, () => porch(s ? 0.3 : 0.42, s ? 0.5 : 0.6, 0.34, back ? 0 : 0.55)); k.add(vault(0.5, 0.36, 0.3), roofM, { y: s ? 0.5 : 0.62 }); if (!back) { k.in({ z: 0.4, y: -0.24 }, () => stairs(0.2, 0, 0.24, 0.3, 4)) } })
+        const back = ry === Math.PI || ry === Math.PI / 2; gallery(len - 0.55, h1, 0.26, back ? 7 : Math.round(len * 4.2), true)
+        for (const s of ry === 0 ? [-0.72, 0, 0.72] : [0]) k.in({ x: s }, () => { k.in({ z: 0.02 }, () => porch(s ? 0.3 : 0.42, s ? 0.46 : 0.58, 0.34, back ? 0 : 0.34, !back)); k.add(vault(0.5, 0.36, 0.3), roofM, { y: s ? 0.46 : 0.6 }); if (!back) { k.in({ z: 0.4, y: -0.24 }, () => stairs(0.2, 0, 0.24, 0.3, 4)) } })
       }))
-      for (const x of [-1, 1]) for (const z of [-1, 1]) k.in({ x: x * (W / 2 - 0.26), z: z * (D / 2 - 0.26) }, () => { k.in({ rx: 0 }, () => { for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => porch(0.36, 0.44, 0.3, 0)) ; k.add(block(0.2, 0.2, 0.44, 0.6), stone()); k.add(block(0.22, 0.12, 0.6, 0.74), stone()) }) })
+      for (const x of [-1, 1]) for (const z of [-1, 1]) k.in({ x: x * (W / 2 - 0.26), z: z * (D / 2 - 0.26) }, () => { for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => porch(0.36, 0.44, 0.3, 0)); const l: P3[] = []; block(l, 0.2, 0.22, 0.44, 0.62); block(l, 0.17, 0.12, 0.62, 0.78); k.add(k.soup(l), stone()) })
     })
     // second level
     k.in({ z: -0.12 }, () => {
-      base(3.55, 3.05, 0.2, 0.86, 5, 0.3)
+      base(3.55, 3.05, 0.2, 0.86, 3, 0.3)
       k.in({ y: 0.86 }, () => {
         for (const [ry, len, off] of [[0, 3.4, 1.45], [Math.PI, 3.4, 1.45], [Math.PI / 2, 2.9, 1.7], [-Math.PI / 2, 2.9, 1.7]] as P3[]) k.in({ ry }, () => k.in({ z: off - 0.16 }, () => {
-          const back = ry === Math.PI || ry === Math.PI / 2; gallery(len - 0.3, 0.3, 0.22, back ? 6 : Math.round(len * 5), false)
-          k.in({ z: 0.02 }, () => porch(0.32, 0.38, 0.2, back ? 0 : 0.5)); if (!back) k.in({ y: -0.66, z: 0.2 }, () => stairs(0.24, 0, 0.66, 0.42, 7))
+          const back = ry === Math.PI || ry === Math.PI / 2; gallery(len - 0.3, 0.3, 0.22, back ? 5 : Math.round(len * 4), false)
+          k.in({ z: 0.02 }, () => porch(0.32, 0.38, 0.2, back ? 0 : 0.32)); if (!back) k.in({ y: -0.66, z: 0.2 }, () => stairs(0.24, 0, 0.66, 0.42, 7))
         }))
-        for (const x of [-1, 1]) for (const z of [-1, 1]) k.in({ x: x * 1.58, z: z * 1.33 }, () => { k.add(block(0.24, 0.24, 0, 0.42), stone()); let y = 0.42; for (const r of [0.27, 0.23, 0.17]) { k.add(block(r * 0.9, r, y, y + 0.09), stone()); k.add(block(r, r * 0.8, y + 0.09, y + 0.13), stone()); y += 0.13 } })
+        for (const x of [-1, 1]) for (const z of [-1, 1]) k.in({ x: x * 1.58, z: z * 1.33 }, () => { const l: P3[] = []; block(l, 0.23, 0.23, 0, 0.42, false); let y = 0.42; for (const r of [0.27, 0.23, 0.17]) { block(l, r * 0.88, r, y, y + 0.13); y += 0.13 } k.add(k.soup(l), stone()) })
       })
       // third level, the Bakan: a very steep base, stairs up each side, and the five towers
-      base(2.12, 2.12, 0.86, 1.72, 7, 0.42)
-      for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => { for (const x of i % 3 === 0 ? [-0.8, 0, 0.8] : [0]) k.in({ x, z: 1.05 }, () => stairs(0.2, 0.86, 1.72, 0.44, 9)) })
+      base(2.12, 2.12, 0.86, 1.72, 4, 0.42)
+      for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => { for (const x of i % 3 === 0 ? [-0.8, 0, 0.8] : [0]) k.in({ x, z: 1.05 }, () => stairs(0.2, 0.86, 1.72, 0.44, i % 3 === 0 ? 8 : 5)) })
       k.in({ y: 1.72 }, () => {
-        for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => k.in({ z: 0.93 }, () => { gallery(1.7, 0.27, 0.2, 9, false); k.in({ z: 0 }, () => porch(0.26, 0.33, 0.17, 0.5)) }))
-        for (const x of [-1, 1]) for (const z of [-1, 1]) k.in({ x: x * 0.93, z: z * 0.93 }, () => tower(0.27, 1.62))
-        k.in({ y: 0.12 }, () => { k.add(block(0.55, 0.5, -0.12, 0.12), stone()); tower(0.4, 2.62, 0.7) })
+        for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => k.in({ z: 0.93 }, () => { gallery(1.7, 0.27, 0.2, i % 3 === 0 ? 8 : 4, false); porch(0.26, 0.33, 0.17, i % 3 === 0 ? 0.32 : 0) }))
+        for (const x of [-1, 1]) for (const z of [-1, 1]) k.in({ x: x * 0.93, z: z * 0.93 }, () => tower(0.28, 1.62, 7))
+        k.in({ y: 0.12 }, () => { const l: P3[] = []; block(l, 0.56, 0.5, -0.12, 0.02); k.add(k.soup(l), stone()); tower(0.42, 2.7, 9, 0.4) })
         for (let i = 0; i < 4; i++) k.in({ ry: i * Math.PI / 2 }, () => k.add(vault(0.5, 0.22, 0.14), roofM, { y: 0.26, z: 0.62, ry: Math.PI / 2 }))
         // light on the towers, from their feet
         for (const x of [-1, 1]) for (const z of [-1, 1]) { glow(x * 0.93 - 0.2, 0.42, z * 0.93 + 0.52, 1.5, 0.62); glow(x * 0.93 - 0.5, 0.42, z * 0.93 + 0.1, 1.1, 0.55, '#FF9A48') }
@@ -124,9 +127,11 @@ function temple(k: Kit) {
     for (const x of [-2.3, -1.65, -1.05, -0.36, 0.36, 1.05, 1.65, 2.3]) glow(x, 0.16, 2.62, 1.05, 0.5); for (const z of [-1.7, -1.0, -0.3, 0.4, 1.1, 1.8]) glow(-3.02, 0.16, z, 0.95, 0.5, '#FF9A48')
   })
 
+  // what the ponds mirror: the water shader reflects the four strongest lamps, so four dim ones sit under the floor, right below the towers
+  for (const [x, z, c] of [[-0.93, 0.1, '#6b431c'], [0, -0.87, '#7a4c20'], [0.93, 0.1, '#6b431c'], [0, 1.6, '#54340f']] as [number, number, string][]) k.lamp(x, -1.6, z, { power: 3, reach: 1.4, color: c })
   // ground: lawns, the raised causeway with its naga rail, two libraries, two ponds
   const inPond = (x: number, z: number) => Math.abs(Math.abs(x) - 1.62) < 0.98 && Math.abs(z - 2.95) < 0.52
-  k.island({ rings: 26, height: (x, z) => 0.02 * k.noise(x * 2, z * 2), grain: 0.9, moss: 0.5, hole: (x, z) => inPond(x, z), color: (x, z) => mix(mix('#3c5a2c', '#62703a', 0.5 + 0.5 * k.noise(x * 2, z * 2)), '#8c7350', smooth(0.62, 0.3, Math.abs(x)) * smooth(1.4, 1.8, z) + 0.6 * smooth(0.35, 0, Math.abs(Math.hypot(x, z + 0.75) - 3.2))) })
+  k.island({ rings: 20, height: (x, z) => 0.02 * k.noise(x * 2, z * 2), grain: 0.9, moss: 0.5, hole: (x, z) => inPond(x, z), color: (x, z) => mix(mix('#3c5a2c', '#62703a', 0.5 + 0.5 * k.noise(x * 2, z * 2)), '#8c7350', smooth(0.62, 0.3, Math.abs(x)) * smooth(1.4, 1.8, z) + 0.6 * smooth(0.35, 0, Math.abs(Math.hypot(x, z + 0.75) - 3.2))) })
   for (const s of [-1, 1]) k.in({ x: s * 1.62, z: 2.95 }, () => {
     k.water(sheet(6, 4, (u, v) => [(u - 0.5) * 2.2, -0.02, (0.5 - v) * 1.3]), { color: '#0e3d4e', foam: 0 })
     for (const z of [-1, 1]) k.add(k.box(2.24, 0.07, 0.09, 0), stone(1, 0.5), { z: z * 0.56, y: -0.03 }); for (const x of [-1, 1]) k.add(k.box(0.09, 0.07, 1.2, 0), stone(1, 0.5), { x: x * 1.08, y: -0.03 })
@@ -134,7 +139,7 @@ function temple(k: Kit) {
   })
   k.in({ z: 1.72 }, () => {
     k.add(k.box(0.5, 0.09, 2.5, 0), stone(1, 0.15), { z: 1.2 })
-    for (const s of [-1, 1]) { k.add(k.bar([s * 0.27, 0.17, 0.05], [s * 0.27, 0.17, 2.4], 0.022, 5), stone()); for (let i = 0; i < 9; i++) k.add(k.box(0.03, 0.09, 0.03, 0), stone(), { x: s * 0.27, z: 0.1 + i * 0.28, y: 0.08 }); k.add(k.extrude([[-0.05, 0], [0.05, 0], [0.11, 0.12], [0.08, 0.21], [0, 0.26], [-0.08, 0.21], [-0.11, 0.12]], 0.03), stone(), { x: s * 0.27, y: 0.12, z: 2.42 }) }
+    for (const s of [-1, 1]) { k.add(k.bar([s * 0.27, 0.17, 0.05], [s * 0.27, 0.17, 2.4], 0.022, 5), stone()); for (let i = 0; i < 7; i++) k.add(k.box(0.03, 0.09, 0.03, 0), stone(), { x: s * 0.27, z: 0.1 + i * 0.37, y: 0.08 }); k.add(k.extrude([[-0.03, 0], [0.03, 0], [0.085, 0.1], [0.075, 0.17], [0.03, 0.2], [0, 0.23], [-0.03, 0.2], [-0.075, 0.17], [-0.085, 0.1]], 0.025), stone(), { x: s * 0.27, y: 0.12, z: 2.42 }); glow(s * 0.27, 0.12, 2.68, 0.5, 0.3) }
     for (let i = 0; i < 4; i++) for (const s of [-1, 1]) k.lantern(s * 0.42, 0.3 + i * 0.62, { h: 0.16, power: 0.55 })
   })
   for (const s of [-1, 1]) k.in({ x: s * 1.55, z: 2.12, ry: 0 }, () => { k.add(k.box(0.62, 0.1, 0.36, 0), stone()); k.in({ y: 0.1 }, () => { k.add(k.box(0.5, 0.18, 0.18, 0), stone()); k.add(vault(0.52, 0.24, 0.16), roofM, { y: 0.18 }); for (const r of [0, Math.PI]) k.in({ ry: r }, () => porch(0.16, 0.18, 0.13, 0.5)) }); glow(0, 0.1, 0.42, 0.7, 0.4) })
@@ -145,7 +150,7 @@ function temple(k: Kit) {
     for (let i = 0; i < 13; i++) { const a = i * 2.4, t = -0.5 + (i / 12) * 1.45, c = Math.cos(t), r = k.rnd(0.24, 0.3), D: P3 = [Math.cos(a) * c, Math.sin(t), Math.sin(a) * c], S: P3 = [-Math.sin(a), 0, Math.cos(a)]; const P = (d: number, w: number, y = 0): P3 => [x + D[0] * d + S[0] * w, h + D[1] * d + y, z + D[2] * d + S[2] * w]; const pts: P3[] = []; for (let j = 0; j < 4; j++) { const f = (n: number): P3 => { const b = (n / 4 - 0.5) * 2.5; return P(r * (0.4 + 0.6 * Math.cos(b * 0.8)), r * 0.62 * Math.sin(b), n % 2 ? 0.015 : -0.015) }; pts.push(P(0.05, 0), f(j), f(j + 1)) } k.add(k.soup(pts), { color: k.pick(['#3a6b3a', '#2f5c36', '#4a7a40']), grain: 0.3, anim: 'sway' }) }
   }
   for (const [x, z, h] of [[-3.05, 2.0, 1.5], [-3.35, 1.3, 1.15], [2.95, 2.1, 1.35], [3.3, 1.5, 1.7], [-3.55, -0.2, 1.4], [2.75, 2.75, 1.0], [-2.95, 2.55, 0.95], [3.6, -0.4, 1.45], [1.0, 3.75, 0.8], [-1.9, 3.75, 0.72]] as P3[]) sugarPalm(x, z, h)
-  for (let i = 0; i < 40; i++) { const a = k.rnd(0.12, Math.PI - 0.12), r = k.rnd(3.55, 3.95), x = Math.cos(a) * r, z = -Math.sin(a) * r, s = k.rnd(0.5, 0.95); if (z > -0.3) continue; k.add(k.cyl(0.02, 0.04, 0.5 * s, 3, true), '#4a3828', { x, z }); for (let j = 0; j < 2; j++) k.add(lump(k, s * k.rnd(0.26, 0.38), 0.85, 0.45, 6, 4), { color: k.pick(['#254f30', '#2e5f38', '#1f4530']), grain: 0.9, anim: 'sway' }, { x: x + k.rnd(-0.14, 0.14), y: s * k.rnd(0.45, 0.85), z: z + k.rnd(-0.14, 0.14) }) }
+  for (let i = 0; i < 20; i++) { const a = k.rnd(0.12, Math.PI - 0.12), r = k.rnd(3.55, 3.95), x = Math.cos(a) * r, z = -Math.sin(a) * r, s = k.rnd(0.5, 0.95); if (z > -0.3) continue; k.add(k.cyl(0.02, 0.04, 0.5 * s, 3, true), '#4a3828', { x, z }); for (let j = 0; j < 2; j++) k.add(lump(k, s * k.rnd(0.3, 0.44), 0.85, 0.5, 6, 4), { color: k.pick(['#254f30', '#2e5f38', '#1f4530']), grain: 0.9, anim: 'sway' }, { x: x + k.rnd(-0.14, 0.14), y: s * k.rnd(0.45, 0.85), z: z + k.rnd(-0.14, 0.14) }) }
   // ground mist lying in the courts
   for (let i = 0; i < 14; i++) k.mist(k.rnd(-2.6, 2.6), k.rnd(0.1, 0.3), k.rnd(1.7, 3.6), k.rnd(0.35, 0.6), 0.16, '#c8d4d8')
   for (let i = 0; i < 6; i++) k.mist(k.rnd(-2.4, 2.4), k.rnd(0.7, 1.1), -2.9, k.rnd(0.6, 0.9), 0.22, '#9fc4dc')

@@ -103,6 +103,14 @@ export function block(k: Kit, x: number, z: number, y: number, w: number, h: num
     if (k.rnd() < 0.5) k.add(k.at(new THREE.PlaneGeometry(w * 0.5, H * 0.42), { ry: Math.PI / 2, x: r + 0.006, y: 0.55 * H }), { color: '#FFC070', emit: 0.4, anim: 'window' })
   })
 }
+/** White water along a shore: a flat band between two outlines of equal length. */
+export function surf(k: Kit, inner: P2[], outer: P2[], y = 0.056, foam = 0.85, closed = true) {
+  const l: P3[] = [], n = inner.length
+  for (let i = 0; i < (closed ? n : n - 1); i++) { const j = (i + 1) % n, a = inner[i], b = inner[j], c = outer[j], d = outer[i]; l.push([a[0], y, a[1]], [b[0], y, b[1]], [c[0], y - 0.004, c[1]], [a[0], y, a[1]], [c[0], y - 0.004, c[1]], [d[0], y - 0.004, d[1]]) }
+  const g = k.soup(l), nn = g.getAttribute('normal'); for (let i = 0; i < nn.count; i++) nn.setXYZ(i, 0, 1, 0); k.water(g, { color: '#1b5a72', foam })
+}
+/** A smooth boulder, 42 points (the kit's rock is 240). */
+export function boulder(k: Kit, x: number, y: number, z: number, s: number, color = '#6f6558', moss = 0.4) { k.add(blob(k, s, s > 0.16 ? 1 : 0, 0.75), { color, grain: 0.95, moss, vary: 0.15 }, { x, y, z, ry: k.rnd(6.28), sy: k.rnd(0.6, 1) }) }
 /** Soft ring of mist that melts the rim into the globe. */
 export function rim(k: Kit, n = 24, alpha = 0.18, color = '#9fc4dc') { for (let i = 0; i < n; i++) { const a = ((i + k.rnd(0.7)) / n) * 6.283; k.mist(Math.cos(a) * 4.1, 0.12, Math.sin(a) * 4.1, k.rnd(0.6, 1.1), alpha, color) } }
 

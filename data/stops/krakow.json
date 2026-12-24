@@ -2,7 +2,7 @@
   "id": "krakow",
   "facts": [
     {
-      "text": "Kraków's szopka is a nativity scene that looks like a sparkling palace. Makers copy the city's own towers and cover them in shiny coloured foil.",
+      "text": "Kraków's szopka is a nativity scene that looks like a sparkling palace. Makers borrow the city's own towers and cover them in shiny coloured foil.",
       "kind": "tradition",
       "sources": [
         {
@@ -18,9 +18,16 @@
           "url": "https://www.inyourpocket.com/poland/krakow/articles/szopki-krakowskie-krakows-quirky-nativity-scenes",
           "quote": "Using a variety of lightweight materials and covering them with coloured foil, ribbon and other shiny bits",
           "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas cribs: traditions of szopka art and craft in Cracow",
+          "publisher": "International Journal of Intangible Heritage",
+          "url": "https://www.ijih.org/volumes/article/846",
+          "quote": "The scene is made from fine cardboard and strips of wood or plywood which are covered with colourful tin foil.",
+          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "At Christmas Eve supper in Poland, many families set one extra place at the table, in case an unexpected guest comes to the door.",
@@ -41,7 +48,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "On Christmas Eve in 2025, more than three million people in Poland watched the film Home Alone on television. It is shown there almost every Christmas.",
@@ -69,7 +76,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -92,7 +99,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

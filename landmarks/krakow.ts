@@ -45,6 +45,15 @@ const house = (k: Kit, x: number, z: number, y: number, ry: number, w: number, h
   const cols = o.cols ?? Math.max(1, Math.round(w / 0.13)), rows = o.rows ?? Math.max(1, Math.round(h / 0.16)), step = h / rows
   for (const s of o.back ? [0, Math.PI] : [0]) k.in({ ry: s }, () => panes(k, w * 0.92, step * 0.35, step * 0.35 + step * (rows - 1), d / 2, cols, rows, Math.min(0.05, (w / cols) * 0.45), step * 0.42, { on: o.on ?? 0.6 }))
 })
+/** Six-point bulb. */
+const bulb = (r: number): Geo => { const g = new THREE.OctahedronGeometry(r, 0); g.deleteAttribute('normal'); g.deleteAttribute('uv'); const w = mergeVertices(g, 1e-5); w.computeVertexNormals(); return w }
+/** Fir in about 70 points; snow lies on the upper tiers. */
+const fir = (k: Kit, x: number, z: number, y: number, s: number, snow = 0) => k.in({ x, y, z, s, ry: k.rnd(6), rz: k.rnd(-0.04, 0.04) }, () => {
+  k.add(pipe(0.05, 0.04, 0.2, 4), { color: '#4a3526', grain: 0.8 }); const c = k.pick(['#1f4d38', '#25573c', '#1b4534'])
+  for (let i = 0; i < 4; i++) { const r = 0.4 - i * 0.085; k.add(turn([[r * 0.55, 0.03], [r, 0], [r * 0.55, 0.2], [0.01, 0.46]], 7), { color: mix(c, '#c4d5e0', k.rnd() < snow ? k.rnd(0.35, 0.8) : 0), grain: 0.7, anim: 'sway' }, { y: 0.14 + i * 0.25, ry: i * 0.5 }) }
+})
+/** Leafless tree. */
+const bareTree = (k: Kit, x: number, z: number, y: number, s: number, color = '#5d4836') => k.in({ x, y, z, s, ry: k.rnd(6) }, () => { const b = { color, grain: 0.6 }; k.add(pipe(0.05, 0.028, 0.5, 4), b); for (let i = 0; i < 7; i++) { const a = i * 0.9 + k.rnd(0.4), h = 0.42 + 0.05 * i; k.add(k.at(pipe(0.022, 0.006, k.rnd(0.35, 0.55), 3), { ry: a, rx: k.rnd(0.35, 0.8) }), b, { y: h - 0.05 }) } })
 
 export function build(k: Kit) {
   k.push({ ry: Math.PI - meta.viewFrom * D }) // from here on: +z faces the viewer across the river, +x is to the right (south-east)
@@ -65,7 +74,7 @@ export function build(k: Kit) {
   } })
   k.water(k.sea(4.42, 0.03, 40), { color: '#0f3a4c', foam: 0.05 })
   // embankment wall and steps
-  const W: P3[] = []; for (let i = 0; i < 16; i++) { const a = -3.9 + i * 0.49, b = a + 0.49, za = shore(a) + 0.03, zb = shore(b) + 0.03; W.push([a, -0.1, za], [b, -0.1, zb], [b, 0.17, zb], [a, -0.1, za], [b, 0.17, zb], [a, 0.17, za], [a, 0.17, za], [b, 0.17, zb], [b, 0.17, zb - 0.09], [a, 0.17, za], [b, 0.17, zb - 0.09], [a, 0.17, za - 0.09]) }
+  const W: P3[] = []; for (let i = 0; i < 16; i++) { const a = -3.9 + i * 0.49, b = a + 0.49, za = shore(a) + 0.03, zb = shore(b) + 0.03, ya = 0.17 - 0.25 * smooth(3.95, 4.45, Math.hypot(a, za)), yb = 0.17 - 0.25 * smooth(3.95, 4.45, Math.hypot(b, zb)); W.push([a, -0.1, za], [b, -0.1, zb], [b, yb, zb], [a, -0.1, za], [b, yb, zb], [a, ya, za], [a, ya, za], [b, yb, zb], [b, yb, zb - 0.09], [a, ya, za], [b, yb, zb - 0.09], [a, ya, za - 0.09]) }
   k.add(k.soup(W), { color: '#a59a84', grain: 0.8 })
 
   // ---------- brick walls round the edge of the hill

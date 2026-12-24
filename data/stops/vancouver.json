@@ -22,33 +22,33 @@
         {
           "title": "A holiday tradition: Japanese mandarin oranges",
           "publisher": "Oppy",
-          "url": "https://oppy.com/?p=7714",
+          "url": "https://oppy.com/a-holiday-tradition-japanese-mandarin-oranges/",
           "quote": "At that time, oranges arrived in Vancouver, British Columbia",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On Grouse Mountain, high above Vancouver, visitors can meet reindeer and skate on a mountaintop pond. In 2026 it runs until 24 December.",
+      "text": "At Christmas time, the top of Grouse Mountain, high above Vancouver, has a reindeer to visit, an outdoor skating pond and forest paths full of lights.",
       "kind": "modern",
       "sources": [
         {
           "title": "The Peak of Christmas",
           "publisher": "Grouse Mountain",
           "url": "https://www.grousemountain.com/peak-of-christmas",
-          "quote": "Visit Vixen one of Santa's actual reindeer, in their habitat behind the Skate Pond.",
+          "quote": "Come glide at the only mountaintop outdoor skate pond in the Lower Mainland.",
           "checked": "2026-12-24"
         },
         {
           "title": "Peak of Christmas at Grouse",
           "publisher": "Vancouver's Best Places",
           "url": "https://vancouversbestplaces.com/lower-mainland-ski-hills/grouse-mountain/peak-of-christmas/",
-          "quote": "the place to find sleigh rides, skating, gingerbread houses, Santa Claus, reindeer, and more.",
+          "quote": "There is a reindeer at Grouse Mountain, and there are daily talks to learn about the animal",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -64,14 +64,14 @@
         "checked": "2026-12-24"
       },
       {
-        "title": "Christmas greetings around the world",
-        "publisher": "Dictionary.com",
-        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
-        "quote": "Merry Christmas remains the most common way to express Christmas greetings in the United States.",
+        "title": "Warm Wishes for the Holiday Season",
+        "publisher": "Sam Sullivan, former Mayor of Vancouver",
+        "url": "https://samsullivan.ca/warm-wishes-for-the-holiday-season/",
+        "quote": "A very Merry Christmas and Season’s Greetings to you all",
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

@@ -6,7 +6,7 @@ const VIA_H = 4.4, GROUND = 0.36
 export const restHeight = (p: RoutePoint) => (p.type === 'VIA' ? VIA_H : GROUND)
 export function heightOn(from: RoutePoint, to: RoutePoint, e: number): number {
   const top = Math.min(5.4, 1.6 + distanceKm(from.v, to.v) / 420), a = restHeight(from), b = restHeight(to)
-  return a + (b - a) * e + top * Math.pow(Math.max(0, Math.sin(Math.PI * e)), 0.7)
+  return a + (b - a) * e + top * Math.pow(Math.max(0, Math.sin(Math.PI * e)), 0.85)
 }
 const tangent = (a: RoutePoint, b: RoutePoint, at: THREE.Vector3): THREE.Vector3 => {
   const A = new THREE.Vector3(...a.v), B = new THREE.Vector3(...b.v), n = A.cross(B); if (n.lengthSq() < 1e-10) n.set(0, 0, 1)
@@ -38,8 +38,8 @@ function turn(a: THREE.Vector3, b: THREE.Vector3, t: number, up: THREE.Vector3) 
 export function makeTrail(uTime: THREE.IUniform, uDirect: THREE.IUniform) {
   const pos: number[] = [], nxt: number[] = [], side: number[] = [], par: number[] = [], idx: number[] = []
   for (let i = 0; i < ROUTE.length - 1; i++) {
-    const a = ROUTE[i], b = ROUTE[i + 1], n = Math.max(12, Math.min(64, Math.round(distanceKm(a.v, b.v) / 120))), P = (e: number) => new THREE.Vector3(...slerp(a.v, b.v, e)).multiplyScalar(R + heightOn(a, b, e) + 0.12)
-    for (let k = 0; k <= n; k++) { const e = k / n, p = P(e), q = k < n ? P(e + 0.5 / n) : p.clone().add(p.clone().sub(P(e - 0.5 / n))), base = pos.length / 3; for (const s of [-1, 1]) { pos.push(...p.toArray()); nxt.push(...q.toArray()); side.push(s); par.push(i + e) } if (k < n) idx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2) }
+    const a = ROUTE[i], b = ROUTE[i + 1], n = Math.max(26, Math.min(80, Math.round(distanceKm(a.v, b.v) / 120))), P = (e: number) => new THREE.Vector3(...slerp(a.v, b.v, e)).multiplyScalar(R + heightOn(a, b, e) + 0.12)
+    for (let k = 0; k <= n; k++) { const u = k / n, e = u * u * u * (u * (u * 6 - 15) + 10) * 0.6 + smoothstep(u) * 0.4, p = P(e), q = k < n ? P(Math.min(1, e + 0.002)) : p.clone().add(p.clone().sub(P(e - 0.002))), base = pos.length / 3; for (const s of [-1, 1]) { pos.push(...p.toArray()); nxt.push(...q.toArray()); side.push(s); par.push(i + e) } if (k < n) idx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2) }
   }
   const g = new THREE.BufferGeometry(), f = (a: number[], n: number) => new THREE.Float32BufferAttribute(a, n)
   g.setAttribute('position', f(pos, 3)); g.setAttribute('aNext', f(nxt, 3)); g.setAttribute('aSide', f(side, 1)); g.setAttribute('aPar', f(par, 1)); g.setIndex(idx)

@@ -2,7 +2,7 @@
   "id": "santa-fe",
   "facts": [
     {
-      "text": "On Christmas Eve, people in Santa Fe stroll along Canyon Road past thousands of farolitos: paper bags with sand and a glowing candle inside.",
+      "text": "On Christmas Eve, many people in Santa Fe stroll along Canyon Road past thousands of farolitos: paper bags with sand and a glowing candle inside.",
       "kind": "tradition",
       "sources": [
         {
@@ -22,33 +22,40 @@
         {
           "title": "Little Luminaries",
           "publisher": "Santa Fe Reporter",
-          "url": "https://www.sfreporter.com/arts/2013/12/05/little-luminaries/",
+          "url": "https://sfreporter.com/archives/little-luminaries-2013-12-05/",
           "quote": "Every Christmas Eve, Santa Feans and tourists alike flock to Canyon Road for its famed Farolito Walk",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Some of New Mexico's paper-bag lanterns are now electric and can be used again, but some people still like the glow of a real candle best.",
+      "text": "Some lantern displays in New Mexico are now electric, so they can be used again, but some people still like the glow of a real candle best.",
       "kind": "modern",
       "sources": [
         {
           "title": "Luminaria Traditions",
           "publisher": "US National Park Service",
           "url": "https://www.nps.gov/articles/000/luminaria-traditions.htm",
-          "quote": "Although some purists will argue the electric lanterns are no substitute for the warm glow of a real flame",
+          "quote": "Modern conveniences like plastic and electric luminarias have made the festive decoration more accessible, and reusable",
           "checked": "2026-12-24"
         },
         {
           "title": "Farolito Power: Wicks or Watts?",
           "publisher": "Santa Fe Reporter",
-          "url": "https://www.sfreporter.com/news/40years/2014/12/02/farolito-power-wicks-or-watts/",
-          "quote": "The wax-coated bags give the candles a luminous glow.",
+          "url": "https://sfreporter.com/archives/farolito-power-wicks-watts/",
+          "quote": "The electric ones are all the same. These glow like fire.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Aglow for the Holidays in the Southwest",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/travel/article/aglow-for-the-holidays-in-the-southwestafitz",
+          "quote": "While the inn uses real candles on Christmas Eve, the family decided to leave electric luminarias up year-round",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -56,6 +63,13 @@
     "language": "Spanish",
     "meaning": "Happy Christmas",
     "sources": [
+      {
+        "title": "Santa Fe Farolito Walk on Christmas Eve",
+        "publisher": "Travel Addicts",
+        "url": "https://traveladdicts.net/christmas-eve-santa-fe-farolito-walk/",
+        "quote": "a young girl ran past us joyfully calling out, \"Feliz Navidad.\"",
+        "checked": "2026-12-24"
+      },
       {
         "title": "Christmas greetings around the world",
         "publisher": "Dictionary.com",
@@ -71,7 +85,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

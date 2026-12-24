@@ -2,7 +2,7 @@
   "id": "new-orleans",
   "facts": [
     {
-      "text": "On Christmas Eve in St James Parish, about 40 miles up the river from New Orleans, tall log bonfires are lit to guide Papa Noël.",
+      "text": "On Christmas Eve, up the river from New Orleans in St James Parish, tall log bonfires blaze. Local stories say they light the way for Papa Noël.",
       "kind": "tradition",
       "sources": [
         {
@@ -23,11 +23,11 @@
           "title": "St. James Parish prepares to light Papa Noel's way with traditional levee bonfires",
           "publisher": "WBRZ",
           "url": "https://www.wbrz.com/news/st-james-parish-prepares-to-light-papa-noel-s-way-with-traditional-levee-bonfires",
-          "quote": "huge bonfires appear on the levees of St. James Parish, between Convent and Gramercy.",
+          "quote": "Some oldtimers, though, insist their purpose is to light the way for Papa Noel himself.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "New Orleans has its own Christmas snowman, Mr Bingle. He has holly leaves for wings and an ice-cream cone for a hat.",
@@ -48,7 +48,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -57,10 +57,10 @@
     "meaning": "Merry Christmas",
     "sources": [
       {
-        "title": "Christmas greetings around the world",
-        "publisher": "Dictionary.com",
-        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
-        "quote": "The French for Merry Christmas is Joyeux Noël",
+        "title": "Louisiana Cajun/Creole Artists Bringing Christmas EP Dec. 4",
+        "publisher": "OffBeat Magazine (New Orleans)",
+        "url": "https://www.offbeat.com/news/louisiana-cajun-creole-artists-bringing-christmas-ep-dec-4/",
+        "quote": "South Louisiana offers up a musical treat with the new EP Joyeux Noël, Bon Chrismeusse",
         "checked": "2026-12-24"
       },
       {
@@ -71,7 +71,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

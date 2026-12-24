@@ -15,7 +15,7 @@
         {
           "title": "Know Your Yule Lad Basics",
           "publisher": "The Reykjavík Grapevine",
-          "url": "https://grapevine.is/mag/2025/12/08/know-your-yule-lad-basics-we-keep-getting-older-yule-lads-stay-the-same-age/",
+          "url": "https://grapevine.is/society/article/2025/12/08/know-your-yule-lad-basics-we-keep-getting-older-yule-lads-stay-the-same-age/",
           "quote": "Kertasníkir (Candle Beggar) comes on Christmas Eve, December 24.",
           "checked": "2026-12-24"
         },
@@ -27,7 +27,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "So many new books come out before Christmas in Iceland that people call it the Christmas Book Flood. On Christmas Eve, many curl up with a new one.",
@@ -36,7 +36,7 @@
         {
           "title": "Iceland's Christmas Book Flood (Jólabókaflóð)",
           "publisher": "Visit Iceland",
-          "url": "https://visiticeland.com/article/book-flood",
+          "url": "https://www.visiticeland.com/article/book-flood/",
           "quote": "The books are traditionally exchanged on Christmas Eve, 24 December, and many people spend part of the evening reading their new gifts.",
           "checked": "2026-12-24"
         },
@@ -48,7 +48,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -71,7 +71,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

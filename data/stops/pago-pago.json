@@ -2,34 +2,13 @@
   "id": "pago-pago",
   "facts": [
     {
-      "text": "Samoa is only about 160 kilometres away, but a whole day ahead. When it is Christmas Eve in Pago Pago, it is already Christmas Day there.",
-      "kind": "modern",
-      "sources": [
-        {
-          "title": "Where is the new year celebrated first?",
-          "publisher": "CNN",
-          "url": "https://amp.cnn.com/cnn/travel/article/where-new-year-celebrated-first",
-          "quote": "Samoa and American Samoa are separated by just 101 miles (163 kilometers) – and by an entire year for a full day!",
-          "checked": "2026-12-24"
-        },
-        {
-          "title": "Samoa’s calendar drops Friday, December 30, 2011",
-          "publisher": "EarthSky",
-          "url": "https://earthsky.org/?p=117271",
-          "quote": "has a 24-hour difference between her and the east side of the chain which includes American Samoa",
-          "checked": "2026-12-24"
-        }
-      ],
-      "verified": null
-    },
-    {
-      "text": "In December, choirs from churches and schools in American Samoa take turns to sing Christmas songs at a big event held each year.",
+      "text": "Each December, choirs from churches and schools in American Samoa take turns to sing Christmas songs at a big island event.",
       "kind": "tradition",
       "sources": [
         {
           "title": "Successful 48th Holiday Music Festival",
           "publisher": "Talanei",
-          "url": "https://www.talanei.com/?p=132639",
+          "url": "https://www.talanei.com/2025/12/22/successful-48th-holiday-music-festival/",
           "quote": "Participating groups from around the island included Alofa Tunoa Pentecostal Church, Pava’ia’i Catholic Church, Leone Midkiff Elementary School Faculty and Staff, the Fagatogo Blues Rugby Club, and many others",
           "checked": "2026-12-24"
         },
@@ -41,7 +20,28 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
+    },
+    {
+      "text": "The country of Samoa is only about 160 kilometres away, but a whole day ahead. When it is Christmas Eve in Pago Pago, it is Christmas Day there.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Where is the new year celebrated first?",
+          "publisher": "CNN",
+          "url": "https://edition.cnn.com/travel/article/where-new-year-celebrated-first",
+          "quote": "Samoa and American Samoa are separated by just 101 miles (163 kilometers) – and by an entire year for a full day!",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Samoa’s calendar drops Friday, December 30, 2011",
+          "publisher": "EarthSky",
+          "url": "https://earthsky.org/human-world/friday-december-30-2011-struck-from-samoan-calendar/",
+          "quote": "has a 24-hour difference between her and the east side of the chain which includes American Samoa",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": true
     }
   ],
   "greeting": {
@@ -64,7 +64,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -97,7 +97,7 @@
   },
   "ambience": [
     "sea",
-    "frogs",
+    "crickets",
     "crowd"
   ]
 }

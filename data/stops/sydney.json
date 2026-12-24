@@ -20,12 +20,19 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Sydney has its own Christmas bush. As its small creamy flowers fade, the leafy stars around them grow and turn bright red.",
+      "text": "Christmas bush grows wild around Sydney. As its small creamy flowers fade, the leafy stars around them grow and turn bright red.",
       "kind": "tradition",
       "sources": [
+        {
+          "title": "Ceratopetalum gummiferum",
+          "publisher": "Australian Plants Society",
+          "url": "https://resources.austplants.com.au/plant/ceratopetalum-gummiferumnew-south-wales-christmas-bush/",
+          "quote": "Very common in Hawkesbury Sandstone gullies around Sydney.",
+          "checked": "2026-12-24"
+        },
         {
           "title": "What are the natural signs of Christmas in Australia?",
           "publisher": "SBS News",
@@ -41,7 +48,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -64,7 +71,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

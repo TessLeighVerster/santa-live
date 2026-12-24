@@ -2,14 +2,14 @@
   "id": "bogota",
   "facts": [
     {
-      "text": "On 7 December, the Night of the Little Candles, families in Bogotá and across Colombia light rows of candles and paper lanterns outside their homes.",
+      "text": "On 7 December, the Night of the Little Candles, many families in Bogotá and across Colombia light candles and lanterns outside their homes.",
       "kind": "tradition",
       "sources": [
         {
           "title": "Origen de la celebración del Día de Velitas Bogotá 2025",
           "publisher": "Alcaldía de Bogotá",
           "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/origen-de-la-celebracion-del-dia-de-velitas-bogota-2025",
-          "quote": "La tradicional 'Noche de Velitas', que se celebra hoy 7 de diciembre, es una de las festividades más queridas por la ciudadanía.",
+          "quote": "encender velas, faroles, departir comidas típicas en familia y escuchar música navideña como el inicio oficial de esta temporada festiva",
           "checked": "2026-12-24"
         },
         {
@@ -27,10 +27,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "From 16 to 24 December, many families in Colombia meet each evening to sing by the nativity scene, shaking maracas and tambourines.",
+      "text": "From 16 to 24 December, many families in Colombia meet each evening to pray and sing by the nativity scene, with maracas and tambourines.",
       "kind": "tradition",
       "sources": [
         {
@@ -55,10 +55,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "One night in December 2026, Bogotá closed 91 kilometres of road to cars, so people could cycle, skate and walk there until midnight.",
+      "text": "On 10 December 2026, Bogotá held a night cycling event. It opened 91 kilometres of road to cyclists, skaters and walkers until midnight.",
       "kind": "modern",
       "sources": [
         {
@@ -76,7 +76,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -85,10 +85,10 @@
     "meaning": "Happy Christmas",
     "sources": [
       {
-        "title": "Christmas greetings around the world",
-        "publisher": "Dictionary.com",
-        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
-        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "title": "Así celebra la Navidad el deporte colombiano",
+        "publisher": "Claro Sports Colombia",
+        "url": "https://www.clarosports.com/colombia/asi-celebra-la-navidad-el-deporte-colombiano-mensajes-y-deseos-de-los-atletas-clubes-e-instituciones/",
+        "quote": "desde este 24 de diciembre las personas se empiezan a desear una feliz Navidad",
         "checked": "2026-12-24"
       },
       {
@@ -99,7 +99,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -126,7 +126,7 @@
     ],
     "crowd": "some",
     "hero": {
-      "name": "Rows of little candles and paper lanterns",
+      "name": "Rows of little candles and lanterns",
       "describe": "A stone kerb in front of a white-walled house with a green wooden balcony. Along the kerb stand about thirty thin candles, each 12 cm tall, in red, yellow, blue, green, pink and white, stuck upright on a long wooden board in two neat rows, every one with a small gold flame. Between them sit six paper lanterns, square boxes about 25 cm high, folded from bright paper with cut-out stars on the sides and a candle glowing inside. The light is low and warm, coming up from the ground on to the wall and the faces of two children crouching beside it. No snow: a cool, clear mountain night."
     }
   },

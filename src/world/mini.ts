@@ -85,7 +85,7 @@ void main(){
 }`
 const FRAG = /* glsl */ `
 precision highp float;
-uniform vec3 uMoonDir,uMoon,uSky,uGround,uSanta,uSantaCol,uNose,uNoseCol,uFogCol,uFog; uniform float uWarm,uScale,uFade; uniform sampler2D uNoise;
+uniform vec3 uMoonDir,uMoon,uSky,uGround,uSanta,uSantaCol,uNose,uNoseCol,uFogCol,uFog; uniform float uWarm,uScale,uFade,uFill; uniform sampler2D uNoise;
 varying vec3 vP,vN,vW,vNo; varying vec4 vCol,vWarm; varying vec3 vMat; varying float vTw;
 ${TONE}
 vec3 tri(vec3 p,vec3 w){ return texture2D(uNoise,p.yz).rgb*w.x+texture2D(uNoise,p.zx).rgb*w.y+texture2D(uNoise,p.xy).rgb*w.z; }
@@ -105,6 +105,7 @@ void main(){
   vec3 warm=vWarm.rgb*vWarm.rgb*4.*uWarm; light+=warm;
   vec3 L=uSanta-vW; float d2=dot(L,L); light+=uSantaCol*max(dot(N,L/sqrt(d2))*.8+.2,0.)*mix(.4,1.,ao)/(1.+d2*.22);
   L=uNose-vW; d2=dot(L,L); light+=uNoseCol*max(dot(N,L/sqrt(d2))*.8+.2,0.)*ao*.16/(.05+d2*2.2);
+  light+=vec3(1.,.72,.45)*uFill*(.35+.65*max(dot(N,V),0.))*ao;
   vec3 col=alb*light;
   float m=vMat.z; vec3 H=normalize(uMoonDir+V); float fr=pow(1.-max(dot(N,V),0.),4.);
   float sp=pow(max(dot(N,H),0.),mix(14.,60.,m)); col+=uMoon*sp*sh*mix(.05,.9,m)*mix(vec3(1.),alb*2.5,m);
@@ -153,7 +154,7 @@ void main(){ float r=length(vQ); float n=texture2D(uNoise,vQ*.22+vT.rg+uTime*.00
 export function solidMaterial(light: Light, o: { transparent?: boolean; extra?: string; pose?: string; uniforms?: Record<string, THREE.IUniform>; scale?: number } = {}) {
   return new THREE.ShaderMaterial({
     vertexShader: o.extra || o.pose ? VERT.replace('#ifdef EXTRA\nEXTRA\n#endif', o.extra ?? '').replace('#ifdef POSE\n  POSE\n  #endif', o.pose ?? '') : VERT.replace('#ifdef EXTRA\nEXTRA\n#endif', '').replace('#ifdef POSE\n  POSE\n  #endif', ''),
-    fragmentShader: FRAG, uniforms: { ...light, uScale: { value: o.scale ?? 1 }, uFade: { value: 1 }, ...o.uniforms }, side: THREE.DoubleSide,
+    fragmentShader: FRAG, uniforms: { ...light, uScale: { value: o.scale ?? 1 }, uFade: { value: 1 }, uFill: { value: 0 }, ...o.uniforms }, side: THREE.DoubleSide,
   })
 }
 

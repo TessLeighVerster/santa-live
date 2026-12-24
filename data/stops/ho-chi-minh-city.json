@@ -27,10 +27,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On Christmas Eve, many families here ride into the city centre on motorbikes to see the lights, and the streets around the cathedral fill up.",
+      "text": "On Christmas Eve, many people here ride into the city centre on motorbikes to see the lights, and the streets around the cathedral fill up.",
       "kind": "modern",
       "sources": [
         {
@@ -48,10 +48,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "This Christmas the city's old brick cathedral is covered in about 1,000 kilometres of coloured lights, over its roof and up its two bell towers.",
+      "text": "This Christmas the city's old cathedral is covered in about 1,000 kilometres of coloured lights, over its roof and up its two bell towers.",
       "kind": "modern",
       "sources": [
         {
@@ -62,6 +62,20 @@
           "checked": "2026-12-24"
         },
         {
+          "title": "TP.HCM: Nhà thờ Đức Bà lên đèn Noel từ tối 8/12, hé lộ diện mạo lung linh",
+          "publisher": "Tiền Phong",
+          "url": "https://tienphong.vn/tphcm-nha-tho-duc-ba-len-den-noel-tu-toi-812-he-lo-dien-mao-lung-linh-post1899239.tpo",
+          "quote": "Ánh sáng được bố trí dọc theo mặt tiền, mái ngói và hai tháp chuông",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ngắm loạt nhà thờ lung linh, điểm check-in ‘siêu hot’ mùa Giáng sinh năm nay",
+          "publisher": "Tuổi Trẻ (2025, same length of lights last year)",
+          "url": "https://tuoitre.vn/ngam-loat-nha-tho-lung-linh-diem-check-in-sieu-hot-mua-giang-sinh-nam-nay-20251218195324745.htm",
+          "quote": "Năm nay nhà thờ Đức Bà được thắp sáng bởi 1.000km đèn LED",
+          "checked": "2026-12-24"
+        },
+        {
           "title": "Nhà thờ Đức Bà mấy giờ lên đèn? Lịch bật đèn Giáng sinh 2026",
           "publisher": "Sforum (CellphoneS)",
           "url": "https://cellphones.com.vn/sforum/nha-tho-duc-ba-may-gio-len-den",
@@ -69,7 +83,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -85,14 +99,14 @@
         "checked": "2026-12-24"
       },
       {
-        "title": "Merry Christmas in Different Languages",
-        "publisher": "QuillBot",
-        "url": "https://quillbot.com/blog/wishes-and-expressions/merry-christmas-in-different-languages/",
-        "quote": "Vietnamese: Chúc Mừng Giáng Sinh",
+        "title": "Đức Thánh Cha chúc mừng Giáng Sinh Giáo triều Roma",
+        "publisher": "Vatican News (Vietnamese)",
+        "url": "https://www.vaticannews.va/vi/pope/news/2026-12/duc-leo-xiv-chuc-mung-giang-sinh-giao-trieu-roma.html",
+        "quote": "trao đổi lời chúc mừng Giáng Sinh",
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

@@ -2,13 +2,13 @@
   "id": "kingston",
   "facts": [
     {
-      "text": "On Christmas Eve, towns across Jamaica hold Grand Market. Music and stalls fill the streets, and it can go on into Christmas morning.",
+      "text": "On Christmas Eve, many towns in Jamaica hold Grand Market. Music and stalls fill the streets, and it can go on into Christmas morning.",
       "kind": "tradition",
       "sources": [
         {
           "title": "Christmas Ja",
           "publisher": "National Library of Jamaica",
-          "url": "https://nlj.gov.jm/?p=46079",
+          "url": "https://nlj.gov.jm/exhibition/christmas-ja/",
           "quote": "Grand Market, also called Christmas Market, begins early Christmas Eve morning leading into early Christmas morning",
           "checked": "2026-12-24"
         },
@@ -16,14 +16,21 @@
           "title": "History of Grand Market: A tradition of festivity, culture, and commerce",
           "publisher": "Jamaica Observer",
           "url": "https://www.jamaicaobserver.com/2024/12/24/history-grand-market-tradition-festivity-culture-commerce",
-          "quote": "The streets are filled with music, and market stalls are overflowed with seasonal provisions like sweet yam and sorrel",
+          "quote": "towns and cities in Jamaica come alive as vendors are given special permission to peddle their wares",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Grand Market reset",
+          "publisher": "The Gleaner",
+          "url": "https://jamaica-gleaner.com/article/news/20251224/grand-market-reset",
+          "quote": "Music blasts in the streets, and seasonal provisions like sorrel and gungo peas are in abundance.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Each Boxing Day, the day after Christmas, a big new pantomime full of songs and dancing opens at the Little Theatre in Kingston.",
+      "text": "By tradition, a big new pantomime full of songs and dancing opens at the Little Theatre in Kingston on Boxing Day, the day after Christmas.",
       "kind": "modern",
       "sources": [
         {
@@ -39,9 +46,16 @@
           "url": "https://www.caribbean-beat.com/issue-76/upstaging-tradition",
           "quote": "Beginning on Boxing Day, the day after Christmas, all roads lead to Kingston’s Tom Redcam Avenue, where the Little Theatre Movement hosts its National Pantomime.",
           "checked": "2026-12-24"
+        },
+        {
+          "title": "Channel 876 opens Boxing Day",
+          "publisher": "Jamaica Observer",
+          "url": "https://www.jamaicaobserver.com/2024/12/20/channel-876-opens-boxing-day/",
+          "quote": "Pantomime Company continues theatre tradition of the season",
+          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -62,9 +76,16 @@
         "url": "https://www.whychristmas.com/cultures/jamaica",
         "quote": "In Jamaican Creole/Patois, Happy/Merry Christmas is 'Merri Crissmuss'.",
         "checked": "2026-12-24"
+      },
+      {
+        "title": "Merri Krismuss: Patois definition",
+        "publisher": "Jamaican Patwah",
+        "url": "https://jamaicanpatwah.com/term/Merri-Crissmuss/2669",
+        "quote": "Also spelled as Merri Crissmuss",
+        "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

@@ -23,21 +23,21 @@ export class Team {
   group = new THREE.Group()
   /** Pieces that the play code moves. */
   santa = new THREE.Group(); arm = new THREE.Group(); hat = new THREE.Group(); deer!: THREE.InstancedMesh
-  uRun = { value: 1 }; uStep = { value: 0 }
+  uRun = { value: 1 }; uStep = { value: 0 }; uFill = { value: 0.42 }
   deerInfo!: THREE.InstancedBufferAttribute
   private dust!: THREE.Points
   slots: THREE.Vector3[] = []
   constructor(private light: Light) {}
   async load(base: string) {
     const [sl, de, sa, ar, ha] = await Promise.all(['sleigh', 'reindeer', 'santa', 'santa-arm', 'santa-hat'].map(n => fetchMini(`${base}ac/${n}.bin`)))
-    const rigid = (d: MiniData) => { const m = new THREE.Mesh(d.solid, solidMaterial(this.light, { scale: 2.2, extra: FLOAT_, uniforms: { uRun: this.uRun } })); m.frustumCulled = false; return m }
+    const rigid = (d: MiniData) => { const m = new THREE.Mesh(d.solid, solidMaterial(this.light, { scale: 2.2, extra: FLOAT_, uniforms: { uRun: this.uRun, uFill: this.uFill } })); m.frustumCulled = false; return m }
     const sleigh = rigid(sl); this.group.add(sleigh)
     this.santa.position.set(0, 0.5, -0.03); this.santa.add(rigid(sa)); this.arm.position.set(-0.22, 0.38, 0.02); this.arm.add(rigid(ar)); this.hat.position.set(0, 0.7, -0.012); this.hat.rotation.x = -0.12; this.hat.add(rigid(ha)); this.santa.add(this.arm, this.hat); this.group.add(this.santa)
     // reindeer
     for (let i = 0; i < 8; i++) this.slots.push(new THREE.Vector3(i % 2 ? 0.36 : -0.36, 0, 2.15 + Math.floor(i / 2) * 1.42)); this.slots.push(new THREE.Vector3(0, 0, 2.15 + 4 * 1.42))
     const g = de.solid.clone(), info = new Float32Array(9 * 4); for (let i = 0; i < 9; i++) info.set([(i * 0.381) % 1, i - 4, 0, i === 8 ? 1 : 0], i * 4)
     this.deerInfo = new THREE.InstancedBufferAttribute(info, 4); g.setAttribute('aDeer', this.deerInfo)
-    const mat = solidMaterial(this.light, { scale: 2.2, extra: GAIT + FLOAT_.replace('uniform float uRun;', ''), pose: POSE, uniforms: { uRun: this.uRun, uStep: this.uStep } })
+    const mat = solidMaterial(this.light, { scale: 2.2, extra: GAIT + FLOAT_.replace('uniform float uRun;', ''), pose: POSE, uniforms: { uRun: this.uRun, uStep: this.uStep, uFill: this.uFill } })
     mat.vertexShader = mat.vertexShader.replace('vec4 w=modelMatrix*instanceMatrix*vec4(p,1.);', 'vec4 lp=instanceMatrix*vec4(p,1.); lp.y+=wave(lp.z); vec4 w=modelMatrix*lp;')
     mat.fragmentShader = mat.fragmentShader.replace('varying vec3 vMat;', 'varying vec3 vMat; varying float vNose;').replace('float fd=length(', 'col=mix(col,vec3(9.,.55,.28),vNose); float fd=length(')
     this.deer = new THREE.InstancedMesh(g, mat, 9); this.deer.frustumCulled = false

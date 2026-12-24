@@ -27,7 +27,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "In towns near San Fernando, neighbours carry glowing lanterns through the streets on the nine days before Christmas. The procession is called lubenas.",
@@ -55,28 +55,35 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "San Fernando's giant lanterns put on a light show set to music. One recent festival mixed Christmas carols with Filipino rap.",
+      "text": "San Fernando's giant lanterns put on a light show in time to music. Teams can choose their own songs, and some pick modern ones.",
       "kind": "modern",
       "sources": [
+        {
+          "title": "Giant lanterns illuminate San Fernando City",
+          "publisher": "Daily Tribune",
+          "url": "https://tribune.net.ph/2024/12/23/giant-lanterns-illuminate-san-fernando-city",
+          "quote": "they were given seven minutes to display their lanterns individually with the music of their choice",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Barangay Bulaon wins 117th Giant Lantern Festival in Pampanga",
+          "publisher": "GMA Regional TV",
+          "url": "https://www.gmanetwork.com/regionaltv/community/111947/barangay-bulaon-wins-117th-giant-lantern-festival-in-pampanga/story",
+          "quote": "synchronized movements set to trending K-pop songs, adding a modern twist to the traditional display",
+          "checked": "2026-12-24"
+        },
         {
           "title": "Giant lanterns light up Christmas in Catholic Philippines",
           "publisher": "AFP, in The Philippine Star",
           "url": "https://www.philstar.com/headlines/2025/12/20/2495681/giant-lanterns-light-christmas-catholic-philippines",
           "quote": "accompanied by religious and festive imagery and soundtracked by Filipino rap and Christmas carols",
           "checked": "2026-12-24"
-        },
-        {
-          "title": "Giant lanterns illuminate San Fernando City",
-          "publisher": "Daily Tribune",
-          "url": "https://tribune.net.ph/2024/12/23/giant-lanterns-illuminate-san-fernando-city",
-          "quote": "frenetic bursts of colors and lights that “danced” to music at this year’s Ligligan Parul",
-          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -99,7 +106,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

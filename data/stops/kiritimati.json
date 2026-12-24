@@ -27,10 +27,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Captain Cook reached this island on Christmas Eve 1777 and named it Christmas Island. Kiritimati is that same word in the local spelling, where 'ti' sounds like 's'.",
+      "text": "Captain Cook reached this island on Christmas Eve 1777 and named it Christmas Island. Kiritimati is the local spelling of 'Christmas': the 'ti' sounds like an 's'.",
       "kind": "tradition",
       "sources": [
         {
@@ -55,7 +55,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "Kiritimati is one of the first places on Earth to reach Christmas Day. In 1995 Kiribati moved the date line so that all its islands could share the same date.",
@@ -76,7 +76,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -99,7 +99,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

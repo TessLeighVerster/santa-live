@@ -2,7 +2,7 @@
   "id": "nuuk",
   "facts": [
     {
-      "text": "In Nuuk, orange Christmas stars glow in the windows through the darkest weeks of winter. By tradition they stay up until 6 January.",
+      "text": "In Nuuk, orange Christmas stars glow in the windows. Winter days are short and dark this far north, so the stars help to bring some light.",
       "kind": "tradition",
       "sources": [
         {
@@ -23,14 +23,14 @@
           "title": "Christmas in Greenland",
           "publisher": "WhyChristmas.com",
           "url": "https://www.whychristmas.com/cultures/greenland",
-          "quote": "Another traditional and popular decoration is to put an illuminated star in windows.",
+          "quote": "So the stars help to bring some light.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On the morning of 24 December, Santa traditionally lands by Nuuk's hospital in a red helicopter. He greets the children, then visits the patients inside.",
+      "text": "Nuuk gets a daytime visit too. On the morning of 24 December, Santa traditionally lands by the hospital in a red helicopter to greet children and patients.",
       "kind": "modern",
       "sources": [
         {
@@ -51,11 +51,11 @@
           "title": "Father Christmas in Greenland",
           "publisher": "The International",
           "url": "https://www.the-intl.com/post/father-christmas-in-greenland",
-          "quote": "Santa Claus visits Nuuk on the 24th of December",
+          "quote": "Santa Claus visits Nuuk on the 24th of December, travelling from his home of Uummannaq (or Nissebyen, depending on who you ask) by helicopter.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -78,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

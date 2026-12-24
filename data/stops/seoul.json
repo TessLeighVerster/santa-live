@@ -27,10 +27,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Until 1982, people in Seoul had to be indoors late at night, except on a few nights such as Christmas Eve. For many it is still a big night for going out.",
+      "text": "Until 1982, people in Seoul had to be indoors late at night, except on a few nights such as Christmas Eve. For many young people it is still a big night out.",
       "kind": "tradition",
       "sources": [
         {
@@ -46,9 +46,23 @@
           "url": "https://asianews.network/?p=77070",
           "quote": "Since then, Christmas Eve has been synonymous with a night out on the town for young people",
           "checked": "2026-12-24"
+        },
+        {
+          "title": "Curfew created unique nighttime culture in 1970s",
+          "publisher": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/southkorea/20161101/curfew-created-unique-nighttime-culture-in-1970s",
+          "quote": "When the curfew was in place, all citizens were ordered to stay indoors from midnight until 4 a.m.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "[KOREA ENCOUNTERS] Solemnity vs revelry on Christmas Eve in the 1960s",
+          "publisher": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20191217/korea-encounters-solemnity-vs-revelry-on-christmas-eve-in-the-1960s",
+          "quote": "the lifting of curfew on Christmas Eve",
+          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -71,7 +85,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

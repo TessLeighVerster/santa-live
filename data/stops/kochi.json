@@ -2,7 +2,7 @@
   "id": "kochi",
   "facts": [
     {
-      "text": "Every December, stars glow outside homes in Kochi and across Kerala. The older kind are thin bamboo and coloured paper, and many new ones use tiny LED lights.",
+      "text": "Every December, stars glow outside many homes in Kochi and across Keralam state. Older ones are bamboo and coloured paper, and many new ones use tiny LED lights.",
       "kind": "tradition",
       "sources": [
         {
@@ -27,10 +27,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "In Fort Kochi, local people cover an 80-foot rain tree in lights, stars and clay bells. This year it is switched on at 7 o'clock on Christmas Day evening.",
+      "text": "In Fort Kochi, local people cover an 80-foot rain tree in lights, stars and clay bells. It is lit up for the first time on Christmas Day evening.",
       "kind": "modern",
       "sources": [
         {
@@ -55,7 +55,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -78,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

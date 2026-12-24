@@ -15,12 +15,12 @@
         {
           "title": "Nürnberg's Christmas Market: Nutcracker Sweet",
           "publisher": "Rick Steves' Europe",
-          "url": "https://www.ricksteves.com/watch-read-listen/read/articles/celebrating-with-the-christkind",
+          "url": "https://www.ricksteves.com/watch-read-listen/read/articles/nuernbergs-christmas-market",
           "quote": "For locals, there's no better way to cap their home's Christmas tree than with a miniature version of this angel.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "On Christmas Eve afternoon, a hall in Nuremberg's main railway station becomes a church for a while, and the golden-robed Christkind comes along too.",
@@ -48,7 +48,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "Nuremberg's famous Christmas market shuts at 2pm on Christmas Eve, so at night its wooden stalls with red-and-white striped roofs are closed.",
@@ -76,7 +76,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -99,7 +99,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

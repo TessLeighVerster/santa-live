@@ -1,0 +1,138 @@
+{
+  "id": "kyiv",
+  "facts": [
+    {
+      "text": "In an old Ukrainian Christmas Eve custom, the head of the family holds a spoonful of kutia, a sweet wheat pudding, to the window and invites the frost to supper.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas",
+          "publisher": "Internet Encyclopedia of Ukraine, Canadian Institute of Ukrainian Studies",
+          "url": "https://encyclopediaofukraine.com/pages%5CC%5CH%5CChristmas.htm",
+          "quote": "the head of the house took the first spoonful, opened the window or went out into the yard",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kutia for Christmas: the history of the traditional Ukrainian dish and 5 recipes for the festive table",
+          "publisher": "UNN (Ukrainian National News)",
+          "url": "https://unn.ua/en/news/kutia-for-christmas-the-history-of-a-traditional-ukrainian-dish-and-5-recipes-for-the-festive-table",
+          "quote": "The head of the family would go outside or approach the window with a spoonful of kutia and invite him to the table three times.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Since 2023 Ukraine's official Christmas Day has been 25 December. On Christmas Eve many families wait for the first star before they start supper.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Ukraine Moves Official Christmas Day Holiday To December 25",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "url": "https://www.rferl.org/a/ukraine-christmas-day-moved-zelenskiy-russian-orthodox/32525650.html",
+          "quote": "signed a law on July 28, moving the official Christmas Day holiday to December 25 from January 7",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Celebrating the Ukrainian way: The 12 dishes of Christmas",
+          "publisher": "The Kyiv Independent",
+          "url": "https://kyivindependent.com/the-12-dishes-of-ukrainian-christmas-eve",
+          "quote": "According to tradition, the Christmas Eve celebration begins with the appearance of the first star in the eastern sky.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Winter Festivals",
+          "publisher": "Ukrainian Folklore, University of Alberta",
+          "url": "https://www.artsrn.ualberta.ca/folkloreukraine/?p=91",
+          "quote": "nothing is eaten all day and the family fasts until the first star appears in the evening sky.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "This year a 16-metre Christmas tree glows in the square in front of Saint Sophia in Kyiv, with a little children's train beside it.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Kyiv's Christmas tree brings light and happiness amid a difficult winter",
+          "publisher": "Reuters, published by Cyprus Mail",
+          "url": "https://cyprus-mail.com/2026/12/08/kyivs-christmas-tree-brings-light-and-happiness-amid-a-difficult-winter",
+          "quote": "in front of St Sofia monastery on Sunday where the 16-metre installation was erected",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "What the country's main Christmas tree in Kyiv will look like: details revealed and concept presented",
+          "publisher": "UNN (Ukrainian National News)",
+          "url": "https://unn.ua/en/news/what-the-countrys-main-christmas-tree-in-kyiv-will-look-like-details-revealed-and-concept-presented",
+          "quote": "It will be 16 meters tall. A market stall and a children's train will be located at the site",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The country's main Christmas tree has lit up in Kyiv",
+          "publisher": "UNN (Ukrainian National News)",
+          "url": "https://unn.ua/en/news/the-countrys-main-christmas-tree-lit-up-in-kyiv-what-is-known-about-the-new-year-tree-and-the-holiday-concept",
+          "quote": "the lights on the country’s main Christmas tree were switched on in the capital’s Sophia Square",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Веселого Різдва (Veseloho Rizdva)",
+    "language": "Ukrainian",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Веселого Різдва і з Новим Роком (Veseloho Rizdva)",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Christmas in Ukraine",
+        "publisher": "WhyChristmas.com",
+        "url": "https://www.whychristmas.com/cultures/ukraine.shtml",
+        "quote": "Веселого Різдва",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFC247",
+    "#FF6B4A",
+    "#5AA9FF"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "snow",
+    "houses": "stone",
+    "houseColours": [
+      "#EBCF87",
+      "#A9BFA0",
+      "#A8C3D6",
+      "#F2E9D8",
+      "#D9A79A"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "candles",
+      "light-tree",
+      "string-lights"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "A spoonful of kutia for the frost",
+      "describe": "A deep window in a pale yellow stone house, about 1.2 m wide, seen from the snowy street. One wooden shutter-style window pane is open a hand's width, and white fern-shaped frost covers the glass. A grandfather in a cream shirt with red embroidery at the collar and cuffs leans to the gap and holds out a long wooden spoon heaped with kutia, which is golden wheat grains with black poppy seeds and honey. On the sill are a round brown clay bowl with more kutia and one short beeswax candle, whose flame lights his face and the frost in amber. Beside the bowl stands the didukh, a sheaf of dry wheat about 60 cm tall, tied at the waist with a red ribbon so that it spreads at the top and bottom. A girl peeps over the sill to watch. Light snow falls, and one bright star hangs above the roof."
+    }
+  },
+  "ambience": [
+    "snow-hush",
+    "bells"
+  ]
+}

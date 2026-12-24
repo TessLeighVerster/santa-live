@@ -1,0 +1,139 @@
+{
+  "id": "lagos",
+  "facts": [
+    {
+      "text": "Lagos has a name for its party season: Detty December. Beaches and concerts are packed, roads jam with traffic, and music plays late into the night.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Detty December is one of the world's biggest parties. And that's a big problem for some",
+          "publisher": "CNN, published by KRDO",
+          "url": "https://krdo.com/?p=1685336",
+          "quote": "These ingredients swell Lagos into a carnival hub, its roads jammed and its nights loud with music.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nigeria's celebratory 'detty December' turns sombre amid economic woes",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/features/2024/12/25/nigerias-celebratory-detty-december-turns-sombre-amid-economic-woes",
+          "quote": "Restaurants are usually booked out, the beaches filled and concert venues packed.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Yellow minibuses with black stripes, called danfos, carry crowds across Lagos. Many wear painted sayings, such as \"No condition is permanent\".",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Lagos Through the Eyes of a Danfo Driver",
+          "publisher": "BellaNaija / bird story agency",
+          "url": "https://www.bellanaija.com/2022/01/bird-lagos-danfo-driver/",
+          "quote": "are some of the popular phrases screaming out from the yellow and black-striped bodies of Danfo buses",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Mobile bodies of meaning: city life and the horizons of possibility",
+          "publisher": "The Journal of Modern African Studies, Cambridge University Press",
+          "url": "https://cambridge.org/core/journals/journal-of-modern-african-studies/article/mobile-bodies-of-meaning-city-life-and-the-horizons-of-possibility/EE4EE15CBAD39D1249A74C80FBAE7C12",
+          "quote": "the slogans that danfo workers paint on their vehicles",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "From Danfo to Data: Mapping the Movement of Lagos",
+          "publisher": "Atlas of Popular Transport, MIT",
+          "url": "https://atlasofpopulartransport.mit.edu/lagos",
+          "quote": "Between 60 and 80% of Lagosians rely on informal minibuses—known locally as danfos—to get where they’re going.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Christmas Day, carnival groups in glittering masks parade through old Lagos to trumpets and drums. Families who came back from Brazil long ago began the custom.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "The Fanti Carnival celebrates the heritage of transatlantic slave trade returnees",
+          "publisher": "NPR, published by Connecticut Public",
+          "url": "https://www.ctpublic.org/2026-04-07/the-fanti-carnival-celebrates-the-heritage-of-transatlantic-slave-trade-returnees",
+          "quote": "It takes place in Lagos every Easter and Christmas and has been an on-and-off ritual for over a century, celebrated by communities descended from returnees from the transatlantic slave trade to Brazil.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "An Afro-Brazilian Christmas in Lagos",
+          "publisher": "Africa Is a Country",
+          "url": "https://africasacountry.com/2025/03/an-afro-brazilian-christmas-in-lagos",
+          "quote": "However, the true highlight of the season is the Carnival on Christmas Day.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Ẹ kú ọdún Kérésìmesì",
+    "language": "Yoruba",
+    "meaning": "Greetings for the Christmas festival",
+    "sources": [
+      {
+        "title": "merry Christmas (translations)",
+        "publisher": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/merry_Christmas",
+        "quote": "Yoruba: kú ọdún Kérésìmesì , kú ọdún , kú ìyèdún",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Useful phrases in Yoruba",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/yoruba.php",
+        "quote": "Ẹ ku Ayọ Keresimesi ati Ọdun Tuntun",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Here are 25 African ways of saying Merry Christmas",
+        "publisher": "Face2Face Africa",
+        "url": "https://face2faceafrica.com/article/here-are-25-african-ways-of-saying-merry-christmas/amp",
+        "quote": "Yoruba (Nigeria, Benin) – E ku odun, e ku iye’dun",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFC400",
+    "#FF2E93",
+    "#00C2FF"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "tropical",
+    "houses": "tower-block",
+    "houseColours": [
+      "#E8D3A8",
+      "#D98E5F",
+      "#C9C2B4",
+      "#8FB5A3",
+      "#E6B84C"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "traffic",
+      "string-lights",
+      "market-stalls",
+      "fireworks"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "A yellow danfo bus in the December traffic",
+      "describe": "A boxy, well-used minibus about 4.5 m long and 2 m tall, like an old camper van with a flat nose. It is painted bright taxi yellow with two thin black stripes running all the way round at waist height. The sliding side door is wide open and a young conductor leans out, one hand on the roof rail. Inside are four rows of simple benches with eight or nine people, lit by one small warm bulb. The roof rack holds bags and one wrapped parcel. On the back, in hand-painted red and blue letters, it says No condition is permanent. The paint is chipped and one bumper is dented. Round warm headlights and red tail lights glow on the road. Two more yellow danfos and a few cars wait nose to tail behind it. Beside the road, people dance next to a stack of big black loudspeakers under strings of coloured bulbs, and a woman sells snacks from a small lamp-lit table. Blocks of flats with balconies stand behind."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "traffic"
+  ]
+}

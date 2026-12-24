@@ -20,10 +20,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Christmas starts early here. In 2026, Old San Juan switched on its lights at La Fortaleza, the governor's house, on 13 November.",
+      "text": "Christmas starts early here. On 13 November 2026, the lights went on at La Fortaleza, the governor's house in Old San Juan.",
       "kind": "modern",
       "sources": [
         {
@@ -41,7 +41,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -50,10 +50,10 @@
     "meaning": "Happy Christmas",
     "sources": [
       {
-        "title": "Christmas greetings around the world",
-        "publisher": "Dictionary.com",
-        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
-        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "title": "Navidad: la manifestación más genuina de ser puertorriqueño",
+        "publisher": "El Nuevo Día",
+        "url": "https://www.elnuevodia.com/suplementos/cancionero-navideno/notas/navidad-la-manifestacion-mas-genuina-de-ser-puertorriqueno/",
+        "quote": "“Feliz Navidad” de José Feliciano, canción de fama mundial que retrata la realidad del boricua en la diáspora",
         "checked": "2026-12-24"
       },
       {
@@ -64,7 +64,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

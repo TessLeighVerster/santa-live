@@ -1,0 +1,138 @@
+{
+  "id": "tbilisi",
+  "facts": [
+    {
+      "text": "Many Georgian homes have their own kind of Christmas tree. The chichilaki is a hazelnut branch shaved into long pale curls and dressed with berries, fruit and sweets.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Holiday Greetings From Georgia, Home Of The 'World's Oldest Christmas Tree'",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "url": "https://www.rferl.org/a/gerogia-cristmas-celebrations-alilo-chichilaki-satsivi/31009368.html",
+          "quote": "pick a branch of hazelnut -- or walnut, but hazelnut is better -- and shave it to produce something that looks like a small coniferous tree.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Winter Holidays in Proper Georgian Fashion",
+          "publisher": "Georgia Today",
+          "url": "https://georgiatoday.ge/winter-holidays-in-proper-georgian-fashion/",
+          "quote": "are made by shaving hazelnut or walnut branches into a tree shape.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Orthodox Christmas in Georgia",
+          "publisher": "Advantour",
+          "url": "https://advantour.com/georgia/holidays/christmas.htm",
+          "quote": "Chichilaki are adorned with fruit and sweets",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Orthodox Christmas in Georgia is 7 January. The night before, many people put a lit candle in the window. Next day the singing Alilo procession fills the streets.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "In Photos: Orthodox Georgians Celebrate Christmas",
+          "publisher": "Civil Georgia",
+          "url": "https://civil.ge/?p=465610",
+          "quote": "Lighting a candle for Christmas eve and placing it in windows have in recent years become a common Christmas tradition for many Georgians, including Orthodox and non-Orthodox.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Alilo: The Living Tradition of Christmas in Georgia",
+          "publisher": "Georgia Today",
+          "url": "https://georgiatoday.ge/alilo-the-living-tradition-of-christmas-in-georgia/",
+          "quote": "Every January 7th, the streets of Tbilisi and cities across Georgia come alive with the vibrant and deeply symbolic Alilo procession",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Holiday Greetings From Georgia, Home Of The 'World's Oldest Christmas Tree'",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "url": "https://www.rferl.org/a/gerogia-cristmas-celebrations-alilo-chichilaki-satsivi/31009368.html",
+          "quote": "one of the main Alilo events is a massive parade held on Christmas morning in Tbilisi",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Tonight Tbilisi is already glittering. The city's lights went on in mid-December, and a New Year Village stays open around the big tree until 14 January.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Tbilisi's main Christmas tree lights up at First Republic Square",
+          "publisher": "Georgia Today",
+          "url": "https://georgiatoday.ge/tbilisis-main-christmas-tree-lights-up-at-first-republic-square/",
+          "quote": "the New Year Village is opening and will welcome visitors until January 14.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas in Tbilisi 2026/27: Markets, Lights & Events",
+          "publisher": "Wander-Lush",
+          "url": "https://wander-lush.org/christmas-in-tbilisi-georgia-new-years-eve/",
+          "quote": "This year, the main festivities will take place on First Republic Square from December 13, 2026-January 14, 2027.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "შობას გილოცავთ (Shobas gilotsavt)",
+    "language": "Georgian",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "შობას გილოცავთ (shobas gilotsavt)",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Happy holidays and Merry Christmas in 106 different languages",
+        "publisher": "Berlitz",
+        "url": "https://www.berlitz.com/blog/merry-christmas-different-languages",
+        "quote": "Georgian შობას გილოცავთ (shobas gilotsavt)",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": "Orthodox Christmas is 7 January",
+  "palette": [
+    "#FFB03B",
+    "#E8436E",
+    "#4FA3FF"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "cold",
+    "houses": "verandah",
+    "houseColours": [
+      "#D9A866",
+      "#B5573C",
+      "#EFE2C6",
+      "#9DB8C7",
+      "#7E9A7A"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "market-stalls",
+      "light-tree"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "A chichilaki, the curly white tree",
+      "describe": "A small tree about 80 cm tall standing on a wooden table at a street stall. The trunk is one straight peeled hazelnut stick, as thick as a thumb, set in a round slice of log. From the top, hundreds of long, thin, creamy-white wood shavings hang down in soft curls, so it looks like a fluffy cone or a long wavy beard. A small ring of twig sits near the top. Tucked into the curls are clusters of small red berries, two dried orange slices and a few wrapped sweets. Four or five more chichilaki of different heights, from 30 cm to 1 m, stand beside it. One bare warm bulb hangs above the stall, so the curls glow gold at the edges. Behind are old houses with carved wooden balconies, damp cobbles and bare trees."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "wind"
+  ]
+}

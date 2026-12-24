@@ -20,7 +20,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "On Auckland's Franklin Road, neighbours have dressed their houses in Christmas lights for more than 30 years. The show runs until Christmas Eve.",
@@ -30,18 +30,18 @@
           "title": "Franklin Road Christmas Lights 2026",
           "publisher": "Discover Auckland (Tātaki Auckland Unlimited)",
           "url": "https://www.aucklandnz.com/events/all-events/franklin-road-christmas-lights-2026",
-          "quote": "Every fairy light, inflatable reindeer, twinkling star, and quirky Christmas scene is dreamed up and created by the people who live right here.",
+          "quote": "It’s a community tradition that’s been lovingly built, house by house, for more than 30 years.",
           "checked": "2026-12-24"
         },
         {
           "title": "Auckland's Franklin Road Christmas Lights return with a number of new changes",
           "publisher": "Newstalk ZB",
           "url": "https://www.newstalkzb.co.nz/news/national/auckland-s-franklin-road-christmas-lights-return-with-a-number-of-new-changes",
-          "quote": "Residents have been decorating their homes with lights and festive characters for more than 30 years.",
+          "quote": "Typically, it would begin at the start of the month, running until Christmas Eve.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -64,7 +64,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

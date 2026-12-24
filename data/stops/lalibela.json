@@ -1,0 +1,129 @@
+{
+  "id": "lalibela",
+  "facts": [
+    {
+      "text": "Christmas here is called Genna and falls on 7 January. Tens of thousands of pilgrims in white shawls come to Lalibela to sing and pray by candlelight through the night.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Ethiopians Celebrate Post-Truce Christmas",
+          "publisher": "Voice of America (VOA Africa)",
+          "url": "https://www.voaafrica.com/a/ethiopians-celebrate-post-truce-christmas/6908492.html",
+          "quote": "A white tide of tens of thousands of worshippers of all ages, draped in their immaculate \"netela\" (a shawl covering the head and shoulders), thronged the UNESCO World Heritage Site",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lalibela: 11 churches, each sculpted out of a single block of stone 800 years ago",
+          "publisher": "CBS News, 60 Minutes",
+          "url": "https://www.cbsnews.com/news/lalibela-11-churches-each-sculpted-out-of-a-single-block-of-stone-800-years-ago-60-minutes-2019-12-01/",
+          "quote": "On Christmas Eve, we watched you and your priests lead the chant all night long.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "From Midnight Mass to Doro Wat: Ethiopia Celebrates Christmas",
+          "publisher": "BellaNaija",
+          "url": "https://www.bellanaija.com/2026/01/ethiopia-christmas-genna-2026-photos/",
+          "quote": "Many spend the entire night in candlelit church services",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Genna is also the name of a Christmas game a little like hockey, played in January with curved wooden sticks and a hard wooden ball.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Ethiopian Christmas: Genna",
+          "publisher": "Ethiopian News Agency",
+          "url": "https://www.ena.et/en/?p=41794",
+          "quote": "Players use sticks made out of wood called ‘Gena’ to hit a round, hard wooden ball",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "From Midnight Mass to Doro Wat: Ethiopia Celebrates Christmas",
+          "publisher": "BellaNaija",
+          "url": "https://www.bellanaija.com/2026/01/ethiopia-christmas-genna-2026-photos/",
+          "quote": "a game that looks a lot like field hockey, played with curved wooden sticks and a hard ball.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Some pilgrims walk for days to reach Lalibela for Christmas in January. Others now come by bus, by car or by plane.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Ethiopians Celebrate Post-Truce Christmas",
+          "publisher": "Voice of America (VOA Africa)",
+          "url": "https://www.voaafrica.com/a/ethiopians-celebrate-post-truce-christmas/6908492.html",
+          "quote": "Others arrived on foot from surrounding villages, by car, or by plane from the capital Addis Ababa",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Carving Out Faith",
+          "publisher": "Christianity Today",
+          "url": "https://www.christianitytoday.com/2025/11/carving-out-faith",
+          "quote": "some walking for days or weeks along dusty roads and others arriving by bus before climbing the last steep miles on foot.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "መልካም ገና (Melkam Genna)",
+    "language": "Amharic",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "መልካም ገና (melikami gena)",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "From Midnight Mass to Doro Wat: Ethiopia Celebrates Christmas",
+        "publisher": "BellaNaija",
+        "url": "https://www.bellanaija.com/2026/01/ethiopia-christmas-genna-2026-photos/",
+        "quote": "To everyone who celebrated: Melkam Gena!",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": "Ethiopian Christmas, called Genna, is 7 January",
+  "palette": [
+    "#FFB84D",
+    "#FF7A3D",
+    "#E05A7A"
+  ],
+  "scene": {
+    "ground": "mountain",
+    "season": "mild",
+    "houses": "stone",
+    "houseColours": [
+      "#B5654A",
+      "#C98F6B",
+      "#8C5A45",
+      "#D9B48F"
+    ],
+    "trees": "broadleaf",
+    "treeAccent": null,
+    "glow": [
+      "candles",
+      "lanterns"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "Pilgrims walking with candles",
+      "describe": "Seven people, adults and two children, seen from behind as they climb a dusty red hillside path in single file. Each wears a long white cotton shawl over the head and shoulders, with a narrow woven border of red, green and gold along the edge, and plain sandals. Four of them carry a thin beeswax candle about 25 cm long, cupped with one hand, and the small flames light the folds of the white cloth in warm gold. One older man leans on a tall wooden walking stick. Round two-storey houses of reddish stone with thatched roofs stand beside the path among dark, spreading trees. The churches stay far off, as low shapes cut into the rock, with no inside view, no priests and no holy objects. A clear, cool, starry highland night. This shows the nights around 7 January, so the caption must say so; tonight the hillside is simply quiet."
+    }
+  },
+  "ambience": [
+    "wind",
+    "crickets"
+  ]
+}

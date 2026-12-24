@@ -20,10 +20,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On Christmas morning, hundreds of people jump into Barcelona's harbour for a 200-metre swimming race. Some of them swim dressed as Santa.",
+      "text": "On Christmas morning, hundreds of people swim a 200-metre race in Barcelona's harbour. The first one was held more than 100 years ago.",
       "kind": "modern",
       "sources": [
         {
@@ -34,14 +34,28 @@
           "checked": "2026-12-24"
         },
         {
+          "title": "Guillem Pujol i Laura Rodríguez polvoritzen els rècords històrics de la Copa Nadal",
+          "publisher": "3Cat Esport3",
+          "url": "https://www.3cat.cat/esport3/guillem-pujol-i-laura-rodriguez-polvoritzen-els-records-historics-de-la-copa-nadal/noticia/3387014/",
+          "quote": "la 116a Copa Nadal ha tornat a mostrar el seu enorme arrelament popular en reunir 403 nedadors",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Copa Nadal",
+          "publisher": "Enciclopèdia Catalana",
+          "url": "https://www.enciclopedia.cat/esportpedia/copa-nadal",
+          "quote": "la primera edició tingué lloc l’any 1907",
+          "checked": "2026-12-24"
+        },
+        {
           "title": "La Copa Nadal al Port de Barcelona bat el seu rècord de participants",
           "publisher": "Nació Digital",
           "url": "https://naciodigital.cat/societat/la-copa-nadal-al-port-de-barcelona-bat-el-seu-record-de-participants.html",
-          "quote": "fins a 427 persones inscrites en les diferents categories. La sèrie popular ha sumat 299 dels participants, entre els quals han destacat un any més els nedadors vestits de Pare Noel.",
+          "quote": "ha tornat a organitzar aquest matí de 25 de desembre la Copa Nadal",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -64,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

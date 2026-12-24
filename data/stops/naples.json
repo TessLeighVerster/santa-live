@@ -13,6 +13,13 @@
           "checked": "2026-12-24"
         },
         {
+          "title": "Presepio: an Italian Nativity scene",
+          "publisher": "Victoria and Albert Museum",
+          "url": "https://www.vam.ac.uk/articles/the-neapolitan-nativity",
+          "quote": "Traditionally, the figure of the baby Jesus is only placed in his crib at midnight on Christmas Eve.",
+          "checked": "2026-12-24"
+        },
+        {
           "title": "I piccoli riti regionali di Natale e Capodanno da riscoprire con i figli",
           "publisher": "Nostrofiglio.it (Mondadori Digital)",
           "url": "https://www.nostrofiglio.it/feste/natale/i-piccoli-riti-regionali-di-natale-e-capodanno-da-riscoprire-con-i-figli",
@@ -20,17 +27,17 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On Via San Gregorio Armeno in Naples, workshops make clay nativity figures by hand. Next to the shepherds you can find footballers, singers and tennis stars.",
+      "text": "On Via San Gregorio Armeno in Naples, workshops make clay nativity figures by hand. Next to the shepherds you can find footballers, singers and a tennis star.",
       "kind": "modern",
       "sources": [
         {
           "title": "I più bei presepi di Napoli e della Campania",
           "publisher": "Italia.it (Italian national tourism site)",
           "url": "https://www.italia.it/it/campania/cosa-fare/presepi-piu-belli-di-napoli-e-della-campania",
-          "quote": "potete scoprire tanti personaggi, dai più tradizionali a quelli legati all'attualità come i più richiesti Jannik Sinner",
+          "quote": "personaggi, dai più tradizionali a quelli legati all'attualità come i più richiesti Jannik Sinner e Donald Trump, che vengono creati a mano in meravigliose statuine da presepe",
           "checked": "2026-12-24"
         },
         {
@@ -44,11 +51,18 @@
           "title": "Vanoni e Sinner le statuine più gettonate dei presepi a Napoli",
           "publisher": "askanews, on Libero.it",
           "url": "https://www.libero.it/tv/vanoni-e-sinner-le-statuine-piu-gettonate-dei-presepi-a-napoli_bc6386609128112",
-          "quote": "I personaggi che hanno fatto emozionare gli italiani durante l'anno che sta per concludersi animano le botteghe artigiane dei presepi di Via San Gregorio Armeno",
+          "quote": "La statuina più 'cliccata' dalla gente è quella di Ornella Vanoni, Giorgio Armani, poi c'è Sinner",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Il presepe, Vangelo vivo. Storia di una tradizione di stupore e bellezza",
+          "publisher": "L'Adige",
+          "url": "https://www.ladige.it/salute-e-benessere/il-presepe-vangelo-vivo-storia-di-una-tradizione-di-stupore-e-bellezza-yd5u423t",
+          "quote": "un eccezionale maestro nella lavorazione della terracotta napoletana",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "At Christmas you may hear zampognari in the old streets of Naples. They play in pairs, one on a kind of bagpipe and one on a reedy wooden pipe.",
@@ -62,6 +76,13 @@
           "checked": "2026-12-24"
         },
         {
+          "title": "Zampognari, storia e tradizione del suono che racconta il Natale italiano",
+          "publisher": "Panorama",
+          "url": "https://www.panorama.it/tempo-libero/cultura/zampognari-storia-e-tradizione-del-suono-che-racconta-il-natale-italiano",
+          "quote": "Tradizione vuole che si esibiscano a coppie: un suonatore di zampogna e uno di ciaramella.",
+          "checked": "2026-12-24"
+        },
+        {
           "title": "Napoli senza zampognari",
           "publisher": "RSI Radiotelevisione svizzera",
           "url": "https://www.rsi.ch/info/oltre-la-news/Napoli-senza-zampognari--1239208.html",
@@ -69,7 +90,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -92,7 +113,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

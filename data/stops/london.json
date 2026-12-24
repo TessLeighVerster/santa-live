@@ -2,7 +2,7 @@
   "id": "london",
   "facts": [
     {
-      "text": "The giant Christmas tree in Trafalgar Square is a gift from Norway. One has come every year since 1947, to say thank you for Britain's help in the war.",
+      "text": "The giant Christmas tree in Trafalgar Square is a gift from Norway. One has come every year since 1947, to say thank you for help in the Second World War.",
       "kind": "tradition",
       "sources": [
         {
@@ -20,10 +20,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "London's Tube trains finish early on Christmas Eve. On Christmas Day the whole Underground takes a rest, and no trains run at all.",
+      "text": "London's Tube trains finish early on Christmas Eve. On Christmas Day the whole Underground takes a rest, and no Tube trains run at all.",
       "kind": "modern",
       "sources": [
         {
@@ -41,7 +41,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -64,7 +64,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

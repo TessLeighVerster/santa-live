@@ -27,7 +27,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "At Christmas time, the city council decorates Port Moresby, the capital of Papua New Guinea, with bright Christmas lights.",
@@ -41,14 +41,21 @@
           "checked": "2026-12-24"
         },
         {
-          "title": "Christmas Lights (public notice)",
+          "title": "Christmas Lights (public notice, image filed December 2025)",
           "publisher": "National Capital District Commission",
           "url": "https://www.ncdc.gov.pg/notices/christmas-lights.html",
           "quote": "National Capital District Commission is decorating Port Moresby with beautiful Christmas lights!",
           "checked": "2026-12-24"
+        },
+        {
+          "title": "City Hall lights up capital",
+          "publisher": "The National (Papua New Guinea), 2010",
+          "url": "https://www.thenational.com.pg/?p=14130",
+          "quote": "the skyline was lit up with spectacular fireworks and colourful Christmas lights",
+          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -71,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

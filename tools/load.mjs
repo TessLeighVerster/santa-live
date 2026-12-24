@@ -1,0 +1,8 @@
+// node tools/load.mjs <url> : bytes before Santa is visible and the time it takes on throttled 4G (9 Mbit/s, 170 ms) with a 4x slower processor
+import { chromium } from 'playwright'
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] })
+try { const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await c.newPage(), s = await c.newCDPSession(p); let bytes = 0; const list = []; const urls = {}
+  await s.send('Network.enable'); s.on('Network.responseReceived', e => { urls[e.requestId] = e.response.url }); s.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; list.push([Math.round(e.encodedDataLength / 1024), (urls[e.requestId] ?? '').split('/').slice(-2).join('/')]) })
+  await s.send('Network.emulateNetworkConditions', { offline: false, latency: 170, downloadThroughput: 9e6 / 8, uploadThroughput: 1.5e6 / 8 }); await s.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+  const t = Date.now(); await p.goto(process.argv[2], { waitUntil: 'commit' }); await p.waitForSelector("[data-ready='1']", { state: 'attached', timeout: 40000 }); console.log('Santa visible after', Date.now() - t, 'ms,', Math.round(bytes / 1024), 'KB'); await p.waitForSelector("[data-sharp='1']", { state: 'attached', timeout: 40000 }); console.log('full globe after', Date.now() - t, 'ms,', Math.round(bytes / 1024), 'KB'); await p.waitForTimeout(3500); console.log('everything', Math.round(bytes / 1024), 'KB'); console.log(list.sort((a, b) => b[0] - a[0]).slice(0, 14).map(x => x.join(' ')).join('\n'))
+} finally { await b.close() }

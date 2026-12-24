@@ -2,7 +2,7 @@
   "id": "caracas",
   "facts": [
     {
-      "text": "Caracas has an old Christmas custom called patinatas. Friends roller-skate through the streets at night, then go to church before dawn.",
+      "text": "Caracas has an old Christmas custom called patinatas. Friends roller-skate through the streets by night, and some go on to church before dawn.",
       "kind": "tradition",
       "sources": [
         {
@@ -27,10 +27,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "A giant cross made of lights stands on El Ávila, the mountain beside Caracas. When it is switched on, many people say Christmas has begun.",
+      "text": "Each year a giant cross of lights is switched on high on El Ávila, the mountain beside Caracas. For many people, it means Christmas has begun.",
       "kind": "modern",
       "sources": [
         {
@@ -41,6 +41,13 @@
           "checked": "2026-12-24"
         },
         {
+          "title": "Venezuela vive una anticipada Navidad y augura paz en medio de tensión con EE.UU.",
+          "publisher": "Vistazo / EFE",
+          "url": "https://www.vistazo.com/actualidad/2025-10-01-venezuela-anticipada-navidad-augura-paz-tension-ee-uu-CB10221210",
+          "quote": "También se encendió, como es costumbre anual, la gran cruz del Waraira Repano (Ávila)",
+          "checked": "2026-12-24"
+        },
+        {
           "title": "¡La hallaca no es un tamal!",
           "publisher": "Meer",
           "url": "https://www.meer.com/es/64163-la-hallaca-no-es-un-tamal",
@@ -48,7 +55,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -57,10 +64,10 @@
     "meaning": "Happy Christmas",
     "sources": [
       {
-        "title": "Christmas greetings around the world",
-        "publisher": "Dictionary.com",
-        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
-        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "title": "Mensaje de Navidad 2025 de los obispos de Venezuela",
+        "publisher": "ACI Prensa / EWTN News",
+        "url": "https://www.ewtnnews.com/es/mundo/america/mensaje-de-navidad-2025-de-los-obispos-de-venezuela",
+        "quote": "¡Feliz Navidad y un año nuevo lleno de bendiciones para todos ustedes!",
         "checked": "2026-12-24"
       },
       {
@@ -71,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

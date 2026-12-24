@@ -27,7 +27,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "Fried chicken is another Christmas favourite in Japan. The idea took off after 1974, when a restaurant chain began selling it for Christmas parties.",
@@ -48,14 +48,14 @@
           "checked": "2026-12-24"
         },
         {
-          "title": "How “Kentucky for Christmas” began in Japan",
-          "publisher": "KFC",
-          "url": "https://global.kfc.com/stories/how-kentucky-for-christmas-began-in-japan/",
-          "quote": "The campaign was a hit, and Kentucky for Christmas quickly became a tradition across Japan that lives on to this day.",
+          "title": "Why KFC is a Christmas tradition in Japan",
+          "publisher": "CNN",
+          "url": "https://amp.cnn.com/cnn/travel/article/kfc-christmas-tradition-japan",
+          "quote": "The company launched its “Kentucky for Christmas” marketing campaign in 1974 and the first iteration of the party buckets soon followed.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -78,7 +78,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

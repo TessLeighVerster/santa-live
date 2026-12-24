@@ -1,0 +1,139 @@
+{
+  "id": "cape-town",
+  "facts": [
+    {
+      "text": "On Christmas Eve, bands in smart blazers and hats march through Cape Town's streets, playing carols on trumpets, saxophones, guitars and banjos. Some play until morning.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Parading respectability: an ethnography of the Christmas bands movement in the Western Cape, South Africa (Sylvia Bruinders, PhD dissertation, 2012)",
+          "publisher": "University of Illinois Urbana-Champaign (IDEALS)",
+          "url": "https://www.ideals.illinois.edu/items/31169/bitstreams/103077/data.pdf",
+          "quote": "These are street parades, including house visitations that occur on Christmas Eve and every Sunday thereafter until the entire membership has been visited.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The Colorful Stories, Songs, History Of The Kaapse Klopse",
+          "publisher": "CapeTownMagazine.com",
+          "url": "https://www.capetownmagazine.com/kaapse-klopse",
+          "quote": "While many assume that the Christmas bands and Malay choirs (nagtroepe) that sing and perform in the CBD’s streets on Christmas Eve and New Year’s Eve respectively are part of the Cape Town Minstrel Carnival, they are, in fact, separate.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Sounding the Cape: Music, Identity and Politics in South Africa (Denis-Constant Martin, 2013)",
+          "publisher": "African Minds, via OAPEN Library",
+          "url": "https://library.oapen.org/bitstream/20.500.12657/64069/1/9781920489823.pdf",
+          "quote": "Every band had uniforms made in its colours and, when marching, was preceded by a drum major.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "In suburbs such as Bothasig and Brackenfell, neighbours cover their homes in Christmas lights, and families come by in the evening to look.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Bothasig's Amstel Street ready to welcome public for festive lights drive-through",
+          "publisher": "Eyewitness News (EWN)",
+          "url": "https://www.ewn.co.za/2024/12/04/bothasig-community-ready-to-welcome-the-public-for-festive-lights-drive-through",
+          "quote": "The Cape Town suburb of Bothasig is known for the wonderful Christmas lights displays that residents have been putting up for the last few years.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "PICS: Brackenfell community embraces Christmas cheer",
+          "publisher": "Cape Argus, Independent Newspapers",
+          "url": "https://persfin.co.za/capeargus/news/2024-12-11-pics-brackenfell-community-embraces-christmas-cheer/",
+          "quote": "neighbours in Gelb Crescent deck their homes with lights and trimmings, welcoming visitors to take part in the cheer.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Christmas comes in the middle of summer here. Many families take a picnic to the beach, and on Christmas Eve the sun does not set until about eight o'clock.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Christmas in Cape Town: Where locals go when they skip hosting",
+          "publisher": "Getaway Magazine",
+          "url": "https://www.getaway.co.za/things-to-do/christmas-in-cape-town-where-locals-go-when-they-skip-hosting/",
+          "quote": "Families spread picnic rugs on Muizenberg’s warm sands, surfers chase the Boxing Day swell, and friends gather for sunset sundowners in Camps Bay.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "5 hidden things about Christmas in Cape Town",
+          "publisher": "ComeToCapeTown",
+          "url": "https://www.cometocapetown.com/?p=59290",
+          "quote": "After enjoying a big lunch, many locals flock to the beach to enjoy some beach ball, swimming, frisbee and general fun in the sun.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cape Town, South Africa: Sunrise, Sunset, and Daylength, December 2026",
+          "publisher": "timeanddate.com",
+          "url": "https://www.timeanddate.com/sun/south-africa/cape-town?month=12",
+          "quote": "Sunset Today: 19:58",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Geseënde Kersfees",
+    "language": "Afrikaans",
+    "meaning": "Blessed Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Geseënde Kersfees",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Happy holidays and Merry Christmas in 106 different languages",
+        "publisher": "Berlitz",
+        "url": "https://www.berlitz.com/blog/merry-christmas-different-languages",
+        "quote": "Afrikaans Geseënde Kersfees",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFB347",
+    "#FF5FA2",
+    "#2EC4B6"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "mild",
+    "houses": "flat-roof",
+    "houseColours": [
+      "#3FB8AF",
+      "#F48FB1",
+      "#B5D334",
+      "#2F6DB5",
+      "#F28C38",
+      "#F7D046"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "traffic"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "A Christmas band on the march",
+      "describe": "Ten people walking three abreast up a gently sloping street between low, flat-roofed terraced houses. All wear the same uniform: white trousers, white shirt, white shoes, yellow tie, black blazer with a small round badge, and a white brimmed hat with a black and yellow band and one dark feather on the right side. In front walk a drum major with a long staff and two children of about six and nine who carry nothing. Then come two trumpets and two saxophones in shiny brass, one big tuba, a guitar, a round white-faced banjo, and a cello slung across the body on a strap and plucked like a guitar. The brass catches warm yellow light from open front doors and from strings of bulbs across the street. Beside one door stands a small table with a white cloth, cakes and jugs of cool drink. Warm, dry summer night, no coats, no snow. No face paint, no shiny satin and no parasols: those belong to a different festival. The painted houses are only the street; put no Christmas decorations on them."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "wind",
+    "crickets"
+  ]
+}

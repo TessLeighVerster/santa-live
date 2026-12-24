@@ -53,7 +53,8 @@ export function palmy(k: Kit, x: number, z: number, s: number, y: number, o: { l
     for (let i = 0; i < n; i++) {
       const a = (i / n) * 6.283 + k.rnd(0.5), d = k.rnd(0.55, 0.78), lift = k.rnd(0.02, 0.26), P = (t: number, w: number): P3 => [top[0] + Math.cos(a) * d * t - Math.sin(a) * w, top[1] + lift * Math.sin(t * 2.2) - 0.6 * t * t * d - Math.abs(w) * 0.5, Math.sin(a) * d * t + Math.cos(a) * w]
       const q: [P3, P3, P3, P3][] = []; for (const sd of [-1, 1]) for (const [t0, t1, w0, w1] of [[0, 0.5, 0.02, 0.1], [0.5, 1, 0.1, 0.012]]) q.push(sd > 0 ? [P(t0, 0), P(t1, 0), P(t1, w1), P(t0, w0)] : [P(t0, 0), P(t0, -w0), P(t1, -w1), P(t1, 0)])
-      k.add(sheets(k, q), { color: o.leaf ?? k.pick(['#2f6b3a', '#3b7d41', '#285c38']), anim: 'sway', grain: 0.3 })
+      const g = sheets(k, q), nr = g.getAttribute('normal'); for (let j = 0; j < nr.count; j++) nr.setXYZ(j, Math.cos(a) * 0.45, 0.88, Math.sin(a) * 0.45) // leaves catch the light from above
+      k.add(g, { color: o.leaf ?? k.pick(['#34733e', '#428a48', '#2c643c']), anim: 'sway', grain: 0.3 })
     }
   })
 }
@@ -70,6 +71,24 @@ export function cottage(k: Kit, x: number, z: number, y: number, o: { w?: number
 }
 /** A tiny point of light: six points. */
 export const spark = (r: number) => { const g = new THREE.OctahedronGeometry(r, 0); g.setAttribute('normal', g.getAttribute('position').clone()); return g }
+/** A smooth grid surface from a function of u and v (0 to 1), with colour and flow direction if wanted. */
+export function grid(nu: number, nv: number, f: (u: number, v: number) => P3, o: { col?: (p: P3, u: number, v: number) => string; uv?: (u: number, v: number) => [number, number] } = {}): Geo {
+  const p: number[] = [], c: number[] = [], t: number[] = [], ix: number[] = []
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const u = i / nu, v = j / nv, q = f(u, v); p.push(...q); t.push(...(o.uv ? o.uv(u, v) : [u, v])); if (o.col) c.push(...new THREE.Color(o.col(q, u, v)).toArray())
+    if (i < nu && j < nv) { const a = j * (nu + 1) + i; ix.push(a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1) }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); if (o.col) g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3))
+  g.setIndex(ix); g.computeVertexNormals(); return g
+}
+/** Sea disc like k.sea(), but light (few triangles) and shaded dead flat, so that reflections run on to the rim. */
+export function flatSea(k: Kit, radius = 4.4, y = 0.045, seg = 30): Geo {
+  const l: P3[] = [], rings: [number, number][] = [[0, y], [0.45 * radius, y], [0.86 * radius, y], [0.94 * radius, y * 0.5 - 0.02], [radius, -0.08]]
+  for (let i = 0; i < seg; i++) for (let j = 1; j < rings.length; j++) { const P = ([r, h]: [number, number], t: number): P3 => [Math.cos((t / seg) * 6.28319) * r, h, Math.sin((t / seg) * 6.28319) * r], a = rings[j - 1], b = rings[j]; l.push(P(a, i), P(b, i + 1), P(b, i)); if (j > 1) l.push(P(a, i), P(a, i + 1), P(b, i + 1)) }
+  const g = k.soup(l), n = g.getAttribute('normal'); for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); return g
+}
+/** Turn for k.in() that brings the +z side round to the compass bearing the best view looks from. */
+export const facing = (viewFrom: number) => Math.PI - (viewFrom * Math.PI) / 180
 /** The ring of mist that melts the rim into the globe. */
 export function rim(k: Kit, n = 24, alpha = 0.18, color = '#9fc4dc') { for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.1, 0.12, Math.sin(a) * 4.1, k.rnd(0.6, 1.1), alpha, color) } }
 

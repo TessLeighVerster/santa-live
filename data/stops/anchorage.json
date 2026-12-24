@@ -27,7 +27,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "Moose wander through Anchorage's neighbourhoods. Now and then one gets tangled in Christmas lights, so people are asked to tidy them away.",
@@ -48,7 +48,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -71,7 +71,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -98,7 +98,7 @@
     "crowd": "quiet",
     "hero": {
       "name": "The star on the mountain",
-      "describe": "A huge five-pointed star, about 90 m from tip to tip, lying flat against the steep snowy side of a dark mountain. Only its outline is drawn, as one line of warm white lights that zigzags in and out round the five points, with nothing in the middle, so it looks like a star drawn by hand on the snow. The light spills a soft gold glow on the snow around it. Far below, small wooden houses with snow on their roofs and yellow windows sit among thin dark spruce trees. In front, a bull moose about 2 m tall at the shoulder, dark brown with long pale legs and wide flat antlers, stands calmly in the snow looking up."
+      "describe": "A huge five-pointed star, about 90 m from tip to tip, lying flat against the steep snowy side of a dark mountain. Only its outline is drawn, as one line of warm golden lights that zigzags in and out round the five points, with nothing in the middle, so it looks like a star drawn by hand on the snow. The light spills a soft gold glow on the snow around it. Far below, small wooden houses with snow on their roofs and yellow windows sit among thin dark spruce trees. In front, a bull moose about 2 m tall at the shoulder, dark brown with long pale legs and wide flat antlers, stands calmly in the snow looking up."
     }
   },
   "ambience": [
