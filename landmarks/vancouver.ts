@@ -25,11 +25,11 @@ export function build(k: Kit) {
     const shore = smooth(1.95, 2.3, u - 0.32 * Math.max(0, w - 0.4) * 0.6 + 0.14 * k.noise(w * 1.8, 5))
     let y = -0.14 + shore * (0.24 + 0.2 * smooth(2.4, 3.4, u))
     let m = 0
-    for (const [b, d, h, wd] of peaks) { const px = Math.sin(b / 57.3) * d, pz = -Math.cos(b / 57.3) * d, q = Math.hypot(x - px, z - pz) / wd; if (q < 1.3) { const spur = Math.abs(Math.sin(Math.atan2(x - px, z - pz) * 2.5 + b + 1.6 * k.noise(x * 1.3, z * 1.3))); m = Math.max(m, h * 1.14 * Math.pow(Math.max(0, 1 - q / 1.3), 1.22) * (1 + smooth(0.05, 0.5, q) * (0.5 * (1 - spur) - 0.18 + 0.3 * (rid - 0.6) + 0.28 * (fine - 0.7)))) } }
+    for (const [b, d, h, wd] of peaks) { const px = Math.sin(b / 57.3) * d, pz = -Math.cos(b / 57.3) * d, q = Math.hypot(x - px, z - pz) / wd; if (q < 1.3) { const spur = Math.abs(Math.sin(Math.atan2(x - px, z - pz) * 2.5 + b + 1.6 * k.noise(x * 1.3, z * 1.3))); m = Math.max(m, h * 1.14 * Math.pow(Math.max(0, 1 - q / 1.3), 1.22) * (1 + smooth(0.05, 0.5, q) * (0.4 * (1 - spur) - 0.14 + 0.3 * (rid - 0.6) + 0.28 * (fine - 0.7)))) } }
     y = Math.max(y, m * smooth(2.0, 2.5, u + 0.35 * Math.max(0, w)) + shore * 0.1, -0.14 + (bluff + 0.14) * Math.min(1, park * 1.2) + 0.03 * k.noise(x * 3, z * 3) * park)
     return r > 3.6 ? y * lerp(1, 1.5, smooth(3.6, 4.1, r) * (m > 0.5 ? 1 : 0)) : y
   }
-  k.island({ radius: 4.5, rings: 43, height, grain: 0.95, moss: 0.06, hole: (x, z) => height(x, z) < -0.1 && Math.hypot(x, z) < 4.35, color: (x, z, y, steep) => {
+  k.island({ radius: 4.5, rings: 42, height, grain: 0.95, moss: 0.06, hole: (x, z) => height(x, z) < -0.1 && Math.hypot(x, z) < 4.35, color: (x, z, y, steep) => {
     const snow = smooth(0.92, 1.25, y + 0.3 * k.noise(x * 3, z * 3) - 0.1 * steep), wood = mix('#24503a', '#3d6a45', 0.5 + 0.6 * k.noise(x * 4, z * 4)), rock = '#5f6670'
     const bluff = U(x, z) < 0 ? smooth(1.3, 2.4, steep) : 0
     return y < 0.07 ? '#77705f' : mix(mix(wood, mix(rock, wood, 0.35), bluff), mix('#dde7ee', '#5d6a7c', smooth(1.7, 2.9, steep + 0.5 * k.noise(x * 6, z * 6)) * 0.75), snow)
@@ -71,7 +71,7 @@ export function build(k: Kit) {
     for (const s of [-1, 1]) {
       const z = (u: number) => s * lerp(0.235, half, Math.min(1, Math.abs(Math.abs(u) - 1.95) / 0.5))
       for (const [a, b, m] of [[-3.2, S, 7], [S, N, 22], [N, 3.2, 7]] as number[][]) k.add(k.tube(Array.from({ length: m + 1 }, (_, i) => { const u = lerp(a, b, i / m); return [u, cable(u), z(u)] as P3 }), 0.017, 4, true, Math.round(m * 1.4)), { color: '#7fb59b', grain: 0.1, metal: 0.4 })
-      for (let i = 0; i < 40; i++) { const u = lerp(-2.95, 2.95, i / 39); if (Math.abs(Math.abs(u) - 1.95) < 0.09) continue; quad(hang, [u - 0.0055, deck(u) + 0.1, z(u)], [u + 0.0055, deck(u) + 0.1, z(u)], [u + 0.0055, cable(u), z(u)], [u - 0.0055, cable(u), z(u)]) }
+      for (let i = 0; i < 36; i++) { const u = lerp(-2.95, 2.95, i / 35); if (Math.abs(Math.abs(u) - 1.95) < 0.09) continue; quad(hang, [u - 0.0055, deck(u) + 0.1, z(u)], [u + 0.0055, deck(u) + 0.1, z(u)], [u + 0.0055, cable(u), z(u)], [u - 0.0055, cable(u), z(u)]) }
       for (let i = 0; i < 49; i++) { const u = lerp(-3.12, 3.12, i / 48), y = cable(u) + 0.028, r = 0.024, o = bulbs[i % 3]; quad(o, [u, y - r, z(u)], [u + r, y, z(u)], [u, y + r, z(u)], [u - r, y, z(u)]); quad(o, [u, y - r, z(u)], [u, y, z(u) + r], [u, y + r, z(u)], [u, y, z(u) - r]) }
       for (let i = 0; i < 9; i++) { const u = lerp(-2.9, 2.9, i / 8); k.lamp(u, cable(u) + 0.02, z(u) + s * 0.1, { color: '#FFE2B0', power: 0.22, reach: 0.4 }) }
     }
@@ -96,11 +96,11 @@ export function build(k: Kit) {
 
   // ---- forest: great cedars and firs in Stanley Park, a dark skirt of trees under the snow
   const leafs = ['#1f4a36', '#2a5a3e', '#1a4030', '#33643f']
-  let made = 0; for (let i = 0; i < 900 && made < 175; i++) { const [x, z] = at(k.rnd(-4.2, -2.0), k.rnd(-3.3, 3.2)), y = height(x, z), w = W(x, z); if (y < 0.1 || Math.hypot(x, z) > 4.2 || (Math.abs(w) < 0.3) || k.noise(x * 1.8, z * 1.8 + 3) < -0.3) continue; made++; fir(k, x, z, y - 0.04, k.rnd(0.36, 0.72) * (w < -0.6 ? 0.8 : 1), k.pick(leafs), '#4f8258', 0.85) }
-  made = 0; for (let i = 0; i < 1600 && made < 150; i++) { const a = k.rnd(-0.75, 1.65), r = k.rnd(2.2, 3.9), x = Math.sin(a) * r, z = -Math.cos(a) * r, y = height(x, z); if (y < 0.32 || y > 1.15 || Math.abs(W(x, z)) < 0.25 && y < 0.5) continue; made++; fir(k, x, z, y - 0.04, k.rnd(0.18, 0.34), k.pick(leafs), y > 0.85 ? '#b7c9d4' : '#47765a') }
+  let made = 0; for (let i = 0; i < 900 && made < 175; i++) { const [x, z] = at(k.rnd(-4.2, -2.0), k.rnd(-3.6, 2.8)), y = height(x, z), w = W(x, z); if (y < 0.05 || Math.hypot(x, z) > 4.25 || (Math.abs(w) < 0.3) || k.noise(x * 1.8, z * 1.8 + 3) < -0.3) continue; made++; fir(k, x, z, y - 0.04, k.rnd(0.36, 0.72) * (w < -0.6 ? 0.8 : 1), k.pick(leafs), '#4f8258', 0.85) }
+  made = 0; for (let i = 0; i < 1600 && made < 120; i++) { const a = k.rnd(-0.75, 1.65), r = k.rnd(2.2, 3.9), x = Math.sin(a) * r, z = -Math.cos(a) * r, y = height(x, z); if (y < 0.32 || y > 1.15 || Math.abs(W(x, z)) < 0.25 && y < 0.5) continue; made++; fir(k, x, z, y - 0.04, k.rnd(0.18, 0.34), k.pick(leafs), y > 0.85 ? '#b7c9d4' : '#47765a') }
   k.foliage(170, () => { const [x, z] = at(k.rnd(-3.6, -1.9), k.rnd(-2.9, 2.0)), y = height(x, z); return y < 0.05 || Math.abs(W(x, z)) < 0.25 || Math.hypot(x, z) > 4.1 ? null : [x, z, y - 0.01, k.rnd(0.1, 0.22)] }, { kinds: ['bush', 'bush', 'fern', 'tuft'], leaf: ['#2f5f3a', '#3f7044', '#28523a'] })
   // the seawall path round the headland
-  for (let i = 0; i < 9; i++) { const w = -2.0 + i * 0.42; for (let u = -1.8; u > -3; u -= 0.05) { const [x, z] = at(u, w), y = height(x, z); if (y > 0.07) { if (Math.abs(w) > 0.4 && Math.hypot(x, z) < 4.1) k.lantern(x, z, { y: y - 0.02, h: 0.12, power: 0.5 }); break } } }
+  for (let i = 0; i < 9; i++) { const w = -2.0 + i * 0.42; for (let u = -1.8; u > -3; u -= 0.05) { const [x, z] = at(u, w), y = height(x, z); if (y > 0.07) { if (Math.abs(w) > 0.4 && Math.hypot(x, z) < 4.1) k.lantern(x, z, { y: y - 0.02, h: 0.17, power: 0.6 }); break } } }
 
   // ---- a boat of the carol ships parade, strung with coloured lights
   { const [x, z] = at(-0.35, -1.75); k.in({ x, y: 0.03, z, ry: AXIS + Math.PI / 2 + 0.5, s: 1.3 }, () => {

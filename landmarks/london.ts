@@ -111,6 +111,8 @@ export function surf(k: Kit, inner: P2[], outer: P2[], y = 0.056, foam = 0.85, c
 }
 /** A smooth boulder, 42 points (the kit's rock is 240). */
 export function boulder(k: Kit, x: number, y: number, z: number, s: number, color = '#6f6558', moss = 0.4) { k.add(blob(k, s, s > 0.16 ? 1 : 0, 0.75), { color, grain: 0.95, moss, vary: 0.15 }, { x, y, z, ry: k.rnd(6.28), sy: k.rnd(0.6, 1) }) }
+/** Where the island's surface really is: k.island lowers the outer fifth towards the rim. */
+export const onGround = (h: (x: number, z: number) => number, x: number, z: number) => { const r = Math.hypot(x, z) / 4.5; return h(x, z) * smooth(1, 0.8, r) - 0.16 * smooth(0.8, 1, r) }
 /** Soft ring of mist that melts the rim into the globe. */
 export function rim(k: Kit, n = 24, alpha = 0.18, color = '#9fc4dc') { for (let i = 0; i < n; i++) { const a = ((i + k.rnd(0.7)) / n) * 6.283; k.mist(Math.cos(a) * 4.1, 0.12, Math.sin(a) * 4.1, k.rnd(0.6, 1.1), alpha, color) } }
 

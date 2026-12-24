@@ -7,8 +7,6 @@ import { type Geo, type Kit, type P2, type P3, type M, mix, smooth, lerp } from 
 export const meta = { viewFrom: 180, height: 4.95, radius: 4.5 }
 export const bakeOptions = { fine: 0.4, coarse: 1.4 }
 
-// ---------- small tools shared by my files: few points, soft shading
-const D = Math.PI / 180
 /** A lumpy rounded mass with shared, smooth points: about 42 instead of the 240 of k.rock. */
 const blob = (k: Kit, r: number, squash = 1, rough = 0.3, detail = 1): Geo => {
   const g = new THREE.IcosahedronGeometry(r, detail); g.deleteAttribute('normal'); g.deleteAttribute('uv')
@@ -54,12 +52,6 @@ const fir = (k: Kit, x: number, z: number, y: number, s: number, snow = 0) => k.
 })
 /** Leafless tree. */
 const bareTree = (k: Kit, x: number, z: number, y: number, s: number, color = '#5d4836') => k.in({ x, y, z, s, ry: k.rnd(6) }, () => { const b = { color, grain: 0.6 }; k.add(pipe(0.05, 0.028, 0.5, 4), b); for (let i = 0; i < 7; i++) { const a = i * 0.9 + k.rnd(0.4), h = 0.42 + 0.05 * i; k.add(k.at(pipe(0.022, 0.006, k.rnd(0.35, 0.55), 3), { ry: a, rx: k.rnd(0.35, 0.8) }), b, { y: h - 0.05 }) } })
-/** Small bulbs on a sagging wire: 6 points a bulb. */
-const garland = (k: Kit, a: P3, b: P3, n: number, o: { colors?: string[]; sag?: number; size?: number } = {}) => {
-  const sag = o.sag ?? 0.1, f = (t: number): P3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - sag * 4 * t * (1 - t), lerp(a[2], b[2], t)], c = o.colors ?? ['#FFD27A']
-  for (let i = 0; i < 6; i++) k.add(k.at(new THREE.PlaneGeometry(1, 0.006), {}), '#1a1a1f', (() => { const p = f(i / 6), q = f((i + 1) / 6), dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2], L = Math.hypot(dx, dz); return { x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2, z: (p[2] + q[2]) / 2, ry: -Math.atan2(dz, dx), rz: Math.atan2(dy, L), sx: Math.hypot(L, dy) } })())
-  for (let i = 0; i < n; i++) { const p = f((i + 0.5) / n); k.add(bulb(o.size ?? 0.016), { color: c[i % c.length], emit: 0.9, anim: 'twinkle' }, { x: p[0], y: p[1] - 0.012, z: p[2] }) }
-}
 /** Snow lying on a slope from the ridge (a to b) towards the eaves (c to d), with an uneven lower edge. */
 const snowPatch = (k: Kit, a: P3, b: P3, c: P3, d: P3, cover = 0.7, n = 4, color = '#d3dfe8') => {
   const l: P3[] = [], at = (u: number, v: number): P3 => [0, 1, 2].map(i => lerp(lerp(a[i], b[i], u), lerp(c[i], d[i], u), v)) as P3, e = Array.from({ length: n + 1 }, () => Math.min(0.97, cover * k.rnd(0.72, 1.3)))
@@ -111,7 +103,7 @@ export function build(k: Kit) { // the viewer stands to the south, which is +z; 
   // ---------- the castle
   const Y = TOP - 0.06
   // Palas with the double chapel and the square Heathens' Tower
-  k.in({ x: -2.25, z: -0.6, y: Y, ry: 0.1 }, () => { k.add(walls(1.45, 0.78, 0.55), sand()); roof(1.45, 0.78, 0.55, 0.55, 0.6); panes(k, 1.35, 0.16, 0.5, 0.275, 7, 2, 0.07, 0.15, { on: 0.75, dark: '#33261f' }); for (const u of [-0.45, 0, 0.45]) { k.in({ x: u, y: 0.9, z: 0.2 }, () => { k.add(walls(0.12, 0.12, 0.14), trim); k.add(k.gable(0.16, 0.08, 0.16), tile(), { y: 0.12, ry: Math.PI / 2 }); k.add(pane(0.06, 0.07), { color: '#FFC070', emit: 0.55 }, { y: 0.02, z: 0.075 }) }) } })
+  k.in({ x: -2.25, z: -0.6, y: Y, ry: 0.1 }, () => { k.add(walls(1.45, 0.78, 0.55), sand()); roof(1.45, 0.78, 0.55, 0.55, 0.6); panes(k, 1.35, 0.16, 0.5, 0.275, 7, 2, 0.07, 0.15, { on: 0.75, dark: '#33261f' }); k.in({ ry: Math.PI }, () => panes(k, 1.35, 0.16, 0.5, 0.275, 6, 2, 0.07, 0.15, { on: 0.6 })); for (const u of [-0.45, 0, 0.45]) { k.in({ x: u, y: 0.9, z: 0.2 }, () => { k.add(walls(0.12, 0.12, 0.14), trim); k.add(k.gable(0.16, 0.08, 0.16), tile(), { y: 0.12, ry: Math.PI / 2 }); k.add(pane(0.06, 0.07), { color: '#FFC070', emit: 0.55 }, { y: 0.02, z: 0.075 }) }) } })
   k.in({ x: -1.12, z: -0.52, y: Y }, () => {
     k.add(walls(0.46, 1.5, 0.46), sand()); for (const y of [0.62, 1.05, 1.47]) k.add(k.box(0.5, 0.035, 0.5, 0), trim, { y }); k.add(k.frustum(0.54, 0.54, 0.03, 0.03, 0.46), tile(), { y: 1.5 }); patch([0, 1.94, 0.02], [0, 1.94, 0.02], [-0.27, 1.5, 0.27], [0.27, 1.5, 0.27], 0.6, 4)
     for (const s of [0, 1, 3]) k.in({ ry: s * 1.5708 }, () => { for (const x of [-0.08, 0.08]) k.add(k.extrude(k.archPoints(x, 1.14, 0.09, 0.2, 5), 0.01), { color: '#FFB24A', emit: 0.42 }, { z: 0.233 }) })
@@ -128,7 +120,7 @@ export function build(k: Kit) { // the viewer stands to the south, which is +z; 
     k.add(turn([[0.5, 0], [0.44, 0.07], [0.27, 0.36], [0.13, 0.68], [0.03, 0.98], [0, 1.02]], 18), tile(), { y: 2.52 })
     for (let i = 0; i < 9; i++) { const a = i * 0.7, w = k.rnd(0.18, 0.3), c = k.rnd(0.35, 0.85), P = (r: number, y: number, b: number): P3 => [Math.sin(b) * (r + 0.012), 2.53 + y, Math.cos(b) * (r + 0.012)]; const r0 = lerp(0.27, 0.45, c), y0 = lerp(0.36, 0.06, c); k.add(k.soup([P(0.13, 0.68, a - w * 0.8), P(0.27, 0.36, a - w), P(0.27, 0.36, a + w), P(0.13, 0.68, a - w * 0.8), P(0.27, 0.36, a + w), P(0.13, 0.68, a + w * 0.8), P(0.27, 0.36, a - w), P(r0, y0, a - w * 0.5), P(r0, y0, a + w * 0.7), P(0.27, 0.36, a - w), P(r0, y0, a + w * 0.7), P(0.27, 0.36, a + w), P(0.03, 0.98, a), P(0.13, 0.68, a - w * 0.8), P(0.13, 0.68, a + w * 0.8)]), { color: SNOW, grain: 0.35 }) }
     k.add(turn([[0.02, 0], [0.035, 0.03], [0.012, 0.07], [0.008, 0.22], [0, 0.26]], 6), { color: '#d9a441', metal: 0.7 }, { y: 3.5 })
-    for (const y of [0.75, 1.3, 1.75]) k.add(pane(0.05, 0.13), { color: '#FFB24A', emit: 0.5 }, { x: 0.05, y, z: 0.393 })
+    for (const y of [0.75, 1.3, 1.75]) for (const ry of [0, 2.2, 4.1]) k.in({ ry }, () => k.add(pane(0.05, 0.13), { color: '#FFB24A', emit: 0.5 }, { x: 0.05, y, z: 0.393 }))
   })
   // well house and castellan's house, both timbered
   timbered(0.98, -0.3, -0.12, 0.5, 2, 0.5, 0.34, { y: Y }); timbered(-0.55, -0.2, 0.15, 0.46, 2, 0.45, 0.34, { y: Y })
@@ -137,6 +129,7 @@ export function build(k: Kit) { // the viewer stands to the south, which is +z; 
   // imperial stables: the long building under a huge roof with rows of dormers
   k.in({ x: 2.36, z: -0.5, y: Y - 0.02, ry: -0.06 }, () => {
     const w = 1.2, h = 0.66, d = 0.6, rh = 0.8; k.add(walls(w, h, d), sand()); k.add(k.soup([[w / 2, h, d / 2], [w / 2, h, -d / 2], [w / 2, h + rh, 0], [-w / 2, h, -d / 2], [-w / 2, h, d / 2], [-w / 2, h + rh, 0]]), sand()); roof(w, h, d, rh, 0.42); panes(k, w * 0.95, 0.12, 0.42, d / 2, 7, 2, 0.06, 0.13, { on: 0.75, dark: '#33261f' })
+    k.in({ ry: Math.PI }, () => panes(k, w * 0.95, 0.12, 0.42, d / 2, 6, 2, 0.06, 0.13, { on: 0.6 }))
     for (const [n, v] of [[5, 0.17], [4, 0.45], [2, 0.7]]) for (let i = 0; i < n; i++) k.in({ x: ((i + 0.5) / n - 0.5) * w * 0.92, y: h + rh * v - 0.05, z: (d / 2) * (1 - v) + 0.0 }, () => { k.add(k.box(0.09, 0.09, 0.09, 0), trim); k.add(k.soup([[-0.065, 0.085, 0.06], [0, 0.15, 0.06], [0, 0.15, -0.08], [-0.065, 0.085, 0.06], [0, 0.15, -0.08], [-0.065, 0.085, -0.03], [0.065, 0.085, 0.06], [0, 0.15, -0.08], [0, 0.15, 0.06], [0.065, 0.085, 0.06], [0.065, 0.085, -0.03], [0, 0.15, -0.08]]), k.rnd() < 0.6 ? SNOW : tile()); k.add(pane(0.045, 0.055), { color: '#FFC070', emit: k.rnd(0.35, 0.7), anim: 'window' }, { y: 0.02, z: 0.047 }) })
   })
   // Luginsland with its four corner turrets

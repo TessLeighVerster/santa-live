@@ -39,6 +39,11 @@ function palm(k: Kit, x: number, z: number, y: number, s: number, fronds = 9) {
     }
   })
 }
+/** Flat sea with a narrow dipping rim; few triangles. */
+function seaDisc(R = 4.4, y = 0.045, seg = 30) {
+  const d = [0.0001, 0.45, 0.8, 0.94, 1], h = [y, y, y, y - 0.015, -0.07]
+  return sheet(seg, 4, (u, v) => { const i = Math.round(v * 4), a = u * 6.28319; return [Math.cos(a) * d[i] * R, h[i], Math.sin(a) * d[i] * R] })
+}
 
 export function build(k: Kit) {
   const ease = (x: number, z: number) => smooth(1, 0.8, Math.hypot(x, z) / 4.5)
@@ -82,9 +87,10 @@ export function build(k: Kit) {
   }, undefined, (u, v) => { const x = lerp(a, b, u); return [x * 0.42 + 0.06 * k.noise(x * 2, v * 2.5), (1 - v) * -LIP * 0.8 + 0.5 * k.noise(x * 3, 8)] }), { color: '#86b4c6', foam: 1, fall: 1 })
   fall(-3.35, 3.35, 0, 0.08)
   // the wide river above, sliding between its palm islands
-  k.water(sheet(12, 7, (u, v) => { const x = lerp(-3.7, 3.7, u), z = lerp(edge(x) - 0.3, -4.2, v); return [x, (LIP + 0.0) * ease(x, z) + 0.01 - 0.12 * smooth(0.9, 1, Math.hypot(x, z) / 4.4), z] }), { color: '#144a63', foam: 0.42 })
+  // (a solid, wet surface: the water shader would mirror the floodlights that stand below the cliff)
+  k.add(sheet(16, 8, (u, v) => { const x = lerp(-3.6, 3.6, u), z = lerp(edge(x) - 0.3, -Math.sqrt(Math.max(0.2, 3.72 ** 2 - x * x)), v); return [x, LIP * ease(x, z) + 0.012 - 0.16 * smooth(3.45, 3.72, Math.hypot(x, z)), z] }), { color: '#2b6480', metal: 0.45, grain: 0.35, vary: 0 })
   // the gorge: white water, then the river turning south
-  k.water(k.sea(4.35, 0.1, 20), { color: '#0f4d56', foam: 0.3 })
+  k.water(seaDisc(4.38, 0.1, 26), { color: '#0d4852', foam: 0.14 })
   k.water(sheet(34, 3, (u, v) => { const x = lerp(-3.4, 3.4, u); return [x, (0.24 - 0.13 * v + 0.05 * k.noise(x * 5, v * 3)) * ease(x, 0), edge(x) + 0.15 + v * 0.75] }), { color: '#5d8d9c', foam: 1 })
   for (let i = 0; i < 26; i++) { const x = k.rnd(-3, 3), z = edge(x) + k.rnd(0.35, 0.75) + nose(x) * 0.5; k.add(lump(k, k.rnd(0.07, 0.17), 0.8, 0.7, 6, 4), { color: k.pick(['#4b3c33', '#5b483b', '#3a322d']), grain: 1, moss: 0.25 }, { x, z, y: 0.09, ry: k.rnd(6) }) }
   for (let i = 0; i < 12; i++) { const z = k.rnd(1.5, 3.6), s = k.pick([-1, 1]); k.add(lump(k, k.rnd(0.07, 0.14), 0.8, 0.7, 6, 4), { color: '#4d4038', grain: 1, moss: 0.25 }, { x: chan(z) + s * k.rnd(0.75, 1.0), z, y: 0.09, ry: k.rnd(6) }) }
@@ -132,5 +138,6 @@ export function build(k: Kit) {
   for (let i = 0; i < 9; i++) { const x = -2.7 + i * 0.67; k.mist(x, 0.62 + k.rnd(0.25), edge(x) + 0.85, k.rnd(0.55, 0.8), 0.55, '#f3e3cd') }
   for (const [x, y, s, a] of [[-1.6, 2.95, 0.9, 0.42], [-1.0, 3.45, 1.0, 0.36], [-1.5, 4.0, 0.9, 0.2], [0.55, 2.95, 0.8, 0.42], [0.95, 3.5, 0.95, 0.32], [1.9, 3.0, 0.85, 0.36], [-2.7, 2.9, 0.7, 0.3]]) k.mist(x, y, -0.3, s, a, '#dbe8f0')
   for (let i = 0; i < 11; i++) { const a = lerp(0.5, 2.2, i / 10); for (const [r, c] of [[2.72, '#ffb08c'], [2.5, '#9cc0ff']] as [number, string][]) k.mist(0.1 + Math.cos(a) * r, 1.3 + Math.sin(a) * r, 0.2, 0.36, 0.3 * Math.sin((Math.PI * (i + 0.7)) / 11.4), c) }
-  for (let i = 0; i < 21; i++) { const a = (i / 21) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.1, 0.12, Math.sin(a) * 4.1, k.rnd(0.6, 1.0), 0.18) }
+  for (const [x, y] of [[-1.4, 2.3], [0.2, 2.45], [1.7, 2.2]]) k.mist(x, y, -3.75, 0.95, 0.3, '#b8d0e0')
+  for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.1, 0.12, Math.sin(a) * 4.1, k.rnd(0.6, 1.0), 0.18) }
 }

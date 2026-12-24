@@ -38,7 +38,7 @@ export function statusWords(s: SantaState): Status {
   if (s.phase === 'before') return { line: 'Santa is packing the sleigh', detail: `He leaves in ${countdown(s.from.t - (s.next!.t - s.nextMs))}` }
   if (s.phase === 'home') return { line: 'Santa is home', detail: 'Good night from the North Pole' }
   if (s.stop) return { line: `Santa is visiting ${s.stop.name}`, detail: `${to} in ${countdown(s.nextMs)}` }
-  if (s.passing) return { line: `Passing ${withThe(s.passing)}`, detail: `${to} in ${countdown(s.nextMs)}` }
+  if (s.passing) return { line: `Passing ${withThe(s.passing)}`, detail: `${s.passing.country ? s.passing.country + '. ' : ''}${to} in ${countdown(s.nextMs)}` }
   if (s.next?.type === 'END') return { line: 'Santa is flying home', detail: `North Pole in ${countdown(s.nextMs)}` }
   return { line: `Santa is flying to ${s.next!.name}`, detail: `He lands in ${countdown(s.nextMs)}` }
 }

@@ -2,7 +2,7 @@
   "id": "tbilisi",
   "facts": [
     {
-      "text": "Many Georgian homes have their own kind of Christmas tree. The chichilaki is a hazelnut branch shaved into long pale curls and dressed with berries, fruit and sweets.",
+      "text": "Many homes in Georgia have a special kind of Christmas tree. The chichilaki is a hazelnut or walnut branch shaved into long pale curls and hung with fruit and sweets.",
       "kind": "tradition",
       "sources": [
         {
@@ -27,17 +27,24 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Orthodox Christmas in Georgia is 7 January. The night before, many people put a lit candle in the window. Next day the singing Alilo procession fills the streets.",
+      "text": "Orthodox Christmas in Georgia is 7 January. The night before, many people put a lit candle in the window. Next day the singing Alilo procession walks through Tbilisi.",
       "kind": "tradition",
       "sources": [
         {
           "title": "In Photos: Orthodox Georgians Celebrate Christmas",
           "publisher": "Civil Georgia",
-          "url": "https://civil.ge/?p=465610",
+          "url": "https://civil.ge/archives/465610",
           "quote": "Lighting a candle for Christmas eve and placing it in windows have in recent years become a common Christmas tradition for many Georgians, including Orthodox and non-Orthodox.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas in Tbilisi 2026/27: Markets, Lights & Events",
+          "publisher": "Wander-Lush",
+          "url": "https://wander-lush.org/christmas-in-tbilisi-georgia-new-years-eve/",
+          "quote": "On the night before Orthodox Christmas (January 6), Georgians traditionally light candles and place them next to their windows so the light can be seen from the street.",
           "checked": "2026-12-24"
         },
         {
@@ -55,7 +62,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "Tonight Tbilisi is already glittering. The city's lights went on in mid-December, and a New Year Village stays open around the big tree until 14 January.",
@@ -76,7 +83,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -92,14 +99,14 @@
         "checked": "2026-12-24"
       },
       {
-        "title": "Happy holidays and Merry Christmas in 106 different languages",
-        "publisher": "Berlitz",
-        "url": "https://www.berlitz.com/blog/merry-christmas-different-languages",
-        "quote": "Georgian შობას გილოცავთ (shobas gilotsavt)",
+        "title": "merry Christmas (translations)",
+        "publisher": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/merry_Christmas",
+        "quote": "Georgian: შობას გილოცავთ (šobas gilocavt)",
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": "Orthodox Christmas is 7 January",
   "palette": [

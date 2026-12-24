@@ -7,8 +7,6 @@ import { type Geo, type Kit, type P2, type P3, type M, mix, smooth, lerp } from 
 export const meta = { viewFrom: 214, height: 4.9, radius: 4.5 }
 export const bakeOptions = { fine: 0.62, coarse: 1.6 }
 
-// ---------- small tools shared by my files: few points, soft shading
-const D = Math.PI / 180
 /** A lumpy rounded mass with shared, smooth points: about 42 instead of the 240 of k.rock. */
 const blob = (k: Kit, r: number, squash = 1, rough = 0.3, detail = 1): Geo => {
   const g = new THREE.IcosahedronGeometry(r, detail); g.deleteAttribute('normal'); g.deleteAttribute('uv')
@@ -47,24 +45,11 @@ const house = (k: Kit, x: number, z: number, y: number, ry: number, w: number, h
 })
 /** Six-point bulb. */
 const bulb = (r: number): Geo => { const g = new THREE.OctahedronGeometry(r, 0); g.deleteAttribute('normal'); g.deleteAttribute('uv'); const w = mergeVertices(g, 1e-5); w.computeVertexNormals(); return w }
-/** Fir in about 70 points; snow lies on the upper tiers. */
-const fir = (k: Kit, x: number, z: number, y: number, s: number, snow = 0) => k.in({ x, y, z, s, ry: k.rnd(6), rz: k.rnd(-0.04, 0.04) }, () => {
-  k.add(pipe(0.05, 0.04, 0.2, 4), { color: '#4a3526', grain: 0.8 }); const c = k.pick(['#1f4d38', '#25573c', '#1b4534'])
-  for (let i = 0; i < 4; i++) { const r = 0.4 - i * 0.085; k.add(turn([[r * 0.55, 0.03], [r, 0], [r * 0.55, 0.2], [0.01, 0.46]], 7), { color: mix(c, '#c4d5e0', k.rnd() < snow ? k.rnd(0.35, 0.8) : 0), grain: 0.7, anim: 'sway' }, { y: 0.14 + i * 0.25, ry: i * 0.5 }) }
-})
-/** Leafless tree. */
-const bareTree = (k: Kit, x: number, z: number, y: number, s: number, color = '#5d4836') => k.in({ x, y, z, s, ry: k.rnd(6) }, () => { const b = { color, grain: 0.6 }; k.add(pipe(0.05, 0.028, 0.5, 4), b); for (let i = 0; i < 7; i++) { const a = i * 0.9 + k.rnd(0.4), h = 0.42 + 0.05 * i; k.add(k.at(pipe(0.022, 0.006, k.rnd(0.35, 0.55), 3), { ry: a, rx: k.rnd(0.35, 0.8) }), b, { y: h - 0.05 }) } })
 /** Small bulbs on a sagging wire: 6 points a bulb. */
 const garland = (k: Kit, a: P3, b: P3, n: number, o: { colors?: string[]; sag?: number; size?: number } = {}) => {
   const sag = o.sag ?? 0.1, f = (t: number): P3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - sag * 4 * t * (1 - t), lerp(a[2], b[2], t)], c = o.colors ?? ['#FFD27A']
   for (let i = 0; i < 6; i++) k.add(k.at(new THREE.PlaneGeometry(1, 0.006), {}), '#1a1a1f', (() => { const p = f(i / 6), q = f((i + 1) / 6), dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2], L = Math.hypot(dx, dz); return { x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2, z: (p[2] + q[2]) / 2, ry: -Math.atan2(dz, dx), rz: Math.atan2(dy, L), sx: Math.hypot(L, dy) } })())
   for (let i = 0; i < n; i++) { const p = f((i + 0.5) / n); k.add(bulb(o.size ?? 0.016), { color: c[i % c.length], emit: 0.9, anim: 'twinkle' }, { x: p[0], y: p[1] - 0.012, z: p[2] }) }
-}
-/** Snow lying on a slope from the ridge (a to b) towards the eaves (c to d), with an uneven lower edge. */
-const snowPatch = (k: Kit, a: P3, b: P3, c: P3, d: P3, cover = 0.7, n = 4, color = '#d3dfe8') => {
-  const l: P3[] = [], at = (u: number, v: number): P3 => [0, 1, 2].map(i => lerp(lerp(a[i], b[i], u), lerp(c[i], d[i], u), v)) as P3, e = Array.from({ length: n + 1 }, () => Math.min(0.97, cover * k.rnd(0.72, 1.3)))
-  for (let i = 0; i < n; i++) { const p = at(i / n, 0), q = at((i + 1) / n, 0), r = at((i + 1) / n, e[i + 1]), s = at(i / n, e[i]); l.push(p, s, r, p, r, q) }
-  k.add(k.soup(l), { color, grain: 0.35, vary: 0.04 }, { y: 0.014 })
 }
 /** Palm in about 110 points: curved trunk, drooping folded fronds. */
 const palm = (k: Kit, x: number, z: number, y: number, s: number, o: { leaf?: string[]; n?: number } = {}) => k.in({ x, y, z, s, ry: k.rnd(6.28) }, () => {
@@ -77,11 +62,6 @@ const palm = (k: Kit, x: number, z: number, y: number, s: number, o: { leaf?: st
     for (let j = 0; j <= m; j++) { const t = j / m, u = d * t, yy = top[1] + lift * Math.sin(t * 2.3) - 0.62 * t * t * d, w = 0.1 * Math.sin(Math.PI * (0.1 + 0.88 * t)); for (const e of [-1, 0, 1]) p.push(top[0] + ca * u - sa * w * e, yy - Math.abs(e) * w * 0.7, sa * u + ca * w * e); if (j < m) for (const e of [0, 1]) { const q = j * 3 + e; ix.push(q, q + 1, q + 3, q + 1, q + 4, q + 3) } }
     k.add(mk(p, ix), { color: c, anim: 'sway', grain: 0.25, vary: 0.14 })
   }
-})
-/** Round-crowned tree in about 190 points. */
-const roundTree = (k: Kit, x: number, z: number, y: number, s: number, leaf: string[], o: { h?: number; n?: number; spread?: number; squash?: number } = {}) => k.in({ x, y, z, s, ry: k.rnd(6.28) }, () => {
-  const h = o.h ?? 0.55, n = o.n ?? 4, q = o.spread ?? 0.22; k.add(pipe(0.055, 0.035, h, 5), { color: '#4a3526', grain: 0.8 })
-  for (let i = 0; i < n; i++) { const a = i * (6.283 / Math.max(1, n - 1)), r = i ? q : 0; k.add(blob(k, k.rnd(0.23, 0.31), o.squash ?? 0.85, 0.5), { color: k.pick(leaf), grain: 0.8, anim: 'sway', vary: 0.12 }, { x: Math.cos(a) * r, y: h + 0.12 + (i ? 0 : 0.14) + k.rnd(0.06), z: Math.sin(a) * r }) }
 })
 /** A rib on a wall facing +z: front and two sides only, 12 points. */
 const rib = (w: number, h: number, d: number): Geo => { const a: P3[] = [], q = (p: P3, r: P3, s: P3, t: P3) => a.push(p, r, s, p, s, t), x = w / 2; q([-x, 0, d], [x, 0, d], [x, h, d], [-x, h, d]); q([x, 0, d], [x, 0, 0], [x, h, 0], [x, h, d]); q([-x, 0, 0], [-x, 0, d], [-x, h, d], [-x, h, 0]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.flat(), 3)); g.computeVertexNormals(); return g }

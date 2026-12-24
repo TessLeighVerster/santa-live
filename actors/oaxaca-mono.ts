@@ -1,0 +1,26 @@
+import { type Kit, type P3 } from '../tools/kit.ts'
+// The second calenda giant: a man in a straw hat and a loose white shirt. The same anim numbers as actors/oaxaca-mona.ts.
+export const meta = { viewFrom: 180, height: 0.68, radius: 0.2 }
+export const bakeOptions = { aoDist: 0.2, fine: 0.07, coarse: 0.25 }
+export function build(k: Kit) {
+  const body = 35, V = { vary: 0 }, skin = { color: '#a5683c', grain: 0.12, anim: body, ...V }, hair = { color: '#241a1c', grain: 0.35, anim: body, ...V }, white = { color: '#e8dfcd', grain: 0.2, anim: body, ...V }, straw = { color: '#e3bd6e', grain: 0.45, anim: body, ...V }
+  for (const s of [-1, 1]) { k.add(k.cyl(0.013, 0.011, 0.1, 6), { color: '#33415c', grain: 0.1, anim: 34, ...V }, { x: s * 0.032, y: 0.015 }); k.add(k.box(0.026, 0.02, 0.046, 0), { color: '#4a2f20', grain: 0.2, anim: 34, ...V }, { x: s * 0.032, z: 0.01 }) }
+  // cloth body: a long blue wrap, then the shirt with a sash
+  const wrap = (top: number, bot: number, r0: number, r1: number, c: string, n = 18) => { const l: P3[] = [], P = (u: number, i: number): P3 => { const t = (i / n) * 6.2832, r = (r0 + (r1 - r0) * u) * (1 + 0.06 * u * Math.cos(t * 6)); return [Math.cos(t) * r, top + (bot - top) * u, Math.sin(t) * r * 0.9] }; for (let q = 0; q < 2; q++) for (let i = 0; i < n; i++) l.push(P(q / 2, i), P(q / 2, i + 1), P(q / 2 + 0.5, i), P(q / 2 + 0.5, i), P(q / 2, i + 1), P(q / 2 + 0.5, i + 1)); k.add(k.soup(l), { color: c, grain: 0.18, anim: 32, ...V }) }
+  wrap(0.3, 0.115, 0.066, 0.092, '#2f6fc0'); wrap(0.115, 0.095, 0.0925, 0.0965, '#ffb627'); wrap(0.095, 0.075, 0.0965, 0.1, '#2f6fc0'); wrap(0.345, 0.268, 0.066, 0.086, '#e8dfcd')
+  k.add(k.lathe([[0.064, 0.325], [0.07, 0.38], [0.082, 0.435], [0.07, 0.468], [0.03, 0.484]], 14), white, { sz: 0.82 }); k.add(k.at(k.torus(0.067, 0.0105, 14), { rx: Math.PI / 2 }), { color: '#e0303c', grain: 0.2, anim: body, ...V }, { y: 0.338, sz: 0.88 }); k.add(k.bar([0.045, 0.335, 0.05], [0.06, 0.255, 0.066], 0.0085, 4), { color: '#e0303c', grain: 0.2, anim: 32, ...V })
+  for (let i = 0; i < 4; i++) k.add(k.sphere(0.0046, 6, 4), { color: '#b98a4a', grain: 0, anim: body, ...V }, { y: 0.36 + i * 0.025, z: 0.058 + i * 0.0035 })
+  // red kerchief
+  k.add(k.at(k.torus(0.042, 0.0115, 12), { rx: Math.PI / 2 }), { color: '#e0303c', grain: 0.15, anim: body, ...V }, { y: 0.476 }); k.add(k.soup([[-0.044, 0.482, 0.048], [0, 0.412, 0.079], [0.044, 0.482, 0.048], [-0.044, 0.482, 0.048], [0.044, 0.482, 0.048], [0, 0.49, 0.05]]), { color: '#e0303c', grain: 0.15, anim: body, ...V })
+  k.in({ y: 0.47 }, () => {
+    k.add(k.lathe([[0.02, 0], [0.06, 0.012], [0.084, 0.05], [0.083, 0.092], [0.066, 0.13], [0.02, 0.15]], 18), skin, { sz: 0.93 })
+    k.add(k.lathe([[0.0865, 0.066], [0.088, 0.1], [0.07, 0.13]], 18), hair, { z: -0.014, sz: 0.93 })
+    for (const s of [-1, 1]) { k.add(k.sphere(0.0165, 10, 8), { color: '#f7f1e4', grain: 0, anim: body, ...V }, { x: s * 0.033, y: 0.062, z: 0.0625, sz: 0.55 }); k.add(k.sphere(0.0092, 8, 6), { color: '#1b120e', grain: 0, metal: 0.4, anim: body, ...V }, { x: s * 0.032, y: 0.0685, z: 0.071, sz: 0.5 }); k.add(k.tube([[s * 0.015, 0.1055, 0.072], [s * 0.036, 0.1085, 0.068], [s * 0.057, 0.095, 0.054]], 0.0058, 5), hair); k.add(k.sphere(0.0165, 8, 6), { color: '#d8604f', grain: 0, anim: body, ...V }, { x: s * 0.054, y: 0.03, z: 0.053, sz: 0.4, sy: 0.85 }); k.add(k.tube([[0, 0.0505, 0.084], [s * 0.02, 0.045, 0.0815], [s * 0.04, 0.0545, 0.0685]], 0.0085, 6), hair); k.add(k.sphere(0.014, 7, 5), skin, { x: s * 0.085, y: 0.048, z: -0.004, sx: 0.55 }) }
+    k.add(k.sphere(0.0125, 8, 6), { color: '#b67648', grain: 0, anim: body, ...V }, { y: 0.054, z: 0.079 })
+    k.add(k.tube([[-0.024, 0.03, 0.0725], [0, 0.0185, 0.079], [0.024, 0.03, 0.0725]], 0.0052, 6), { color: '#c02840', grain: 0, anim: body, ...V })
+    // straw hat with a ribbon and a flower
+    k.in({ y: 0.122, rx: -0.1 }, () => { k.add(k.lathe([[0.078, 0.004], [0.115, 0], [0.142, 0.014], [0.145, 0.02], [0.115, 0.0075], [0.078, 0.013]], 22), straw); k.add(k.lathe([[0.08, 0.004], [0.076, 0.045], [0.058, 0.072], [0.02, 0.075], [0, 0.07]], 18), straw); k.add(k.lathe([[0.0815, 0.008], [0.0795, 0.026]], 18), { color: '#ff4fa3', grain: 0.1, anim: body, ...V }); for (let j = 0; j < 6; j++) k.add(k.sphere(0.0095, 6, 4), { color: j ? '#ffb627' : '#e0303c', grain: 0.2, anim: body, ...V }, { x: 0.052 + (j ? Math.cos(j * 1.2566) * 0.0125 : 0), y: 0.012 + (j ? Math.sin(j * 1.2566) * 0.0125 : 0), z: 0.063 }) })
+  })
+  for (const s of [-1, 1]) { const an = s > 0 ? 30 : 31; k.add(k.tube([[s * 0.07, 0.452, 0], [s * 0.114, 0.405, 0.004], [s * 0.128, 0.325, 0.016]], 0.027, 8), { ...white, anim: an }); k.add(k.at(k.torus(0.027, 0.005, 10), { rx: 1.4 }), { color: '#19b7ac', grain: 0.1, anim: an, ...V }, { x: s * 0.128, y: 0.322, z: 0.017 }); k.add(k.tube([[s * 0.127, 0.33, 0.015], [s * 0.128, 0.285, 0.026]], 0.0165, 7), { ...skin, anim: an }); k.add(k.sphere(0.0215, 8, 6), { ...skin, anim: an }, { x: s * 0.128, y: 0.243, z: 0.032 }) }
+  k.lamp(0.3, 0.45, 0.42, { power: 2.0, reach: 0.55, color: '#ffc27a' }); k.lamp(-0.42, 0.35, 0.3, { power: 1.1, reach: 0.5, color: '#ffb35c' }); k.lamp(0, 0.08, 0.42, { power: 1.1, reach: 0.45, color: '#ffa860' }); k.lamp(-0.1, 0.75, -0.4, { power: 0.8, reach: 0.4, color: '#ffd9a0' })
+}

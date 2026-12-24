@@ -2,7 +2,7 @@ import { type Kit, type P3, mix, smooth } from '../tools/kit.ts'
 
 // The Giza plateau seen from the east. Khufu (base 230 m, 146 m tall, now without its top) stands in front, to the north-east;
 // Khafre with its cap of smooth casing lies south-west of it, Menkaure further south-west. Three queens' pyramids and the Sphinx on the east side.
-export const meta = { viewFrom: 80, height: 2.9, radius: 4.5 }
+export const meta = { viewFrom: 80, height: 2.9, radius: 4.5, sacred: true }
 
 /** A light date palm: soft shared normals, so that it costs few points. */
 function palm(k: Kit, x: number, z: number, s: number, y: number) {

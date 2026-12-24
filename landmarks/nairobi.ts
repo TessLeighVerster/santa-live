@@ -43,9 +43,9 @@ export function build(k: Kit) {
   const slab = (x: number, z: number, w: number, d: number, h: number, color: string, o: { ry?: number; row?: number; col?: number; lit?: number; bands?: boolean; metal?: number } = {}) => k.in({ x, z, ry: o.ry ?? 0 }, () => {
     k.add(k.box(w, h, d, 0), { color, grain: 0.3, metal: o.metal ?? 0 })
     const row = o.row ?? 0.105, list: P3[][] = [], n = Math.floor((h - 0.12) / row)
-    for (let r = 0; r < n; r++) for (const side of [0, 1, 2]) {
-      const L = side === 0 ? w : d, m = Math.max(2, Math.round(L / (o.col ?? 0.13)))
-      for (let i = 0; i < m; i++) { if (k.rnd() > (o.lit ?? 0.55)) continue; const a = -L / 2 + (L / m) * (i + 0.18), b = a + (L / m) * (o.bands ? 0.9 : 0.62), y = 0.1 + r * row, t = y + row * 0.5, P = (u: number, v: number): P3 => side === 0 ? [u, v, d / 2 + 0.008] : side === 1 ? [w / 2 + 0.008, v, -u] : [-w / 2 - 0.008, v, u]; list.push([P(a, y), P(b, y), P(b, t), P(a, t)]) }
+    for (let r = 0; r < n; r++) for (const side of [0, 1, 2, 3]) {
+      const L = side % 3 === 0 ? w : d, m = Math.max(2, Math.round(L / (o.col ?? 0.13)))
+      for (let i = 0; i < m; i++) { if (k.rnd() > (o.lit ?? 0.55) * (side === 3 ? 0.55 : 1)) continue; const a = -L / 2 + (L / m) * (i + 0.18), b = a + (L / m) * (o.bands ? 0.9 : 0.62), y = 0.1 + r * row, t = y + row * 0.5, P = (u: number, v: number): P3 => side === 3 ? [-u, v, -d / 2 - 0.008] : side === 0 ? [u, v, d / 2 + 0.008] : side === 1 ? [w / 2 + 0.008, v, -u] : [-w / 2 - 0.008, v, u]; list.push([P(a, y), P(b, y), P(b, t), P(a, t)]) }
     }
     panes(list)
   })

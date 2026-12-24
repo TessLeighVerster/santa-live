@@ -2,13 +2,13 @@
   "id": "lagos",
   "facts": [
     {
-      "text": "Lagos has a name for its party season: Detty December. Beaches and concerts are packed, roads jam with traffic, and music plays late into the night.",
+      "text": "In Lagos the December party season is called Detty December. Beaches and concerts fill up, roads jam with traffic, and music plays late into the night.",
       "kind": "modern",
       "sources": [
         {
           "title": "Detty December is one of the world's biggest parties. And that's a big problem for some",
           "publisher": "CNN, published by KRDO",
-          "url": "https://krdo.com/?p=1685336",
+          "url": "https://krdo.com/news/2025/12/19/detty-december-is-one-of-the-worlds-biggest-parties-and-thats-a-big-problem-for-some/",
           "quote": "These ingredients swell Lagos into a carnival hub, its roads jammed and its nights loud with music.",
           "checked": "2026-12-24"
         },
@@ -20,24 +20,31 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Yellow minibuses with black stripes, called danfos, carry crowds across Lagos. Many wear painted sayings, such as \"No condition is permanent\".",
+      "text": "Yellow minibuses with black stripes, called danfos, carry crowds across Lagos. Some wear painted sayings, such as \"No condition is permanent\".",
       "kind": "modern",
       "sources": [
         {
           "title": "Lagos Through the Eyes of a Danfo Driver",
           "publisher": "BellaNaija / bird story agency",
           "url": "https://www.bellanaija.com/2022/01/bird-lagos-danfo-driver/",
-          "quote": "are some of the popular phrases screaming out from the yellow and black-striped bodies of Danfo buses",
+          "quote": "“No condition is permanent,” are some of the popular phrases screaming out from the yellow and black-striped bodies of Danfo buses",
           "checked": "2026-12-24"
         },
         {
           "title": "Mobile bodies of meaning: city life and the horizons of possibility",
           "publisher": "The Journal of Modern African Studies, Cambridge University Press",
-          "url": "https://cambridge.org/core/journals/journal-of-modern-african-studies/article/mobile-bodies-of-meaning-city-life-and-the-horizons-of-possibility/EE4EE15CBAD39D1249A74C80FBAE7C12",
-          "quote": "the slogans that danfo workers paint on their vehicles",
+          "url": "https://www.cambridge.org/core/journals/journal-of-modern-african-studies/article/abs/mobile-bodies-of-meaning-city-life-and-the-horizons-of-possibility/EE4EE15CBAD39D1249A74C80FBAE7C12",
+          "quote": "Using the trademark yellow minibus-taxis (danfos) in Lagos as a frame of reference, this paper explores what an interpretative analysis of the slogans that danfo workers paint on their vehicles can tell us",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lagos begins impoundment of unpainted commercial vehicles",
+          "publisher": "Peoples Gazette, Nigeria",
+          "url": "https://gazettengr.com/lagos-begins-impoundment-of-unpainted-commercial-vehicles/",
+          "quote": "any commercial bus not painted in the approved Lagos State colour of red or yellow with black stripes",
           "checked": "2026-12-24"
         },
         {
@@ -48,10 +55,10 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On Christmas Day, carnival groups in glittering masks parade through old Lagos to trumpets and drums. Families who came back from Brazil long ago began the custom.",
+      "text": "On Christmas Day, carnival groups in glittering costumes parade through old Lagos to the beat of drums. Families who came back from Brazil long ago began the custom.",
       "kind": "tradition",
       "sources": [
         {
@@ -67,9 +74,16 @@
           "url": "https://africasacountry.com/2025/03/an-afro-brazilian-christmas-in-lagos",
           "quote": "However, the true highlight of the season is the Carnival on Christmas Day.",
           "checked": "2026-12-24"
+        },
+        {
+          "title": "From Aguda Roots To Modern Streets: Fanti Carnival 2025 Ignites Lagos With Afro-Brazilian History, Spectacle",
+          "publisher": "Arise News, Nigeria",
+          "url": "https://www.arise.tv/from-aguda-roots-to-modern-streets-fanti-carnival-2025-ignites-lagos-with-afro-brazilian-history-spectacle/",
+          "quote": "Rooted in the history of the Aguda people—returnees from Brazil",
+          "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -78,28 +92,21 @@
     "meaning": "Greetings for the Christmas festival",
     "sources": [
       {
+        "title": "Ẹ kú <mask>: Integrating Yorùbá cultural greetings into machine translation (2023)",
+        "publisher": "arXiv, read on ar5iv",
+        "url": "https://ar5iv.labs.arxiv.org/html/2303.17972",
+        "quote": "the Yorùbá people would say ẹ káàrọ̀, ẹ kú ọjọ́ ìbí, and ẹ kú ọdún kérésìmesì.",
+        "checked": "2026-12-24"
+      },
+      {
         "title": "merry Christmas (translations)",
         "publisher": "Wiktionary",
         "url": "https://en.wiktionary.org/wiki/merry_Christmas",
-        "quote": "Yoruba: kú ọdún Kérésìmesì , kú ọdún , kú ìyèdún",
-        "checked": "2026-12-24"
-      },
-      {
-        "title": "Useful phrases in Yoruba",
-        "publisher": "Omniglot",
-        "url": "https://www.omniglot.com/language/phrases/yoruba.php",
-        "quote": "Ẹ ku Ayọ Keresimesi ati Ọdun Tuntun",
-        "checked": "2026-12-24"
-      },
-      {
-        "title": "Here are 25 African ways of saying Merry Christmas",
-        "publisher": "Face2Face Africa",
-        "url": "https://face2faceafrica.com/article/here-are-25-african-ways-of-saying-merry-christmas/amp",
-        "quote": "Yoruba (Nigeria, Benin) – E ku odun, e ku iye’dun",
+        "quote": "Yoruba: kú ọdún Kérésìmesì",
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

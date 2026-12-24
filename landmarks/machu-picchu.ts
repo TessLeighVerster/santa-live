@@ -94,7 +94,7 @@ function scene(k: Kit) {
   for (const x of [-1.2, -0.25, 0.9]) k.lamp(x, 2.0, -1.38, { power: 1.4, reach: 0.8, color: '#ffb765' })
   for (const [x, z] of [[-1.25, 2.65], [-0.5, 3.35], [0.95, 3.3], [1.5, 2.55], [-0.4, 2.05]]) k.lamp(x, F(x, z) + 0.24, z, { power: 1.1, reach: 0.55, color: '#ffae52' })
   // the river far below, a glint on either side
-  for (const s of [-1, 1]) k.water(grid(1, 10, (u, v) => { const z = lerp(-2.9, 2.9, v), x = s * (3.35 + 0.14 * Math.sin(z * 2) + (u - 0.5) * 0.36 - 0.1 * z * z * 0.32); return [x, 0.14, z] }), { color: '#1b5266', foam: 0.5 })
+  for (const s of [-1, 1]) k.water(grid(1, 10, (u, v) => { const z = lerp(-2.9, 2.9, v), x = s * (3.35 + 0.14 * Math.sin(z * 2) + (u - 0.5) * 0.36 - 0.1 * z * z * 0.32); return [x, 0.14, z] }, { flip: true }), { color: '#1b5266', foam: 0.5 })
   // cloud drifting round the peak and up out of the gorge
   for (let i = 0; i < 9; i++) { const a = 0.2 + i * 0.75; k.mist(0.5 + Math.cos(a) * 1.05, 2.25 + k.rnd(-0.3, 0.5), -2.1 + Math.sin(a) * 1.0, k.rnd(0.4, 0.7), 0.24, '#c9dcea') }
   for (let i = 0; i < 20; i++) { const s = i % 2 ? 1 : -1; k.mist(s * k.rnd(2.2, 3.4), k.rnd(0.35, 0.95), k.rnd(-2.4, 2.8), k.rnd(0.5, 0.9), 0.24, '#b9d2e2') }

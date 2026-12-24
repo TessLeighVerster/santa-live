@@ -3,6 +3,7 @@ import { type Kit, type P2, type P3, mix, smooth } from '../tools/kit.ts'
 // Burj Khalifa, 828 m, from the south-east across the Burj Lake. Three wings round a core; one wing steps back at a time,
 // so the 27 terraces climb the tower in a spiral. Width is exaggerated against height so that it reads on a phone.
 export const meta = { viewFrom: 150, height: 6.4, radius: 4.5 }
+export const bakeOptions = { fine: 0.24 }
 
 const GLASS = { color: '#6385a6', grain: 0.1, metal: 0.22, vary: 0.05 }, STEEL = { color: '#b9cad8', grain: 0.05, metal: 0.25, vary: 0.05 }
 const WARM = ['#FFC070', '#FFD9A0', '#FFB24A', '#FFE3B8'], COOL = ['#cfe6ff', '#e8f0ff']

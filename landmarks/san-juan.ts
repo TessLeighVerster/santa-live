@@ -1,5 +1,5 @@
 import { type Kit, type P3, type P2, mix, smooth, lerp } from '../tools/kit.ts'
-import { band, block, blooms, boulder, bulb, bulbGeo, loft, palm, pane, rim, rod, soft, surf, win } from './london.ts'
+import { band, block, blooms, boulder, bulb, bulbGeo, loft, onGround, palm, pane, rim, rod, soft, surf, win } from './london.ts'
 
 // Castillo San Felipe del Morro on its headland at the harbour mouth, stepped down towards the Atlantic in the north-west.
 export const meta = { viewFrom: 302, height: 3.9, radius: 4.5 }
@@ -87,16 +87,16 @@ export function build(k: Kit) {
     for (const x of [-1.4, 0.0, 1.4]) k.lamp(x, 1.96, x ? -0.5 : -0.42, { power: 0.85, reach: 0.65, color: F }); for (const s of [-1, 1]) k.lamp(s * 2.35, 1.35, -1.7, { power: 0.9, reach: 0.8, color: F })
     // Old San Juan behind the lawn: narrow painted houses
     const paint = ['#4f8fb0', '#d9795f', '#e0b04e', '#7fae7a', '#c96a86', '#d8c9a8', '#5fa39a']
-    for (let i = 0; i < 130; i++) { const x = (i % 2 ? 1 : -1) * k.rnd(0.3, 3.3), z = k.rnd(-3.4, -1.75), y = height(x, z); if (Math.hypot(x, z) > 3.95 || y < 0.72 || (z > -2.35 && Math.abs(x) < 2.35)) continue; const h = k.rnd(0.26, 0.5); block(k, x, z, y, k.rnd(0.17, 0.23), h, { rows: 2, wall: k.pick(paint), ry: k.pick([0, 0, 0.4, -0.4]), roof: k.rnd() < 0.3 ? '#a8563c' : undefined }); if (i % 6 === 0) k.lamp(x, y + 0.3, z + 0.22, { power: 0.5, reach: 0.5, color: '#FFAA45' }) }
+    for (let i = 0; i < 130; i++) { const x = (i % 2 ? 1 : -1) * k.rnd(0.3, 3.3), z = k.rnd(-3.4, -1.75), y = onGround(height, x, z); if (Math.hypot(x, z) > 3.95 || y < 0.72 || (z > -2.35 && Math.abs(x) < 2.35)) continue; const h = k.rnd(0.26, 0.5); block(k, x, z, y, k.rnd(0.17, 0.23), h, { rows: 2, wall: k.pick(paint), ry: k.pick([0, 0, 0.4, -0.4]), roof: k.rnd() < 0.3 ? '#a8563c' : undefined }); if (i % 6 === 0) k.lamp(x, y + 0.3, z + 0.22, { power: 0.5, reach: 0.5, color: '#FFAA45' }) }
     // town wall on both flanks
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const z = -2.15 - i * 0.42, x = s * (3.05 + 0.08 * i); k.add(k.box(0.16, 0.75, 0.46, 0), WALL, { x, y: height(s * 2.8, z) - 0.66, z, rz: s * 0.08 }) }
     garita(k, -3.12, 1.1, -2.05, 0.5, -1.2); garita(k, 3.12, 1.1, -2.05, 0.5, 1.2)
     // lawns, sea grape, palms, bougainvillea on the walls
-    for (const [x, z, s] of [[-2.35, -2.35, 0.62], [2.3, -2.4, 0.66], [-1.3, -2.5, 0.7], [1.25, -2.55, 0.62], [-2.5, -0.9, 0.5], [2.55, -0.85, 0.52], [0.1, -2.45, 0.7], [-1.9, -2.9, 0.6], [1.9, -3.0, 0.62], [-0.6, -2.7, 0.6]]) palm(k, x, z, height(x, z) - 0.02, s, { h: k.rnd(1.6, 2.0) })
-    const ok = (x: number, z: number, s: number, thin: number): [number, number, number, number] | null => { const y = height(x, z); return y < 0.14 || Math.hypot(x, z) > 4.1 || k.noise(x * 2.4 + 2, z * 2.4) < thin || (z > -2.05 && z < 2.3 && Math.abs(x) < 2.2 - Math.max(0, z) * 0.95) ? null : [x, z, y - 0.02, s] }
+    for (const [x, z, s] of [[-2.35, -2.35, 0.62], [2.3, -2.4, 0.66], [-1.3, -2.5, 0.7], [1.25, -2.55, 0.62], [-2.5, -0.9, 0.5], [2.55, -0.85, 0.52], [0.1, -2.45, 0.7], [-1.9, -2.9, 0.6], [1.9, -3.0, 0.62], [-0.6, -2.7, 0.6]]) palm(k, x, z, onGround(height, x, z) - 0.02, s, { h: k.rnd(1.6, 2.0) })
+    const ok = (x: number, z: number, s: number, thin: number): [number, number, number, number] | null => { const y = onGround(height, x, z); return y < 0.14 || Math.hypot(x, z) > 4.1 || k.noise(x * 2.4 + 2, z * 2.4) < thin || (z > -2.05 && z < 2.3 && Math.abs(x) < 2.2 - Math.max(0, z) * 0.95) ? null : [x, z, y - 0.02, s] }
     k.foliage(390, () => ok(k.rnd(-3.4, 3.4), k.rnd(-3.6, 2.6), k.rnd(0.11, 0.24), -0.18), { kinds: ['bush', 'bush', 'tuft', 'tree', 'bush'], leaf: ['#2f6b38', '#437f3f', '#26573a', '#64903f'] })
     blooms(k, 60, () => ok(k.rnd(-3.2, 3.2), k.rnd(-3.0, 1.4), k.rnd(0.14, 0.24), 0), ['#d84a8e', '#e86f4a', '#e8c04a'], ['#2f6b38', '#437f3f'])
-    k.foliage(230, () => { const a = k.rnd(-1.45, 1.45), q = k.rnd(2.45, 2.95), x = 0.05 + Math.sin(a) * q, z = Math.cos(a) * q - 0.9, y = height(x, z); return y < 0.12 || k.noise(x * 2.1 + 6, z * 2.1) < -0.05 || (z > 0 && Math.abs(x) < 2.1 - z * 0.92) ? null : [x, z, y - 0.02, k.rnd(0.1, 0.2)] }, { kinds: ['bush', 'bush', 'tuft', 'fern'], leaf: ['#2f6b38', '#437f3f', '#26573a', '#64903f'] })
+    k.foliage(230, () => { const a = k.rnd(-1.45, 1.45), q = k.rnd(2.45, 2.95), x = 0.05 + Math.sin(a) * q, z = Math.cos(a) * q - 0.9, y = onGround(height, x, z); return y < 0.12 || k.noise(x * 2.1 + 6, z * 2.1) < -0.05 || (z > 0 && Math.abs(x) < 2.1 - z * 0.92) ? null : [x, z, y - 0.02, k.rnd(0.1, 0.2)] }, { kinds: ['bush', 'bush', 'tuft', 'fern'], leaf: ['#2f6b38', '#437f3f', '#26573a', '#64903f'] })
     k.foliage(46, i => { const s = i % 2 ? 1 : -1, t = k.rnd(); const x = s * lerp(1.95, 0.3, t), z = lerp(0.5, 2.12, t); return k.noise(t * 9, s * 5) < 0 ? null : [x, z, 0.2 + k.rnd(0.22), k.rnd(0.12, 0.2)] }, { kinds: ['bush', 'fern', 'tuft'], leaf: ['#3d7a3c', '#64903f', '#2f6b38'] })
     for (let i = 0; i < 9; i++) { const a = -1.5 + (i / 8) * 3; k.mist(0.05 + Math.sin(a) * 3.0, 0.14, Math.cos(a) * 3.0 - 0.9, k.rnd(0.3, 0.5), 0.16, '#c9dcea') }
     rim(k, 24, 0.2)

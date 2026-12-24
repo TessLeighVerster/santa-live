@@ -27,7 +27,9 @@ export class Team {
   deerInfo!: THREE.InstancedBufferAttribute
   private dust!: THREE.Points
   slots: THREE.Vector3[] = []
-  constructor(private light: Light) {}
+  constructor(public light: Light) {}
+  /** The sleigh is lit by whichever scene it is in. */
+  relight() { this.group.traverse(o => { const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined; if (m?.uniforms) for (const [k, u] of Object.entries(this.light)) if (k in m.uniforms) m.uniforms[k] = u }) }
   async load(base: string) {
     const [sl, de, sa, ar, ha] = await Promise.all(['sleigh', 'reindeer', 'santa', 'santa-arm', 'santa-hat'].map(n => fetchMini(`${base}ac/${n}.bin`)))
     const rigid = (d: MiniData) => { const m = new THREE.Mesh(d.solid, solidMaterial(this.light, { scale: 2.2, extra: FLOAT_, uniforms: { uRun: this.uRun, uFill: this.uFill } })); m.frustumCulled = false; return m }
@@ -39,7 +41,7 @@ export class Team {
     this.deerInfo = new THREE.InstancedBufferAttribute(info, 4); g.setAttribute('aDeer', this.deerInfo)
     const mat = solidMaterial(this.light, { scale: 2.2, extra: GAIT + FLOAT_.replace('uniform float uRun;', ''), pose: POSE, uniforms: { uRun: this.uRun, uStep: this.uStep, uFill: this.uFill } })
     mat.vertexShader = mat.vertexShader.replace('vec4 w=modelMatrix*instanceMatrix*vec4(p,1.);', 'vec4 lp=instanceMatrix*vec4(p,1.); lp.y+=wave(lp.z); vec4 w=modelMatrix*lp;')
-    mat.fragmentShader = mat.fragmentShader.replace('varying vec3 vMat;', 'varying vec3 vMat; varying float vNose;').replace('float fd=length(', 'col=mix(col,vec3(9.,.55,.28),vNose); float fd=length(')
+    mat.fragmentShader = mat.fragmentShader.replace('varying vec3 vMat;', 'varying vec3 vMat; varying float vNose;').replace('float fd=length(', 'col=mix(col,vec3(9.,.55,.28)*max(1.,vNose),min(vNose,1.)); float fd=length(')
     this.deer = new THREE.InstancedMesh(g, mat, 9); this.deer.frustumCulled = false
     const m = new THREE.Matrix4(); this.slots.forEach((p, i) => { const s = i === 8 ? 1.02 : 0.95 + ((i * 7) % 5) * 0.022; m.makeScale(s, s, s).setPosition(p); this.deer.setMatrixAt(i, m) }); this.group.add(this.deer)
     // reins: one thin rope each side with bells, following the same wave
@@ -63,7 +65,9 @@ export class Team {
   }
   setPixels(px: number) { if (this.dust) (this.dust.material as THREE.ShaderMaterial).uniforms.uPx.value = px }
   /** 0 = hand on the reins, 1 = waving high. */
-  setArm(up: number, t: number) { const a = 0.55 + (2.75 - 0.55) * up; this.arm.rotation.set(-0.5 * (1 - up) - 0.25 * up, 0, -(0.28 * (1 - up)) - up * (0.45 + 0.28 * Math.sin(t * 9)) - (up > 0 ? a * up * 0.75 : 0)) }
+  setArm(up: number, t: number) { this.arm.scale.setScalar(1 + 0.45 * up); const a = 0.55 + (2.75 - 0.55) * up; this.arm.rotation.set(-0.5 * (1 - up) - 0.25 * up, 0, -(0.28 * (1 - up)) - up * (0.45 + 0.28 * Math.sin(t * 9)) - (up > 0 ? a * up * 0.75 : 0)) }
+  /** Brightness of Rudolph's nose. */
+  team8(k: number) { this.deerInfo.setW(8, k) }
   noseAt(o: THREE.Vector3) { const p = this.slots[8]; return o.set(p.x, 1.05, p.z + 0.86).applyMatrix4(this.group.matrixWorld) }
   lampAt(o: THREE.Vector3) { return o.set(0, 1.15, 0.9).applyMatrix4(this.group.matrixWorld) }
 }

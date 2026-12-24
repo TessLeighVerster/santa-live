@@ -1,5 +1,5 @@
 import { type Kit, type P3, type P2, mix, smooth, lerp } from '../tools/kit.ts'
-import { band, block, blooms, bulb, pane, rim, rod, strip, win } from './london.ts'
+import { band, block, blooms, bulb, onGround, pane, rim, rod, strip, win } from './london.ts'
 
 // The white sanctuary on top of Monserrate, seen from the city in the west. Guadalupe hill stands to the right (south).
 export const meta = { viewFrom: 270, height: 4.8, radius: 4.5, sacred: true }
@@ -72,7 +72,7 @@ export function build(k: Kit) {
     spire.forEach(([x, z], i) => { const w = k.rnd(0.24, 0.32), h = i === 0 ? 1.35 : k.rnd(0.55, 1.0); block(k, x, z, 0.05, w, h, { rows: Math.round(h / 0.085), wall: i === 0 ? '#8d939a' : k.pick(brick), lit: 0.72, ry: k.rnd(-0.25, 0.25) }); k.lamp(x, 0.12, z + w * 0.9, { power: 0.75, reach: 0.6, color: '#ffb35e' }); if (i === 0) for (let q = 0; q < 4; q++) bulb(k, x + (q % 2 ? 1 : -1) * w * 0.45, h + 0.07, z + (q > 1 ? 1 : -1) * w * 0.45, 0.03, ['#ffd23f', '#4f8fff', '#ff5a4a', '#ffd23f'][q], 1) })
     const homes: P2[] = []
     for (let i = 0; i < 620; i++) {
-      const x = k.rnd(-3.6, 3.6), z = k.rnd(0.95, 3.75), y = height(x, z); if (y > 0.34 || Math.hypot(x, z) > 3.95 || k.noise(x * 1.9 + 5, z * 1.9) < -0.62 || Math.abs(((x + 9) % 0.62) - 0.31) > 0.25 || Math.abs(((z + 9) % 0.5) - 0.25) > 0.2 || homes.some(p => Math.hypot(p[0] - x, p[1] - z) < 0.145) || spire.some(p => Math.hypot(p[0] - x, p[1] - z) < 0.3) || Math.hypot(x - low[0], z - low[2]) < 0.35 || (z < 1.95 && Math.abs(x) < 1.1)) continue
+      const x = k.rnd(-3.6, 3.6), z = k.rnd(0.95, 3.75), y = onGround(height, x, z); if (y > 0.34 || Math.hypot(x, z) > 3.95 || k.noise(x * 1.9 + 5, z * 1.9) < -0.62 || Math.abs(((x + 9) % 0.62) - 0.31) > 0.25 || Math.abs(((z + 9) % 0.5) - 0.25) > 0.2 || homes.some(p => Math.hypot(p[0] - x, p[1] - z) < 0.145) || spire.some(p => Math.hypot(p[0] - x, p[1] - z) < 0.3) || Math.hypot(x - low[0], z - low[2]) < 0.35 || (z < 1.95 && Math.abs(x) < 1.1)) continue
       homes.push([x, z]); const colonial = z < 2.5, h = colonial ? k.rnd(0.09, 0.15) : k.rnd(0.12, 0.34); block(k, x, z, y, k.rnd(0.11, 0.16), h, { rows: Math.max(1, Math.round(h / 0.085)), wall: k.pick(colonial ? old : brick), roof: colonial ? '#a4492f' : undefined, ry: k.rnd(-0.08, 0.08) })
       if (homes.length % 3 === 0 && k.lamps.length < 112) k.lamp(x + 0.1, y + 0.14, z + 0.14, { power: 0.5, reach: 0.46, color: '#FFAA45' })
     }
@@ -82,7 +82,7 @@ export function build(k: Kit) {
 
     // Andean forest: thick on the slopes, gaps along the path
     const onPath = (x: number, z: number) => { for (let i = 0; i < path.length - 1; i++) { const a = path[i], b = path[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); if (Math.hypot(a[0] + dx * t - x, a[1] + dz * t - z) < 0.12) return true } return false }
-    const grow = (x: number, z: number, lo: number, hi: number, s: number, thin: number): [number, number, number, number] | null => { const y = height(x, z); return y < lo || y > hi || Math.hypot(x, z) > 4.1 || onPath(x, z) || k.noise(x * 2.2 + 8, z * 2.2) < thin ? null : [x, z, y - 0.03, s] }
+    const grow = (x: number, z: number, lo: number, hi: number, s: number, thin: number): [number, number, number, number] | null => { const y = onGround(height, x, z); return y < lo || y > hi || Math.hypot(x, z) > 4.1 || onPath(x, z) || k.noise(x * 2.2 + 8, z * 2.2) < thin ? null : [x, z, y - 0.03, s] }
     k.foliage(430, () => grow(k.rnd(-3.0, 3.0), k.rnd(-0.4, 1.6), 0.25, TOP - 0.06, k.rnd(0.17, 0.33), -0.5), { kinds: ['tree', 'tree', 'bush', 'bush'], leaf: ['#2b5c36', '#3b7440', '#224d33', '#4f7f3a'] })
     k.foliage(170, () => grow(k.rnd(-3.8, 3.8), k.rnd(-3.3, 0.2), 0.3, TOP - 0.05, k.rnd(0.2, 0.34), -0.05), { kinds: ['tree', 'bush'], leaf: ['#2b5c36', '#3b7440', '#224d33'] })
     k.foliage(70, () => grow(k.rnd(-3.4, 3.4), k.rnd(1.2, 3.6), 0.0, 0.4, k.rnd(0.1, 0.18), -0.1), { kinds: ['tree', 'bush'], leaf: ['#3b7440', '#4f7f3a'] })

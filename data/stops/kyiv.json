@@ -8,8 +8,8 @@
         {
           "title": "Christmas",
           "publisher": "Internet Encyclopedia of Ukraine, Canadian Institute of Ukrainian Studies",
-          "url": "https://encyclopediaofukraine.com/pages%5CC%5CH%5CChristmas.htm",
-          "quote": "the head of the house took the first spoonful, opened the window or went out into the yard",
+          "url": "https://www.encyclopediaofukraine.com/pages%5CC%5CH%5CChristmas.htm",
+          "quote": "the head of the house took the first spoonful, opened the window or went out into the yard, sometimes with an ax in his hand, and invited the ‘frost to eat kutia.’",
           "checked": "2026-12-24"
         },
         {
@@ -20,7 +20,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "Since 2023 Ukraine's official Christmas Day has been 25 December. On Christmas Eve many families wait for the first star before they start supper.",
@@ -41,14 +41,14 @@
           "checked": "2026-12-24"
         },
         {
-          "title": "Winter Festivals",
-          "publisher": "Ukrainian Folklore, University of Alberta",
-          "url": "https://www.artsrn.ualberta.ca/folkloreukraine/?p=91",
-          "quote": "nothing is eaten all day and the family fasts until the first star appears in the evening sky.",
+          "title": "Christmas in Ukraine",
+          "publisher": "WhyChristmas.com",
+          "url": "https://www.whychristmas.com/cultures/ukraine",
+          "quote": "You can't start eating the meal until the first star is seen in the sky.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "This year a 16-metre Christmas tree glows in the square in front of Saint Sophia in Kyiv, with a little children's train beside it.",
@@ -58,25 +58,18 @@
           "title": "Kyiv's Christmas tree brings light and happiness amid a difficult winter",
           "publisher": "Reuters, published by Cyprus Mail",
           "url": "https://cyprus-mail.com/2026/12/08/kyivs-christmas-tree-brings-light-and-happiness-amid-a-difficult-winter",
-          "quote": "in front of St Sofia monastery on Sunday where the 16-metre installation was erected",
-          "checked": "2026-12-24"
-        },
-        {
-          "title": "What the country's main Christmas tree in Kyiv will look like: details revealed and concept presented",
-          "publisher": "UNN (Ukrainian National News)",
-          "url": "https://unn.ua/en/news/what-the-countrys-main-christmas-tree-in-kyiv-will-look-like-details-revealed-and-concept-presented",
-          "quote": "It will be 16 meters tall. A market stall and a children's train will be located at the site",
+          "quote": "The tree — which is next to a festive children’s train and fairground house",
           "checked": "2026-12-24"
         },
         {
           "title": "The country's main Christmas tree has lit up in Kyiv",
           "publisher": "UNN (Ukrainian National News)",
           "url": "https://unn.ua/en/news/the-countrys-main-christmas-tree-lit-up-in-kyiv-what-is-known-about-the-new-year-tree-and-the-holiday-concept",
-          "quote": "the lights on the country’s main Christmas tree were switched on in the capital’s Sophia Square",
+          "quote": "It is 16 meters tall",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -94,12 +87,12 @@
       {
         "title": "Christmas in Ukraine",
         "publisher": "WhyChristmas.com",
-        "url": "https://www.whychristmas.com/cultures/ukraine.shtml",
-        "quote": "Веселого Різдва",
+        "url": "https://www.whychristmas.com/cultures/ukraine",
+        "quote": "In Ukrainian, Happy/Merry Christmas is 'Веселого Різдва' Veseloho Rizdva (Merry Christmas)",
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

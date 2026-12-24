@@ -21,6 +21,8 @@ export class World {
   orbit = 0; flypast = 0; private step = 0; focusDist = 6; focusK = 0.05; wantTiles = 0
   /** Lets the "film" button and the test page force a view. */
   film = false
+  /** The replay runs too fast for fly-pasts and stops: he only flies. */
+  fast = false
   constructor(private base: string, el: HTMLElement) {
     this.rig = new Rig(el); this.trail = makeTrail(this.light.uTime, this.light.uDirect); this.scene.add(this.trail, this.team.group); this.team.group.scale.setScalar(SLEIGH)
     this.puffs = makePuffs(this.light); this.scene.add(this.puffs); this.lamps = makeLamps(this.light); this.scene.add(this.lamps)
@@ -53,7 +55,7 @@ export class World {
     this.wantLandmarks(ms)
     const speed = this.calm ? 0.4 : 1; this.step += dt * 8.2 * speed * f.run; this.team.uRun.value = f.run; this.team.uStep.value = this.step
     // fly-past: 20 s before to 20 s after a landmark he does not stop at
-    const via = s.passing && Math.abs(s.passingMs) < FLYPAST_MS + 3000 ? s.passing : null, lm = via ? this.landmarkOf(via) : undefined
+    const via = !this.fast && s.passing && Math.abs(s.passingMs) < FLYPAST_MS + 3000 ? s.passing : null, lm = via ? this.landmarkOf(via) : undefined
     const inFly = lm ? ease((FLYPAST_MS + 3000 - Math.abs(s.passingMs)) / 5000) : 0; this.flypast = inFly
     const k = s.passingMs / FLYPAST_MS // -1 to 1
     if (lm) f.h = f.h * (1 - inFly) + inFly * Math.max(1.7, lm.mini.head.meta.height * 0.55 + (this.calm ? 0 : Math.sin(k * 2.2) * 0.5))
@@ -68,9 +70,9 @@ export class World {
 
     // camera
     this.rig.update(dt); const asp = this.cam.aspect, high = Math.min(1, f.h / 5), parked = 1 - f.run
-    this.rig.follow(f, asp, t, this.calm, asp < 0.8 ? { yaw: 0.42 + parked * 0.1, pitch: 0.3, dist: 6.4, aim: 0.35, ahead: 0.35 } : { yaw: 0.62 + parked * 0.4, pitch: 0.25, dist: 6.6 - high * 0.3, aim: 0.5, ahead: 0.5 })
+    this.rig.follow(f, asp, t, this.calm, asp < 0.8 ? { yaw: 0.42 + parked * 0.1, pitch: 0.3, dist: 6.5, aim: 0.35, ahead: -0.05 } : { yaw: 0.62 + parked * 0.4, pitch: 0.25, dist: 6.6 - high * 0.3, aim: 0.5, ahead: 0.5 })
     let pos = this.rig.pos.clone(), look = this.rig.look.clone(), upv = this.rig.up.clone(), fov = this.rig.fov; this.focusK = 0.03 / Math.max(1, this.rig.zoom)
-    const stop = s.stop ? this.landmarkOf(s.stop) : undefined
+    const stop = s.stop && !this.fast ? this.landmarkOf(s.stop) : undefined
     if (lm || stop) {
       const l = (lm ?? stop)!, wgt = (lm ? inFly : 1) * (this.rig.free ? 0 : 1), rr = l.mini.head.meta, side = new THREE.Vector3().crossVectors(l.up, l.view).normalize()
       this.mixView += (wgt - this.mixView) * (1 - Math.exp(-dt * 2.2)); const m = this.film || this.firstView ? wgt : this.mixView
@@ -81,10 +83,16 @@ export class World {
       pos.lerp(c, m); look.lerp(tl, m); upv.lerp(cu, m).normalize(); if (lm && !this.calm) upv.applyAxisAngle(look.clone().sub(pos).normalize(), Math.sin(k * 2.4) * 0.07 * m); fov = fov + ((tall ? 47 : 36) - fov) * m; this.focusK += (0.045 - this.focusK) * m
     } else this.mixView = 0
     if (this.orbit > 0) { const o = f.up.clone().multiplyScalar(R * (asp < 0.8 ? 4.6 : 3.5)).addScaledVector(f.right, 60), e = this.orbit; const pr = pos.length() - R, or = o.length() - R, q = pos.clone().normalize().lerp(o.clone().normalize(), e).normalize(); pos.copy(q).multiplyScalar(R + Math.exp(Math.log(Math.max(0.5, pr)) * (1 - e) + Math.log(or) * e)); look.lerp(new THREE.Vector3(), ease(e)); upv.lerp(new THREE.Vector3(0, 1, 0), ease(e)).normalize() }
+    if (this.cue) { const c = this.cue; c.t += dt; const e = ease(c.t / 1.6) * ease((6.5 - c.t) / 1.6), n = new THREE.Vector3(0, 1, 0).addScaledVector(c.v, -c.v.y).normalize(), o = c.v.clone().multiplyScalar(R + 24).addScaledVector(n, -22), a = pos.clone().normalize(), b = o.clone().normalize(), q = a.lerp(b, e).normalize(), hop = Math.sin(Math.PI * Math.min(1, e)) * Math.min(120, a.distanceTo(b) * 60 + pos.distanceTo(o) * 0.35); pos.copy(q).multiplyScalar(THREE.MathUtils.lerp(pos.length(), o.length(), e) + (e < 1 ? hop : 0)); look.lerp(c.v.clone().multiplyScalar(R), e); upv.lerp(n, e).normalize(); if (c.t > 6.5) this.cue = null }
     this.cam.position.copy(pos); this.cam.up.copy(upv); this.cam.lookAt(look); this.cam.fov = fov; const dc = pos.length() - R; this.cam.near = Math.max(0.12, Math.min(20, dc * 0.04)); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld()
     this.focusDist = pos.distanceTo(T.position); g.uClear.value = Math.max(0, 1 - dc / 60); this.firstView = false
     if (this.wantTiles && this.orbit < 0.2) this.globe.sharpen(f.up, this.wantTiles, tileTex)
   }
+  private cue: { v: THREE.Vector3; t: number } | null = null
+  /** A short look at one city (used when a lantern is lit). */
+  showCity(v: THREE.Vector3) { this.cue = { v: v.clone().normalize(), t: 0 } }
+  get cueing() { return !!this.cue }
+  setNoseGlow(k: number) { (this.puffs.material as THREE.ShaderMaterial).uniforms.uRed.value = k; if (k > 0) this.light.uNoseCol.value.multiplyScalar(1 + k * 6) }
   /** Sets up the picture behind a city card: the city in the middle, the golden trail, and the sleigh large enough to see. */
   poseCard(ms: number, city: [number, number, number], aspect: number) {
     this.update(ms, 0, this.light.uTime.value); const f = this.frame, v = new THREE.Vector3(...city), s = f.up.clone(), ang = v.angleTo(s), tall = aspect < 0.8, sq = !tall && aspect < 1.2
@@ -120,9 +128,9 @@ function makePuffs(light: ReturnType<typeof makeLight>) {
   const n = 34, a = new Float32Array(n * 4); let s = 21; const r = () => ((s = (Math.imul(s, 1664525) + 1013904223) | 0) >>> 0) / 4294967296
   for (let i = 0; i < n; i++) { const sd = r() < 0.5 ? -1 : 1; a.set([sd * (3.5 + r() * 15), -4.8 + r() * 3.2 - (i % 5 === 0 ? 0 : 0.6), r(), 1.5 + r() * 2.4], i * 4) }
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('aP', new THREE.InstancedBufferAttribute(a, 4)); g.instanceCount = n
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...light, uM: { value: new THREE.Matrix4() }, uRun: { value: 0 }, uShow: { value: 1 } },
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...light, uM: { value: new THREE.Matrix4() }, uRun: { value: 0 }, uShow: { value: 1 }, uRed: { value: 0 } },
     vertexShader: `attribute vec4 aP; uniform mat4 uM; uniform float uRun; varying vec2 q; varying float a,sd,lw; void main(){ q=position.xy; sd=aP.x*.37+aP.w; float z=fract(aP.z-uRun*.028); float zz=mix(-22.,34.,z); a=smoothstep(0.,.2,z)*smoothstep(1.,.75,z); vec4 v=viewMatrix*uM*vec4(aP.x,aP.y,zz,1.); v.xy+=position.xy*aP.w*vec2(1.7,.62); lw=position.y; a*=smoothstep(2.,7.,-v.z); gl_Position=projectionMatrix*v; }`,
-    fragmentShader: `precision highp float; varying vec2 q; varying float a,sd,lw; uniform sampler2D uNoise; uniform float uTime,uShow; uniform vec3 uMoon,uSky; ${TONE} void main(){ float n=texture2D(uNoise,q*vec2(.21,.11)+vec2(sd,sd*1.7)).r*.65+texture2D(uNoise,q*vec2(.6,.33)+sd+uTime*.004).g*.35; float d=smoothstep(1.,.15,length(q)+(n-.5)*1.15); vec3 c=mix(vec3(.05,.10,.19),vec3(.30,.45,.60),smoothstep(-.5,.7,lw+(n-.5)*1.4)); gl_FragColor=finish(c*.85,d*a*.5*uShow); }` })); m.frustumCulled = false; m.renderOrder = 4; return m
+    fragmentShader: `precision highp float; varying vec2 q; varying float a,sd,lw; uniform sampler2D uNoise; uniform float uTime,uShow,uRed; uniform vec3 uMoon,uSky; ${TONE} void main(){ float n=texture2D(uNoise,q*vec2(.21,.11)+vec2(sd,sd*1.7)).r*.65+texture2D(uNoise,q*vec2(.6,.33)+sd+uTime*.004).g*.35; float d=smoothstep(1.,.15,length(q)+(n-.5)*1.15); vec3 c=mix(vec3(.05,.10,.19),vec3(.30,.45,.60),smoothstep(-.5,.7,lw+(n-.5)*1.4)); c=mix(c,vec3(.95,.13,.07)*(.35+n),uRed*.75); gl_FragColor=finish(c*.85,d*a*(.5+.3*uRed)*uShow); }` })); m.frustumCulled = false; m.renderOrder = 4; return m
 }
 /** One lantern on every place: bright where he has been, waiting where he has not. */
 function makeLamps(light: ReturnType<typeof makeLight>) {

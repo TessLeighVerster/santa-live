@@ -37,7 +37,7 @@ function scene(k: Kit) {
   // forest slope under the wall
   const slopeY = (t: number) => FOOT * Math.pow(1 - t, 1.35), gully = (x: number) => Math.exp(-(((x - FX) / 0.22) ** 2))
   const slope = (a: number, t: number): P3 => { const [x, z] = plan(a), l = Math.hypot(x, z + 1.25), R = Math.min(1.75, 4.15 - Math.hypot(x, z) * 0.75), r = l - 0.12 + t * R * (1 + 0.2 * k.noise(a * 3, 5)), X = (x / l) * r, Z = -1.25 + ((z + 1.25) / l) * r; return [X, (slopeY(t) * (1 + 0.14 * k.noise(X * 1.7, Z * 1.7)) + 0.07 - 0.16 * gully(X) * (Z > 0 ? 1 : 0) * smooth(0, 0.3, t) * (1 - t)) * smooth(4.5, 3.7, Math.hypot(X, Z)), Z] }
-  k.add(grid(72, 7, (u, t) => slope(warp(u), t), { col: ([x, y, z]) => mix('#234e2d', '#437438', 0.5 + 0.5 * k.noise(x * 2.6, z * 2.6, y)) }), { color: '#ffffff', grain: 1, moss: 0.6, vary: 0 })
+  k.add(grid(72, 7, (u, t) => slope(warp(u), t), { flip: true, col: ([x, y, z]) => mix('#234e2d', '#437438', 0.5 + 0.5 * k.noise(x * 2.6, z * 2.6, y)) }), { color: '#ffffff', grain: 1, moss: 0.6, vary: 0 })
   // the river comes down from the foot of the fall, bends and leaves in front
   const river = (z: number) => FX + 0.55 * Math.sin((z - 1.1) * 1.15) * smooth(1.0, 2.0, z), half = (z: number) => lerp(0.1, 0.42, smooth(1.2, 3.4, z))
   k.island({ rings: 26, height: (x, z) => 0.1 + 0.07 * k.fbm(x * 1.5, z * 1.5, 3) - 0.16 * (z > 0.8 ? smooth(half(z) + 0.18, half(z) - 0.05, Math.abs(x - river(z))) : 0), grain: 0.95, moss: 0.6, color: (x, z) => { const d = z > 0.8 ? Math.abs(x - river(z)) - half(z) : 9; return d < 0.02 ? '#4a4032' : d < 0.2 ? '#8a7a58' : mix('#27532f', '#447239', 0.5 + 0.5 * k.noise(x * 2.8, z * 2.8)) } })
@@ -47,20 +47,20 @@ function scene(k: Kit) {
   const zTop = back(TOP - 0.35)[1], zFoot = back(FOOT)[1]
   const fall = (dx: number, w0: number, w1: number, y0: number, y1: number, nv: number, out: number, c: string) => k.water(grid(4, nv, (u, v) => {
     const y = lerp(y0, y1, v), w = lerp(w0, w1, Math.pow(v, 0.8)) * (1 + 0.12 * k.noise(v * 9, dx * 20)); return [FX + dx + 0.05 * k.noise(v * 2.2, 3 + dx) * v + (u - 0.5) * w, y, lerp(zTop, Math.max(zTop, zFoot), v) + 0.1 + out * Math.sqrt(v) + 0.07 * (1 - (2 * u - 1) ** 2)]
-  }, { uv: (u, v) => [u * 0.16 + dx, v * (y0 - y1) * 0.75] }), { color: c, foam: 1, fall: 1 })
+  }, { flip: true, uv: (u, v) => [u * 0.16 + dx, v * (y0 - y1) * 0.75] }), { color: c, foam: 1, fall: 1 })
   fall(0, 0.13, 0.36, TOP - 0.28, FOOT - 0.3, 18, 0.2, '#c4e0ea'); fall(0.17, 0.045, 0.13, TOP - 0.42, FOOT + 0.05, 14, 0.13, '#9cc6d6')
   // the second leap and the rapids through the forest
   const pour: [number, number, number][] = []; for (let i = 0; i <= 12; i++) { const t = i / 12, p = slope(0.045, t * 0.98); pour.push([FX + 0.03 * Math.sin(i * 1.3), p[1] + 0.1 - 0.05 * t, p[2] + 0.02 + 0.08 * (1 - t)]) }
-  k.water(grid(3, 12, (u, v) => { const p = pour[Math.round(v * 12)]; return [p[0] + (u - 0.5) * lerp(0.3, 0.24, v), p[1] + 0.035 * Math.sin(v * 38), p[2]] }, { uv: (u, v) => [u * 0.2 + 0.4, v * 1.5] }), { color: '#a4ccd8', foam: 1, fall: 1 })
+  k.water(grid(3, 12, (u, v) => { const p = pour[Math.round(v * 12)]; return [p[0] + (u - 0.5) * lerp(0.3, 0.24, v), p[1] + 0.035 * Math.sin(v * 38), p[2]] }, { flip: true, uv: (u, v) => [u * 0.2 + 0.4, v * 1.5] }), { color: '#a4ccd8', foam: 1, fall: 1 })
   const zr = pour[12][2] - 0.1
-  k.water(grid(5, 22, (u, v) => { const z = lerp(zr, 4.32, v), h = half(z) * lerp(1.2, 1, smooth(0, 0.3, v)); return [river(z) + (u - 0.5) * 2 * h, lerp(0.13, 0.075, smooth(0, 0.4, v)) - 0.14 * smooth(3.7, 4.35, z), z] }), { color: '#3a2d1e', foam: 0.38 })
+  k.water(grid(5, 22, (u, v) => { const z = lerp(zr, 4.32, v), h = half(z) * lerp(1.2, 1, smooth(0, 0.3, v)); return [river(z) + (u - 0.5) * 2 * h, lerp(0.13, 0.075, smooth(0, 0.4, v)) - 0.14 * smooth(3.7, 4.35, z), z] }, { flip: true }), { color: '#3a2d1e', foam: 0.38 })
 
   // ---------- jungle
   const leaf = ['#2a5f35', '#357040', '#437a3a', '#1f4a36', '#5d8a42', '#2f5a2c'], bush = (x: number, y: number, z: number, r: number) => k.add(blob(k, r, 0, k.rnd(0.75, 1.05), 0.55), { color: k.pick(leaf), grain: 1, vary: 0.22, moss: 0.3, anim: 'sway' }, { x, y: y + r * 0.4, z, ry: k.rnd(6.28), sx: k.rnd(0.85, 1.3) })
-  for (let i = 0; i < 270; i++) { const a = warp(k.rnd()), t = Math.sqrt(k.rnd()) * 0.95, p = slope(a, t); if (Math.hypot(p[0], p[2]) > 4 || Math.abs(p[0] - FX) < 0.24 && p[2] > 0) continue; bush(p[0], p[1], p[2], lerp(0.09, 0.19, t) * k.rnd(0.7, 1.2)) }
+  for (let i = 0; i < 262; i++) { const a = warp(k.rnd()), t = Math.sqrt(k.rnd()) * 0.95, p = slope(a, t); if (Math.hypot(p[0], p[2]) > 4 || Math.abs(p[0] - FX) < 0.24 && p[2] > 0) continue; bush(p[0], p[1], p[2], lerp(0.09, 0.19, t) * k.rnd(0.7, 1.2)) }
   for (let i = 0; i < 40; i++) { const a = warp(k.rnd()), t = k.rnd(0.86, 0.99), p = wall(a, 1); bush(p[0] * t, crown(a) - 0.03, -1.25 + (p[2] + 1.25) * t, k.rnd(0.05, 0.1)) }
   const camp = (x: number, z: number) => Math.hypot(x + 1.05, z - 3.05) < 0.78
-  for (let i = 0; i < 260; i++) { const x = k.rnd(-3.9, 3.9), z = k.rnd(1, 3.95); if (Math.hypot(x, z) > 3.95 || Math.abs(x - river(z)) < half(z) + 0.2 || camp(x, z) || z > 2.7 && Math.abs(x) < 1.7 && k.rnd() < 0.75) continue; bush(x, 0.1, z, k.rnd(0.08, 0.17)) }
+  for (let i = 0; i < 235; i++) { const x = k.rnd(-3.9, 3.9), z = k.rnd(1, 3.95); if (Math.hypot(x, z) > 3.95 || Math.abs(x - river(z)) < half(z) + 0.2 || camp(x, z) || z > 2.7 && Math.abs(x) < 1.7 && k.rnd() < 0.75) continue; bush(x, 0.1, z, k.rnd(0.08, 0.17)) }
   for (let i = 0, n = 0; i < 200 && n < 20; i++) { const x = k.rnd(-3.6, 3.6), z = k.rnd(1.7, 3.75); if (Math.hypot(x, z) > 3.8 || Math.abs(x - river(z)) < half(z) + 0.14 || camp(x, z)) continue; n++; palmy(k, x, z, k.rnd(0.3, 0.5), 0.1, { n: 7 }) }
   for (let i = 0; i < 16; i++) { const z = k.rnd(1.3, 3.8), s = k.pick([-1, 1]); k.add(blob(k, k.rnd(0.05, 0.12), 0, 0.7, 0.5), { color: k.pick(['#7a5f50', '#8d7060', '#5b4a42']), grain: 1, moss: 0.3 }, { x: river(z) + s * half(z) * k.rnd(0.6, 1.1), y: 0.09, z }) }
 

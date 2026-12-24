@@ -2,7 +2,7 @@
   "id": "praia",
   "facts": [
     {
-      "text": "In Praia, the night of 24 December is for a big family supper. Many tables have salt cod, a habit brought long ago from Portugal, along with roast chicken.",
+      "text": "In Praia, many families sit down together to a big supper on the night of 24 December. Salt cod is often the star of the table, a habit brought long ago from Portugal.",
       "kind": "tradition",
       "sources": [
         {
@@ -27,7 +27,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
       "text": "On Santiago, Praia's island, groups of women play music called batuku. They sit in a circle and beat the rhythm with their palms on a cushion or a bundle of cloth.",
@@ -43,12 +43,12 @@
         {
           "title": "Batuku and Finason",
           "publisher": "Cabo Verde & Its Music, A Virtual Museum",
-          "url": "https://eng.caboverdeamusica.online/?p=1",
+          "url": "https://eng.caboverdeamusica.online/batuku-finason/",
           "quote": "Nowadays the instrument is a synthetic leather cushion, but in the past, it was a rolled-up cloth or simply the performer’s legs.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -71,7 +71,7 @@
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [

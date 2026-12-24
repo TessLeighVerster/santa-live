@@ -71,12 +71,12 @@ export function cottage(k: Kit, x: number, z: number, y: number, o: { w?: number
 }
 /** A tiny point of light: six points. */
 export const spark = (r: number) => { const g = new THREE.OctahedronGeometry(r, 0); g.setAttribute('normal', g.getAttribute('position').clone()); return g }
-/** A smooth grid surface from a function of u and v (0 to 1), with colour and flow direction if wanted. */
-export function grid(nu: number, nv: number, f: (u: number, v: number) => P3, o: { col?: (p: P3, u: number, v: number) => string; uv?: (u: number, v: number) => [number, number] } = {}): Geo {
+/** A smooth grid surface from a function of u and v (0 to 1), with colour and flow direction if wanted. It faces u x v (right by up = towards you); flip turns it over. */
+export function grid(nu: number, nv: number, f: (u: number, v: number) => P3, o: { col?: (p: P3, u: number, v: number) => string; uv?: (u: number, v: number) => [number, number]; flip?: boolean } = {}): Geo {
   const p: number[] = [], c: number[] = [], t: number[] = [], ix: number[] = []
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
     const u = i / nu, v = j / nv, q = f(u, v); p.push(...q); t.push(...(o.uv ? o.uv(u, v) : [u, v])); if (o.col) c.push(...new THREE.Color(o.col(q, u, v)).toArray())
-    if (i < nu && j < nv) { const a = j * (nu + 1) + i; ix.push(a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1) }
+    if (i < nu && j < nv) { const a = j * (nu + 1) + i; ix.push(...(o.flip ? [a, a + nu + 2, a + 1, a, a + nu + 1, a + nu + 2] : [a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1])) }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); if (o.col) g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3))
   g.setIndex(ix); g.computeVertexNormals(); return g

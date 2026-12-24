@@ -1,5 +1,5 @@
 import { type Kit, type P3, type P2, mix, smooth, lerp } from '../tools/kit.ts'
-import { block, blooms, bulb, loft, palm, rim, rod, soft } from './london.ts'
+import { block, blooms, bulb, loft, onGround, palm, rim, rod, soft } from './london.ts'
 
 // The statue stands on Corcovado and faces east, towards Guanabara Bay and Sugarloaf. Seen from the east, over the bay.
 export const meta = { viewFrom: 90, height: 5.7, radius: 4.5, sacred: true }
@@ -89,7 +89,7 @@ export function build(k: Kit) {
     // Rio at its feet: blocks along the shore, small houses up the slopes
     const free = (x: number, z: number) => Math.hypot(x - 1.65, z - 2.35) > 0.85
     for (let i = 0; i < 420; i++) {
-      const x = k.rnd(-3.4, 3.5), z = k.rnd(0.15, 2.05), y = height(x, z), shore = coastZ(x) - z
+      const x = k.rnd(-3.4, 3.5), z = k.rnd(0.15, 2.05), y = onGround(height, x, z), shore = coastZ(x) - z
       if (shore < 0.22 || y < 0.05 || y > 0.42 || !free(x, z) || Math.hypot(x, z) > 3.9 || k.noise(x * 2.2 + 9, z * 2.2) < -0.22) continue
       const tall = shore < 0.62 && k.rnd() < 0.6, h = tall ? k.rnd(0.18, 0.4) : k.rnd(0.06, 0.12)
       block(k, x, z, y, k.rnd(0.08, 0.13), h, { ry: k.rnd(-0.3, 0.3), rows: Math.max(1, Math.round(h / 0.07)), wall: k.pick(['#cfc3b0', '#b9a58c', '#d8b48a', '#a56b57', '#c98d6a']) })
@@ -109,12 +109,12 @@ export function build(k: Kit) {
 
     // Atlantic forest: thick on the flanks, in clumps on ledges of the rock
     const grow = (x: number, z: number, lo: number, hi: number, s: number, thin: number): [number, number, number, number] | null => {
-      const y = height(x, z), r = Math.hypot(x - cx, z - cz); if (y < lo || y > hi || r < 0.8 || Math.hypot(x, z) > 4.1 || k.noise(x * 2.1 + 4, z * 2.1) < thin) return null
+      const y = onGround(height, x, z), r = Math.hypot(x - cx, z - cz); if (y < lo || y > hi || r < 0.8 || Math.hypot(x, z) > 4.1 || k.noise(x * 2.1 + 4, z * 2.1) < thin) return null
       const e = 0.06, st = Math.hypot(height(x + e, z) - height(x - e, z), height(x, z + e) - height(x, z - e)) / (2 * e); return st > 2.3 || (st > 1.4 && z > cz && k.rnd() < 0.6) ? null : [x, z, y - 0.02, s]
     }
     k.foliage(430, () => grow(k.rnd(-3.6, 3.6), k.rnd(-3.2, 1.0), 0.2, 1.85, k.rnd(0.14, 0.29), -0.12), { kinds: ['bush', 'bush', 'tree', 'fern'], leaf: ['#2c6136', '#3b7a3f', '#235233', '#548a3c'] })
     k.foliage(170, () => { const x = k.rnd(-3.4, 3.4), z = k.rnd(0.1, 1.9); return free(x, z) && coastZ(x) - z > 0.2 ? grow(x, z, 0.06, 0.6, k.rnd(0.08, 0.15), -0.15) : null }, { kinds: ['tree', 'bush', 'bush'], leaf: ['#2c6136', '#3b7a3f', '#548a3c'] })
-    k.foliage(60, () => { const a = k.rnd(6.283), q = k.rnd(0.1, 0.52), o = k.pick([[2.02, 2.42], [1.3, 2.28], [1.7, 2.32]]), x = o[0] + Math.cos(a) * q, z = o[1] + Math.sin(a) * q, y = height(x, z); return y < 0.07 || (y > 0.4 && y < 0.95) ? null : [x, z, y - 0.02, k.rnd(0.08, 0.15)] }, { kinds: ['bush', 'bush', 'tree'], leaf: ['#2c6136', '#3b7a3f', '#235233'] })
+    k.foliage(60, () => { const a = k.rnd(6.283), q = k.rnd(0.1, 0.52), o = k.pick([[2.02, 2.42], [1.3, 2.28], [1.7, 2.32]]), x = o[0] + Math.cos(a) * q, z = o[1] + Math.sin(a) * q, y = onGround(height, x, z); return y < 0.07 || (y > 0.4 && y < 0.95) ? null : [x, z, y - 0.02, k.rnd(0.08, 0.15)] }, { kinds: ['bush', 'bush', 'tree'], leaf: ['#2c6136', '#3b7a3f', '#235233'] })
     blooms(k, 34, () => grow(k.rnd(-2.8, 2.8), k.rnd(-0.6, 1.2), 0.15, 1.5, k.rnd(0.12, 0.2), -0.1), ['#b75fc4', '#e8c04a', '#d8568a'], ['#2c6136', '#3b7a3f'])
 
     // thin cloud drifting round the summit, below the statue

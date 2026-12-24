@@ -15,3 +15,5 @@ for (const c of cities) {
 }
 fs.writeFileSync('dist/index.html', page('Santa, live: see where he is right now', "Follow Santa's sleigh around the world, stop by stop, and find out when he reaches your city.", SITE, `${SITE}og/home.jpg?v=${stamp}`, "Santa's sleigh flying over a moonlit globe"))
 console.log(`${n} city pages`)
+
+for (const f of fs.existsSync('dist/pl') ? fs.readdirSync('dist/pl') : []) if (f.endsWith('-hero.bin')) fs.rmSync('dist/pl/' + f) // workbench tests, not scenes

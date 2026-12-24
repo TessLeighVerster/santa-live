@@ -57,13 +57,13 @@ function scene(k: Kit) {
       if (t <= 0.5) { const q = t / 0.5; return [0.1 + 0.12 * Math.sqrt(q) + f * q, lerp(H, y + 0.06, q)] }
       const q = (t - 0.5) / 0.5, a = kind === 2 ? 0.02 : 0.1; return [0.2 + e * smooth(0, 0.06, q) + a * Math.sqrt(q) + f, lerp(y + 0.04, 0.1, Math.pow(q, 1.15))]
     }
-    k.water(grid(nu, rows.length - 1, (u, v) => { const s = c + (u * 2 - 1) * w * (1 + 0.25 * v), [o, y] = path(s, rows[Math.round(v * (rows.length - 1))]), [x, z] = at(s, o); return [x, y * ease(x, z), z] }, { uv: (u, v) => { const t = rows[Math.round(v * (rows.length - 1))], s = c + (u * 2 - 1) * w; return [s * 4.2, t * 1.7 + 0.5 * k.noise(s * 40, 8)] } }), { color: '#8fbccb', foam: 1, fall: 1 })
+    k.water(grid(nu, rows.length - 1, (u, v) => { const s = c + (u * 2 - 1) * w * (1 + 0.25 * v), [o, y] = path(s, rows[Math.round(v * (rows.length - 1))]), [x, z] = at(s, o); return [x, y * ease(x, z), z] }, { uv: (u, v) => { const t = rows[Math.round(v * (rows.length - 1))], s = c + (u * 2 - 1) * w; return [s * 4.2, t * 1.7 + 0.5 * k.noise(s * 40, 8)] }, flip: true }), { color: '#8fbccb', foam: 1, fall: 1 })
   }
   // the wide river above, sliding between the trees
-  k.water(grid(16, 7, (u, v) => { const x = lerp(-3.9, 3.9, u), z = lerp(edge(x) - 0.28, -4.25, v); return [x, H * ease(x, z) + 0.004 - 0.14 * smooth(0.88, 1, Math.hypot(x, z) / 4.4), z] }), { color: '#17506a', foam: 0.35 })
+  k.water(grid(16, 7, (u, v) => { const x = lerp(-3.25, 3.25, u), z = lerp(edge(x) - 0.28, Math.min(edge(x) - 0.3, -Math.sqrt(3.5 * 3.5 - x * x)), v); return [x, H + 0.004, z] }), { color: '#17506a', foam: 0.35 })
   // the gorge below: green water, white where the falls land
   k.water(flatSea(k, 4.35, 0.09), { color: '#12545a', foam: 0.42 })
-  k.water(grid(48, 2, (s, v) => { const q = lerp(0.08, 0.93, s), [x, z] = at(q, ledgeW(q) + 0.2 + v * lerp(0.5, 0.8, 0.5 + 0.5 * k.noise(q * 20, 6))); return [x, 0.17 - 0.07 * v, z] }), { color: '#6f9ba6', foam: 0.95 })
+  k.water(grid(48, 2, (s, v) => { const q = lerp(0.08, 0.93, s), [x, z] = at(q, ledgeW(q) + 0.2 + v * lerp(0.5, 0.8, 0.5 + 0.5 * k.noise(q * 20, 6))); return [x, 0.17 - 0.07 * v, z] }, { flip: true }), { color: '#6f9ba6', foam: 0.95 })
 
   // jungle: on the plateau, on the islands between the falls, along the ledge and on the banks
   const leaf = ['#2a5f35', '#357040', '#437a3a', '#1f4a36', '#5d8a42', '#2f5a2c'], bush = (x: number, z: number, y: number, r: number, d = 0) => k.add(blob(k, r, d, k.rnd(0.7, 1.05), d ? 0.65 : 0.55), { color: k.pick(leaf), grain: 1, vary: 0.22, moss: 0.3, anim: 'sway' }, { x, y: y + r * 0.45, z, ry: k.rnd(6.28), rx: k.rnd(-0.4, 0.4), sx: k.rnd(0.85, 1.3) })

@@ -9,6 +9,8 @@ export interface TimeSource {
   /** Jump to another time (used by the replay). */
   playFrom(ms: number, speed?: number): void
   live(): void
+  /** 1 unless a preview or the replay runs faster. */
+  speed(): number
 }
 
 export function parsePreview(search: string): { t: number; speed: number } | null {
@@ -67,5 +69,6 @@ export function createTimeSource(win: Window = window): TimeSource {
     ready,
     playFrom(ms, speed = 1) { play = { from: ms, at: performance.now(), speed } },
     live() { play = null },
+    speed: () => play?.speed ?? 1,
   }
 }

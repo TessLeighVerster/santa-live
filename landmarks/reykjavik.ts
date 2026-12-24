@@ -9,13 +9,6 @@ export const bakeOptions = { fine: 0.56, coarse: 1.6 }
 
 // ---------- small tools shared by my files: few points, soft shading
 const D = Math.PI / 180
-/** A lumpy rounded mass with shared, smooth points: about 42 instead of the 240 of k.rock. */
-const blob = (k: Kit, r: number, squash = 1, rough = 0.3, detail = 1): Geo => {
-  const g = new THREE.IcosahedronGeometry(r, detail); g.deleteAttribute('normal'); g.deleteAttribute('uv')
-  const w = mergeVertices(g, 1e-4), p = w.getAttribute('position'), o = k.rnd(90)
-  for (let i = 0; i < p.count; i++) { const f = 1 + rough * k.noise((p.getX(i) / r) * 1.7 + o, (p.getY(i) / r) * 1.7, (p.getZ(i) / r) * 1.7); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * squash, p.getZ(i) * f) }
-  w.computeVertexNormals(); return w
-}
 /** Turned shape with smooth shading. */
 const turn = (pts: P2[], seg = 8): Geo => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0005), y)), seg)
 const pipe = (r0: number, r1: number, h: number, seg = 5): Geo => new THREE.CylinderGeometry(r1, r0, h, seg, 1, true).translate(0, h / 2, 0)

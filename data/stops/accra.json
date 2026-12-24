@@ -20,38 +20,73 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "In December, Oxford Street in Osu fills with lights and music, and the night market nearby grills kebabs and fish over glowing charcoal.",
+      "text": "In December, Oxford Street in Osu glows with Christmas lights. At the night market nearby, cooks grill fish and fry kelewele, which is spicy fried plantain.",
       "kind": "modern",
       "sources": [
         {
           "title": "December in Ghana 2025: A celebration of culture, music, food, unity that brings the world home",
           "publisher": "Citi Newsroom, Ghana",
-          "url": "https://www.citinewsroom.com/?p=1274332",
+          "url": "https://www.citinewsroom.com/2025/12/december-in-ghana-2025-a-celebration-of-culture-music-food-unity-that-brings-the-world-home/",
           "quote": "The neighbourhood’s famous Oxford Street becomes a corridor of lights, music, street food, gatherings and movement.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "At the very heart of the city",
+          "publisher": "Meer",
+          "url": "https://www.meer.com/en/11647-very-heart-of-the-city",
+          "quote": "Holiday season, especially Christmas, is another prime time to visit the Oxford Street. Most shops and malls come alive with nice lights and Christmas decor.",
           "checked": "2026-12-24"
         },
         {
           "title": "Osu Night Market: Where Accra comes alive after dark",
           "publisher": "Graphic Online (Daily Graphic, Ghana)",
           "url": "https://www.graphic.com.gh/features/opinion/ghana-news-osu-night-market-where-accra-comes-alive-after-dark.html",
-          "quote": "Vendors roll in carts, grills spark to life and the air thickens with the aroma of sizzling kebabs",
+          "quote": "ideas are born over shared plates of grilled tilapia",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Exotic Ghana Street Food Tour at Night!! Exploring Osu Night Market",
+          "publisher": "David's Been Here",
+          "url": "https://davidsbeenhere.com/2021/04/13/video-exotic-ghana-street-food-tour-at-night-exploring-osu-night-market-accra-ghana/",
+          "quote": "We saw one frying plantains, the main ingredient in kelewele. The plantains are cubed, fried, and coated in pepper and other spices.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Christmas Eve is a big concert night in Accra. The singer Stonebwoy holds his yearly BHIM Festival in a stadium on 24 December.",
+      "text": "Christmas Eve is a big concert night in Accra. This year the singer Kojo Antwi has his yearly show, and Stonebwoy holds his BHIM Festival in a stadium.",
       "kind": "modern",
       "sources": [
+        {
+          "title": "Kojo Antwi announces fourth edition of ‘Get Kojo Antwified’ for December 24",
+          "publisher": "Adom Online, Ghana",
+          "url": "https://www.adomonline.com/kojo-antwi-announces-fourth-edition-of-get-kojo-antwified-for-december-24/",
+          "quote": "is set to return to the UPSA Auditorium in Accra on December 24, 2026, for the fourth edition of his annual Christmas Eve concert",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Stonebwoy’s BHIM Festival 2026 moves to University of Ghana Sports Stadium",
+          "publisher": "Ghana News Agency",
+          "url": "https://gna.org.gh/2026/10/stonebwoys-bhim-festival-2026-moves-to-university-of-ghana-sports-stadium/",
+          "quote": "the 11th edition of the BHIM Festival will take place on Thursday, December 24, 2026, at the University of Ghana Sports Stadium in Accra",
+          "checked": "2026-12-24"
+        },
         {
           "title": "December in GH 2026: from KiDi to Stonebwoy, Accra's events",
           "publisher": "Benin Web TV",
           "url": "https://beninwebtv.bj/en/december-in-gh-2026-from-kidi-to-stonebwoy-accras-key-events/",
           "quote": "On December 24, the BHIM Festival by Stonebwoy will take place at the University of Ghana stadium.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kojo Antwi warms up for musical showdown on December 24",
+          "publisher": "Ghana News Agency",
+          "url": "https://gna.org.gh/2023/12/kojo-antwi-warms-up-for-musical-showdown-on-december-24/",
+          "quote": "The legendary Ghanaian musician has been consistent with his December 24th concert",
           "checked": "2026-12-24"
         },
         {
@@ -62,7 +97,7 @@
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -71,21 +106,28 @@
     "meaning": "A good wish for Christmas and the New Year",
     "sources": [
       {
-        "title": "Merry Christmas in many languages",
-        "publisher": "Omniglot",
-        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
-        "quote": "Afenhyia pa",
+        "title": "Afehyia Pa ooo!!! (24 December 2024)",
+        "publisher": "Graphic Online (Graphic Showbiz, Ghana)",
+        "url": "https://www.graphic.com.gh/entertainment/showbiz-news/afehyia-pa-ooo.html",
+        "quote": "Afehyia Pa ooo!!!",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Happy Birthday, Happy Easter, Merry Christmas in Twi",
+        "publisher": "LearnAkan",
+        "url": "https://learnakan.com/twi-seasons-greetings/",
+        "quote": "Kofi: Okay. Then merry Christmas!",
         "checked": "2026-12-24"
       },
       {
         "title": "Here are 25 African ways of saying Merry Christmas",
         "publisher": "Face2Face Africa",
-        "url": "https://face2faceafrica.com/article/here-are-25-african-ways-of-saying-merry-christmas/amp",
-        "quote": "Ashanti/Asante/Asante Twi (Ghana) – afehyia pa",
+        "url": "https://face2faceafrica.com/article/here-are-25-african-ways-of-saying-merry-christmas",
+        "quote": "afehyia pa",
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -114,7 +156,7 @@
     "crowd": "busy",
     "hero": {
       "name": "A Christmas hut made of palm branches",
-      "describe": "A small open-fronted hut about 2 m wide, 2 m deep and 2 m tall, standing on bare reddish earth beside a street. The frame is four bamboo poles tied with rope. The roof and three sides are long green palm fronds woven together, with the leaf tips hanging loose like a fringe. A string of small coloured bulbs loops round the doorway and one warm lantern hangs from the roof, so light leaks through the gaps in the leaves and makes stripes on the ground. Inside, six children sit on low wooden stools and a mat, sharing a bowl of rice and a plate of biscuits. One plays a waist-high wooden drum with a skin top, and one stands up to dance. A tin-roofed house painted yellow and a tall palm tree stand behind. Hot, still night, bare feet, bright cotton clothes."
+      "describe": "A small open-fronted hut about 2 m wide, 2 m deep and 2 m tall, standing on bare reddish earth beside a street. The frame is four bamboo poles tied with rope. The roof and three sides are long green palm fronds woven together, with the leaf tips hanging loose like a fringe. A string of small coloured bulbs loops round the doorway and one warm lantern hangs from the roof, so light leaks through the gaps in the leaves and makes stripes on the ground. Inside, six children sit on low wooden stools and a mat, sharing a bowl of rice and a plate of biscuits. One plays a waist-high wooden drum with a skin top, and one stands up to dance. A tin-roofed house painted yellow and a tall palm tree stand behind. Hot, still night, sandals, bright cotton clothes. This is an older custom, so the caption must say that children used to build these huts."
     }
   },
   "ambience": [

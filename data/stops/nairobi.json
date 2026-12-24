@@ -2,7 +2,7 @@
   "id": "nairobi",
   "facts": [
     {
-      "text": "Nairobi's matatu minibuses are moving works of art, painted with footballers and rappers and fitted with flashing lights, loud music and screens.",
+      "text": "Many of Nairobi's matatu minibuses are moving works of art. Artists cover them in bright pictures, and inside there are coloured lights, loud music and big screens.",
       "kind": "modern",
       "sources": [
         {
@@ -16,14 +16,14 @@
           "title": "On Kenya's streets, minibuses are a rolling gallery of art and culture",
           "publisher": "The Christian Science Monitor",
           "url": "https://www.csmonitor.com/World/2026/0701/nairobi-kenya-minibuses-matatus",
-          "quote": "But behind the blasting music and flashing lights lies one of Africa’s most original creative movements: a moving gallery reflecting the pulse of Kenyan society.",
+          "quote": "If there’s no loud music, no lights, no giant screens, and the graffiti isn’t fresh, I wait however long it takes until one comes that matches the vibe",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "On Christmas Eve many churches in Kenya hold a late-night service called Kesha, with candles, hymns and nativity plays. At midnight the bells ring.",
+      "text": "On Christmas Eve many churches in Kenya hold a late-night service called Kesha, with candles, hymns and nativity plays. At midnight some of them ring their bells.",
       "kind": "tradition",
       "sources": [
         {
@@ -34,19 +34,33 @@
           "checked": "2026-12-24"
         },
         {
-          "title": "Heri ya Krismasi - How Christmas is celebrated in Kenya",
-          "publisher": "Trafalgar",
-          "url": "https://www.trafalgar.com/real-word/how-christmas-kenya-celebrated/",
-          "quote": "At midnight, the churches will ring bells to mark the birth of Christ",
+          "title": "Kenya Christmas: Night Vigils",
+          "publisher": "Face2Face Africa",
+          "url": "https://face2faceafrica.com/article/kenya-christmas/4",
+          "quote": "The night vigil, locally known as \"Kesha,\" is eagerly anticipated by the young people. Catholic churches habitually ring bells at midnight to mark the birth of Christ",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "See Christmas celebrations around the world (Reuters photograph, 25 December 2025)",
+          "publisher": "PBS News",
+          "url": "https://www.pbs.org/newshour/world/see-christmas-celebrations-around-the-world",
+          "quote": "holds a candle as she attends a Christmas eve vigil mass in their church in the Fort Jesus area of Nairobi, Kenya",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     },
     {
-      "text": "Before Christmas, thousands of people leave Nairobi by bus to join their families in the countryside, so by Christmas Eve many city streets are quieter.",
+      "text": "Before Christmas, thousands of people leave Nairobi by bus and minibus to join their families in the countryside, so many city streets are quieter than usual.",
       "kind": "modern",
       "sources": [
+        {
+          "title": "Beyond the villages: How Kenya’s Christmas migration is changing",
+          "publisher": "Daily Nation, Kenya",
+          "url": "https://nation.africa/kenya/news/how-kenya-christmas-migration-is-changing-11255292",
+          "quote": "thousands of people temporarily abandon urban centres for the countryside to celebrate Christmas and New Year with their rural folk",
+          "checked": "2026-12-24"
+        },
         {
           "title": "Christmas in Kenya: Where faith meets family and tradition",
           "publisher": "The Star, Kenya",
@@ -55,21 +69,14 @@
           "checked": "2026-12-24"
         },
         {
-          "title": "Heri ya Krismasi - How Christmas is celebrated in Kenya",
-          "publisher": "Trafalgar",
-          "url": "https://www.trafalgar.com/real-word/how-christmas-kenya-celebrated/",
-          "quote": "Come December, there is a mass exodus of the major cities like Nairobi, as the locals start travelling to their hometowns",
-          "checked": "2026-12-24"
-        },
-        {
-          "title": "[PHOTOS] Nairobi bus stations bustle as Kenyans head home for the holidays",
-          "publisher": "The Star, Kenya",
-          "url": "https://www.the-star.co.ke/news/2025-12-21-photos-nairobi-bus-stations-bustle-as-kenyans-head-home-for-the-holidays",
-          "quote": "Nairobi’s major bus termini have been a hive of activity as thousands of residents make last-minute travel arrangements to head upcountry for the Christmas and New Year celebrations.",
+          "title": "A Christmas of deserted streets, slashed business",
+          "publisher": "People Daily, Kenya",
+          "url": "https://peopledaily.digital/news/a-christmas-of-deserted-streets-slashed-business",
+          "quote": "The normally-bustling city of Nairobi yesterday fell unusually quiet as Kenyans took a break to celebrate Christmas.",
           "checked": "2026-12-24"
         }
       ],
-      "verified": null
+      "verified": true
     }
   ],
   "greeting": {
@@ -85,14 +92,14 @@
         "checked": "2026-12-24"
       },
       {
-        "title": "Happy holidays and Merry Christmas in 106 different languages",
-        "publisher": "Berlitz",
-        "url": "https://www.berlitz.com/blog/merry-christmas-different-languages",
-        "quote": "Swahili Krismasi Njema",
+        "title": "Christmas in Kenya: Where faith meets family and tradition",
+        "publisher": "The Star, Kenya",
+        "url": "https://www.the-star.co.ke/news/2025-12-25-christmas-in-kenya-where-faith-meets-family-and-tradition",
+        "quote": "It is a moment when “Krismasi njema” is not just a greeting, it is a pledge of peace, kindness, and shared humanity.",
         "checked": "2026-12-24"
       }
     ],
-    "verified": null
+    "verified": true
   },
   "otherDate": null,
   "palette": [
@@ -120,7 +127,7 @@
     "crowd": "some",
     "hero": {
       "name": "A painted matatu",
-      "describe": "A minibus about 7 m long and 3 m tall with a tall square body and big windows. Every panel is covered in spray-painted art: a large portrait of an invented footballer in mid-kick, an invented singer with a microphone, and bold graffiti letters in purple, orange and turquoise. Strips of electric-blue light run along the roof edge, round the windows and under the body, so a blue pool of light falls on the tarmac. Through the windows you see a purple-lit ceiling, a small bright screen at the front and about ten passengers. Suitcases, a rolled mattress and shopping bags are tied to the roof rack, because some riders are going home for Christmas. The door is open and a conductor in a maroon shirt stands on the step. The street around it is fairly quiet, with office towers behind. Use no real faces, team badges or brand names."
+      "describe": "A minibus about 7 m long and 3 m tall with a tall square body and big windows. Every panel is covered in spray-painted art: a large portrait of an invented footballer in mid-kick, an invented singer with a microphone, and bold graffiti letters in purple, orange and turquoise. Strips of electric-blue light run along the roof edge, round the windows and under the body, so a blue pool of light falls on the tarmac. Through the windows you see a purple-lit ceiling, a bright screen at the front and about ten passengers. Some hold suitcases and shopping bags on their laps, because they are on the way to the bus station to go home for Christmas. The door is open and a conductor in a maroon shirt stands on the step. The street around it is fairly quiet, with office towers behind. Use no real faces, team badges or brand names."
     }
   },
   "ambience": [
