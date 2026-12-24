@@ -27,7 +27,7 @@ export class Play {
   private up() { return this.app.inPlace ? this.u.set(0, 1, 0) : this.u.copy(this.app.world.frame.up) }
   /** A point on the sleigh team, in the scene. */
   private at(x: number, y: number, z: number, o = new THREE.Vector3()) { return o.set(x, y, z).applyMatrix4(this.T.group.matrixWorld) }
-  private deerAt(i: number) { const s = this.T.slots[i]; return this.at(s.x, 1.1, s.z + 0.45) }
+  private deerAt(i: number) { return this.T.head(i, 1.13, 0.5).applyMatrix4(this.T.group.matrixWorld) }
   screen(p: THREE.Vector3) { this.v.copy(p).project(this.cam); return { x: (this.v.x * 0.5 + 0.5) * innerWidth, y: (0.5 - this.v.y * 0.5) * innerHeight, ok: this.v.z < 1 } }
 
   // ---------- taps

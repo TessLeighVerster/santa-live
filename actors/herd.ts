@@ -3,11 +3,13 @@ import { type Kit, type P3 } from '../tools/kit.ts'
 /**
  * One reindeer, faces +z, standing square with its hooves on y = 0.
  * The coat is a single skin: soft shapes melted together, covered with even triangles that are smaller where it bends.
- * anim 0: coat and harness (src/world/team.ts works out from the position how much each point follows a leg or the neck).
- * 10..13: hooves (front left, front right, back left, back right). 14, 15: ears. 30: head. 31: nose. The joints are listed in team.ts.
+ * anim 20: coat, 0: harness (src/world/team.ts works out from the position how much each point follows a leg or the neck).
+ * 10..13: hooves (front left, front right, back left, back right). 14, 15: ears. 30: head. 31: nose. 36: eyelids. 37: a tuft of hair on the forehead. 38: eyes. The joints are listed in team.ts.
+ * 32..35: four kinds of antlers (classic, grand, lyre, young). Each animal wears one kind and the others are folded away, see src/world/herd.ts, which
+ * also gives every animal its own proportions and repaints the coat: the tones painted here only say what is fur, what is pale and what is dark.
  */
-/** parts: raise it here and in team.ts when the anim numbers change, so that no browser mixes an old file with new code. */
-export const meta = { viewFrom: 90, height: 1.5, radius: 0.8, parts: 2 }
+/** parts: raise it here and in team.ts when the anim numbers change, so that no browser mixes an old file with new code. apart: the kinds of antlers and the tuft are baked this far from each other, so that they do not shade one another or a head without them. */
+export const meta = { viewFrom: 90, height: 1.5, radius: 0.8, parts: 3, apart: 1 }
 export const bakeOptions = { aoDist: 0.32, aoRays: 48, fine: 0.4, coarse: 0.5 }
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
@@ -169,15 +171,49 @@ function paint(p: THREE.Vector3, n: THREE.Vector3): THREE.Color {
   return c
 }
 
+// ---------- four kinds of antlers, for the side with x > 0
+type Horn = [r0: number, r1: number, seg: number, steps: number, pts: P3[], flat?: number]
+const HORN = C('#b8966a'), TIP = C('#d6bf97')
+const ANTLERS: Horn[][] = [
+  [ // classic
+    [0.0185, 0.0075, 6, 12, [[0.043, 1.25, 0.536], [0.078, 1.325, 0.478], [0.158, 1.43, 0.418], [0.232, 1.55, 0.428], [0.238, 1.66, 0.505], [0.2, 1.73, 0.585]]],
+    [0.0125, 0.006, 5, 5, [[0.056, 1.285, 0.512], [0.062, 1.322, 0.58], [0.05, 1.352, 0.655], [0.03, 1.4, 0.69]]],
+    [0.012, 0.006, 5, 4, [[0.118, 1.38, 0.444], [0.142, 1.43, 0.51], [0.135, 1.49, 0.565]]],
+    [0.011, 0.0055, 5, 4, [[0.2, 1.49, 0.416], [0.262, 1.52, 0.352], [0.285, 1.585, 0.318]]],
+    [0.011, 0.0055, 5, 4, [[0.236, 1.57, 0.44], [0.29, 1.64, 0.448], [0.305, 1.715, 0.485]]],
+    [0.0105, 0.005, 5, 3, [[0.24, 1.655, 0.5], [0.245, 1.715, 0.502], [0.228, 1.77, 0.53]]]],
+  [ // grand: wide, with many points and a shovel over the brow
+    [0.023, 0.0095, 6, 14, [[0.043, 1.25, 0.536], [0.1, 1.32, 0.455], [0.2, 1.39, 0.385], [0.305, 1.48, 0.385], [0.362, 1.6, 0.45], [0.345, 1.71, 0.55], [0.29, 1.775, 0.64]]],
+    [0.0145, 0.006, 6, 6, [[0.058, 1.28, 0.505], [0.066, 1.325, 0.585], [0.055, 1.355, 0.665], [0.03, 1.415, 0.72]]],
+    [0.0105, 0.005, 5, 3, [[0.062, 1.342, 0.63], [0.078, 1.4, 0.66], [0.076, 1.46, 0.665]]],
+    [0.0135, 0.006, 5, 4, [[0.135, 1.345, 0.425], [0.14, 1.43, 0.46], [0.115, 1.5, 0.53]]],
+    [0.013, 0.0055, 5, 4, [[0.235, 1.415, 0.38], [0.232, 1.53, 0.365], [0.2, 1.625, 0.385]]],
+    [0.013, 0.0055, 5, 4, [[0.31, 1.49, 0.39], [0.375, 1.56, 0.345], [0.4, 1.65, 0.33]]],
+    [0.0125, 0.0055, 5, 4, [[0.36, 1.595, 0.45], [0.425, 1.68, 0.45], [0.43, 1.77, 0.48]]],
+    [0.012, 0.0055, 5, 4, [[0.35, 1.69, 0.53], [0.365, 1.79, 0.55], [0.34, 1.87, 0.59]]]],
+  [ // lyre: tall and narrow
+    [0.0175, 0.0065, 6, 12, [[0.043, 1.25, 0.536], [0.082, 1.35, 0.49], [0.128, 1.49, 0.452], [0.142, 1.64, 0.452], [0.115, 1.79, 0.488], [0.092, 1.92, 0.52]]],
+    [0.0115, 0.0055, 5, 4, [[0.052, 1.285, 0.518], [0.057, 1.32, 0.585], [0.04, 1.38, 0.635]]],
+    [0.011, 0.005, 5, 4, [[0.118, 1.455, 0.46], [0.128, 1.51, 0.53], [0.11, 1.59, 0.575]]],
+    [0.011, 0.005, 5, 4, [[0.142, 1.61, 0.45], [0.188, 1.7, 0.41], [0.196, 1.8, 0.4]]],
+    [0.01, 0.005, 5, 3, [[0.121, 1.76, 0.48], [0.158, 1.84, 0.5], [0.165, 1.92, 0.53]]]],
+  [ // young: short and thick, one fork
+    [0.0195, 0.0115, 6, 7, [[0.043, 1.25, 0.536], [0.072, 1.32, 0.498], [0.118, 1.405, 0.475], [0.142, 1.5, 0.488], [0.128, 1.58, 0.53]]],
+    [0.0135, 0.01, 5, 3, [[0.118, 1.4, 0.475], [0.168, 1.455, 0.445], [0.19, 1.525, 0.445]]],
+    [0.0125, 0.0095, 5, 3, [[0.052, 1.28, 0.522], [0.058, 1.312, 0.57], [0.048, 1.345, 0.6]]]],
+]
+
 export function build(k: Kit) {
   const tris = (F: number[][], P: THREE.Vector3[], N: THREE.Vector3[], col?: THREE.Color[]) => { const g = new THREE.BufferGeometry(), a: number[] = [], b: number[] = [], c: number[] = []; for (const f of F) for (const v of f) { a.push(...P[v].toArray()); b.push(...N[v].toArray()); if (col) c.push(col[v].r, col[v].g, col[v].b) } g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b, 3)); if (col) g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g }
   const start = k.tris.length, said = (what: string) => { if (process.argv.includes('--say')) console.log(what.padEnd(9), k.tris.length - start) }
-  const s = skin(), N = s.P.map(p => slope(p, 0.005).normalize()); k.add(tris(s.F, s.P, N, s.P.map((p, i) => paint(p, N[i]))), { color: '#ffffff', grain: 0.36, vary: 0 }); said('coat')
+  const s = skin(), N = s.P.map(p => slope(p, 0.005).normalize()); k.add(tris(s.F, s.P, N, s.P.map((p, i) => paint(p, N[i]))), { color: '#ffffff', grain: 0.36, anim: 20, vary: 0 }); said('coat')
   const brass = { color: '#d9a441', metal: 0.9, grain: 0.1, vary: 0 }, red = { color: '#8e1f2c', grain: 0.4, vary: 0 }, bright = { color: '#a3202f', grain: 0.4, vary: 0 }
-  /** A tube that gets thinner, closed at the tip. */
-  const horn = (pts: P3[], r: [number, number], seg: number, steps: number, flat = 1) => {
-    const cu = new THREE.CatmullRomCurve3(pts.map(p => V(...p))), fr = cu.computeFrenetFrames(steps, false), P: THREE.Vector3[] = [], n: THREE.Vector3[] = [], F: number[][] = []
-    for (let i = 0; i <= steps; i++) { const t = i / steps, c = cu.getPoint(t), R = r[0] + (r[1] - r[0]) * t; for (let j = 0; j < seg; j++) { const a = (j / seg) * 6.28319, d = fr.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i], Math.sin(a) * flat); P.push(c.clone().addScaledVector(d, R)); n.push(d.normalize()) } }
+  /** Where ring i of a tube sits along its curve. foot: how thick the end is that sinks into the head. first: the part that is hidden in the beam it grows from, so that the dark of the joint does not run up the whole point. */
+  const along = (i: number, steps: number, first: number) => (first && i ? first + ((1 - first) * (i - 1)) / (steps - 1) : i / steps)
+  /** A tube that gets thinner, closed at the tip. round: it stays thick and ends like an egg. */
+  const horn = (pts: P3[], r: [number, number], seg: number, steps: number, flat = 1, round = false, first = 0, foot = 1) => {
+    const cu = new THREE.CatmullRomCurve3(pts.map(p => V(...p))), many = first ? 60 : steps, fine = cu.computeFrenetFrames(many, false), pick = (a: THREE.Vector3[]) => Array.from({ length: steps + 1 }, (_, i) => a[Math.round(along(i, steps, first) * many)]), fr = { tangents: pick(fine.tangents), normals: pick(fine.normals), binormals: pick(fine.binormals) }, P: THREE.Vector3[] = [], n: THREE.Vector3[] = [], F: number[][] = []
+    for (let i = 0; i <= steps; i++) { const t = along(i, steps, first), c = cu.getPoint(t), R = round ? r[1] + (r[0] - r[1]) * Math.sqrt(1 - t * t) * (0.75 + 0.25 * st(0, 0.4, t)) : (r[0] + (r[1] - r[0]) * t) * (i ? 1 : foot); for (let j = 0; j < seg; j++) { const a = (j / seg) * 6.28319, d = fr.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i], Math.sin(a) * flat); P.push(c.clone().addScaledVector(d, R)); n.push(d.normalize()) } }
     for (let i = 0; i < steps; i++) for (let j = 0; j < seg; j++) { const a = i * seg + j, b = i * seg + ((j + 1) % seg); F.push([a, b, b + seg], [a, b + seg, a + seg]) }
     const e = fr.tangents[steps], tip = P.push(cu.getPoint(1).addScaledVector(e, r[1] * 0.9)) - 1; n.push(e.clone()); for (let j = 0; j < seg; j++) F.push([steps * seg + j, steps * seg + ((j + 1) % seg), tip]); return tris(F, P, n)
   }
@@ -193,28 +229,35 @@ export function build(k: Kit) {
   // eyes, mouth, nose
   for (const q of [-1, 1]) {
     const e = V(q * 0.0565, 1.178, 0.628)
-    k.add(new THREE.SphereGeometry(0.0232, 12, 9), { color: '#0b0705', grain: 0, metal: 0.16, anim: 30, vary: 0 }, { x: e.x, y: e.y, z: e.z })
-    k.add(new THREE.SphereGeometry(0.0052, 6, 4), { color: '#ffffff', grain: 0, emit: 0.16, anim: 30, vary: 0 }, { x: e.x + q * 0.0168, y: e.y + 0.0092, z: e.z + 0.0102 })
-    k.add(k.at(new THREE.SphereGeometry(0.0256, 10, 3, 0, 6.28319, 0, 0.93), { rz: -q * 0.18, rx: -0.42 }), { color: '#6a452c', grain: 0.3, anim: 30, vary: 0 }, { x: e.x, y: e.y, z: e.z }) // lid
-    const mouth: P3[] = [[0.004, 1.043, 0.822], [0.026, 1.052, 0.812], [0.047, 1.066, 0.783], [0.049, 1.081, 0.748]].map(([a, b, c]) => { const p = settle(V(a * q, b, c), 4); return [p.x, p.y, p.z] as P3 }); k.add(horn(mouth, [0.0034, 0.0022], 4, 6), { ...dark, anim: 30 })
+    k.add(new THREE.SphereGeometry(0.0232, 12, 9), { color: '#0b0705', grain: 0, metal: 0.16, anim: 38, vary: 0 }, { x: e.x, y: e.y, z: e.z })
+    k.add(new THREE.SphereGeometry(0.0052, 6, 4), { color: '#ffffff', grain: 0, emit: 0.16, anim: 38, vary: 0 }, { x: e.x + q * 0.0168, y: e.y + 0.0092, z: e.z + 0.0102 })
+    k.add(k.at(new THREE.SphereGeometry(0.0256, 10, 3, 0, 6.28319, 0, 0.93), { rz: -q * 0.18, rx: -0.42 }), { color: '#6a452c', grain: 0.3, anim: 36, vary: 0 }, { x: e.x, y: e.y, z: e.z }) // lid
+    const mouth: P3[] = [[0, 1.043, 0.822], [0.026, 1.052, 0.812], [0.047, 1.066, 0.783], [0.049, 1.081, 0.748]].map(([a, b, c]) => { const p = settle(V(a * q, b, c), 4); return [p.x, p.y, p.z] as P3 }); k.add(horn(mouth, [0.0034, 0.0022], 4, 6), { ...dark, anim: 30 })
     // ears: a cupped leaf, pale inside
     const L = 5, W = 4, base = V(q * 0.058, 1.212, 0.537), out = V(q * 0.86, 0.34, -0.38).normalize(), face = V(q * 0.28, 0.12, 0.95), side = V(0, 0, 0).crossVectors(out, face).normalize(), fwd = V(0, 0, 0).crossVectors(side, out).normalize()
     for (const inner of [false, true]) {
       const P: THREE.Vector3[] = [], n: THREE.Vector3[] = [], F: number[][] = []
-      for (let i = 0; i <= L; i++) for (let j = 0; j <= W; j++) { const u = i / L, v = (j / W) * 2 - 1, w = 0.034 * Math.pow(Math.sin(Math.PI * (0.13 + 0.87 * Math.pow(u, 0.85))), 0.75), cup = 0.026 * (1 - u * 0.6) * (1 - v * v); P.push(base.clone().addScaledVector(out, u * 0.128).addScaledVector(side, v * w).addScaledVector(fwd, -cup + 0.012 * u + (inner ? 0.0035 : -0.0035) * (1 - Math.abs(v) ** 3) * (1 - u ** 3))); n.push(fwd.clone().multiplyScalar(inner ? 1 : -1).addScaledVector(side, (inner ? -1 : 1) * v * 0.75).normalize()) }
+      for (let i = 0; i <= L; i++) for (let j = 0; j <= W; j++) { const u = i / L, v = (j / W) * 2 - 1, w = 0.034 * Math.pow(Math.sin(Math.PI * (0.13 + 0.87 * Math.pow(u, 0.85))), 0.75), cup = 0.026 * (1 - u * 0.6) * (1 - v * v) * (1 - u ** 6); P.push(base.clone().addScaledVector(out, u * 0.128).addScaledVector(side, v * w).addScaledVector(fwd, -cup + 0.012 * u + (inner ? 0.0035 : -0.0035) * (1 - Math.abs(v) ** 3) * (1 - u ** 3))); n.push(fwd.clone().multiplyScalar(inner ? 1 : -1).addScaledVector(side, (inner ? -1 : 1) * v * 0.75).normalize()) }
       for (let i = 0; i < L; i++) for (let j = 0; j < W; j++) { const a = i * (W + 1) + j, b = a + 1, c = a + W + 1, d = c + 1, t = [[a, b, d], [a, d, c]]; const g = b0(P, t[0]).dot(n[a]) < 0; F.push(...(g ? t.map(f => [f[0], f[2], f[1]]) : t)) }
       k.add(tris(F, P, n), { color: inner ? '#c79f82' : '#8a6040', grain: 0.35, anim: q < 0 ? 14 : 15, vary: 0 })
     }
-    // antlers
-    const A = { color: '#c7a878', grain: 0.6, anim: 30, vary: 0 }, m = (p: P3[]) => p.map(v => [v[0] * q, 1.25 + (v[1] - 1.25) * 0.88, v[2]] as P3)
-    k.add(horn(m([[0.043, 1.25, 0.536], [0.078, 1.325, 0.478], [0.158, 1.43, 0.418], [0.232, 1.55, 0.428], [0.238, 1.66, 0.505], [0.2, 1.73, 0.585]]), [0.0185, 0.0075], 6, 12), A)
-    k.add(horn(m([[0.056, 1.285, 0.512], [0.062, 1.322, 0.58], [0.05, 1.352, 0.655], [0.03, 1.4, 0.69]]), [0.0125, 0.006], 5, 5), A)
-    k.add(horn(m([[0.118, 1.38, 0.444], [0.142, 1.43, 0.51], [0.135, 1.49, 0.565]]), [0.012, 0.006], 5, 4), A)
-    k.add(horn(m([[0.2, 1.49, 0.416], [0.262, 1.52, 0.352], [0.285, 1.585, 0.318]]), [0.011, 0.0055], 5, 4), A)
-    k.add(horn(m([[0.236, 1.57, 0.44], [0.29, 1.64, 0.448], [0.305, 1.715, 0.485]]), [0.011, 0.0055], 5, 4), A)
-    k.add(horn(m([[0.24, 1.655, 0.5], [0.245, 1.715, 0.502], [0.228, 1.77, 0.53]]), [0.0105, 0.005], 5, 3), A)
-    k.add(new THREE.TorusGeometry(0.0195, 0.0065, 4, 9), { ...A, color: '#a98a5e' }, { x: q * 0.045, y: 1.256, z: 0.533, rx: -1.05, ry: 0, rz: q * -0.35 })
+    // antlers: [thickness at both ends, sides, steps, points], always the main beam first
+    ANTLERS.forEach((set, kind) => {
+      const A = { grain: 0.6, anim: 32 + kind, vary: 0 }, X = kind * meta.apart, at = (p: P3): P3 => [p[0] * q + X, 1.25 + (p[1] - 1.25) * 0.88, p[2]]
+      const grown: { p: THREE.Vector3; r: number }[] = [] // the middle line of what has grown so far: every point starts inside the beam it grows from
+      for (const [r0, r1, seg, steps, pts, flat] of set) {
+        const P = pts.map(at); let r = r0, first = 0
+        if (!grown.length) { const a = V(...P[0]), d = V(...P[1]).sub(a).normalize(); P[0] = a.addScaledVector(d, -0.018).toArray() as P3 } // the foot stays in the head when the antlers lean
+        else { const o = V(...P[0]), b = grown.reduce((a, q) => (q.p.distanceToSquared(o) < a.p.distanceToSquared(o) ? q : a)); P[0] = [b.p.x, b.p.y, b.p.z]; r = Math.min(r0, b.r * 0.84); first = Math.min(0.3, (b.r * 1.5) / V(...P[0]).distanceTo(V(...P[P.length - 1]))) }
+        const cu = new THREE.CatmullRomCurve3(P.map(p => V(...p)))
+        for (let i = 0; i < steps; i++) { const s = along(i, steps, first), e = along(i + 1, steps, first), a = cu.getPoint(s), b = cu.getPoint(e); for (let j = 0; j < 8; j++) grown.push({ p: a.clone().lerp(b, j / 8), r: r + (r1 - r) * (s + ((e - s) * j) / 8) }) }
+        const g = horn(P, [r, r1], seg, steps, flat, false, first, first ? 1 : 0.45), y = g.getAttribute('position'), c: number[] = []; for (let i = 0; i < y.count; i++) { const h = st(1.24, 1.62, y.getY(i)), C1 = HORN.clone().lerp(TIP, h); c.push(C1.r, C1.g, C1.b) } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); k.add(g, { color: '#ffffff', ...A })
+      }
+      { const [a, b] = [grown[0].p, grown[8].p], d = b.clone().sub(a).normalize(), c = a.clone().addScaledVector(d, 0.033); k.add(new THREE.TorusGeometry(set[0][0] - 0.0005, 0.006, 4, 8).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), d)).translate(c.x, c.y, c.z), { ...A, color: '#a98a5e' }) } // the burr, a ring round the foot of the beam
+    })
   }
+  // a tuft that falls over the forehead of the young ones: thick soft locks, combed to one side
+  for (const [x0, x1, y1, z1, r] of [[-0.014, -0.033, 1.226, 0.622, 0.019], [-0.002, -0.012, 1.212, 0.647, 0.0225], [0.009, 0.013, 1.217, 0.638, 0.021], [0.015, 0.034, 1.23, 0.614, 0.018]]) k.add(horn([[x0 - meta.apart, 1.234, 0.536], [x0 + (x1 - x0) * 0.35 - meta.apart, 1.254, 0.566], [x0 + (x1 - x0) * 0.75 - meta.apart, 1.244, 0.606], [x1 - meta.apart, y1, z1]], [r, 0.0015], 6, 5, 0.8, true), { color: '#94704c', grain: 0.4, anim: 37, vary: 0 })
   k.add(k.at(new THREE.SphereGeometry(1, 12, 9), { sx: 0.034, sy: 0.027, sz: 0.024 }), { color: '#241512', grain: 0, metal: 0.4, anim: 31, vary: 0 }, { y: 1.083, z: 0.824 }); said('head')
   // ---------- harness: straps that lie on the coat
   const out = (o: THREE.Vector3, d: THREE.Vector3) => { let t = 0.02; while (coat(o.x + d.x * t, o.y + d.y * t, o.z + d.z * t) < 0 && t < 0.4) t += 0.004; for (let i = 0, s = 0.002; i < 8; i++, s /= 2) t += coat(o.x + d.x * t, o.y + d.y * t, o.z + d.z * t) < 0 ? s : -s; return o.clone().addScaledVector(d, t) }
@@ -238,7 +281,7 @@ export function build(k: Kit) {
   for (const i of [18, 19.5, 21, 22.5, 24]) { const a = collar[Math.floor(i)], b = collar[Math.ceil(i)]; bell(on(a.clone().add(b).multiplyScalar(0.5), 0.022), i === 21 ? 0.031 : 0.02) }
   for (const q of [-1, 1]) { for (const z of [0.115, -0.03]) bell(on(out(V(0, 0.752, z), V(q, 0, 0)), 0.014), 0.018); const r = on(out(V(0, 0.775, 0.045), V(q, 0, 0)), 0.014); k.add(new THREE.TorusGeometry(0.021, 0.006, 5, 10), brass, { x: r.x, y: r.y, z: r.z, ry: Math.PI / 2 }) }
   // halter
-  const muz = loop(V(0, 1.102, 0.715), V(1, 0, 0), V(0, 0.93, 0.36).normalize(), 16), poll = [[0.044, 1.1, 0.7], [0.052, 1.125, 0.64], [0.062, 1.15, 0.585], [0.062, 1.19, 0.535]] as P3[]
+  const muz = loop(V(0, 1.102, 0.715), V(1, 0, 0), V(0, 0.93, 0.36).normalize(), 16), poll = [[0.044, 1.097, 0.715], [0.052, 1.125, 0.64], [0.062, 1.15, 0.585], [0.062, 1.19, 0.535]] as P3[]
   k.add(strap(muz, 0.016, 0.006, true), { ...red, anim: 30 }); for (const q of [-1, 1]) { const p = poll.map(v => settle(V(v[0] * q, v[1], v[2]), 5)); k.add(strap(q < 0 ? p : p.reverse(), 0.014, 0.006, false), { ...red, anim: 30 }) }
   said('harness')
 }

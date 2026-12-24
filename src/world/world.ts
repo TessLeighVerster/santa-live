@@ -5,6 +5,7 @@ import { Globe, R } from './globe'
 import { frameAt, makeTrail, type Frame } from './path'
 import { sunDir, moonDir } from './astro'
 import { Team } from './team'
+import { LEAD } from './herd'
 import { Rig } from './rig'
 import { makeBorders, makeLines } from './borders-mesh'
 
@@ -148,6 +149,7 @@ export class World {
     // the whole landmark, small enough to stand under the sleigh
     if (lm) { const m = lm.mini.head.meta, see = 2 * D * half(fov), q = Math.min(1, (see * (tall ? 0.25 : sq ? 0.24 : 0.36)) / m.height, (see * aspect * (tall || sq ? 0.98 : 0.46)) / (2 * m.radius)), at0 = s.clone().multiplyScalar(R), p0 = new THREE.Vector3().setFromMatrixPosition(lm.base); lm.mini.group.matrix.copy(lm.base).multiply(TMP.makeScale(q, q, q)).setPosition(p0.sub(at0).multiplyScalar(q).add(at0)); lm.mini.group.matrixWorldNeedsUpdate = true; this.posed = lm }
     T.scale.setScalar(k); T.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rt, up, fw)); T.position.copy(at).addScaledVector(fw, -3.3 * k); T.updateMatrixWorld()
+    this.team.uLead.value = 0 // on a card Rudolph stays level, clear of the words above him
     this.team.lampAt(this.light.uSanta.value); this.team.noseAt(this.light.uNose.value); this.light.uSantaCol.value.multiplyScalar(k); this.team.uRun.value = 1; this.team.uStep.value = 2.1; this.team.uFill.value = 0.75
     flat.copy(at).sub(c).addScaledVector(cu, -at.clone().sub(c).dot(cu)).normalize(); this.cam.position.copy(c); this.cam.up.copy(cu); this.cam.lookAt(c.clone().addScaledVector(flat, Math.cos(pitch)).addScaledVector(cu, Math.sin(pitch))); this.cam.fov = fov; this.cam.aspect = aspect; this.cam.near = 0.5
     const F = 1000, G = F / aspect; if (!tall && !sq) this.cam.setViewOffset(F, G, -F * 0.25, 0, F, G)
@@ -155,7 +157,7 @@ export class World {
     const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1.4; tr.uAhead.value = 0
   }
   private posed: Placed | null = null
-  unposeCard(aspect: number) { if (this.borders) this.borders.visible = true; if (this.posed) { this.posed.mini.group.matrix.copy(this.posed.base); this.posed.mini.group.matrixWorldNeedsUpdate = true; this.posed = null } this.team.group.scale.setScalar(SLEIGH); this.team.uFill.value = 0.42; this.puffs.visible = true; this.cam.clearViewOffset(); this.cam.aspect = aspect; const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1; tr.uAhead.value = 0.35; this.cam.updateProjectionMatrix() }
+  unposeCard(aspect: number) { if (this.borders) this.borders.visible = true; if (this.posed) { this.posed.mini.group.matrix.copy(this.posed.base); this.posed.mini.group.matrixWorldNeedsUpdate = true; this.posed = null } this.team.group.scale.setScalar(SLEIGH); this.team.uFill.value = 0.42; this.team.uLead.value = LEAD; this.puffs.visible = true; this.cam.clearViewOffset(); this.cam.aspect = aspect; const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1; tr.uAhead.value = 0.35; this.cam.updateProjectionMatrix() }
   screenOf(v: THREE.Vector3) { const p = v.clone().project(this.cam); return { x: p.x * 0.5 + 0.5, y: 0.5 - p.y * 0.5, front: p.z < 1 } }
   private mixView = 0; private firstView = true
   setPixels(h: number) { const k = h / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); this.team.setPixels(k); (this.lamps.material as THREE.ShaderMaterial).uniforms.uPx.value = h / 900; (this.globe.stars.material as THREE.ShaderMaterial).uniforms.uPx.value = Math.max(1, h / 900) }
