@@ -222,6 +222,12 @@ function paris(k: Kit) {
     for (let i = 0; i < 7; i++) { const x = s * (0.5 + i * 0.42), z = bank0 + 0.17 - 0.1 * Math.sin(x * 0.8); plane(x + 0.2 * s, z + 0.1, k.rnd(0.3, 0.38)); post(k, x, z, 0.09, 0.15, 0.55) }
     for (let i = 0; i < 2; i++) { const x = s * (0.55 + i * 0.45); post(k, x, bank1 - 0.12 - 0.1 * Math.sin(x * 0.8), 0.09, 0.14, 0.45) }
   }
+  // the evergreen side of the gardens: yew, box and laurel round the feet of the tower, along the lawns and the quay
+  k.foliage(420, () => {
+    const x = k.rnd(-3.9, 3.9), z = k.rnd(-2.1, 3.9), r = Math.hypot(x, z), ax = Math.abs(x), foot = ax > 0.62 && ax < 1.32 && Math.abs(z) > 0.62 && Math.abs(z) < 1.32
+    const garden = (ax > 1.3 && ax < 2.05 && z < 1.3) || (z > 1.7 && ax > 0.5 && ax < 0.64) || (z > 1.7 && ax > 1.05 && ax < 1.25) || (ax > 2.75 && ax < 2.9) || r > 3.75
+    return !garden || foot || r > 4.05 || river(z, x) > 0.01 || k.noise(x * 2.7 + 1, z * 2.7) < -0.12 ? null : [x, z, 0.1 * smooth(1, 0.8, r / 4.5) - 0.16 * smooth(0.8, 1, r / 4.5) - 0.01, k.rnd(0.1, 0.22)]
+  }, { kinds: ['bush', 'bush', 'bush', 'tuft', 'tree'], leaf: ['#33573a', '#45703f', '#28483a', '#5a7a48'] })
   // a river boat
   k.in({ x: 1.35, z: -2.85, y: 0.02, ry: 0.1 }, () => { k.add(k.frustum(0.5, 0.1, 0.62, 0.15, 0.06), '#3d4653'); k.add(k.box(0.42, 0.05, 0.1, 0), { color: '#FFCB85', emit: 0.4, anim: 'window' }, { y: 0.06 }); k.add(k.box(0.46, 0.012, 0.13, 0), '#d8d2c4', { y: 0.11 }); k.lamp(0, 0.1, -0.14, { power: 0.5, reach: 0.5 }) })
 }

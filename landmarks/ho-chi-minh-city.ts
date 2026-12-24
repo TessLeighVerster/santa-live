@@ -117,7 +117,7 @@ function square(k: Kit) {
   for (const s of [-1, 1]) for (let i = 0; i < 6; i++) scooter(k, s * (2.42 + (i % 2) * 0.16), 1.5 - i * 0.7 + k.rnd(-0.12, 0.12), i % 2 ? 0 : Math.PI, i % 4 === 0)
   // planted beds: ferns and ixora under the trees and along the walls, more flowers round the statue
   const LEAF = ['#2f6a3a', '#3f7a3e', '#4f8a46', '#5d8a42'], BLOOM = ['#e8465a', '#f0b03e', '#e27aa8', '#f0e0c8']
-  k.foliage(102, () => { const s = k.pick([-1, 1]), z = k.rnd(-3.2, 2.9), x = s * (2.02 + k.rnd(-0.17, 0.17)); return Math.hypot(x, z) > 4 || k.noise(x, z * 1.9 + 3) < -0.25 ? null : [x, z, 0.04, k.rnd(0.12, 0.23)] }, { kinds: ['fern', 'bush', 'fern', 'flower', 'tuft'], leaf: LEAF, blossom: BLOOM })
+  k.foliage(84, () => { const s = k.pick([-1, 1]), z = k.rnd(-3.2, 2.9), x = s * (2.02 + k.rnd(-0.17, 0.17)); return Math.hypot(x, z) > 4 || k.noise(x, z * 1.9 + 3) < -0.25 ? null : [x, z, 0.04, k.rnd(0.12, 0.23)] }, { kinds: ['fern', 'bush', 'fern', 'flower', 'tuft'], leaf: LEAF, blossom: BLOOM })
   k.foliage(56, () => { const s = k.pick([-1, 1]), z = k.rnd(-2.9, 1.15), x = s * k.rnd(1.37, 1.5); return k.noise(x * 3, z * 2.2) < -0.2 ? null : [x, z, 0.05, k.rnd(0.1, 0.17)] }, { kinds: ['flower', 'bush', 'fern'], leaf: LEAF, blossom: BLOOM })
   k.foliage(40, () => { const a = k.rnd(6.283), q = k.rnd(0.32, 0.85); return [Math.sin(a) * q, gz + Math.cos(a) * q * 0.78, 0.08, k.rnd(0.08, 0.14)] }, { kinds: ['flower', 'tuft', 'flower'], leaf: LEAF, blossom: BLOOM })
   for (const s of [-1, 1]) { for (let i = 0; i < 5; i++) post(k, s * 2.28, 1.95 - i * 1.05, 0.06, 0.42, 0.55); post(k, s * 1.22, 3.45, 0.06, 0.4, 0.55); post(k, s * 0.5, 3.75, 0.06, 0.4, 0.5) }

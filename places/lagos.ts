@@ -302,7 +302,7 @@ export function build(k: Kit) {
   for (const [i, [x, z, ry, arms, wear]] of wait.entries()) person(k, { x, z, y: Math.abs(x) > 1.0 ? 0.035 : 0.003, ry: ry + k.rnd(-0.25, 0.25), s: k.rnd(1.5, 1.78), arms, wear, print: PRINT[i % PRINT.length], far: z < -0.9 || Math.abs(x) > 1.29 })
 
   // cars waiting behind the last danfo, and one by the water
-  car(k, -0.55, -3.55, 0.3, '#8d2f2a'); car(k, 0.98, -3.95, Math.PI - 0.7, '#2c5a83')
+  car(k, -0.55, -3.55, 0.3, '#8d2f2a'); car(k, 1.08, -4.02, Math.PI - 0.7, '#2c5a83')
 
   for (let i = 0; i < 60; i++) { const x = k.rnd(-0.9, 0.9), z = k.rnd(0.7, 3.2); k.add(k.soup([[-0.012, 0.004, 0], [0.012, 0.006, 0.004], [0.002, 0.012, -0.014]]), { color: k.pick([GOLD, PINK, SKY, '#f4ead2', '#ff8a3a']), grain: 0, vary: 0.1, anim: 'twinkle' }, { x, z, ry: k.rnd(6), s: k.rnd(0.8, 1.5) }) }
   k.in({ x: 0.92, z: 2.12, ry: -0.5, y: 0.0 }, () => { k.add(k.box(0.2, 0.1, 0.14, 0), { color: '#c8342c', grain: 0.2 }); for (let i = 0; i < 8; i++) k.add(k.cyl(0.006, 0.014, 0.06, 5), { color: k.pick(['#5fae3a', '#ff8a1f', '#2a1a14']), metal: 0.35 }, { x: -0.07 + (i % 4) * 0.046, y: 0.07, z: -0.03 + Math.floor(i / 4) * 0.06 }) })
@@ -310,7 +310,7 @@ export function build(k: Kit) {
   // green: almond trees, palms at the water, creepers, pots, shore grass
   almond(k, -1.95, 1.9, 0.95, 0.03); almond(k, 2.25, 0.86, 0.85, 0.03); almond(k, 2.42, -0.78, 1.0, 0.05); almond(k, 1.2, -3.62, 0.92, 0.02)
   for (const [x, z, s] of [[0.86, -4.85, 1.2], [-2.0, -4.95, 1.2], [2.0, 2.65, 0.85], [-2.5, 2.8, 1.0], [2.35, -4.95, 1.2]] as const) palm(k, x, z, s, ground(x, z) - 0.02)
-  grow(k, 84, () => { const s = k.rnd() < 0.5 ? -1 : 1, x = s * k.rnd(1.9, 6.2), z = k.rnd(-4.9, 4.4); return spur(x, z) || back(x, z) ? null : [x, z, ground(x, z) - 0.02, k.rnd(0.16, 0.38)] })
+  grow(k, 70, () => { const s = k.rnd() < 0.5 ? -1 : 1, x = s * k.rnd(1.9, 6.2), z = k.rnd(-4.9, 4.4); return spur(x, z) || back(x, z) ? null : [x, z, ground(x, z) - 0.02, k.rnd(0.16, 0.38)] })
   grow(k, 50, () => { const x = k.rnd(-2.6, 3.4), z = k.rnd(-5.15, -4.55); return [x, z, ground(x, z) - 0.02, k.rnd(0.14, 0.34)] }, ['tuft', 'fern', 'bush', 'tuft', 'flower'])
   for (const [cx, cz, n] of [[-1.34, 0.52, 7], [-1.3, 1.72, 6], [1.2, 0.62, 6], [1.36, 2.4, 9], [-1.34, 2.5, 9], [-1.32, -0.86, 6], [1.3, -1.32, 6], [-1.36, -2.1, 6], [1.36, -2.95, 7], [-1.7, -0.62, 6]] as const) grow(k, n, () => [cx + k.rnd(-0.16, 0.16), cz + k.rnd(-0.16, 0.16), 0.02, k.rnd(0.1, 0.22)])
   for (const [x, z, n] of [[-0.3, -4.3, 8], [0.12, -4.42, 7], [0.6, -4.4, 9], [1.0, -4.1, 5]] as const) grow(k, n, () => [x + k.rnd(-0.18, 0.18), z + k.rnd(-0.07, 0.07), -0.01, k.rnd(0.12, 0.26)], ['flower', 'fern', 'bush'])

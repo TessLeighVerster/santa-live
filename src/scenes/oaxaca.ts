@@ -6,8 +6,8 @@ import type { SceneApi, SceneCode } from './types'
 
 // These four match actors/oaxaca-pinata.ts and places/oaxaca.ts
 const TOP = new THREE.Vector3(0.42, 1.45, 1.05), LEN = 1.02, TIP = 0.262, HITS = 5
-const GIRL = new THREE.Vector3(0.07, 0.013, 1.4), SHOULDER = 0.148, FLOOR = 0.022
-const MONA = new THREE.Vector3(-0.47, 0.013, 1.08), MONO = new THREE.Vector3(-0.2, 0.013, 0.66), GLOBE = new THREE.Vector3(-0.64, 0.013, 0.42)
+const GIRL = new THREE.Vector3(0.1, 0.013, 1.46), SHOULDER = 0.148, FLOOR = 0.022
+const MONA = new THREE.Vector3(-0.5, 0.013, 1.22), MONO = new THREE.Vector3(-0.17, 0.013, 0.96), GLOBE = new THREE.Vector3(-0.62, 0.013, 0.5)
 const PAPER = ['#ff3f97', '#ff8a1e', '#18bfb2', '#a552dc', '#ffc524', '#e8303f', '#5fc24a'].map(c => new THREE.Color(c))
 const ease = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }, F = (n: number) => n.toFixed(4)
 
