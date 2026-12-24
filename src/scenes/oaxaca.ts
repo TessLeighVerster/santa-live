@@ -5,9 +5,9 @@ import type { SceneApi, SceneCode } from './types'
 // it opens softly and sweets and paper rain down. A new one goes up by itself. Around it the calenda dances. Nothing can be failed.
 
 // These four match actors/oaxaca-pinata.ts and places/oaxaca.ts
-const TOP = new THREE.Vector3(0.42, 1.45, 1.05), LEN = 1.02, TIP = 0.262, HITS = 5
-const GIRL = new THREE.Vector3(0.15, 0.013, 1.52), SHOULDER = 0.148, FLOOR = 0.022
-const MONA = new THREE.Vector3(-0.46, 0.013, 1.22), MONO = new THREE.Vector3(-0.14, 0.013, 1.16), GLOBE = new THREE.Vector3(-0.62, 0.013, 0.5)
+const TOP = new THREE.Vector3(0.32, 1.41, 1.0), LEN = 1.02, TIP = 0.262, HITS = 5
+const GIRL = new THREE.Vector3(0.06, 0.013, 1.48), SHOULDER = 0.148, FLOOR = 0.022
+const MONA = new THREE.Vector3(-0.52, 0.013, 1.24), MONO = new THREE.Vector3(-0.21, 0.013, 1.18), GLOBE = new THREE.Vector3(-0.71, 0.013, 0.52)
 const PAPER = ['#ff3f97', '#ff8a1e', '#18bfb2', '#a552dc', '#ffc524', '#e8303f', '#5fc24a'].map(c => new THREE.Color(c))
 const ease = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }, F = (n: number) => n.toFixed(4)
 
@@ -63,7 +63,7 @@ class Party {
     const solid = (d: NonNullable<typeof pin>, to: THREE.Group, fill: number, extra?: string, pose?: string, uniforms: Record<string, THREE.IUniform> = {}) => { const m = new THREE.Mesh(d.solid, solidMaterial(L, { scale: 3, extra, pose, uniforms: { uFill: { value: fill }, ...uniforms } })); m.frustumCulled = false; to.add(m); this.trash.push(m.material as THREE.Material) }
     this.rope.position.copy(TOP); if (pin) solid(pin, this.rope, 0.5, PINATA_VARS, PINATA_POSE, this.u)
     this.girl.position.copy(GIRL); if (girl) solid(girl, this.girl, 0.3, GIRL_VARS, GIRL_POSE, this.arm)
-    for (const [d, home, scale, face, phase, every] of [[mona, MONA, 1, 0.28, 0, 9.5], [mono, MONO, 0.88, 0.05, 2.2, 12.5]] as const) if (d) { const g = new THREE.Group(), u = { uSwing: { value: 0.2 }, uFlare: { value: 0 }, uBeat: { value: 0 }, uTwist: { value: 0 } }; g.scale.setScalar(scale); solid(d, g, 0.3, GIANT_VARS, GIANT_POSE, u); this.giants.push({ g, home, u, phase, face, last: face, every }); this.root.add(g) }
+    for (const [d, home, scale, face, phase, every] of [[mona, MONA, 0.95, 0.28, 0, 9.5], [mono, MONO, 0.86, 0.05, 2.2, 12.5]] as const) if (d) { const g = new THREE.Group(), u = { uSwing: { value: 0.2 }, uFlare: { value: 0 }, uBeat: { value: 0 }, uTwist: { value: 0 } }; g.scale.setScalar(scale); solid(d, g, 0.3, GIANT_VARS, GIANT_POSE, u); this.giants.push({ g, home, u, phase, face, last: face, every }); this.root.add(g) }
     this.globe.position.copy(GLOBE); if (globe) solid(globe, this.globe, 0.25); this.root.add(this.rope, this.girl, this.globe)
     if (sweet) this.makeSweets(sweet.solid, L); this.makePaper(L); this.frame(0, 0); this.api.place.scene.add(this.root)
   }
@@ -156,15 +156,18 @@ class Party {
   stop() { this.root.removeFromParent(); for (const x of this.trash) x.dispose() }
 }
 
-let party: Party | null = null, coming: Party | null = null, spot: { p: [number, number, number]; r: number } | null = null, where: SceneApi['place'] | null = null
+let party: Party | null = null, coming: Party | null = null, where: SceneApi['place'] | null = null
+// the hot spot follows the pinata while the scene runs; this remembers where it was
+const homes = new WeakMap<SceneApi['place'], { p: [number, number, number]; r: number }>()
+const restore = (place: SceneApi['place'] | null) => { const h = place?.meta.hot?.[0], o = place && homes.get(place); if (h && o) { h.p = [...o.p]; h.r = o.r } }
 const swing = () => party?.strike()
 export const scene: SceneCode = {
   async start(api) {
-    const me = (coming = new Party(api)), h = api.place.meta.hot?.[0]; where = api.place; if (h) spot = { p: [...h.p], r: h.r }
-    await me.load(); if (coming === me) party = me; else me.stop() // he may have flown on while this was loading
+    const me = (coming = new Party(api)), h = api.place.meta.hot?.[0]; where = api.place; if (h && !homes.has(api.place)) homes.set(api.place, { p: [...h.p], r: h.r })
+    await me.load(); if (coming === me) party = me; else { me.stop(); if (where !== api.place) restore(api.place) } // he may have flown on while this was loading
   },
   update(dt, t) { party?.frame(dt, t) },
   tap(id) { if (id === 'pinata') swing() },
   tray: [{ id: 'pinata', label: 'Swing at the piñata', run: swing }],
-  stop() { const h = where?.meta.hot?.[0]; if (h && spot) { h.p = spot.p; h.r = spot.r } party?.stop(); party = coming = null; where = null; spot = null },
+  stop() { restore(where); party?.stop(); party = coming = null; where = null },
 }

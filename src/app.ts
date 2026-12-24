@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { TimeSource } from './clock/time'
+import READY from './data/ready.json'
 import { Post } from './world/post'
 import { World, SLEIGH } from './world/world'
 import { DIVE_MS, Place, RISE_END } from './world/place'
@@ -47,6 +48,7 @@ export class App {
   private async detail() { if (this.detailed) return; this.detailed = true; await this.world.sharper(); const s = santaAt(this.time.now()); if (s.next?.type === 'STOP' && s.nextMs < 180000) await new Promise(r => setTimeout(r, 25000)); this.tiled = true; this.world.wantTiles = this.quality.tiles }
   /** Loads a stop's scene ahead of time. Resolves to null when there is none (the globe view is then used). */
   loadPlace(p: RoutePoint): Promise<Place | null> {
+    if (import.meta.env.PROD && !READY.includes(p.id) && !location.search.includes('drafts')) return Promise.resolve(null) // only reviewed scenes are shown: the landmark and its facts stand in
     let q = this.places.get(p.id); if (!q) { const pl = new Place(p, import.meta.env.BASE_URL); q = pl.load().then(() => pl).catch(() => null); this.places.set(p.id, q); for (const [id, old] of this.places) if (this.places.size > 3 && id !== p.id && id !== this.place?.id) { this.places.delete(id); void old.then(o => o?.dispose()); break } } return q
   }
   private wanted: Place | null = null; private asked = ''

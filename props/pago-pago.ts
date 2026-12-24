@@ -5,7 +5,7 @@ import { type Body, clump, person, spot, stick, turned } from './buenos-aires.ts
 import { palm } from './honolulu.ts'
 // Twelve carol singers in an open-walled Samoan fale: an oval stone floor, smooth posts, a high roof like an upturned boat, and strings of yellow and red bulbs.
 export const meta = { r: 0.9, h: 1.28, hot: [
-  { id: 'women', label: 'Teal dresses with white flowers', p: [-0.3, 0.142, 0.1] as P3, r: 0.2 }, { id: 'choir', label: 'A choir singing in the warm night', p: [0.22, 0.142, 0.08] as P3, r: 0.28 }, { id: 'canoe', label: 'An outrigger canoe', p: [0.55, 0.078, 0.58] as P3, r: 0.17 },
+  { id: 'women', label: 'Teal dresses with white flowers', p: [-0.3, 0.142, 0.1] as P3, r: 0.2 }, { id: 'choir', label: 'A choir singing in the warm night', p: [0.22, 0.142, 0.08] as P3, r: 0.28 }, { id: 'canoe', label: 'An outrigger canoe', p: [0.53, 0.078, 0.56] as P3, r: 0.17 },
 ] }
 
 export function build(k: Kit) {
@@ -47,13 +47,13 @@ export function build(k: Kit) {
   const sit = (o: Body) => person(k, { y: 0.02, hip: 0.018, bareArms: true, feet: [[-0.03, 0, 0.05], [0.028, 0, 0.052]], look: [-0.25, 0], ...o }); sit({ x: -0.44, z: 0.6, ry: 2.75, s: 1.6, skin: '#a8714a', hair: '#cfc9c0', style: 'bun', top: '#d9624f', legs: '#d9624f', hands: [[-0.03, 0.04, 0.04], [0.05, 0.085, 0.03]], more: p => { k.add(k.hull([[0.05, 0.088, 0.03], [0.036, 0.118, 0.034], [0.066, 0.118, 0.034], [0.051, 0.137, 0.036], [0.05, 0.088, 0.032], [0.051, 0.137, 0.038]]), p('#d8bf86', 0.6)) } }); sit({ x: -0.3, z: 0.63, ry: 2.95, s: 1.14, skin: '#8d5a3a', hair: '#1a1310', style: 'curls', top: '#ffc23c', legs: '#3f8f8a', hands: [[-0.02, 0.05, 0.04], [0.02, 0.05, 0.04]] })
 
   // a small outrigger canoe drawn up on the grass
-  k.in({ x: 0.55, y: 0.02, z: 0.57, ry: 0.42 }, () => {
+  k.in({ x: 0.5, y: 0.02, z: 0.53, ry: 0.72 }, () => {
     const l: number[] = [], R = (t: number, q: number, f: number): P3 => { const w = 0.034 * Math.pow(Math.sin(Math.PI * (0.03 + 0.94 * t)), 0.6) * f, a = q * Math.PI; return [(t - 0.5) * 0.46, 0.05 - Math.sin(a) * 0.046 * f + 0.026 * Math.pow(Math.abs(t * 2 - 1), 2.4), -Math.cos(a) * w] }; for (const f of [1, 0.84]) for (let i = 0; i < 10; i++) for (let j = 0; j < 5; j++) { const a = R(i / 10, j / 5, f), b = R((i + 1) / 10, j / 5, f), c = R((i + 1) / 10, (j + 1) / 5, f), d = R(i / 10, (j + 1) / 5, f); l.push(...(f === 1 ? [...a, ...b, ...c, ...a, ...c, ...d] : [...a, ...c, ...b, ...a, ...d, ...c])) } k.add(skinned(l, true), { color: '#96623a', grain: 0.5, vary: 0 })
     k.add(stick([-0.15, 0.012, 0.13], [0.17, 0.012, 0.13], 0.0095, 6, 0.006), { color: '#b98a55', grain: 0.5 }); for (const x of [-0.075, 0.085]) k.add(k.tube([[x, 0.062, -0.03], [x, 0.068, 0.05], [x, 0.022, 0.13]], 0.0052, 5, true, 6), { color: '#7d5232', grain: 0.4 }); k.add(stick([-0.12, 0.066, -0.02], [0.13, 0.072, 0.02], 0.0036, 4), '#d8bf86'); k.add(k.hull([[0.12, 0.068, 0.004], [0.12, 0.072, 0.034], [0.185, 0.072, 0.012], [0.185, 0.075, 0.034], [0.2, 0.076, 0.026]]), { color: '#d8bf86', grain: 0.4 })
   }); k.lamp(0.42, 0.2, 0.66, { color: '#ffbe6c', power: 0.4, reach: 0.3 })
 
   // palms behind, red ginger and hibiscus, broad leaves in the warm light
-  palm(k, -0.66, -0.5, 1.18, -0.09, 0.3, 0.01); palm(k, 0.68, -0.5, 1.06, 0.07, 0.28, 0.01)
+  palm(k, -0.6, -0.5, 1.2, 0.13, 0.215, 0.01); palm(k, 0.6, -0.5, 1.12, -0.12, 0.215, 0.01)
   clump(k, 28, i => { const a = (i % 2 ? 1 : -1) * k.rnd(1.62, 2.7), r = k.rnd(0.7, 0.8); return [Math.sin(a) * r, 0.02 + k.rnd(0.05), Math.cos(a) * r, k.rnd(0.09, 0.16)] }, ['#ff5470', '#ff3f52', '#ffe9c8'], { fern: true, every: 2 }); clump(k, 12, i => [(i % 2 ? 1 : -1) * k.rnd(0.7, 0.8), 0.018, k.rnd(0.12, 0.33), k.rnd(0.06, 0.1)], ['#ff5470', '#fff2dc'], { fern: true, every: 2 })
-  k.foliage(26, () => { const a = k.rnd(-1.1, 1.1), r = k.rnd(0.62, 0.84), x = Math.sin(a) * r, z = Math.cos(a) * r; return Math.hypot(x - 0.55, z - 0.57) < 0.24 || Math.hypot(x + 0.37, z - 0.61) < 0.17 || z < 0.46 ? null : [x, z, 0.015, k.rnd(0.04, 0.07)] }, { kinds: ['tuft'], leaf: ['#4f8a3f', '#5f9a48', '#3f7a3a'] })
+  k.foliage(26, () => { const a = k.rnd(-1.1, 1.1), r = k.rnd(0.62, 0.84), x = Math.sin(a) * r, z = Math.cos(a) * r; return Math.hypot(x - 0.53, z - 0.56) < 0.24 || Math.hypot(x + 0.37, z - 0.61) < 0.17 || z < 0.46 ? null : [x, z, 0.015, k.rnd(0.04, 0.07)] }, { kinds: ['tuft'], leaf: ['#4f8a3f', '#5f9a48', '#3f7a3a'] })
 }

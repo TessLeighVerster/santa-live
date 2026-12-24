@@ -14,7 +14,7 @@ const tex = (url: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) 
 const tileTex = (url: string) => tex(url, /\/d\d/.test(url)).then(t => { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8; t.needsUpdate = true; return t })
 
 interface Placed { mini: Mini; p: RoutePoint; mid: THREE.Vector3; view: THREE.Vector3; up: THREE.Vector3; base: THREE.Matrix4; show: number }
-const TMP = new THREE.Matrix4()
+const TMP = new THREE.Matrix4(), TV = new THREE.Vector3()
 export class World {
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(40, 1, 0.12, 2400); light = makeLight(); globe!: Globe; team = new Team(this.light); trail: THREE.Mesh; rig: Rig
   frame!: Frame; calm = false; near = new Map<string, Placed>(); private asked = new Set<string>(); private puffs: THREE.Mesh; private lamps: THREE.Points
@@ -68,7 +68,9 @@ export class World {
     const via = !this.fast && s.passing && Math.abs(s.passingMs) < FLYPAST_MS + 3000 ? s.passing : null, lm = via ? this.landmarkOf(via) : undefined
     const inFly = lm ? ease((FLYPAST_MS + 3000 - Math.abs(s.passingMs)) / 5000) : 0; this.flypast = inFly
     this.makeRoom(ms, dt, lm ?? (s.stop ? this.landmarkOf(s.stop) : undefined))
-    const k = s.passingMs / FLYPAST_MS, holy = !!lm?.mini.head.meta.sacred // k runs from -1 to 1. Well above sacred places, never across them
+    const k = s.passingMs / FLYPAST_MS, holy = !!(lm ?? (s.stop ? this.landmarkOf(s.stop) : undefined))?.mini.head.meta.sacred // k runs from -1 to 1. Well above sacred places, never across them
+    // at a sacred stop he does not land: he waits in the air, well above it
+    if (!lm) for (const l of this.near.values()) if (l.mini.head.meta.sacred && l.p.type === 'STOP' && l.show > 0) { const w = ease((15 - f.up.distanceTo(TV.set(...l.p.v)) * R) / 9); f.h = Math.max(f.h, w * (l.mini.head.meta.height + 1.7)); f.run = Math.max(f.run, w * 0.45) }
     if (lm) f.h = f.h * (1 - inFly) + inFly * Math.max(1.7, lm.mini.head.meta.height * (holy ? 1 : 0.55) + (holy ? 1.15 : 0) + (this.calm ? 0 : Math.sin(k * 2.2) * 0.5))
     f.pos.copy(f.up).multiplyScalar(R + f.h)
     const bank = f.bank + inFly * (this.calm ? 0 : Math.sin((k + 0.15) * 2.6) * 0.42), T = this.team.group
@@ -87,7 +89,7 @@ export class World {
     if (lm || stop) {
       const l = (lm ?? stop)!, wgt = (lm ? inFly : 1) * (this.rig.free ? 0 : 1), rr = l.mini.head.meta, side = new THREE.Vector3().crossVectors(l.up, l.view).normalize()
       this.mixView += (wgt - this.mixView) * (1 - Math.exp(-dt * 2.2)); const m = this.film || this.firstView ? wgt : this.mixView
-      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 12 : 11) + (lm ? k * k * 2.5 + (holy ? (tall ? 3.2 : 9.5) : 0) : 1.5), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
+      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 12 : 11) + (lm ? k * k * 2.5 : 1.5) + (holy ? (tall ? 3.2 : 9.5) : 0), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
       const hh = h + (tall ? 0.7 : 0)
       const c = f.up.clone().multiplyScalar(R).addScaledVector(l.view, Math.cos(a) * (D - rr.radius)).addScaledVector(side, Math.sin(a) * D * 0.85), cu = c.clone().normalize(); c.copy(cu).multiplyScalar(Math.max(R + 1.1, R + hh))
       const tl = l.mid.clone().lerp(T.position, holy ? (tall ? 0.44 : 0.52) : lm ? 0.36 : 0.3).addScaledVector(f.up, tall ? 0.75 : 0.25)
