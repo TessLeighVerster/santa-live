@@ -51,8 +51,12 @@ export class World {
   /** On this small globe some places are neighbours (Paris and London, Nairobi and Kilimanjaro): only the one that matters now stands there. */
   private makeRoom(ms: number, dt: number, now?: Placed) {
     let act = now, best = Infinity; if (!act) for (const l of this.near.values()) { const d = Math.abs(l.p.t - ms); if (d < best) { best = d; act = l } }
-    for (const l of this.near.values()) { const want = !act || l === act || l.mid.distanceTo(act.mid) > l.mini.head.meta.radius + act.mini.head.meta.radius + 1 ? 1 : 0; if (l.show === want) continue; l.show = this.firstView || dt === 0 ? want : Math.max(0, Math.min(1, l.show + Math.sign(want - l.show) * dt / 0.9)); const e = Math.max(0.001, ease(l.show)); l.mini.group.visible = l.show > 0; l.mini.group.matrix.copy(l.base).multiply(TMP.makeScale(e, e, e)); l.mini.group.matrixWorldNeedsUpdate = true }
+    for (const l of this.near.values()) { const want = this.bare ? 0 : !act || l === act || l.mid.distanceTo(act.mid) > l.mini.head.meta.radius + act.mini.head.meta.radius + 1 ? 1 : 0; if (l.show === want) continue; l.show = this.firstView || dt === 0 ? want : Math.max(0, Math.min(1, l.show + Math.sign(want - l.show) * dt / 0.9)); const e = Math.max(0.001, ease(l.show)); l.mini.group.visible = l.show > 0; l.mini.group.matrix.copy(l.base).multiply(TMP.makeScale(e, e, e)); l.mini.group.matrixWorldNeedsUpdate = true }
   }
+  /** Makes sure one landmark stands on the globe (for a card of that city). */
+  async bring(p: RoutePoint) { if (this.near.has(p.id)) return; const d = await fetchMini(`${this.base}lm/${p.id}.bin`); if (!this.near.has(p.id)) { this.asked.add(p.id); this.place(p, p.id, makeMini(d, this.light, 1)) } }
+  /** Wide cards have their words beside the city, so nothing stands there. */
+  bare = false
   landmarkOf(p: RoutePoint) { return this.near.get(p.type === 'START' || p.type === 'END' ? 'north-pole' : p.id) }
 
   update(ms: number, dt: number, t: number) {
@@ -104,19 +108,21 @@ export class World {
   poseCard(ms: number, city: [number, number, number], aspect: number) {
     this.update(ms, 0, this.light.uTime.value); const f = this.frame, v = new THREE.Vector3(...city), s = f.up.clone(), ang = v.angleTo(s), tall = aspect < 0.8, sq = !tall && aspect < 1.2
     // at his closest the city is straight out to one side: stand behind it and look across at him
-    const lm = ang < 0.02 ? this.landmarkOf(f.state.stop ?? f.state.from) : undefined, side = lm ? lm.view.clone() : ang < 0.004 ? f.right.clone() : v.clone().addScaledVector(s, -v.dot(s)).normalize(); side.addScaledVector(s, -side.dot(s)).normalize()
+    const lm = ang < 0.02 && !this.bare ? this.landmarkOf(f.state.stop ?? f.state.passing ?? f.state.from) : undefined, side = lm ? lm.view.clone() : ang < 0.004 ? f.right.clone() : v.clone().addScaledVector(s, -v.dot(s)).normalize(); side.addScaledVector(s, -side.dot(s)).normalize()
     const gap = ang * R, back = (tall ? 21 : sq ? 18 : 16) + gap * 0.35, a = (gap + back) / R, cu = s.clone().multiplyScalar(Math.cos(a)).addScaledVector(side, Math.sin(a)), high = 5.2 + gap * 0.3 + back * (sq ? 0.24 : tall ? 0.18 : 0.12)
-    const landed = !!f.state.stop, D = gap + back, half = (deg: number) => Math.tan((deg * Math.PI) / 360), base = cu.clone().multiplyScalar(R + high), cityAt = v.clone().multiplyScalar(R), T = this.team.group
+    const landed = !!f.state.stop || !!lm, D = gap + back, half = (deg: number) => Math.tan((deg * Math.PI) / 360), base = cu.clone().multiplyScalar(R + high), cityAt = v.clone().multiplyScalar(R), T = this.team.group
     // the team faces across the picture, a touch towards us
-    let fw = f.fwd.clone(); fw.addScaledVector(side, -fw.dot(side)).normalize(); const up = s.clone(); fw = fw.addScaledVector(side, 0.3).addScaledVector(up, 0.16).normalize(); const rt = new THREE.Vector3().crossVectors(up, fw).normalize(); up.crossVectors(fw, rt)
+    let fw = f.fwd.clone(); fw.addScaledVector(side, -fw.dot(side)).normalize(); const up = s.clone(); fw = fw.addScaledVector(side, 0.3).addScaledVector(up, lm ? 0.05 : 0.16).normalize(); const rt = new THREE.Vector3().crossVectors(up, fw).normalize(); up.crossVectors(fw, rt)
     // choose the lens so that the team and the city land where the layout wants them, whatever the distance between them
-    const yT = tall ? 0.5 : sq ? 0.55 : 0.29, yC = tall ? 0.79 : sq ? 0.8 : 0.79; let fov = 40, k = 1, pitch = 0; const c = new THREE.Vector3(), at = new THREE.Vector3(), flat = new THREE.Vector3(), t0 = new THREE.Vector3()
+    const yT = lm ? (tall ? 0.45 : sq ? 0.545 : 0.27) : tall ? 0.5 : sq ? 0.55 : 0.29, yC = lm ? (tall ? 0.77 : sq ? 0.87 : 0.84) : tall ? 0.79 : sq ? 0.8 : 0.79; let fov = 40, k = 1, pitch = 0; const c = new THREE.Vector3(), at = new THREE.Vector3(), flat = new THREE.Vector3(), t0 = new THREE.Vector3()
     const el = (q: THREE.Vector3) => Math.asin(t0.copy(q).sub(c).normalize().dot(cu))
     for (let i = 0; i < 6; i++) {
-      k = (2 * half(fov) * aspect * D * (tall ? 0.8 : sq ? 0.69 : 0.41)) / 9.2; const hgt = landed ? 2.2 + k * 1.15 : Math.max(f.h, 1.6 + k); at.copy(s).multiplyScalar(R + hgt); if (landed) at.addScaledVector(side, 4.5); else at.addScaledVector(fw, 3.3 * k)
+      k = (2 * half(fov) * aspect * D * (tall ? (lm ? 0.76 : 0.8) : sq ? 0.69 : lm ? 0.37 : 0.41)) / 9.2; const hgt = landed ? 2.2 + k * 1.15 + (lm ? D * (tall ? 0.2 : sq ? 0.13 : 0.12) : 0) : Math.max(f.h, 1.6 + k); at.copy(s).multiplyScalar(R + hgt); if (landed) at.addScaledVector(side, 4.5); else at.addScaledVector(fw, 3.3 * k)
       c.copy(base); if (!landed) c.addScaledVector(f.fwd.clone().addScaledVector(side, -f.fwd.dot(side)).normalize(), 1.9 * k)
       const eT = el(at), eC = el(cityAt); let lo = 16, hi = 58; for (let j = 0; j < 22; j++) { const m = (lo + hi) / 2, q = eT - Math.atan((1 - 2 * yT) * half(m)), y = 0.5 - Math.tan(eC - q) / half(m) / 2; if (y > yC) lo = m; else hi = m } fov = (lo + hi) / 2; pitch = eT - Math.atan((1 - 2 * yT) * half(fov))
     }
+    // the whole landmark, small enough to stand under the sleigh
+    if (lm) { const m = lm.mini.head.meta, see = 2 * D * half(fov), q = Math.min(1, (see * (tall ? 0.25 : sq ? 0.24 : 0.36)) / m.height, (see * aspect * (tall || sq ? 0.98 : 0.46)) / (2 * m.radius)), at0 = s.clone().multiplyScalar(R), p0 = new THREE.Vector3().setFromMatrixPosition(lm.base); lm.mini.group.matrix.copy(lm.base).multiply(TMP.makeScale(q, q, q)).setPosition(p0.sub(at0).multiplyScalar(q).add(at0)); lm.mini.group.matrixWorldNeedsUpdate = true; this.posed = lm }
     T.scale.setScalar(k); T.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rt, up, fw)); T.position.copy(at).addScaledVector(fw, -3.3 * k); T.updateMatrixWorld()
     this.team.lampAt(this.light.uSanta.value); this.team.noseAt(this.light.uNose.value); this.light.uSantaCol.value.multiplyScalar(k); this.team.uRun.value = 1; this.team.uStep.value = 2.1; this.team.uFill.value = 0.75
     flat.copy(at).sub(c).addScaledVector(cu, -at.clone().sub(c).dot(cu)).normalize(); this.cam.position.copy(c); this.cam.up.copy(cu); this.cam.lookAt(c.clone().addScaledVector(flat, Math.cos(pitch)).addScaledVector(cu, Math.sin(pitch))); this.cam.fov = fov; this.cam.aspect = aspect; this.cam.near = 0.5
@@ -124,7 +130,8 @@ export class World {
     this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld(); this.puffs.visible = false; this.focusDist = D; this.globe.uniforms.uClear.value = 1
     const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1.4; tr.uAhead.value = 0
   }
-  unposeCard(aspect: number) { this.team.group.scale.setScalar(SLEIGH); this.team.uFill.value = 0.42; this.puffs.visible = true; this.cam.clearViewOffset(); this.cam.aspect = aspect; const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1; tr.uAhead.value = 0.35; this.cam.updateProjectionMatrix() }
+  private posed: Placed | null = null
+  unposeCard(aspect: number) { if (this.posed) { this.posed.mini.group.matrix.copy(this.posed.base); this.posed.mini.group.matrixWorldNeedsUpdate = true; this.posed = null } this.team.group.scale.setScalar(SLEIGH); this.team.uFill.value = 0.42; this.puffs.visible = true; this.cam.clearViewOffset(); this.cam.aspect = aspect; const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1; tr.uAhead.value = 0.35; this.cam.updateProjectionMatrix() }
   screenOf(v: THREE.Vector3) { const p = v.clone().project(this.cam); return { x: p.x * 0.5 + 0.5, y: 0.5 - p.y * 0.5, front: p.z < 1 } }
   private mixView = 0; private firstView = true
   setPixels(h: number) { const k = h / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); this.team.setPixels(k); (this.lamps.material as THREE.ShaderMaterial).uniforms.uPx.value = h / 900; (this.globe.stars.material as THREE.ShaderMaterial).uniforms.uPx.value = Math.max(1, h / 900) }

@@ -2,7 +2,7 @@ import { type Kit, type P2, type P3 } from '../tools/kit.ts'
 import { type Body, clump, faces, person, stick, turned } from './buenos-aires.ts'
 // A parranda: friends turn up at a blue door in Old San Juan late at night with a cuatro, a guiro, maracas and a guitar, and wake the house.
 export const meta = { r: 0.9, h: 1.12, hot: [
-  { id: 'cuatro', label: 'The cuatro, a small guitar', p: [-0.21, 0.02, 0.2] as P3, r: 0.13 }, { id: 'guiro', label: 'The güiro, a gourd you scrape', p: [0.24, 0.02, 0.21] as P3, r: 0.13 }, { id: 'door', label: 'Woken up by a song', p: [0.0, 0.05, -0.1] as P3, r: 0.12 },
+  { id: 'cuatro', label: 'The cuatro, a small guitar', p: [-0.21, 0.072, 0.2] as P3, r: 0.13 }, { id: 'guiro', label: 'The güiro, a gourd you scrape', p: [0.24, 0.072, 0.21] as P3, r: 0.13 }, { id: 'door', label: 'Woken up by a song', p: [0.0, 0.1, -0.1] as P3, r: 0.12 },
 ] }
 type Paint = (color: string, grain?: number, metal?: number) => { color: string; grain: number; metal: number; anim: 'people'; vary: number }
 

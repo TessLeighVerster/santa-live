@@ -2,7 +2,7 @@ import { type Kit, type P3 } from '../tools/kit.ts'
 import { type Body, clump, faces, person, stick, turned } from './buenos-aires.ts'
 // Grand Market on Christmas Eve: a wooden stall under a blue tarpaulin, glowing like a lit box, with yams, sorrel and gungo peas, a cloth of toys and shoes, and music.
 export const meta = { r: 0.9, h: 0.92, hot: [
-  { id: 'stall', label: 'Yams, sorrel and gungo peas', p: [0.06, 0.02, -0.16] as P3, r: 0.36 }, { id: 'toys', label: 'Toys and shoes on a cloth', p: [-0.42, 0.02, 0.4] as P3, r: 0.24 }, { id: 'speaker', label: 'A loudspeaker as tall as Dad', p: [0.69, 0.02, -0.12] as P3, r: 0.14 },
+  { id: 'stall', label: 'Yams, sorrel and gungo peas', p: [0.06, 0.077, -0.16] as P3, r: 0.36 }, { id: 'toys', label: 'Toys and shoes on a cloth', p: [-0.42, 0.077, 0.4] as P3, r: 0.24 }, { id: 'speaker', label: 'A loudspeaker taller than Dad', p: [0.69, 0.077, -0.12] as P3, r: 0.14 },
 ] }
 
 export function build(k: Kit) {

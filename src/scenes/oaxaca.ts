@@ -6,8 +6,8 @@ import type { SceneApi, SceneCode } from './types'
 
 // These four match actors/oaxaca-pinata.ts and places/oaxaca.ts
 const TOP = new THREE.Vector3(0.42, 1.45, 1.05), LEN = 1.02, TIP = 0.262, HITS = 5
-const GIRL = new THREE.Vector3(0.1, 0.013, 1.46), SHOULDER = 0.148, FLOOR = 0.022
-const MONA = new THREE.Vector3(-0.5, 0.013, 1.22), MONO = new THREE.Vector3(-0.17, 0.013, 0.96), GLOBE = new THREE.Vector3(-0.62, 0.013, 0.5)
+const GIRL = new THREE.Vector3(0.15, 0.013, 1.52), SHOULDER = 0.148, FLOOR = 0.022
+const MONA = new THREE.Vector3(-0.46, 0.013, 1.22), MONO = new THREE.Vector3(-0.14, 0.013, 1.16), GLOBE = new THREE.Vector3(-0.62, 0.013, 0.5)
 const PAPER = ['#ff3f97', '#ff8a1e', '#18bfb2', '#a552dc', '#ffc524', '#e8303f', '#5fc24a'].map(c => new THREE.Color(c))
 const ease = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }, F = (n: number) => n.toFixed(4)
 
@@ -51,7 +51,7 @@ class Party {
   // pendulum: where the pinata hangs (unit vector from the top of the rope), how fast it moves, and how the rope is twisted
   private d = new THREE.Vector3(0, -1, 0); private v = new THREE.Vector3(); private twist = 0; private spin = 0
   private u = { uHoist: { value: 0 }, uGrow: { value: 1 }, uBurst: { value: 0 }, uDent: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 1, 0, 0)) }, uHang: { value: new THREE.Vector2() } }; private dentTo = [0, 0, 0, 0]
-  private arm = { uArm: { value: new THREE.Vector2(-0.9, 0.9) }, uLean: { value: 0 } }; private swing = 9; private again = false; private struck = true; private joy = 0
+  private arm = { uArm: { value: new THREE.Vector2(1.1, 1.1) }, uLean: { value: 0 } }; private swing = 9; private again = false; private struck = true; private joy = 0
   hits = 0; private down = -1; private rise = -1; private t = 0
   private sweets: Sweet[] = []; private candy?: THREE.InstancedMesh; private next = 0; private bits!: THREE.InstancedBufferGeometry; private bit = 0; private paper!: THREE.Mesh
   private a = new THREE.Vector3(); private b = new THREE.Vector3(); private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Vector3(); private seed = 77
@@ -63,7 +63,7 @@ class Party {
     const solid = (d: NonNullable<typeof pin>, to: THREE.Group, fill: number, extra?: string, pose?: string, uniforms: Record<string, THREE.IUniform> = {}) => { const m = new THREE.Mesh(d.solid, solidMaterial(L, { scale: 3, extra, pose, uniforms: { uFill: { value: fill }, ...uniforms } })); m.frustumCulled = false; to.add(m); this.trash.push(m.material as THREE.Material) }
     this.rope.position.copy(TOP); if (pin) solid(pin, this.rope, 0.5, PINATA_VARS, PINATA_POSE, this.u)
     this.girl.position.copy(GIRL); if (girl) solid(girl, this.girl, 0.3, GIRL_VARS, GIRL_POSE, this.arm)
-    for (const [d, home, scale, face, phase, every] of [[mona, MONA, 1, 0.28, 0, 9.5], [mono, MONO, 0.93, 0.05, 2.2, 12.5]] as const) if (d) { const g = new THREE.Group(), u = { uSwing: { value: 0.2 }, uFlare: { value: 0 }, uBeat: { value: 0 }, uTwist: { value: 0 } }; g.scale.setScalar(scale); solid(d, g, 0.3, GIANT_VARS, GIANT_POSE, u); this.giants.push({ g, home, u, phase, face, last: face, every }); this.root.add(g) }
+    for (const [d, home, scale, face, phase, every] of [[mona, MONA, 1, 0.28, 0, 9.5], [mono, MONO, 0.88, 0.05, 2.2, 12.5]] as const) if (d) { const g = new THREE.Group(), u = { uSwing: { value: 0.2 }, uFlare: { value: 0 }, uBeat: { value: 0 }, uTwist: { value: 0 } }; g.scale.setScalar(scale); solid(d, g, 0.3, GIANT_VARS, GIANT_POSE, u); this.giants.push({ g, home, u, phase, face, last: face, every }); this.root.add(g) }
     this.globe.position.copy(GLOBE); if (globe) solid(globe, this.globe, 0.25); this.root.add(this.rope, this.girl, this.globe)
     if (sweet) this.makeSweets(sweet.solid, L); this.makePaper(L); this.frame(0, 0); this.api.place.scene.add(this.root)
   }
@@ -98,7 +98,7 @@ class Party {
   private land() {
     const at = this.bob(this.b), calm = this.api.calm, k = calm ? 0.35 : 1
     if (this.down >= 0 || this.rise >= 0) { this.joy = Math.max(this.joy, 0.5); return } // nothing up there just now: she swings at the air and laughs
-    const push = new THREE.Vector3(at.x - this.girl.position.x, 0, at.z - this.girl.position.z).normalize(); this.v.addScaledVector(push, 0.95 * k).add(this.e.set(this.rnd(-0.22, 0.22) * k, 0, this.rnd(-0.12, 0.12) * k)); if (this.v.length() > 1.35 * k) this.v.setLength(1.35 * k); this.spin += this.rnd(1.6, 2.6) * (this.rnd() < 0.5 ? -1 : 1) * k
+    const push = new THREE.Vector3(at.x - this.girl.position.x, 0, at.z - this.girl.position.z).normalize(); this.v.addScaledVector(push, 0.95 * k).add(this.e.set(this.rnd(-0.22, 0.22) * k, 0, this.rnd(-0.12, 0.12) * k)); if (this.v.length() > 1.35 * k) this.v.setLength(1.35 * k); this.spin += this.rnd(0.7, 1.3) * (this.rnd() < 0.5 ? -1 : 1) * k
     this.hits++; this.api.sound.shot('crack', { pitch: this.rnd(0.9, 1.15), gain: 0.75 + this.hits * 0.05 }); this.api.place.pulse('pinata', calm ? 0.12 : 0.55)
     const i = (this.hits - 1) % 4, from = this.e.copy(push).negate().setY(this.rnd(-0.75, 0.25)).applyQuaternion(this.q.copy(this.rope.quaternion).invert()).normalize(), D = this.u.uDent.value[i]; D.set(from.x, from.y, from.z, 0); this.dentTo[i] = 0.2 + this.hits * 0.035
     const hit = this.a.copy(at).addScaledVector(push, -0.13); this.confetti(hit, calm ? 6 : 16, 0.55, 0.5)
@@ -127,12 +127,12 @@ class Party {
     const f = this.e.set(Math.sin(this.t * 0.9) * breeze, -g, Math.cos(this.t * 0.67) * breeze), along = f.dot(this.d); f.addScaledVector(this.d, -along) // the rope takes the pull along itself
     this.v.addScaledVector(f, h).multiplyScalar(Math.exp(-h * (calm ? 1.2 : 0.42))); this.d.addScaledVector(this.v, h / L).normalize(); this.v.addScaledVector(this.d, -this.v.dot(this.d))
     if (this.d.y > -0.8) { this.d.y = -0.8; this.d.normalize(); this.v.multiplyScalar(0.6) }
-    this.spin += (-this.twist * 5.2 - this.spin * 0.7) * h; this.twist += this.spin * h
+    this.spin += (-this.twist * 5.2 - this.spin * 0.7) * h; this.twist = Math.max(-0.7, Math.min(0.7, this.twist + this.spin * h))
   }
   private girlFrame(dt: number, t: number, at: THREE.Vector3) {
     const calm = this.api.calm, s = this.swing, G = this.girl, idle = calm ? 0 : 1, dx = at.x - G.position.x, dz = at.z - G.position.z, want = Math.atan2(dx, dz); G.rotation.y += (want - G.rotation.y) * Math.min(1, dt * 7)
-    const reach = Math.atan2(at.y - SHOULDER - 0.03, Math.max(0.16, Math.hypot(dx, dz) - 0.1)), back = -1.15 + 0.16 * Math.sin(t * 1.3) * idle, high = 0.95 + 0.1 * Math.sin(t * 1.9) * idle
-    let yaw = back, pitch = high, lean = 0; if (s < 0.3) { const e = s / 0.3; yaw = back + (0.62 - back) * ease(e * 1.05); pitch = high + (reach - high) * ease(e * 2.2); lean = Math.sin(Math.PI * e) } else if (s < 0.85) { const e = ease((s - 0.3) / 0.55); yaw = 0.62 + (back - 0.62) * e; pitch = reach + (high - reach) * e }
+    const reach = Math.atan2(at.y - SHOULDER - 0.03, Math.max(0.16, Math.hypot(dx, dz) - 0.1)), back = 1.15 + 0.18 * Math.sin(t * 1.3) * idle, high = 1.08 + 0.1 * Math.sin(t * 1.9) * idle
+    let yaw = back, pitch = high, lean = 0; if (s < 0.3) { const e = s / 0.3; yaw = back + (-0.75 - back) * ease(e * 1.05); pitch = high + (reach - high) * ease(e * 2.2); lean = Math.sin(Math.PI * e) } else if (s < 0.85) { const e = ease((s - 0.3) / 0.55); yaw = -0.75 + (back + 0.75) * e; pitch = reach + (high - reach) * e }
     this.arm.uArm.value.set(yaw, pitch); this.arm.uLean.value = lean * 0.4; this.joy = Math.max(0, this.joy - dt / 3); G.position.set(GIRL.x + Math.sin(want) * lean * 0.05, GIRL.y + (calm ? 0 : Math.abs(Math.sin(t * 7)) * 0.045 * Math.min(1, this.joy * 1.6)), GIRL.z + Math.cos(want) * lean * 0.05)
   }
   /** The giants sway to the band and spin now and then; their loose arms fly out. The globe bobs on its pole. */

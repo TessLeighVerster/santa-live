@@ -12,6 +12,8 @@ const lat = (p: P2[], seg = 7): Geo => { const g = new THREE.LatheGeometry(p.map
 const rod = (a: P3, b: P3, r0: number, r1 = r0, seg = 5): Geo => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), seg, 1, true); g.deleteAttribute('uv'); return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2) }
 const gem = (r: number): Geo => { const g = mergeVertices(new THREE.OctahedronGeometry(r, 0).deleteAttribute('uv').deleteAttribute('normal')); g.computeVertexNormals(); return g }
 const stone = (k: Kit, size: number, squash = 0.7): Geo => { const g = mergeVertices(new THREE.IcosahedronGeometry(size / 2, 0).deleteAttribute('uv').deleteAttribute('normal'), 1e-4), p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const f = k.rnd(0.8, 1.2); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * squash, p.getZ(i) * f) } const q = g.toNonIndexed(); q.computeVertexNormals(); return q.translate(0, size * squash * 0.35, 0) }
+/** Everything added inside fn moves together: without this each part of a person would sway on its own. */
+const asOne = (k: Kit, fn: () => void) => { const n = k.tris.length; fn(); const ph = k.rnd(); for (let i = n; i < k.tris.length; i++) { const t = k.tris[i]; t.phase = ph; if (t.emit < 0.05) t.anim = 6 } }
 export function build(k: Kit) {
   k.push({ z: 0.12 })
   const CORK = ['#a06c40', '#815230', '#b98352'], WOOD = { color: '#8a5c36', grain: 0.6, vary: 0.08 }, STONE = { color: '#b5a68f', grain: 0.4, moss: 0.12, vary: 0.1 }
@@ -102,6 +104,6 @@ export function build(k: Kit) {
   })
   // soft workshop light on the hillside, and two people who came to look
   k.lamp(-0.4, T + 0.62, 0.38, { color: '#ffd7a8', power: 1.9, reach: 0.55 }); k.lamp(0.4, T + 0.66, 0.38, { color: '#ffd7a8', power: 1.9, reach: 0.55 }); k.lamp(-0.42, T + 0.2, 0.42, { color: '#ffd09a', power: 1.0, reach: 0.36 }); k.lamp(0.42, T + 0.2, 0.42, { color: '#ffd09a', power: 1.0, reach: 0.36 }); k.lamp(0, 1.12, 0.2, { color: '#ffd0a0', power: 0.9, reach: 0.5 })
-  k.figure(-0.7, 0.4, { ry: 2.35, s: 1.65, coat: '#2f6690', legs: '#2a2f3a', skin: '#d9a27c', hat: '#8f8f94' }); k.figure(-0.52, 0.52, { ry: 2.75, s: 1.15, coat: '#d8433f', skin: '#e0ab84', hat: '#4a2c1c', arms: 'one-up', skirt: true })
+  asOne(k, () => { k.figure(-0.7, 0.4, { ry: 2.35, s: 1.65, coat: '#2f6690', legs: '#2a2f3a', skin: '#d9a27c', hat: '#8f8f94' }) }); asOne(k, () => { k.figure(-0.52, 0.52, { ry: 2.75, s: 1.15, coat: '#d8433f', skin: '#e0ab84', hat: '#4a2c1c', arms: 'one-up', skirt: true }) })
   k.pop()
 }

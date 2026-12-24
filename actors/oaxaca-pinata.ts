@@ -20,7 +20,7 @@ export function build(k: Kit) {
   k.add(k.bar([0, -LEN + BALL - 0.01, 0], [0, 0.02, 0], 0.0062, 6), { color: '#c9a56a', grain: 0.7, vary: 0, anim: 19 })
   for (const s of [-1, 1]) k.in({ y: -LEN }, () => { // the clay pot, as two halves that part when it breaks
     const half = (g: Geo) => { const p = g.getAttribute('position'), out: P3[] = []; for (let i = 0; i < p.count; i += 3) { const x = (p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) / 3; if (Math.sign(x || 1) === s) for (let j = 0; j < 3; j++) out.push([p.getX(i + j), p.getY(i + j), p.getZ(i + j)]) } return k.soup(out) }
-    const body = k.at(k.sphere(BALL * 0.97, 18, 12), { y: -BALL * 0.97 }); k.add(half(body.index ? body.toNonIndexed() : body), { color: '#b23a6a', grain: 0.4, vary: 0, anim: s < 0 ? 27 : 28 })
+    const body = k.at(k.sphere(BALL * 0.97, 18, 12), { y: -BALL * 0.97 }); k.add(half(body.index ? body.toNonIndexed() : body), { color: '#c67c48', grain: 0.6, vary: 0, anim: s < 0 ? 27 : 28 })
     for (let j = 0; j < 9; j++) { const a = 0.14 + j * 0.3, b = a + 0.44; k.add(half(fringe(Math.sin(a) * BALL, Math.cos(a) * BALL, Math.sin(Math.min(b, 3.1)) * BALL, Math.cos(Math.min(b, 3.1)) * BALL, Math.max(9, Math.round(26 * Math.sin(a + 0.15))), 0.011)), { color: BANDS[j], grain: 0.15, vary: 0.03, anim: s < 0 ? 27 : 28 }) }
   })
   k.add(k.torus(0.016, 0.005, 10), { color: '#d8b070', grain: 0.5, vary: 0, anim: 27 }, { y: -LEN + BALL + 0.008 })

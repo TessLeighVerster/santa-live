@@ -3,7 +3,7 @@ import { type Kit, type P3, mix, smooth } from '../tools/kit.ts'
 import { type Body, faces, person, stick, turned } from './buenos-aires.ts'
 // Upriver from New Orleans, in St James Parish: a tall thin tepee of logs blazes on the levee to light the way for Papa Noel.
 export const meta = { r: 0.9, h: 1.36, hot: [
-  { id: 'bonfire', label: 'A bonfire to light the way for Papa Noël', p: [0, 0.14, -0.02] as P3, r: 0.32 }, { id: 'pointing', label: 'Is that him?', p: [0.47, 0.1, 0.16] as P3, r: 0.17 },
+  { id: 'bonfire', label: 'A bonfire to light the way for Papa Noël', p: [0, 0.205, -0.02] as P3, r: 0.32 }, { id: 'pointing', label: 'Is that him?', p: [0.47, 0.19, 0.16] as P3, r: 0.17 },
 ] }
 
 /** The levee: a long grassy bank, flat on top, sloping to the field in front and to the river behind. */

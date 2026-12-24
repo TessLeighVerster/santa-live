@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { type Kit, type P2, type P3, mix } from '../tools/kit.ts'
 // Midnight dinner on a rooftop terrace: a long table, a toast with cider, the brick grill still glowing, and a dog who likes the quiet.
 export const meta = { r: 0.9, h: 1.13, hot: [
-  { id: 'toast', label: 'A toast at midnight', p: [0.02, 0.32, 0.02] as P3, r: 0.4 }, { id: 'grill', label: 'The brick grill', p: [0.58, 0.32, -0.32] as P3, r: 0.17 }, { id: 'dog', label: 'A dog enjoying the quiet', p: [-0.6, 0.32, 0.29] as P3, r: 0.12 },
+  { id: 'toast', label: 'A toast at midnight', p: [0.02, 0.375, 0.02] as P3, r: 0.4 }, { id: 'grill', label: 'The brick grill', p: [0.58, 0.375, -0.32] as P3, r: 0.17 }, { id: 'dog', label: 'A dog enjoying the quiet', p: [-0.6, 0.375, 0.29] as P3, r: 0.12 },
 ] }
 
 // ---------- a jointed little person with a kind face, shared by the hero objects that import it. About 0.17 tall at s = 1, facing +z.

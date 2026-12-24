@@ -2,7 +2,7 @@ import { type Kit, type P3 } from '../tools/kit.ts'
 import { type Body, clump, faces, person, stick, turned } from './buenos-aires.ts'
 // A patinata: five friends on old-style quad skates roll through the street hand in hand, under strings of warm bulbs.
 export const meta = { r: 0.9, h: 0.98, hot: [
-  { id: 'skaters', label: 'Five friends skating hand in hand', p: [-0.05, 0.02, 0.02] as P3, r: 0.45 }, { id: 'laces', label: 'Lacing up her skates', p: [-0.63, 0.02, 0.42] as P3, r: 0.15 },
+  { id: 'skaters', label: 'Five friends skating hand in hand', p: [-0.05, 0.075, 0.02] as P3, r: 0.45 }, { id: 'laces', label: 'Lacing up her skates', p: [-0.63, 0.075, 0.42] as P3, r: 0.15 },
 ] }
 
 /** One quad skate: leather boot, sole plate, four chunky cream wheels, a stopper at the toe. Its wheels touch y = 0. */

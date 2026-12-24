@@ -47,7 +47,7 @@ float box(vec2 p,vec2 b,float r){ vec2 d=abs(p)-b; return length(max(d,0.))+min(
 void main(){ if(k>.5){ gl_FragColor=vec4(0.,0.,0.,.74*smoothstep(1.,.2,length(q))); return; }
   float sh=.86*smoothstep(.14,-.1,box(q,vec2(.15,.4),.04)); float a=q.y-.5; vec3 c=vec3(0.);
   for(int i=0;i<2;i++){ float x=q.x+(i==0?.125:-.125); float w=.07+a*.34; c+=vec3(1.,.72,.38)*step(0.,a)*exp(-x*x/(w*w))*smoothstep(0.,.1,a)*exp(-a*2.6)*smoothstep(1.35,.8,a)*uGlow.x; }
-  float r=length(vec2(q.x*.8,q.y+.6)); c+=vec3(1.,.1,.05)*smoothstep(.42,0.,r)*step(q.y,-.44)*uGlow.y; gl_FragColor=finish(c,sh); if(uDirect>.5) gl_FragColor=vec4(filmic(c)*.7,sh); }`
+  float r=length(vec2(q.x*.8,q.y+.6)); c+=vec3(1.,.1,.05)*smoothstep(.42,0.,r)*step(q.y,-.44)*uGlow.y; gl_FragColor=finish(c,sh); if(uDirect>.5) gl_FragColor=vec4(filmic(c)*.45,sh); }`
 
 interface Bus { g: THREE.Group; move: THREE.Vector4; lamp: THREE.Vector4; glow: THREE.Vector2; y: number; v: number; roll: number; rv: number; pitch: number; hold: number; bright: number; cool: number; kick: number; s: number; sp: number; here: boolean }
 let a: SceneApi | null = null, root: THREE.Group | null = null, buses: Bus[] = [], dance = { value: new THREE.Vector2() }, energy = 1, jump = 0, thump = 0, last = GONE, later: { in: number; run(): void }[] = [], clock = 0, mats: THREE.Material[] = [], geos: THREE.BufferGeometry[] = [], home: [number, number, number] | null = null, cheered = GONE, honks = 0
@@ -64,7 +64,7 @@ const wait = (s: number, run: () => void) => later.push({ in: s, run })
 /** One danfo sounds its horn: a hop on its springs and brighter headlights. Lights never come on more than three times a second, however fast you tap. */
 function honk(i: number, gain = 1) {
   const b = buses[i], calm = a!.calm
-  if (b?.here) { if (b.hold > 0 || clock - last > 0.36) { if (b.hold <= 0) last = clock; b.hold = 0.75 } if (!calm && b.kick <= 0) { b.v += 0.62 * (0.6 + gain * 0.4); b.rv += (i % 2 ? -1 : 1) * 1.5; b.kick = 0.3 } a!.place.pulse(BUS[i].name, calm ? 0.35 : 1) }
+  if (b?.here) { if (b.hold > 0 || clock - last > 0.4) { if (b.hold <= 0) last = clock; b.hold = 0.75 } if (!calm && b.kick <= 0) { b.v += 0.62 * (0.6 + gain * 0.4); b.rv += (i % 2 ? -1 : 1) * 1.5; b.kick = 0.3 } a!.place.pulse(BUS[i].name, calm ? 0.35 : 1) }
   a!.sound.shot('horn', { pitch: BUS[i].pitch * (0.97 + 0.06 * ((honks * 0.618) % 1)), gain: b?.here ? gain : gain * 0.5 })
 }
 /** You honk, and the street answers: other horns at their own pitch, the crowd, the balconies, and the bells of a parked sleigh. */

@@ -4,7 +4,7 @@ import { type Kit, type P2, type P3, mix } from '../tools/kit.ts'
 import { type Body, faces, person, stick, turned } from './buenos-aires.ts'
 // Christmas Eve on Canyon Road: rows of farolitos on a rounded adobe wall, along the roof and both sides of the lane, and a little pine fire to warm hands by.
 export const meta = { r: 0.9, h: 0.95, hot: [
-  { id: 'farolitos', label: 'Farolitos: paper bags, sand and a candle', p: [-0.46, 0.02, 0.22] as P3, r: 0.3 }, { id: 'fire', label: 'A pine fire to warm your hands', p: [0.55, 0.02, 0.4] as P3, r: 0.2 }, { id: 'door', label: 'A turquoise door', p: [-0.06, 0.02, -0.22] as P3, r: 0.13 },
+  { id: 'farolitos', label: 'Farolitos: paper bags, sand and a candle', p: [-0.46, 0.077, 0.22] as P3, r: 0.3 }, { id: 'fire', label: 'A pine fire to warm your hands', p: [0.55, 0.077, 0.4] as P3, r: 0.2 }, { id: 'door', label: 'A turquoise door', p: [-0.06, 0.077, -0.22] as P3, r: 0.13 },
 ] }
 const soft = (pos: number[]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); const m = mergeVertices(g, 1e-4); m.computeVertexNormals(); return m.toNonIndexed() }
 const quad = (l: number[], a: P3, b: P3, c: P3, d: P3) => l.push(...a, ...b, ...c, ...a, ...c, ...d)
@@ -78,7 +78,7 @@ export function build(k: Kit) {
   p({ x: -0.5, z: 0.47, ry: 1.25, skin: '#8d5a3a', hair: '#1a1310', top: '#c98d3a', legs: '#33302e', scarf: '#8f3d6a', hat: 'beanie', hatColor: '#efe4cf', hands: [[-0.04, 0.08, 0.02], [0.052, 0.082, 0.004]], feet: [[-0.016, 0, 0.026], [0.016, 0.008, -0.022]], look: [-0.14, -0.5] }); p({ x: -0.36, z: 0.41, ry: 1.2, s: 1.54, skin: '#c98f66', hair: '#3a261a', style: 'bun', top: '#2f8f9c', dress: [0.026, '#2b5f7a'], scarf: '#ffab40', hands: [[-0.05, 0.085, 0.004], [0.034, 0.12, 0.045]], look: [-0.14, -0.5] })
 
   // what grows here in winter: a bare cottonwood, dark pinon, dry chamisa and grass
-  k.tree('bare', -0.68, -0.26, 0.54, G - 0.01); for (const [x, z, s] of [[0.73, -0.14, 0.18], [-0.72, 0.25, 0.13], [-0.58, -0.36, 0.2]]) for (let i = 0; i < 3; i++) k.foliage(1, () => [x + k.rnd(-0.03, 0.03), z + k.rnd(-0.03, 0.03), G + i * s * 0.3, s * (1 - i * 0.22)], { kinds: ['bush'], leaf: ['#3a5638', '#46633d'] })
+  k.tree('bare', -0.68, -0.26, 0.54, G - 0.01); for (const [x, z, s] of [[0.73, -0.14, 0.18], [-0.69, 0.24, 0.12], [-0.58, -0.36, 0.2]]) for (let i = 0; i < 3; i++) k.foliage(1, () => [x + k.rnd(-0.03, 0.03), z + k.rnd(-0.03, 0.03), G + i * s * 0.3, s * (1 - i * 0.22)], { kinds: ['bush'], leaf: ['#3a5638', '#46633d'] })
   k.foliage(60, i => { const a = k.rnd(6.28), r = k.rnd(0.42, 0.82), x = Math.sin(a) * r, z = Math.cos(a) * r; return z < -0.2 || inLane(x, z) || Math.hypot(x - fx, z - fz) < 0.2 ? null : [x, z, G - 0.003, k.rnd(0.04, 0.075)] }, { kinds: ['tuft'], leaf: ['#cdb066', '#b89c5a', '#9a9a62', '#d8bd72'] })
   k.foliage(9, i => [-0.7 + i * 0.055, 0.0 + 0.2 * Math.sin((i / 9) * 2.3) - 0.055, G, k.rnd(0.08, 0.12)], { kinds: ['fern', 'tuft'], leaf: ['#b59a55', '#8a8a58'] })
 }

@@ -1,6 +1,6 @@
 import type { App } from '../app'
 import { SITE } from '../site'
-import { latLonToVec } from '../clock/clock'
+import { distanceKm, latLonToVec, VIAS } from '../clock/clock'
 import { cardWords, closest, type City } from './closest'
 
 export type Shape = 'tall' | 'square' | 'wide'
@@ -14,6 +14,8 @@ const loadFont = () => (font ??= Promise.all([['inter-600.woff2', 'U+0000-00FF,U
 /** Draws one card. The first name is only ever painted here: it is never stored, sent or put in a link. */
 export async function drawCard(app: App, city: City, shape: Shape, firstName = ''): Promise<HTMLCanvasElement> {
   await loadFont(); const [w, h] = SIZE[shape], p = closest(city), words = cardWords(city, p), wide = shape === 'wide'
+  const stand = p.kind !== 'near' ? p.stop : VIAS.find(v => distanceKm(v.v, latLonToVec(city.lat, city.lon)) < 60)
+  if (stand) await app.world.bring(stand).catch(() => { /* the lamp on the map is enough */ })
   const target = p.kind === 'stop' ? p.stop : city, { canvas, at } = app.picture(p.at + (p.kind === 'near' ? 0 : 60000), latLonToVec(target.lat, target.lon), w, h), g = canvas.getContext('2d')!
   const F = (px: number) => `600 ${px}px Inter, -apple-system, "Segoe UI", Roboto, sans-serif`
   const shade = wide ? g.createLinearGradient(0, 0, w * 0.72, 0) : g.createLinearGradient(0, 0, 0, h * 0.5); shade.addColorStop(0, 'rgba(5,12,28,.9)'); shade.addColorStop(0.55, 'rgba(5,12,28,.55)'); shade.addColorStop(1, 'rgba(5,12,28,0)'); g.fillStyle = shade; g.fillRect(0, 0, w, h)

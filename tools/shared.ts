@@ -43,7 +43,7 @@ const PLAN: Record<string, Plan> = {
   barcelona: { layout: 'quay', skin: 'europe', v: 'gozzo', road: 'tile' },
   london: { layout: 'square', skin: 'mixed', road: 'flag', v: 'columns' },
   accra: { layout: 'street', skin: 'africa', road: 'earth', bend: -0.6 },
-  reykjavik: { layout: 'street', skin: 'europe', road: 'flag', v: 'sea', bend: 0.4 },
+  reykjavik: { layout: 'quay', skin: 'europe', road: 'flag', v: 'fishing' },
   praia: { layout: 'court', skin: 'africa', natural: true, road: 'sett' },
   nuuk: { layout: 'fjord', skin: 'mixed', natural: true },
   salvador: { layout: 'street', skin: 'africa', road: 'sett', bend: 0.8 },
@@ -68,7 +68,9 @@ const WARM = ['#FFB95A', '#FFCB7A', '#ff9f4d', '#FFC46B']
 interface Ctx {
   k: Kit; id: string; sc: Scene; plan: Plan; pal: [string, string, string]; snow: boolean; cold: boolean; hot: boolean; skins: string[]; cloth: string[]; leaf: string[]
   H(x: number, z: number): number; keep: { x: number; z: number; r: number }[]; ci: number; side: number; prop: Prop | null; hero: { x: number; z: number; r: number; h: number }
-  land: [number, number, number, number]; ts: number; focusY: number; pitch: number; dist: number; seaY: number | null; sea: boolean
+  land: [number, number, number, number]; ts: number; seaY: number | null; sea: boolean; lod: number
+  /** How high something at depth z must stand to be seen over the hero. */
+  need(z: number): number
 }
 const has = (X: Ctx, g: string) => X.sc.glow.includes(g)
 const nextColour = (X: Ctx) => X.sc.houseColours[X.ci++ % X.sc.houseColours.length]
@@ -78,6 +80,7 @@ const block = (X: Ctx, x: number, z: number, r: number) => { X.keep.push({ x, z,
 // ---------------------------------------------------------------- small cheap shapes
 const fuse = (g: Geo): Geo => { g.deleteAttribute('uv'); g.deleteAttribute('normal'); const m = mergeVertices(g, 1e-4); m.computeVertexNormals(); return m }
 const dot = (r: number): Geo => fuse(new THREE.OctahedronGeometry(r, 0))
+const round = (r: number): Geo => fuse(new THREE.IcosahedronGeometry(r, 0))
 const pane = (w: number, h: number): Geo => new THREE.PlaneGeometry(w, h).translate(0, h / 2, 0)
 const stick = (r: number, h: number, n = 5): Geo => new THREE.CylinderGeometry(r, r, h, n, 1, true).translate(0, h / 2, 0)
 const blob = (k: Kit, r: number, sq = 0.85, detail = 1): Geo => { const g = fuse(new THREE.IcosahedronGeometry(r, detail)), p = g.getAttribute('position'), o = k.rnd(60); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = 1 + 0.3 * k.noise((x / r) * 1.9 + o, (y / r) * 1.9, (z / r) * 1.9); p.setXYZ(i, x * f, y * f * sq, z * f) } g.computeVertexNormals(); return g }
@@ -111,9 +114,9 @@ function candle(X: Ctx, x: number, y: number, z: number, h: number, c = '#efe3c8
 /** Bulbs on a wire. */
 function bulbs(X: Ctx, a: P3, b: P3, n: number, o: { sag?: number; size?: number; power?: number; cols?: string[] } = {}) {
   const { k } = X, sag = o.sag ?? 0.14, cols = o.cols ?? [X.pal[0], X.pal[1], '#FFE0A0', X.pal[2]], f = (t: number): P3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - sag * 4 * t * (1 - t), lerp(a[2], b[2], t)], wire: P3[] = []
-  for (let i = 0; i < 6; i++) { const p = f(i / 6), q = f((i + 1) / 6), w = 0.0045; wire.push(...quad([p[0], p[1] - w, p[2]], [q[0], q[1] - w, q[2]], [q[0], q[1] + w, q[2]], [p[0], p[1] + w, p[2]])) }
-  k.add(k.soup(wire), '#15161c')
-  for (let i = 0; i < n; i++) { const p = f((i + 0.5) / n), c = cols[i % cols.length], r = o.size ?? 0.017; k.add(dot(r), { color: c, emit: 0.85, anim: 'twinkle' }, { x: p[0], y: p[1] - r, z: p[2] }); if (i % 4 === 1) k.lamp(p[0], p[1] - 0.06, p[2], { color: c, power: o.power ?? 0.35, reach: 0.75 }) }
+  for (let i = 0; i < 6; i++) { const p = f(i / 6), q = f((i + 1) / 6), w = 0.0021; wire.push(...quad([p[0], p[1] - w, p[2]], [q[0], q[1] - w, q[2]], [q[0], q[1] + w, q[2]], [p[0], p[1] + w, p[2]])) }
+  k.add(k.soup(wire), '#2b2a30')
+  for (let i = 0; i < n; i++) { const p = f((i + 0.5) / n), c = cols[i % cols.length], r = o.size ?? 0.0165; k.add((o.size ?? 0) > 0.0175 ? round(r) : dot(r), { color: c, emit: 0.85, anim: 'twinkle' }, { x: p[0], y: p[1] - r, z: p[2] }); if (i % 4 === 1) k.lamp(p[0], p[1] - 0.06, p[2], { color: c, power: o.power ?? 0.35, reach: 0.75 }) }
 }
 function pole(X: Ctx, x: number, z: number, h: number) { X.k.add(stick(0.014, h + 0.03, 5), { color: '#2a2d34', metal: 0.4 }, { x, y: X.H(x, z), z }) }
 
@@ -122,15 +125,15 @@ function person(X: Ctx, x: number, z: number, o: { y?: number; ry?: number; s?: 
   const { k } = X, a = 'people' as const, skin = { color: k.pick(X.skins), grain: 0, anim: a, vary: 0.04 }, coatC = o.coat ?? k.pick(X.cloth), coat = { color: coatC, grain: 0.12, anim: a, vary: 0 }, long = X.cold ? k.rnd() < 0.75 : k.rnd() < 0.4, hair = k.pick(['#1d1613', '#2a1d16', '#3b2a1e', ...(X.plan.skin === 'europe' || X.plan.skin === 'mixed' ? ['#8a5a2f', '#6e6257'] : [])])
   k.in({ x, y: o.y ?? X.H(x, z), z, ry: o.ry ?? k.rnd(6.28), s: o.s ?? k.rnd(1.45, 1.75) }, () => {
     const leg = { color: X.hot && !long && k.rnd() < 0.6 ? skin.color : k.pick(['#23303f', '#3b2f2a', '#4b4f5a', '#2d2a35']), grain: 0.1, anim: a }
-    for (const s of [-1, 1]) { k.add(new THREE.CylinderGeometry(0.0125, 0.011, 0.072, 5, 1, true).translate(0, 0.036, 0), leg, { x: s * 0.016 }); if (X.cold) k.add(new THREE.BoxGeometry(0.022, 0.018, 0.032).translate(0, 0.009, 0.005), '#1f1a19', { x: s * 0.016 }) }
-    k.add(fuse(new THREE.LatheGeometry((long ? [[0.044, 0.034], [0.037, 0.075], [0.031, 0.114], [0.012, 0.13]] : [[0.026, 0.062], [0.033, 0.08], [0.03, 0.115], [0.012, 0.13]]).map(p => new THREE.Vector2(p[0], p[1])), 7)), coat)
-    k.add(fuse(new THREE.SphereGeometry(0.0225, 8, 6)), skin, { y: 0.149 })
+    for (const s of [-1, 1]) { k.add(new THREE.CylinderGeometry(0.0125, 0.011, 0.072, 4, 1, true).translate(0, 0.036, 0), leg, { x: s * 0.016 }); if (X.cold) k.add(new THREE.BoxGeometry(0.022, 0.018, 0.032).translate(0, 0.009, 0.005), '#1f1a19', { x: s * 0.016 }) }
+    k.add(fuse(new THREE.LatheGeometry((long ? [[0.044, 0.034], [0.037, 0.075], [0.031, 0.114], [0.012, 0.13]] : [[0.026, 0.062], [0.033, 0.08], [0.03, 0.115], [0.012, 0.13]]).map(p => new THREE.Vector2(p[0], p[1])), 6)), coat)
+    k.add(fuse(new THREE.SphereGeometry(0.0225, 7, 5)), skin, { y: 0.149 })
     if (o.shawl) { k.add(fuse(new THREE.LatheGeometry([[0.047, 0.04], [0.041, 0.09], [0.034, 0.12], [0.027, 0.14], [0.026, 0.16], [0.004, 0.178]].map(p => new THREE.Vector2(p[0], p[1])), 8)), { color: '#ece5d6', grain: 0.2, anim: a, vary: 0.03 }, { z: -0.006 }) }
     else if (X.cold && k.rnd() < 0.72) { const h = k.pick(['#b23a48', '#2f6690', '#e09f3e', '#e9e2d4', '#3a7d5c', '#23303f']); k.add(fuse(new THREE.SphereGeometry(0.0245, 8, 3, 0, 6.2832, 0, 1.6)), { color: h, grain: 0.3, anim: a }, { y: 0.153 }); if (k.rnd() < 0.5) k.add(dot(0.009), { color: '#efe9dd', anim: a }, { y: 0.181 }) }
     else { k.add(fuse(new THREE.SphereGeometry(0.0243, 8, 3, 0, 6.2832, 0, 1.55)), { color: hair, grain: 0.1, anim: a }, { y: 0.15, z: -0.002 }); if (k.rnd() < 0.4) k.add(blob(k, 0.017, 1.3, 0), { color: hair, anim: a }, { y: 0.14, z: -0.016 }); if (!X.cold && k.rnd() < 0.16) k.add(new THREE.CylinderGeometry(0.036, 0.038, 0.004, 9), { color: '#d9c08a', grain: 0.3, anim: a }, { y: 0.166 }) }
     if (X.cold && k.rnd() < 0.6) k.add(fuse(new THREE.CylinderGeometry(0.02, 0.024, 0.014, 7, 1, true)), { color: k.pick(X.pal), grain: 0.3, anim: a }, { y: 0.128 })
     const p = o.hold ? 'forward' : o.pose ?? 'down', bare = X.hot && k.rnd() < 0.7 ? skin : coat
-    for (const s of [-1, 1]) { const q = p === 'one-up' ? (s > 0 ? 'up' : 'down') : p; k.add(fuse(k.bar([s * 0.031, 0.116, 0], q === 'up' ? [s * 0.052, 0.178, 0.012] : q === 'forward' ? [s * 0.018, 0.1, 0.054] : [s * 0.044, 0.068, 0.008], 0.0088, 4)), bare) }
+    for (const s of [-1, 1]) { const q = p === 'one-up' ? (s > 0 ? 'up' : 'down') : p; k.add(fuse(k.bar([s * 0.031, 0.116, 0], q === 'up' ? [s * 0.052, 0.178, 0.012] : q === 'forward' ? [s * 0.018, 0.1, 0.054] : [s * 0.044, 0.068, 0.008], 0.0092, 3)), bare) }
     if (o.hold === 'candle') { k.add(stick(0.004, 0.034, 4), '#f1e8d2', { y: 0.1, z: 0.058 }); k.add(new THREE.CylinderGeometry(0.014, 0.006, 0.01, 6, 1, true), { color: '#ffe2a8', emit: 0.5 }, { y: 0.118, z: 0.058 }); flame(X, 0, 0.134, 0.058, 0.0065); k.lamp(0, 0.15, 0.072, { power: 0.42, reach: 0.22, color: '#ffb45a' }) }
     if (o.hold === 'phone') k.add(new THREE.BoxGeometry(0.018, 0.03, 0.003), { color: '#bfe0ff', emit: 0.6 }, { y: 0.118, z: 0.058 })
     if (o.hold === 'gift') { k.add(new THREE.BoxGeometry(0.046, 0.034, 0.038), { color: k.pick(['#e9e2d4', X.pal[1], X.pal[2]]), grain: 0.1 }, { y: 0.106, z: 0.068 }); k.add(new THREE.BoxGeometry(0.008, 0.0355, 0.0395), '#c4303a', { y: 0.106, z: 0.068 }) }
@@ -140,7 +143,7 @@ function person(X: Ctx, x: number, z: number, o: { y?: number; ry?: number; s?: 
 }
 /** Little groups of friends and families. where() proposes a middle point, look is what most of them turn to. */
 function crowd(X: Ctx, n: number, where: () => [number, number], look: P2 | null, o: { hold?: ('candle' | 'phone' | 'gift' | 'lantern' | 'bag' | undefined)[]; shawl?: boolean; coat?: string[] } = {}) {
-  const { k } = X; let left = n, tries = 0
+  const { k } = X; let left = Math.round(n * X.lod), tries = 0
   while (left > 0 && tries++ < n * 14) {
     const [cx, cz] = where(); if (!free(X, cx, cz, 0.13)) continue
     const m = Math.min(left, k.pick([1, 2, 2, 3])), face = look && k.rnd() < 0.7 ? Math.atan2(look[0] - cx, look[1] - cz) : k.rnd(6.28)
@@ -148,7 +151,7 @@ function crowd(X: Ctx, n: number, where: () => [number, number], look: P2 | null
     block(X, cx, cz, 0.1 + m * 0.03); left -= m
   }
 }
-const CROWD = { quiet: 7, some: 15, busy: 25 }
+const CROWD = { quiet: 6, some: 11, busy: 17 }
 
 // ---------------------------------------------------------------- plants
 function palm(X: Ctx, x: number, z: number, s: number, o: { y?: number; lit?: boolean; lean?: number } = {}) {
@@ -203,7 +206,7 @@ function anyTree(X: Ctx, x: number, z: number, s: number, lit = false, y?: numbe
 function umbrella(X: Ctx, x: number, z: number, s: number, y0?: number) { const { k } = X; k.in({ x, y: (y0 ?? X.H(x, z)) - 0.02, z, s, ry: k.rnd(6.28) }, () => { k.add(fuse(k.tube([[0, 0, 0], [0.05, 0.5, 0], [0.02, 1.05, 0]], 0.042, 5, true, 5)), { color: '#7a5038', grain: 0.8 }); for (let i = 0; i < 7; i++) { const a = i * 2.4, r = i ? 0.17 + i * 0.03 : 0; k.add(blob(k, 0.25, 0.46), { color: k.pick(['#2a5a38', '#346a3e', '#234d33']), grain: 0.8, anim: 'sway' }, { x: Math.cos(a) * r, y: 1.13 + (i ? 0 : 0.07), z: Math.sin(a) * r }) } }); block(X, x, z, 0.12) }
 function greens(X: Ctx, n: number, where: () => [number, number], s: [number, number], kinds: ('bush' | 'tuft' | 'fern' | 'flower' | 'tree')[] = ['bush', 'bush', 'tuft', 'flower'], lo = -9) {
   const b = X.sc.treeAccent ? [X.sc.treeAccent, '#ffd9a0'] : X.hot ? ['#e85aa0', '#ff7a4d', '#ffd24a', '#e9e2d4'] : ['#d8566a', '#e8b04a', '#e9e2d4']
-  X.k.foliage(n, () => { const [x, z] = where(); const y = X.H(x, z); return y < lo || !free(X, x, z, 0.04) ? null : [x, z, y - 0.015, X.k.rnd(...s)] }, { kinds, leaf: X.leaf, blossom: b })
+  X.k.foliage(Math.round(n * X.lod), () => { const [x, z] = where(); const y = X.H(x, z); return y < lo || !free(X, x, z, 0.04) ? null : [x, z, y - 0.015, X.k.rnd(...s)] }, { kinds, leaf: X.leaf, blossom: b })
 }
 
 // ---------------------------------------------------------------- houses
@@ -211,7 +214,7 @@ interface HouseO { w: number; d: number; floors: number; near: 0 | 1 | 2; style?
 /** One house. Its front is the plane z = 0 looking to +z and it stands on y = 0. Returns the height of the wall top. */
 function house(X: Ctx, o: HouseO): number {
   const { k } = X, st = o.style ?? X.sc.houses, c = o.c ?? nextColour(X), { w, d, near } = o, fh = o.fh ?? (st === 'tower-block' ? 0.34 : 0.56), n = o.floors, h = n * fh + (st === 'tower-block' ? 0.2 : 0.06), lit = o.lit ?? 0.72, Z = -d / 2
-  const wall: Mat = { color: c, grain: st === 'stone' ? 0.65 : 0.4, vary: 0.04, moss: X.sc.season === 'tropical' && near ? 0.12 : 0 }, trim = st === 'adobe' ? '#6b4630' : '#efe8da', plank = { color: mix(c, '#000000', 0.18), grain: 0.3 }
+  const wall: Mat = { color: c, grain: st === 'stone' ? 0.4 : 0.24, vary: 0.04, moss: X.sc.season === 'tropical' && near ? 0.12 : 0 }, trim = st === 'adobe' ? '#6b4630' : '#efe8da', plank = { color: mix(c, '#000000', 0.18), grain: 0.3 }
   const wood = st === 'colonial' && X.id === 'bogota' ? '#2f6b4a' : st === 'colonial' && X.id === 'praia' ? '#2f6fae' : k.pick(['#3b2a20', '#1f4f55', '#7c2230', '#27432f', '#2c4a78'])
   const win = (x: number, y: number, ww: number, wh: number, q: { shut?: string; arch?: boolean; sill?: boolean; cross?: boolean; big?: boolean } = {}) => {
     const on = k.rnd() < lit, em = on ? k.rnd(0.45, 0.8) : 0.06, col = on ? k.pick(WARM) : '#20344e'
@@ -220,7 +223,7 @@ function house(X: Ctx, o: HouseO): number {
     if (near > 1) { k.add(pane(0.01, wh), { color: trim }, { x, y, z: 0.021 }); k.add(pane(ww, 0.01), { color: trim }, { x, y: y + wh * 0.55, z: 0.021 }) }
     if (near && q.shut) for (const s of [-1, 1]) k.add(near > 1 ? k.box(ww * 0.52, wh + 0.02, 0.014, 0) : pane(ww * 0.52, wh), { color: q.shut, grain: 0.5 }, { x: x + s * (ww * 0.8), y: y - 0.01, z: 0.012 })
     if (near > 1 && q.sill !== false) k.add(k.box(ww + 0.08, 0.018, 0.045, 0), { color: X.snow ? '#dfe8ee' : trim, grain: 0.3 }, { x, y: y - 0.036, z: 0.018 })
-    if (on && near) k.lamp(x, y + wh * 0.3, 0.14, { color: col, power: near > 1 ? 0.42 : 0.35, reach: 0.42 })
+    if (on && near) k.lamp(x, y + wh * 0.3, 0.14, { color: col, power: near > 1 ? 0.5 : 0.42, reach: 0.5 })
     if (near && on && X.id === 'nuuk') { star(X, x, y + wh * 0.55, 0.045, ww * 0.42, '#ff6a1f', { spikes: near > 1, power: 0.45, ry: 0 }) }
     else if (near > 1 && on && has(X, 'candles') && X.cold && k.rnd() < 0.7) candle(X, x, y - 0.016, 0.035, 0.05)
     return on
@@ -338,18 +341,20 @@ function hut(X: Ctx, w: number, d: number, near: number) {
 function tukul(X: Ctx, x: number, z: number, s: number, ry: number) { const { k } = X; k.in({ x, y: X.H(x, z) - 0.04, z, ry, s }, () => { const c = nextColour(X); k.add(k.cyl(0.42, 0.45, 0.52, 14), { color: c, grain: 1, moss: 0 }); for (let i = 0; i < 26; i++) { const a = k.rnd(-1.6, 1.6), y = k.rnd(0.04, 0.46); k.add(k.box(k.rnd(0.07, 0.12), 0.05, 0.02, 0), { color: mix(c, k.pick(['#d9b48f', '#6b4334']), 0.35), grain: 0.9 }, { x: Math.sin(a) * 0.437, y, z: Math.cos(a) * 0.437, ry: a }) } for (let i = 0; i < 4; i++) { const r = 0.62 - i * 0.15; k.add(k.cyl(r - 0.17, r, 0.17, 14), { color: i % 2 ? '#8f7850' : '#a08a5e', grain: 1 }, { y: 0.47 + i * 0.14 }) } k.add(k.box(0.2, 0.38, 0.05, 0), { color: '#5a3d28', grain: 0.7 }, { z: 0.42 }); k.add(pane(0.15, 0.33), { color: '#FFB45A', emit: 0.5, anim: 'flicker' }, { z: 0.452 }); k.lamp(0, 0.26, 0.62, { power: 1, reach: 0.6 }) }); block(X, x, z, 0.62 * s) }
 
 /** Houses side by side along a line. Fronts look to the left of the walking direction. */
-function row(X: Ctx, pts: P2[], o: { w?: [number, number]; floors?: number[]; d?: number; near?: (x: number, z: number) => 0 | 1 | 2; gap?: number; skip?: (x: number, z: number) => boolean; style?: string; lift?: number; flat?: boolean; every?: (x: number, z: number, w: number, h: number, i: number) => void } = {}) {
+function row(X: Ctx, pts: P2[], o: { w?: [number, number]; floors?: number[]; d?: number; near?: (x: number, z: number) => 0 | 1 | 2; gap?: number; skip?: (x: number, z: number) => boolean; style?: string; lift?: number; flat?: boolean; face?: P2 } = {}) {
   const { k } = X, L: number[] = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
   const at = (s: number): P2 => { let i = 1; while (i < L.length - 1 && L[i] < s) i++; const t = (s - L[i - 1]) / (L[i] - L[i - 1]); return [lerp(pts[i - 1][0], pts[i][0], t), lerp(pts[i - 1][1], pts[i][1], t)] }
-  let s = 0, n = 0; const total = L[L.length - 1], W = o.w ?? [0.72, 1]
-  while (s < total - 0.4) { const w = Math.min(k.rnd(...W), total - s), a = at(s), b = at(s + w), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, dx = b[0] - a[0], dz = b[1] - a[1], ry = Math.atan2(dz, -dx); s += w + (o.gap ?? 0.02) * k.rnd(0.5, 1.6)
+  let s = 0; const total = L[L.length - 1], W = o.w ?? [0.72, 1]
+  while (s < total - 0.4) { const w = Math.min(k.rnd(...W), total - s), a = at(s), b = at(s + w), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz), fx = (o.face?.[0] ?? 0) - x, fz = (o.face?.[1] ?? 3) - z, flip = (dz * fx - dx * fz) / len >= 0 ? 1 : -1, ry = Math.atan2(dz * flip, -dx * flip); s += w + (o.gap ?? 0.02) * k.rnd(0.5, 1.6)
     const nx = Math.sin(ry), nz = Math.cos(ry), D = o.d ?? 0.8; if (o.skip?.(x, z) || !free(X, x - (nx * D) / 2, z - (nz * D) / 2, 0.3)) continue
-    const near = o.near ? o.near(x, z) : 1, y = Math.min(X.H(x, z), X.H(x - nx * D, z - nz * D), X.H(a[0], a[1]), X.H(b[0], b[1])) + (o.lift ?? 0); let h = 0
-    k.in({ x: x + nx * k.rnd(-0.04, 0.04), y, z: z + nz * k.rnd(-0.04, 0.04), ry: ry + k.rnd(-0.03, 0.03) }, () => { h = house(X, { w: w - 0.02, d: D, floors: k.pick(o.floors ?? [1, 2]), near, style: o.style, flat: o.flat }) })
-    block(X, x - (nx * D) / 2, z - (nz * D) / 2, Math.max(D, w) * 0.5); o.every?.(x + nx * 0.02, z + nz * 0.02, w, y + h, n++) }
+    const near = o.near ? o.near(x, z) : 1, y = Math.min(X.H(x, z), X.H(x - nx * D, z - nz * D), X.H(a[0], a[1]), X.H(b[0], b[1])) + (o.lift ?? 0), low = inView(x, z)
+    k.in({ x: x + nx * k.rnd(-0.04, 0.04), y, z: z + nz * k.rnd(-0.04, 0.04), ry: ry + k.rnd(-0.03, 0.03) }, () => { house(X, { w: w - 0.02, d: D, floors: low ? 1 : k.pick(o.floors ?? [1, 2]), near, style: o.style, flat: o.flat }) })
+    block(X, x - (nx * D) / 2, z - (nz * D) / 2, Math.max(D, w) * 0.5) }
 }
+/** The strip in the middle through which the landmark is seen on a phone. */
+const inView = (x: number, z: number) => z < -2.6 && Math.abs(x) < 0.55 + (5.7 - z) * 0.1
 /** Fills the slopes and streets behind with small, simple houses. */
-function backdrop(X: Ctx, n: number, where: () => [number, number] | null, floors: number[], s: [number, number] = [0.5, 0.8]) { const { k } = X; for (let i = 0; i < n; i++) { const p = where(); if (!p) continue; const w = k.rnd(...s); if (!free(X, p[0], p[1], w * 0.42)) continue; k.in({ x: p[0], y: X.H(p[0], p[1]) - 0.06, z: p[1] + w * 0.4, ry: Math.atan2(-p[0] * 0.5, 6 - p[1]) + k.rnd(-0.3, 0.3) }, () => house(X, { w, d: w * 0.9, floors: k.pick(floors), near: 0 })); block(X, p[0], p[1], w * 0.42); if (i % 3 === 0) k.lamp(p[0], X.H(p[0], p[1]) + 0.3, p[1] + w * 0.4 + 0.3, { power: 0.6, reach: 0.6 }) } }
+function backdrop(X: Ctx, n: number, where: () => [number, number] | null, floors: number[], s: [number, number] = [0.5, 0.8]) { const { k } = X; n = Math.round(n * X.lod); for (let i = 0; i < n; i++) { const p = where(); if (!p) continue; const w = k.rnd(...s); if (!free(X, p[0], p[1], w * 0.42)) continue; const low = inView(p[0], p[1]) k.in({ x: p[0], y: X.H(p[0], p[1]) - 0.06, z: p[1] + w * 0.4, ry: Math.atan2(-p[0] * 0.5, 6 - p[1]) + k.rnd(-0.3, 0.3) }, () => house(X, { w, d: w * 0.9, floors: low ? 1 : k.pick(floors), near: 0, fh: low ? 0.46 : undefined })); block(X, p[0], p[1], w * 0.42); if (i % 3 === 0) k.lamp(p[0], X.H(p[0], p[1]) + 0.3, p[1] + w * 0.4 + 0.3, { power: 0.6, reach: 0.6 }) } }
 
 // ---------------------------------------------------------------- things on streets and water
 function stall(X: Ctx, x: number, z: number, ry: number, o: { c?: string; closed?: boolean; w?: number; goods?: string[] } = {}) {

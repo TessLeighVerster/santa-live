@@ -2,7 +2,7 @@ import { type Kit, type P3 } from '../tools/kit.ts'
 import { type Body, faces, person, spot, stick, turned } from './buenos-aires.ts'
 // Dyker Heights, Brooklyn: a big white house, two toy soldiers taller than the porch, a giant smiling Santa between them, and thousands of warm white bulbs.
 export const meta = { r: 0.9, h: 1.28, hot: [
-  { id: 'soldier', label: 'A toy soldier taller than a bus', p: [-0.47, 0.02, 0.0] as P3, r: 0.17 }, { id: 'santa', label: 'A giant Santa on the front steps', p: [0, 0.02, 0.06] as P3, r: 0.2 }, { id: 'family', label: 'Looking up at the lights', p: [0.36, 0.02, 0.6] as P3, r: 0.18 },
+  { id: 'soldier', label: 'A toy soldier taller than a bus', p: [-0.47, 0.092, 0.0] as P3, r: 0.17 }, { id: 'santa', label: 'A giant Santa on the front steps', p: [0, 0.092, 0.06] as P3, r: 0.2 }, { id: 'family', label: 'Looking up at the lights', p: [0.36, 0.077, 0.6] as P3, r: 0.18 },
 ] }
 
 export function build(k: Kit) {

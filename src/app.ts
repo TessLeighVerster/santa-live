@@ -73,10 +73,10 @@ export class App {
     if (this.post) { this.post.focus.set(w.focusDist, w.focusK, 1); this.post.render(sc, w.cam, this.t, to) } else { this.renderer.setRenderTarget(to); this.renderer.render(sc, w.cam); this.renderer.setRenderTarget(null) }
   }
   /** Draws the globe for a card at any size and returns it as a canvas. */
-  picture(ms: number, city: [number, number, number], w: number, h: number): { canvas: HTMLCanvasElement; at: { x: number; y: number } } {
+  picture(ms: number, city: [number, number, number], w: number, h: number, bare = false): { canvas: HTMLCanvasElement; at: { x: number; y: number } } {
     const rt = new THREE.WebGLRenderTarget(w, h, { depthBuffer: !this.post }), old = this.renderer.getPixelRatio()
-    const back = this.inPlace; if (back) this.world.scene.add(this.world.team.group); this.world.poseCard(ms, city, w / h); const v = new THREE.Vector3(...city).multiplyScalar(100.3), at = this.world.screenOf(v)
-    const post = new Post(this.renderer, this.quality.tier === 'low' ? 0 : 4, 5), dir = this.world.light.uDirect.value; this.world.light.uDirect.value = 0; post.setSize(w, h); this.world.setPixels(h); post.focus.set(this.world.focusDist, 0.012, 0); post.render(this.world.scene, this.world.cam, this.t, rt)
+    const back = this.inPlace; if (back) this.world.scene.add(this.world.team.group); this.world.bare = bare; this.world.poseCard(ms, city, w / h); const v = new THREE.Vector3(...city).multiplyScalar(100.3), at = this.world.screenOf(v)
+    const post = new Post(this.renderer, this.quality.tier === 'low' ? 0 : 4, 5), dir = this.world.light.uDirect.value; this.world.light.uDirect.value = 0; post.setSize(w, h); this.world.setPixels(h); post.focus.set(this.world.focusDist, 0.012, 0); this.world.bare = false; post.render(this.world.scene, this.world.cam, this.t, rt)
     const px = new Uint8Array(w * h * 4); this.renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); rt.dispose(); post.dispose(); this.world.light.uDirect.value = dir
     const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h; const im = new ImageData(w, h); for (let y = 0; y < h; y++) im.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); for (let i = 3; i < im.data.length; i += 4) im.data[i] = 255; canvas.getContext('2d')!.putImageData(im, 0, 0)
     this.world.unposeCard((this.box?.w ?? innerWidth) / (this.box?.h ?? innerHeight)); this.renderer.setPixelRatio(old); this.world.setPixels((this.box?.h ?? innerHeight) * old); if (back && this.place) this.place.scene.add(this.world.team.group); return { canvas, at }

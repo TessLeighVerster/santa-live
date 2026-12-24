@@ -6,9 +6,11 @@ export const meta = { r: 0.9, h: 1.4, hot: [{ id: 'drum', label: 'Drummer', p: [
 const lat = (p: P2[], seg = 8): Geo => { const g = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0001), y)), seg); g.deleteAttribute('uv'); return g }
 const rod = (a: P3, b: P3, r0: number, r1 = r0, seg = 5): Geo => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), seg, 1, true); g.deleteAttribute('uv'); return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2) }
 const gem = (r: number): Geo => { const g = mergeVertices(new THREE.OctahedronGeometry(r, 0).deleteAttribute('uv').deleteAttribute('normal')); g.computeVertexNormals(); return g }
+/** Everything added inside fn moves together: without this each part of a person would sway on its own. */
+const asOne = (k: Kit, fn: () => void) => { const n = k.tris.length; fn(); const ph = k.rnd(); for (let i = n; i < k.tris.length; i++) { const t = k.tris[i]; t.phase = ph; if (t.emit < 0.05) t.anim = 6 } }
 interface Folk { skin: string; top: string; low: string; hair: string; skirt?: boolean; sit?: boolean; bun?: boolean; hat?: string; shoes?: string; lean?: number; l?: [P3, P3]; r?: [P3, P3]; with?: () => void }
 /** A small person, 0.17 tall at s = 1. Arms are given as [elbow, hand]. */
-const folk = (k: Kit, x: number, y: number, z: number, ry: number, s: number, o: Folk) => k.in({ x, y, z, ry, s }, () => {
+const folk = (k: Kit, x: number, y: number, z: number, ry: number, s: number, o: Folk) => asOne(k, () => k.in({ x, y, z, ry, s }, () => {
   const m = (color: string): M => ({ color, grain: 0.1, vary: 0, anim: 'people' }), sk = m(o.skin), dy = o.sit ? -0.022 : 0
   if (o.skirt && !o.sit) k.add(lat([[0.045, 0.022], [0.037, 0.05], [0.025, 0.08]], 9), m(o.low))
   for (const e of [-1, 1]) {
@@ -20,7 +22,7 @@ const folk = (k: Kit, x: number, y: number, z: number, ry: number, s: number, o:
     for (const e of [-1, 1]) { k.add(gem(0.0028), m('#150d0c'), { x: e * 0.0085, y: 0.1555, z: 0.0222 }); const [el, h] = (e < 0 ? o.l : o.r) ?? [[e * 0.046, 0.094, 0.004], [e * 0.041, 0.066, 0.014]] as [P3, P3]; k.add(rod([e * 0.026, 0.119, 0], el, 0.0095, 0.0088), m(o.top)); k.add(rod(el, h, 0.0088, 0.0072), m(o.top)); k.add(gem(0.0098), sk, { x: h[0], y: h[1], z: h[2] }) }
     k.add(gem(0.0038), m('#8e2f34'), { y: 0.1455, z: 0.0218, sx: 1.7, sy: 0.6 }); o.with?.()
   })
-})
+}))
 export function build(k: Kit) {
   const LEAF = ['#3f8f3a', '#4fa043', '#2f7a34', '#6aae48', '#7fae3e'], BAMBOO = { color: '#c9a552', grain: 0.3, vary: 0.08 }, ROPE = { color: '#b08a55', grain: 0.6 }
   /** One palm branch laid from a to b: a bent rib with leaflets on both sides, tips hanging. side is the direction the leaflets spread. */
@@ -64,7 +66,7 @@ export function build(k: Kit) {
   folk(k, -0.41, 0.006, 0.2, 1.25, 1.6, { skin: SK[1], top: '#3f8fd8', low: '#e9d8b0', hair: '#17100e', shoes: '#c9803a', l: [[-0.046, 0.11, 0.03], [-0.016, 0.112, 0.066]], r: [[0.048, 0.118, 0.024], [0.022, 0.138, 0.056]], lean: 0.12 })
   folk(k, 0.29, 0.02, 0.38, -0.5, 1.6, { skin: SK[0], top: '#ffd23a', low: '#e0366a', skirt: true, hair: '#17100e', bun: true, shoes: '#c9803a', l: [[-0.056, 0.128, 0.006], [-0.05, 0.172, 0.018]], r: [[0.058, 0.108, 0.01], [0.092, 0.13, 0.016]] })
   // a palm tree beside the hut, tufts at its foot, sandals left at the mat
-  k.tree('palm', 0.52, -0.5, 0.84, 0, { leaf: '#3b8a42' }); k.foliage(22, i => { const a = 1.9 + (i / 22) * 2.6 + k.rnd(-0.1, 0.1), r = k.rnd(0.62, 0.8); return [Math.sin(a) * r, Math.cos(a) * r, 0, k.rnd(0.08, 0.15)] }, { kinds: ['tuft', 'bush', 'fern', 'flower'], leaf: ['#3a7a34', '#4f9040', '#6a9a3a'], blossom: ['#ff6a4a', '#ffd24a'] })
+  k.in({ x: 0.52, z: -0.48, ry: 1.6 }, () => k.tree('palm', 0, 0, 0.84, 0, { leaf: '#3b8a42' })); k.foliage(22, i => { const a = 1.9 + (i / 22) * 2.6 + k.rnd(-0.1, 0.1), r = k.rnd(0.62, 0.8); return [Math.sin(a) * r, Math.cos(a) * r, 0, k.rnd(0.08, 0.15)] }, { kinds: ['tuft', 'bush', 'fern', 'flower'], leaf: ['#3a7a34', '#4f9040', '#6a9a3a'], blossom: ['#ff6a4a', '#ffd24a'] })
   for (const [x, z, a] of [[0.07, 0.17, 0.3], [0.1, 0.175, 0.1], [-0.1, 0.18, -0.4], [-0.07, 0.19, -0.2]] as const) k.add(k.box(0.016, 0.006, 0.038, 0), { color: '#c9803a' }, { x, y: 0.008, z, ry: a })
   k.lamp(0.36, 0.42, 0.66, { color: '#ffc68a', power: 0.95, reach: 0.4 }); k.lamp(-0.42, 0.42, 0.6, { color: '#ffc68a', power: 0.95, reach: 0.4 }); k.lamp(0, 0.3, 0.42, { color: '#ffcf9a', power: 0.7, reach: 0.34 }); k.lamp(-0.1, 1.0, 0.36, { color: '#ffc27a', power: 0.75, reach: 0.42 })
 }

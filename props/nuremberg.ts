@@ -6,6 +6,8 @@ export const meta = { r: 0.9, h: 1.4, hot: [{ id: 'angel', label: 'Golden foil a
 const lat = (p: P2[], seg = 8): Geo => { const g = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0001), y)), seg); g.deleteAttribute('uv'); return g }
 const rod = (a: P3, b: P3, r0: number, r1 = r0, seg = 5): Geo => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), seg, 1, true); g.deleteAttribute('uv'); return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2) }
 const gem = (r: number): Geo => { const g = mergeVertices(new THREE.OctahedronGeometry(r, 0).deleteAttribute('uv').deleteAttribute('normal')); g.computeVertexNormals(); return g }
+/** Everything added inside fn moves together: without this each part of a person would sway on its own. */
+const asOne = (k: Kit, fn: () => void) => { const n = k.tris.length; fn(); const ph = k.rnd(); for (let i = n; i < k.tris.length; i++) { const t = k.tris[i]; t.phase = ph; if (t.emit < 0.05) t.anim = 6 } }
 export function build(k: Kit) {
   const both = (fn: (s: number) => void) => { fn(-1); fn(1) }
   // ---- the fir: skirts of drooping boughs, dark inside and lighter at the tips
@@ -56,5 +58,5 @@ export function build(k: Kit) {
   k.lantern(-0.38, 0.32, { h: 0.33, power: 0.85 }); k.lantern(0.39, 0.3, { h: 0.33, power: 0.85 }); k.lamp(-0.3, 0.16, 0.6, { power: 0.4, reach: 0.4 }); k.lamp(0.3, 0.16, 0.6, { power: 0.4, reach: 0.4 })
   for (const [x, y, z, ry] of [[0.58, 0, 0.42, 0.3], [0.68, 0, 0.38, -0.2], [0.63, 0.08, 0.4, 0.6]] as const) { k.add(k.box(0.09, 0.075, 0.075, 0), { color: k.pick(['#9a6b42', '#8a5c36']), grain: 0.5 }, { x, y, z, ry }); k.add(k.box(0.094, 0.01, 0.078, 0), '#6a4426', { x, y: y + 0.034, z, ry }) }
   k.add(rod([-0.5, 0.05, 0.33], [-0.55, 0.27, 0.24], 0.0045), '#a87b50'); k.add(k.cone(0.026, 0.07, 7), { color: '#c79a4a', grain: 0.6 }, { x: -0.494, y: 0, z: 0.342 })
-  const skin = '#edbf9a'; k.figure(-0.27, 0.6, { ry: 2.85, s: 1.6, coat: '#2f5f8f', legs: '#23262f', skin, hat: '#7c2f38' }); k.figure(-0.15, 0.63, { ry: 3.25, s: 1.5, coat: '#a8344a', skirt: true, skin, hat: '#e9e0d0' }); k.figure(-0.03, 0.6, { ry: 3.3, s: 1.05, coat: '#e0a030', legs: '#2f3f5a', skin, hat: '#2f8f7a', arms: 'one-up' })
+  const skin = '#edbf9a'; asOne(k, () => { k.figure(-0.27, 0.6, { ry: 2.85, s: 1.6, coat: '#2f5f8f', legs: '#23262f', skin, hat: '#7c2f38' }) }); asOne(k, () => { k.figure(-0.15, 0.63, { ry: 3.25, s: 1.5, coat: '#a8344a', skirt: true, skin, hat: '#e9e0d0' }) }); asOne(k, () => { k.figure(-0.03, 0.6, { ry: 3.3, s: 1.05, coat: '#e0a030', legs: '#2f3f5a', skin, hat: '#2f8f7a', arms: 'one-up' }) })
 }

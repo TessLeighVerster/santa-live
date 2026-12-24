@@ -2,7 +2,7 @@ import { type Kit, type P3 } from '../tools/kit.ts'
 import { type Body, clump, faces, person, stick, turned } from './buenos-aires.ts'
 // The Night of the Little Candles: two rows of thin candles and six paper lanterns on the kerb of a white house in Bogota, and two children crouching beside them.
 export const meta = { r: 0.9, h: 1.18, hot: [
-  { id: 'candles', label: 'Lighting the little candles', p: [-0.3, 0.05, 0.08] as P3, r: 0.17 }, { id: 'lantern', label: 'A paper lantern with cut-out stars', p: [0.42, 0.05, 0.2] as P3, r: 0.12 }, { id: 'bike', label: 'A bike for the night ride', p: [0.56, 0.05, -0.16] as P3, r: 0.13 },
+  { id: 'candles', label: 'Lighting the little candles', p: [-0.3, 0.103, 0.08] as P3, r: 0.17 }, { id: 'lantern', label: 'A paper lantern with cut-out stars', p: [0.42, 0.103, 0.2] as P3, r: 0.12 }, { id: 'bike', label: 'A bike for the night ride', p: [0.56, 0.103, -0.16] as P3, r: 0.13 },
 ] }
 const star = (k: Kit, R: number, r = R * 0.45) => { const l: P3[] = [], P = (i: number): P3 => { const a = (i * Math.PI) / 5, q = i % 2 ? r : R; return [Math.sin(a) * q, Math.cos(a) * q, 0] }; for (let i = 0; i < 10; i++) l.push([0, 0, 0], P(i + 1), P(i)); return k.soup(l) }
 

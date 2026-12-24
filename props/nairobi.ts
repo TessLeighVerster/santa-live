@@ -18,13 +18,15 @@ const stroke = (p: P2[], w0: number, w1 = w0): P2[] => {
   return [...R.reverse(), ...L.reverse()]
 }
 interface Pose { skin: string; top: string; legs?: string; hair?: string; l?: [P3, P3]; r?: [P3, P3]; skirt?: boolean; lean?: number }
+/** Everything added inside fn moves together: without this each part of a person would sway on its own. */
+const asOne = (k: Kit, fn: () => void) => { const n = k.tris.length; fn(); const ph = k.rnd(); for (let i = n; i < k.tris.length; i++) { const t = k.tris[i]; t.phase = ph; if (t.emit < 0.05) t.anim = 6 } }
 export function person(k: Kit, x: number, y: number, z: number, ry: number, s: number, o: Pose) {
   const a = 'people' as const, m = (color: string): M => ({ color, grain: 0.1, anim: a, vary: 0 }), top = m(o.top), skin = m(o.skin)
-  k.in({ x, y, z, ry, s, rz: o.lean ?? 0 }, () => {
+  asOne(k, () => k.in({ x, y, z, ry, s, rz: o.lean ?? 0 }, () => {
     if (o.skirt) k.add(k.lathe([[0.044, 0.012], [0.036, 0.05], [0.026, 0.078]], 9), m(o.legs ?? '#7a2f52')); for (const e of [-1, 1]) { if (!o.skirt) k.add(k.cyl(0.0145, 0.012, 0.075, 6), m(o.legs ?? '#27303f'), { x: e * 0.016 }); k.add(k.box(0.02, 0.012, 0.034, 0), m('#1c1a1c'), { x: e * 0.016, z: 0.006 }) }
     k.add(k.lathe([[0.029, 0.066], [0.033, 0.088], [0.03, 0.117], [0.012, 0.13]], 8), top); k.add(k.sphere(0.0225, 9, 7), skin, { y: 0.1285 }); k.add(k.dome(0.0245, 1, 9), m(o.hair ?? '#17110f'), { y: 0.151, rx: -0.25 })
     for (const [e, q] of [[-1, o.l], [1, o.r]] as const) { const [el, h] = q ?? [[e * 0.046, 0.09, 0.004], [e * 0.043, 0.064, 0.014]] as [P3, P3]; k.add(k.tube([[e * 0.027, 0.118, 0], el, h], 0.0085, 5, true, 5), top); k.add(k.sphere(0.0092, 6, 4), skin, { x: h[0], y: h[1] - 0.009, z: h[2] }) }
-  })
+  }))
 }
 export function build(k: Kit) {
   const bus = () => {
@@ -59,10 +61,10 @@ export function build(k: Kit) {
     k.add(k.box(1.4, 0.4, 0.006, 0), { color: '#a050d0', grain: 0.1 }, { y: 0.2, z: -F + 0.02 }); k.add(k.box(1.36, 0.02, 0.006, 0), { color: '#c04bff', emit: 0.8, vary: 0 }, { y: 0.485, z: -F + 0.028 }); k.add(k.box(1.36, 0.01, 0.006, 0), { color: PINK, emit: 0.7, vary: 0 }, { y: 0.46, z: -F + 0.028 })
     k.in({ x: -0.235, y: 0.4, z: -0.12, ry: 0.1 }, () => { k.add(k.box(0.17, 0.11, 0.012, 0), dark); k.add(k.box(0.155, 0.095, 0.004, 0), { color: '#3aa8ff', emit: 0.6 }, { y: 0.0075, z: 0.007 }); k.add(flat([[-0.077, 0.01], [0.02, 0.01], [-0.03, 0.07]]), { color: '#ff5aa0', emit: 0.7 }, { z: 0.0095 }); k.add(flat(oval(0.04, 0.066, 0.017, 0.017, 9)), { color: '#ffd76a', emit: 0.9 }, { z: 0.0095 }) })
     const skins = ['#5d3823', '#7a4a2e', '#4a2b1c', '#8a5636', '#6a3f28'], tops = ['#e8a92f', '#d8433f', '#2f8f7a', '#e9dcc4', '#3f74c8', '#d86a9a', '#7fb04a', '#c75a2a', '#8a5ac0', '#e0c25a']
-    const rider = (x: number, z: number, i: number, bag: number) => k.in({ x, y: 0.3, z, ry: -0.75 + k.rnd(0.9), s: 1.05 }, () => {
+    const rider = (x: number, z: number, i: number, bag: number) => asOne(k, () => k.in({ x, y: 0.3, z, ry: -0.75 + k.rnd(0.9), s: 1.05 }, () => {
       const a = 'people' as const; k.add(k.box(0.07, 0.13, 0.02, 0), { color: '#33265e' }, { y: -0.03, x: 0.02, z: -0.045 }); k.add(k.lathe([[0.044, 0], [0.047, 0.045], [0.036, 0.078], [0.014, 0.092]], 8), { color: tops[i % 10], grain: 0.1, anim: a }); k.add(k.sphere(0.034, 9, 7), { color: skins[i % 5], grain: 0, anim: a }, { y: 0.088 }); k.add(k.dome(0.0365, i % 3 === 0 ? 1.15 : 0.95, 9), { color: i % 4 === 1 ? '#c8402f' : '#16100e', grain: 0.1, anim: a }, { y: 0.121, rx: -0.3 }); if (i % 3 === 0) k.add(k.sphere(0.02, 6, 5), { color: '#16100e', grain: 0.3, anim: a }, { y: 0.145, z: -0.02 })
       if (bag === 1) { k.add(k.box(0.09, 0.075, 0.035, 0.006), { color: k.pick(['#a5572c', '#2f8a8f', '#c23a4a']), grain: 0.4 }, { y: 0.0, z: 0.06 }); k.add(k.torus(0.014, 0.003, 8, Math.PI), dark, { y: 0.075, z: 0.06 }) } else if (bag === 2) { k.add(k.box(0.075, 0.075, 0.035, 0), { color: '#e9e0cc', grain: 0.2 }, { y: 0.0, z: 0.06 }); k.add(k.box(0.077, 0.02, 0.037, 0), { color: '#d13a3a' }, { y: 0.03, z: 0.06 }) }
-    })
+    }))
     for (let i = 0; i < 5; i++) rider(-0.13 + i * 0.112, 0.145, i, i % 3 === 2 ? 0 : (i % 3) + 1); for (let i = 0; i < 4; i++) rider(-0.09 + i * 0.12, -0.075, i + 5, 0); rider(-0.56, 0.12, 7, 0)
     k.add(k.torus(0.042, 0.006, 12), dark, { x: -0.645, y: 0.36, z: 0.12, ry: Math.PI / 2, rx: 0 })
     // the door: open leaf folded to the front, step, rail

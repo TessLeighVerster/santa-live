@@ -6,9 +6,11 @@ export const meta = { r: 0.9, h: 1.36, hot: [{ id: 'tree', label: 'Tree from Nor
 const lat = (p: P2[], seg = 8): Geo => { const g = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0001), y)), seg); g.deleteAttribute('uv'); return g }
 const rod = (a: P3, b: P3, r0: number, r1 = r0, seg = 5): Geo => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), seg, 1, true); g.deleteAttribute('uv'); return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2) }
 const gem = (r: number): Geo => { const g = mergeVertices(new THREE.OctahedronGeometry(r, 0).deleteAttribute('uv').deleteAttribute('normal')); g.computeVertexNormals(); return g }
+/** Everything added inside fn moves together: without this each part of a person would sway on its own. */
+const asOne = (k: Kit, fn: () => void) => { const n = k.tris.length; fn(); const ph = k.rnd(); for (let i = n; i < k.tris.length; i++) { const t = k.tris[i]; t.phase = ph; if (t.emit < 0.05) t.anim = 6 } }
 interface Folk { skin: string; top: string; low: string; hair: string; skirt?: boolean; sit?: boolean; bun?: boolean; hat?: string; shoes?: string; lean?: number; l?: [P3, P3]; r?: [P3, P3]; with?: () => void }
 /** A small person, 0.17 tall at s = 1. Arms are given as [elbow, hand]. */
-const folk = (k: Kit, x: number, y: number, z: number, ry: number, s: number, o: Folk) => k.in({ x, y, z, ry, s }, () => {
+const folk = (k: Kit, x: number, y: number, z: number, ry: number, s: number, o: Folk) => asOne(k, () => k.in({ x, y, z, ry, s }, () => {
   const m = (color: string): M => ({ color, grain: 0.1, vary: 0, anim: 'people' }), sk = m(o.skin), dy = o.sit ? -0.022 : 0
   if (o.skirt && !o.sit) k.add(lat([[0.045, 0.022], [0.037, 0.05], [0.025, 0.08]], 9), m(o.low))
   for (const e of [-1, 1]) {
@@ -20,7 +22,7 @@ const folk = (k: Kit, x: number, y: number, z: number, ry: number, s: number, o:
     for (const e of [-1, 1]) { k.add(gem(0.0028), m('#150d0c'), { x: e * 0.0085, y: 0.1555, z: 0.0222 }); const [el, h] = (e < 0 ? o.l : o.r) ?? [[e * 0.046, 0.094, 0.004], [e * 0.041, 0.066, 0.014]] as [P3, P3]; k.add(rod([e * 0.026, 0.119, 0], el, 0.0095, 0.0088), m(o.top)); k.add(rod(el, h, 0.0088, 0.0072), m(o.top)); k.add(gem(0.0098), sk, { x: h[0], y: h[1], z: h[2] }) }
     k.add(gem(0.0038), m('#8e2f34'), { y: 0.1455, z: 0.0218, sx: 1.7, sy: 0.6 }); o.with?.()
   })
-})
+}))
 export function build(k: Kit) {
   const TX = -0.16, TZ = 0.0, H = 1.33, R = (y: number) => { const t = (y - 0.1) / (H - 0.1); return 0.3 * Math.pow(Math.max(0, 1 - t), 0.78) * (0.82 + 0.3 * Math.sin(Math.min(1, t * 1.9) * 2.2)) + 0.008 }
   const STONE = { color: '#c9c0ae', grain: 0.4, vary: 0.05 }, PALE = { color: '#d8cfbd', grain: 0.35, vary: 0.05 }, IRON = { color: '#20242b', metal: 0.5, grain: 0.1 }

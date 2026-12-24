@@ -12,6 +12,8 @@ const gem = (r: number): Geo => { const g = mergeVertices(new THREE.OctahedronGe
 const flat = (pts: P2[]): Geo => { const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(...p)))); g.deleteAttribute('uv'); return g }
 const foil = (color: string): M => ({ color, metal: 0.78, grain: 0.32, vary: 0.1 })
 const LIT = ['#ff5a4a', '#ffc24a', '#4fb4ff', '#5fe08a', '#ff7ac4', '#ffb03a']
+/** Everything added inside fn moves together: without this each part of a person would sway on its own. */
+const asOne = (k: Kit, fn: () => void) => { const n = k.tris.length; fn(); const ph = k.rnd(); for (let i = n; i < k.tris.length; i++) { const t = k.tris[i]; t.phase = ph; if (t.emit < 0.05) t.anim = 6 } }
 export function build(k: Kit) {
   const both = (fn: (s: number) => void) => { fn(-1); fn(1) }
   /** A raised diamond of foil: four small facets. */
@@ -69,17 +71,17 @@ export function build(k: Kit) {
 
   // ---- folk dancers in striped trousers and flowered skirts, on the step
   const skin = { color: '#e6b48e', grain: 0, anim: 'people' } as const, m = (c: string): M => ({ color: c, grain: 0.1, vary: 0, anim: 'people' })
-  const dancer = (x: number, z: number, ry: number, man: boolean, c: string, up: number) => k.in({ x, y: Y - 0.0, z, ry, s: 1.02 }, () => {
+  const dancer = (x: number, z: number, ry: number, man: boolean, c: string, up: number) => asOne(k, () => k.in({ x, y: Y, z, ry, s: 1.02 }, () => {
     if (man) { both(s => { k.add(rod([s * 0.0155, 0.03, 0], [s * 0.0155, 0.078, 0], 0.0145, 0.0155, 6), m('#f3ece0')); for (let i = 0; i < 4; i++) { const t = i * 1.571 + 0.4; k.add(rod([s * 0.0155 + Math.sin(t) * 0.0138, 0.03, Math.cos(t) * 0.0138], [s * 0.0155 + Math.sin(t) * 0.0148, 0.076, Math.cos(t) * 0.0148], 0.0036, 0.0036, 3), m('#d42a35')) } k.add(rod([s * 0.0155, 0, 0], [s * 0.0155, 0.034, 0], 0.013, 0.0145, 6), m('#1c1a20')); k.add(gem(0.0125), m('#1c1a20'), { x: s * 0.0155, y: 0.006, z: 0.008, sz: 1.5, sy: 0.6 }) }); k.add(lat([[0.04, 0.05], [0.032, 0.082], [0.031, 0.114], [0.012, 0.13]], 9), m(c)); k.add(k.box(0.012, 0.05, 0.004, 0), m('#f3ece0'), { y: 0.072, z: 0.031 }); k.add(lat([[0.0335, 0], [0.0335, 0.007]], 9), m('#e8b43a'), { y: 0.076 }); k.add(k.box(0.041, 0.012, 0.041, 0), m('#d42a35'), { y: 0.166, ry: 0.785 }); k.add(k.box(0.043, 0.006, 0.043, 0), m('#1c1a20'), { y: 0.162, ry: 0.785 }); k.add(rod([0.018, 0.172, 0], [0.03, 0.212, -0.008], 0.002, 0.0055, 4), { color: '#1fa38a', metal: 0.4 }) }
     else { k.add(lat([[0.056, 0.016], [0.045, 0.045], [0.024, 0.078]], 11), m(c)); for (let i = 0; i < 9; i++) { const t = i * 0.698; k.add(gem(0.0058), m(['#f6c83a', '#ffffff', '#5fd08a'][i % 3]), { x: Math.sin(t) * 0.049, y: 0.034 + (i % 2) * 0.013, z: Math.cos(t) * 0.049 * (1 - (i % 2) * 0.1) }) } k.add(k.box(0.034, 0.045, 0.004, 0), m('#f6efe4'), { y: 0.026, z: 0.047, rx: -0.42 }); k.add(lat([[0.026, 0.074], [0.03, 0.09], [0.029, 0.116], [0.012, 0.13]], 9), m('#23202c')); for (let i = 0; i < 3; i++) k.add(gem(0.005), m('#e83a44'), { x: (i - 1) * 0.011, y: 0.118 - (i === 1 ? 0.005 : 0), z: 0.027 }); k.add(lat([[0.0235, 0], [0.0255, 0.007], [0.021, 0.012], [0.017, 0.005]], 8), m('#e23a5c'), { y: 0.158, rx: -0.12 }); both(s => k.add(rod([s * 0.014, 0.15, -0.018], [s * 0.022, 0.09, -0.032], 0.0065, 0.0045, 4), m(s > 0 ? '#f6c83a' : '#3fa0e0'))) }
     k.add(k.sphere(0.0215, 9, 7), skin, { y: 0.128 }); k.add(lat([[0.0232, 0], [0.019, 0.013], [0, 0.0235]], 8), m(man ? '#6b4426' : '#a86a32'), { y: 0.148, z: -0.002, rx: -0.4 })
     both(s => { const h: P3 = up === s || up === 2 ? [s * 0.062, 0.165, 0.008] : [s * 0.05, 0.082, 0.014], e: P3 = up === s || up === 2 ? [s * 0.055, 0.125, 0.004] : [s * 0.058, 0.102, -0.004]; k.add(rod([s * 0.024, 0.118, 0], e, 0.0092, 0.0085), m(man ? c : '#f6efe4')); k.add(rod(e, h, 0.0088, 0.007), m(man ? c : '#f6efe4')); k.add(gem(0.0095), skin, { x: h[0], y: h[1], z: h[2] }) })
-  })
+  }))
   dancer(-0.38, 0.27, 0.35, true, '#f1ead9', -1); dancer(-0.25, 0.275, -0.2, false, '#d42a4a', 1); dancer(0.25, 0.275, 0.2, false, '#2a7ad0', -1); dancer(0.38, 0.27, -0.35, true, '#2550a8', 1)
 
   // light: warm from the step, one soft lamp in front so that the foil sparkles, a glow from inside
   for (const x of [-0.42, 0, 0.42]) lamp(x, 0.24, 0.46, 0.62, 0.32); lamp(-0.2, 0.86, 0.5, 1.0, 0.42, '#ffd3a0'); lamp(0.24, 0.7, 0.5, 0.9, 0.42, '#ffd3a0'); lamp(0, 1.06, 0.3, 0.75, 0.24, '#ffd9a0')
   k.mist(0, 0.55, 0.12, 0.6, 0.07, '#ffb45a')
   k.lantern(-0.72, 0.24, { h: 0.4, power: 0.8 })
-  k.figure(-0.64, 0.5, { ry: 2.35, s: 1.6, coat: '#3a5a8c', legs: '#20242e', skin: '#e6b48e', hat: '#c23a3a' }); k.figure(0.6, 0.52, { ry: -2.4, s: 1.65, coat: '#7c2f4c', skirt: true, skin: '#e6b48e', hat: '#e9e2d4' }); k.figure(0.46, 0.6, { ry: -2.8, s: 1.1, coat: '#e0a030', legs: '#2f3f5a', skin: '#edbf9a', hat: '#2f8f7a', arms: 'one-up' })
+  asOne(k, () => { k.figure(-0.64, 0.5, { ry: 2.35, s: 1.6, coat: '#3a5a8c', legs: '#20242e', skin: '#e6b48e', hat: '#c23a3a' }) }); asOne(k, () => { k.figure(0.6, 0.52, { ry: -2.4, s: 1.65, coat: '#7c2f4c', skirt: true, skin: '#e6b48e', hat: '#e9e2d4' }) }); asOne(k, () => { k.figure(0.46, 0.6, { ry: -2.8, s: 1.1, coat: '#e0a030', legs: '#2f3f5a', skin: '#edbf9a', hat: '#2f8f7a', arms: 'one-up' }) })
 }

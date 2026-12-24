@@ -3,7 +3,7 @@ import { type Kit, type P3 } from '../tools/kit.ts'
 import { type Body, faces, person, spot, stick, turned } from './buenos-aires.ts'
 // Christmas oranges just landed: nine little pine crates on a wet dock, the top one open and full of mandarins, with the cargo ship's portholes glowing behind.
 export const meta = { r: 0.9, h: 1.1, hot: [
-  { id: 'oranges', label: 'A crate full of Christmas oranges', p: [0.02, 0.08, 0.1] as P3, r: 0.32 }, { id: 'child', label: 'One for the toe of a stocking', p: [0.45, 0.08, 0.3] as P3, r: 0.13 }, { id: 'gull', label: 'A gull keeping watch', p: [-0.66, 0.08, 0.36] as P3, r: 0.1 },
+  { id: 'oranges', label: 'A crate full of Christmas oranges', p: [0.02, 0.139, 0.1] as P3, r: 0.32 }, { id: 'child', label: 'One for the toe of a stocking', p: [0.45, 0.139, 0.3] as P3, r: 0.13 }, { id: 'gull', label: 'A gull keeping watch', p: [-0.66, 0.139, 0.36] as P3, r: 0.1 },
 ] }
 
 export function build(k: Kit) {
@@ -17,7 +17,7 @@ export function build(k: Kit) {
 
   // ---- the ship: a tall dark side, red below the waterline mark, brass-rimmed portholes
   const hullZ = (x: number, y: number) => -0.44 - 0.1 * Math.pow(Math.max(0, (x + 0.1) / 0.85), 2.2) * (1.25 - y * 0.55) - 0.05 * Math.pow(Math.max(0, -x - 0.45) / 0.4, 2), ny = 6, nx = 14, top = (x: number) => 0.72 + 0.11 * Math.pow(Math.max(0, x + 0.1) / 0.85, 2), hp: number[] = [], hc: number[] = []
-  const X0 = -0.76, X1 = 0.67, pt = (i: number, j: number): P3 => { const x = X0 + ((X1 - X0) * i) / nx, y = 0.02 + (top(x) - 0.02) * [0, 0.17, 0.185, 0.5, 0.86, 0.88, 1][j]; return [x, y, hullZ(x, y)] }
+  const X0 = -0.73, X1 = 0.67, pt = (i: number, j: number): P3 => { const x = X0 + ((X1 - X0) * i) / nx, y = 0.02 + (top(x) - 0.02) * [0, 0.17, 0.185, 0.5, 0.86, 0.88, 1][j]; return [x, y, hullZ(x, y)] }
   for (let j = 0; j < ny; j++) { const c = new THREE.Color(j === 0 ? '#8c2f2a' : j === 1 ? '#d8d2c2' : j === 4 ? '#d8d2c2' : '#233a4c'); for (let i = 0; i < nx; i++) { const a = pt(i, j), b = pt(i + 1, j), d = pt(i, j + 1), e = pt(i + 1, j + 1); for (const p of [a, b, e, a, e, d]) { hp.push(...p); hc.push(c.r, c.g, c.b) } } }
   const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(hc, 3)); hg.computeVertexNormals(); k.add(hg, { color: '#ffffff', grain: 0.45, metal: 0.18, vary: 0 })
   for (let i = 0; i < 7; i++) { const x = -0.64 + i * 0.185, y = 0.455, z = hullZ(x, y), t = Math.atan2(hullZ(x + 0.02, y) - hullZ(x - 0.02, y), 0.04); k.in({ x, y, z: z + 0.006, ry: -t }, () => { k.add(spot(k, 0.0335, 12), { color: '#ffc65a', emit: 0.72, anim: 'window' }); k.add(k.torus(0.0365, 0.0072, 14), { color: '#c89a4a', metal: 0.85 }); k.add(faces(0.066, 0.004, 0.003, 'F'), { color: '#8a6a34' }, { y: -0.002, z: 0.003 }); k.add(faces(0.004, 0.066, 0.003, 'F'), { color: '#8a6a34' }, { y: -0.033, z: 0.003 }) }); if (i % 2 === 0) k.lamp(x, y - 0.03, z + 0.1, { color: '#ffc163', power: 0.42, reach: 0.27 }) }
