@@ -70,6 +70,11 @@ const POSE = /* glsl */ `
   { float c=cos(b0.y),s=sin(b0.y); vec2 q=vec2(p.x,p.y-.8); p.xy=vec2(c*q.x-s*q.y,.8+s*q.x+c*q.y); n.xy=vec2(c*n.x-s*n.y,s*n.x+c*n.y); }
   turn(p,n,vec2(.8,0.),b0.x); p.y+=b0.z; p.x+=b2.x*smoothstep(.04,.6,p.y);
   vNose=an>30.5&&an<31.5?aDeer.w:0.;`
+/** The right arm: down with the mitten on the rein, and up to wave with the elbow out. HAND is the middle of each mitten: his left in his own space, his right in the space of the arm. */
+const turned = (x: number, y: number, z: number) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z)), DOWN = turned(-0.5, 0, -0.28), UP = turned(-2.33, -0.71, -0.83), WAG = new THREE.Quaternion(), AHEAD = new THREE.Vector3(0, 0, 1)
+const HAND_L = new THREE.Vector3(0.115, 0.213, 0.36), HAND_R = new THREE.Vector3(0.105, -0.167, 0.34).applyQuaternion(DOWN.clone().invert())
+/** Where a rein starts: in his left mitten when he drives. */
+const REIN = new THREE.Vector3(0.115, 0.713, 0.33)
 const FLOAT_ = 'uniform float uRun; float wave(float z){ return (sin(uTime*1.25-z*.42)*.075+sin(uTime*.7-z*.21)*.05)*uRun; }'
 
 export class Team {
@@ -104,12 +109,12 @@ export class Team {
     const pts: number[] = [], nor: number[] = [], idx: number[] = []
     const rope = (path: THREE.Vector3[], r: number, fine = 5) => { const t = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), path.length * fine, r, 4), b = pts.length / 3; pts.push(...(t.getAttribute('position').array as Float32Array)); nor.push(...(t.getAttribute('normal').array as Float32Array)); idx.push(...Array.from(t.index!.array, i => i + b)) }
     const z = this.slots.map(s => s.z)
-    for (const s of [-1, 1]) { rope([new THREE.Vector3(s * 0.12, 0.66, 0.34), new THREE.Vector3(s * 0.16, 0.92, 0.9), ...[z[0], z[2], z[4], z[6]].map(q => new THREE.Vector3(s * 0.13, 0.96, q)), new THREE.Vector3(s * 0.12, 1.0, z[8] - 0.2), new THREE.Vector3(s * 0.06, 0.98, z[8] + 0.5)], 0.011); // the traces run past the brass ring on the harness of every reindeer and end at Rudolph's
+    for (const s of [-1, 1]) { rope([new THREE.Vector3(s * REIN.x, REIN.y, REIN.z), new THREE.Vector3(s * 0.15, 0.935, 0.9), ...[z[0], z[2], z[4], z[6]].map(q => new THREE.Vector3(s * 0.13, 0.96, q)), new THREE.Vector3(s * 0.12, 1.0, z[8] - 0.2), new THREE.Vector3(s * 0.06, 0.98, z[8] + 0.5)], 0.011); // the traces run past the brass ring on the harness of every reindeer and end at Rudolph's
       const ring = (i: number) => new THREE.Vector3(s * (i === 8 ? 0.187 * size(i) : 0.36 - 0.187 * size(i)), 0.775 * size(i) + 0.012, z[i] + 0.045); rope([new THREE.Vector3(s * 0.356, 0.455, 0.965), new THREE.Vector3(s * 0.22, 0.6, 1.36), ...[0, 2, 4, 6].flatMap(i => [new THREE.Vector3(s * 0.16, i ? 0.745 : 0.706, z[i] - 0.42), ring(i + (s > 0 ? 1 : 0)), new THREE.Vector3(s * 0.158, 0.75, z[i] + 0.52)]), ring(8)], 0.013) }
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); rg.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); rg.setIndex(idx)
     const nv = pts.length / 3, fill = (r: number, g: number, b: number, a: number) => { const u = new Uint8Array(nv * 4); for (let i = 0; i < nv; i++) u.set([r, g, b, a], i * 4); return new THREE.BufferAttribute(u, 4, true) }
     rg.setAttribute('aCol', fill(190, 120, 60, 230)); rg.setAttribute('aWarm', fill(70, 48, 26, 0)); rg.setAttribute('aMat', fill(40, 0, 90, 0)); rg.setAttribute('aPhase', new THREE.Float32BufferAttribute(new Float32Array(nv), 1))
-    const rm = solidMaterial(this.light, { extra: FLOAT_, uniforms: { uRun: this.uRun }, pose: 'p.y+=wave(p.z);' }), rope_ = new THREE.Mesh(rg, rm); rope_.frustumCulled = false; this.group.add(rope_)
+    const uHandL = { value: new THREE.Vector3() }, uHandR = { value: new THREE.Vector3() }, rm = solidMaterial(this.light, { extra: FLOAT_ + 'uniform vec3 uHandL,uHandR;', uniforms: { uRun: this.uRun, uHandL, uHandR }, pose: 'float atHand=1.-smoothstep(.35,.85,p.z); p+=(p.x>0.?uHandL:uHandR)*atHand; p.y+=wave(p.z)*smoothstep(.9,1.6,p.z);' }), rope_ = new THREE.Mesh(rg, rm); rope_.onBeforeRender = () => this.hold(uHandL.value, uHandR.value); rope_.frustumCulled = false; this.group.add(rope_)
     // golden dust
     const N = 620, dp = new Float32Array(N * 3), ds = new Float32Array(N * 2); let sd = 5; const r = () => ((sd = (Math.imul(sd, 1664525) + 1013904223) | 0) >>> 0) / 4294967296
     for (let i = 0; i < N; i++) { dp.set([r() * 2 - 1, r() * 2 - 1, r()], i * 3); ds.set([r(), r()], i * 2) }
@@ -122,9 +127,23 @@ export class Team {
   }
   setPixels(px: number) { if (this.dust) (this.dust.material as THREE.ShaderMaterial).uniforms.uPx.value = px }
   /** 0 = hand on the reins, 1 = waving high. */
-  setArm(up: number, t: number) { this.arm.scale.setScalar(1 + 0.45 * up); const a = 0.55 + (2.75 - 0.55) * up; this.arm.rotation.set(-0.5 * (1 - up) - 0.25 * up, 0, -(0.28 * (1 - up)) - up * (0.45 + 0.28 * Math.sin(t * 9)) - (up > 0 ? a * up * 0.75 : 0)) }
+  setArm(up: number, t: number) { this.up = up; this.arm.scale.setScalar(1 + 0.45 * up); this.arm.quaternion.slerpQuaternions(DOWN, UP, up).premultiply(WAG.setFromAxisAngle(AHEAD, 0.25 * Math.sin(t * 9) * up)) }
+  private up = 0
+  /** The reins go where his hands go. While he waves, the left hand holds both. */
+  private hold(l: THREE.Vector3, r: THREE.Vector3) { this.arm.updateMatrix(); this.santa.updateMatrix(); const k = Math.min(1, this.up / 0.3), q = this.santa.matrix; l.copy(HAND_L).applyMatrix4(q); r.copy(HAND_R).applyMatrix4(this.arm.matrix).applyMatrix4(q).lerp(l, k * k * (3 - 2 * k)); l.sub(REIN); r.sub(REIN).x += 2 * REIN.x }
   /** Brightness of Rudolph's nose. */
   team8(k: number) { this.deerInfo.setW(8, k) }
+  /**
+   * Where the crown of reindeer i is at this moment, in the space of the team, for a hat to sit on. Returns how far the head is bent forward, in radians.
+   * The same sums as POSE: nod, neck, turn, arch, roll, pitch, and the swell. When every animal has its own build (uHerd), its legs, neck and head count too.
+   */
+  crown(i: number, o: THREE.Vector3) {
+    const u = (this.deer.material as THREE.ShaderMaterial).uniforms, b = (u.uBody.value as Float32Array).subarray(i * 12), H = u.uHerd?.value as Float32Array | undefined, h = H?.subarray((i * H.length) / 9), legs = h?.[0] ?? 0, neck = h?.[1] ?? 0, head = h?.[8] ?? 1, m = new THREE.Matrix4(), t = u.uTime.value as number
+    const turn = (y: number, z: number, a: number) => { const p = o.y - y, q = o.z - z, c = Math.cos(a), s = Math.sin(a); o.y = y + c * p - s * q; o.z = z + s * p + c * q }, py = POLL[0] + 0.836 * neck, pz = POLL[1] + 0.548 * neck
+    o.set(0, py + 0.15 * head, pz + 0.02 * head); turn(py, pz, b[5]); turn(NECK[0], NECK[1], b[4]); const q = o.z - NECK[1]; o.x = Math.sin(b[6]) * q; o.z = NECK[1] + Math.cos(b[6]) * q; turn(0.8, 0.5, -b[3]); o.y += 0.25 * b[3]
+    const c = Math.cos(b[1]), s = Math.sin(b[1]), x = o.x, y = o.y - 0.8; o.x = c * x - s * y; o.y = 0.8 + s * x + c * y; turn(0.8, 0, b[0]); o.y += b[2] + legs; o.x += b[8]; this.deer.getMatrixAt(i, m); o.applyMatrix4(m)
+    o.y += (Math.sin(t * 1.25 - o.z * 0.42) * 0.075 + Math.sin(t * 0.7 - o.z * 0.21) * 0.05) * this.uRun.value; return b[0] - b[3] + b[4] + b[5]
+  }
   noseAt(o: THREE.Vector3) { const p = this.slots[8]; return o.set(p.x, 1.05, p.z + 0.86).applyMatrix4(this.group.matrixWorld) }
   lampAt(o: THREE.Vector3) { return o.set(0, 1.15, 0.9).applyMatrix4(this.group.matrixWorld) }
 }

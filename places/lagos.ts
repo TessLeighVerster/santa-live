@@ -271,7 +271,7 @@ export function build(k: Kit) {
 
   // strings of bulbs across the street
   const cols = [GOLD, '#ffe0a0', PINK, AMBER, SKY]
-  for (const [a, b, n] of [[[-1.36, 1.22, -0.98], [1.34, 1.3, -1.5], 19], [[-1.3, 1.62, -1.75], [1.42, 1.32, -2.35], 19], [[-1.28, 1.8, -2.6], [1.6, 1.26, -3.0], 20]] as [P3, P3, number][]) bulbs(k, a, b, n, { colors: cols, sag: 0.16, size: 0.0165, power: 0.42, every: 4 })
+  for (const [a, b, n] of [[[-1.3, 1.5, -0.5], [1.32, 1.42, 0.84], 19], [[-1.3, 1.62, -2.15], [1.48, 1.4, -2.72], 19], [[-1.28, 1.8, -2.6], [1.6, 1.26, -3.0], 20]] as [P3, P3, number][]) bulbs(k, a, b, n, { colors: cols, sag: 0.16, size: 0.0165, power: 0.42, every: 4 })
   // a leaning pole with its tangle of cables
   for (const [x, z, h] of [[1.32, 0.86, 1.62], [-1.3, -0.52, 1.7]] as const) { k.add(k.cyl(0.018, 0.028, h, 7), { color: '#8a8071', grain: 0.8 }, { x, z, rz: x > 0 ? -0.03 : 0.04 }); k.add(k.box(0.34, 0.02, 0.02, 0), { color: '#4a3a2c', grain: 0.7 }, { x, z, y: h - 0.12, ry: 0.3 }); k.add(k.bar([x, h - 0.3, z], [x - Math.sign(x) * 0.22, h - 0.22, z + 0.05], 0.007, 4), '#4a4d54'); k.add(k.box(0.09, 0.02, 0.05, 0), { color: '#FFD9A0', emit: 1 }, { x: x - Math.sign(x) * 0.25, y: h - 0.24, z: z + 0.05 }); k.lamp(x - Math.sign(x) * 0.27, h - 0.32, z + 0.06, { power: 1.0, reach: 0.75, color: '#ffc880' }) }
   for (let i = 0; i < 2; i++) k.add(k.tube([[-1.3 + (i - 1.5) * 0.09, 1.6 - i * 0.012, -0.52], [-0.1, 1.3 - i * 0.05, 0.18], [1.32 + (i - 1.5) * 0.09, 1.52 - i * 0.012, 0.86]], 0.0032, 3, true, 9), '#14151a')

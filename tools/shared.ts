@@ -22,21 +22,21 @@ export interface Prop { meta: { r: number; h: number; hot?: { id: string; label:
 export interface Mark { viewFrom: number; height: number; radius: number; sacred?: boolean }
 
 // ---------------------------------------------------------------- what is special to each stop
-interface Plan { layout: keyof typeof LAYOUTS; skin: 'pacific' | 'asia' | 'sasia' | 'africa' | 'europe' | 'latin' | 'mixed'; natural?: boolean; slim?: boolean; road?: 'sett' | 'flag' | 'earth' | 'asphalt' | 'tile'; v?: string; bend?: number; turn?: number; lm?: number; hy?: number }
+interface Plan { layout: keyof typeof LAYOUTS; skin: 'pacific' | 'asia' | 'sasia' | 'africa' | 'europe' | 'latin' | 'mixed'; natural?: boolean; slim?: boolean; road?: 'sett' | 'flag' | 'earth' | 'asphalt' | 'tile'; v?: string; bend?: number; turn?: number; lm?: number; hy?: number; /** How far crowds and plants are thinned out and how finely the light is cut, [lod, fine, coarse]: keeps a finished scene as it is when a small thing in it moves. */ fit?: [number, number, number] }
 const PLAN: Record<string, Plan> = {
   kiritimati: { layout: 'beach', skin: 'pacific', natural: true, v: 'canoes' },
   auckland: { layout: 'bay', skin: 'mixed', slim: true, v: 'yachts' },
   suva: { layout: 'bay', skin: 'pacific', natural: true, v: 'canoes' },
   sydney: { layout: 'quay', skin: 'mixed', v: 'fishing', road: 'flag' },
   'port-moresby': { layout: 'beach', skin: 'pacific', natural: true, v: 'stilts' },
-  tokyo: { layout: 'boulevard', skin: 'asia', slim: true, v: 'signs', road: 'flag' },
-  seoul: { layout: 'boulevard', skin: 'asia', slim: true, v: 'signs', road: 'flag' },
+  tokyo: { layout: 'boulevard', skin: 'asia', slim: true, v: 'signs', road: 'flag', fit: [0.6067, 0.27, 1.4] },
+  seoul: { layout: 'boulevard', skin: 'asia', slim: true, v: 'signs', road: 'flag', fit: [0.0744, 0.55, 2.4] },
   'san-fernando': { layout: 'street', skin: 'asia', natural: true, road: 'asphalt', bend: 0.5 },
-  'ho-chi-minh-city': { layout: 'lane', skin: 'asia', road: 'tile', v: 'motos' },
+  'ho-chi-minh-city': { layout: 'lane', skin: 'asia', road: 'tile', v: 'motos', fit: [0.049, 0.55, 2.4] },
   kochi: { layout: 'bay', skin: 'sasia', v: 'gozzo' },
   tbilisi: { layout: 'square', skin: 'europe', road: 'sett', natural: true, v: 'stalls' },
   lalibela: { layout: 'hill', skin: 'africa', road: 'earth', v: 'path' },
-  nairobi: { layout: 'boulevard', skin: 'africa', v: 'acacia', road: 'flag' },
+  nairobi: { layout: 'boulevard', skin: 'africa', v: 'acacia', road: 'flag', fit: [0.4956, 0.36, 1.8] },
   kyiv: { layout: 'square', skin: 'europe', road: 'sett', v: 'trees' },
   naples: { layout: 'quay', skin: 'europe', natural: true, v: 'gozzo', road: 'flag' },
   krakow: { layout: 'square', skin: 'europe', road: 'sett', v: 'lamps' },
@@ -45,12 +45,12 @@ const PLAN: Record<string, Plan> = {
   london: { layout: 'square', skin: 'mixed', road: 'flag', v: 'columns' },
   accra: { layout: 'street', skin: 'africa', road: 'earth', bend: -0.6 },
   reykjavik: { layout: 'quay', skin: 'europe', road: 'flag', v: 'fishing' },
-  praia: { layout: 'court', skin: 'africa', natural: true, road: 'sett' },
+  praia: { layout: 'court', skin: 'africa', natural: true, road: 'sett', fit: [0.0989, 0.55, 2.4] },
   nuuk: { layout: 'fjord', skin: 'mixed', natural: true },
   salvador: { layout: 'street', skin: 'africa', road: 'sett', bend: 0.8 },
   'buenos-aires': { layout: 'roofs', skin: 'latin', slim: true, road: 'tile' },
-  caracas: { layout: 'lane', skin: 'latin', hy: -0.014, natural: true, road: 'asphalt', v: 'cars' },
-  'san-juan': { layout: 'lane', skin: 'latin', road: 'sett', v: 'sea' },
+  caracas: { layout: 'lane', skin: 'latin', hy: -0.014, natural: true, road: 'asphalt', v: 'cars', fit: [0.1935, 0.36, 1.8] },
+  'san-juan': { layout: 'lane', skin: 'latin', road: 'sett', v: 'sea', fit: [0.05, 0.55, 2.4] },
   bogota: { layout: 'hill', skin: 'latin', road: 'sett', v: 'steps' },
   kingston: { layout: 'street', skin: 'africa', hy: -0.014, natural: true, road: 'asphalt', bend: 0.7, v: 'market' },
   'new-york': { layout: 'street', skin: 'mixed', slim: true, road: 'flag', bend: -0.3, v: 'lawns' },
@@ -217,7 +217,7 @@ function greens(X: Ctx, n: number, where: () => [number, number], s: [number, nu
 }
 
 // ---------------------------------------------------------------- houses
-interface HouseO { w: number; d: number; floors: number; near: 0 | 1 | 2; style?: string; c?: string; flat?: boolean; lit?: number; fh?: number; shop?: boolean; door?: number }
+interface HouseO { /** Sides (-1 left, 1 right) where a flat roof runs on into the next one, without a wall between them. */ joins?: number[]; w: number; d: number; floors: number; near: 0 | 1 | 2; style?: string; c?: string; flat?: boolean; lit?: number; fh?: number; shop?: boolean; door?: number }
 /** One house. Its front is the plane z = 0 looking to +z and it stands on y = 0. Returns the height of the wall top. */
 function house(X: Ctx, o: HouseO): number {
   const { k } = X, st = o.style ?? X.sc.houses, c = o.c ?? nextColour(X), { w, d, near } = o, fh = o.fh ?? (st === 'tower-block' ? 0.34 : 0.56), n = o.floors, h = n * fh + (st === 'tower-block' ? 0.2 : 0.06), lit = o.lit ?? 0.72, Z = -d / 2
@@ -243,7 +243,7 @@ function house(X: Ctx, o: HouseO): number {
   const rail = (x: number, y: number, bw: number, bd: number, col: string, posts = 7) => { k.add(k.box(bw, 0.025, bd, 0), { color: mix(col, '#efe8da', 0.3), grain: 0.4 }, { x, y, z: bd / 2 }); k.add(k.box(bw, 0.014, 0.014, 0), { color: col, metal: 0.2 }, { x, y: y + 0.17, z: bd - 0.007 }); const P: P3[] = []; for (let i = 0; i <= posts; i++) { const px = -bw / 2 + (bw * i) / posts; P.push(...quad([px - 0.005, 0, 0], [px + 0.005, 0, 0], [px + 0.005, 0.15, 0], [px - 0.005, 0.15, 0])) } k.add(k.soup(P), { color: col }, { x, y: y + 0.022, z: bd - 0.006 }); for (const s of [-1, 1]) k.add(k.box(0.012, 0.014, bd, 0), { color: col }, { x: x + (s * (bw - 0.012)) / 2, y: y + 0.17, z: bd / 2 }) }
   const pots = (y: number, z: number, m: number, span = w * 0.7) => { for (let i = 0; i < m; i++) { const px = k.rnd(-span / 2, span / 2); k.add(fuse(new THREE.CylinderGeometry(0.036, 0.024, 0.05, 6, 1, true).translate(0, 0.025, 0)), { color: '#b4623c', grain: 0.6 }, { x: px, y, z }); k.foliage(1, () => [px, z, y + 0.035, k.rnd(0.1, 0.17)], { kinds: ['flower', 'fern', 'bush'], leaf: X.leaf, blossom: ['#e8466b', '#ff8fb0', '#ffd24a'] }) } }
   const eaves = (y: number, m = 8) => { if (near > 1 && X.lod > 0.15 && has(X, 'string-lights')) bulbs(X, [-w / 2, y, 0.05], [w / 2, y, 0.05], m, { sag: 0.018, size: 0.014, power: 0.35 }) }
-  const parapet = (y: number) => { k.add(k.box(w + 0.03, 0.05, 0.07, 0), { color: trim, grain: 0.3 }, { y: y - 0.05, z: 0 }); for (const [bx, bz, bw, bd] of [[0, -0.02, w, 0.05], [-w / 2 + 0.025, Z, 0.05, d], [w / 2 - 0.025, Z, 0.05, d]] as const) k.add(k.box(bw, 0.09, bd, 0), wall, { x: bx, y, z: bz }) }
+  const parapet = (y: number) => { k.add(k.box(w + 0.03, 0.05, 0.07, 0), { color: trim, grain: 0.3 }, { y: y - 0.05, z: 0 }); for (const [bx, bz, bw, bd] of [[0, -0.02, w, 0.05], [-w / 2 + 0.025, Z, 0.05, d], [w / 2 - 0.025, Z, 0.05, d]] as const) if (bx && o.joins?.includes(Math.sign(bx))) { k.rnd(); k.rnd() } /* no wall in the way, and the same dice for all that follows */ else k.add(k.box(bw, 0.09, bd, 0), wall, { x: bx, y, z: bz }) }
   if (near === 0) { // far away: a coloured box, a roof and a few warm windows
     const col = mix(c, '#33405c', 0.12); if (st === 'open-walled') { hut(X, w, d, 0); return h }
     k.add(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, Z), { color: col, grain: 0.35 }); const nx = Math.max(1, Math.round(w / 0.27)), P: Record<string, P3[]> = {}
@@ -448,7 +448,7 @@ function park(X: Ctx, cx: number, cz: number, y: number, a: number) { X.mid = cz
 /** A broad, low building with a flat roof that can carry a sleigh. Its roof edge has lights. */
 function landingBlock(X: Ctx, x: number, z: number, w: number, d: number, h: number, ry: number, style?: string) {
   const { k } = X, y = X.H(x, z); k.in({ x, y, z, ry }, () => {
-    const n = Math.max(2, Math.round(w / 0.95)), ww = w / n; for (let i = 0; i < n; i++) k.in({ x: -w / 2 + ww * (i + 0.5), z: d / 2 }, () => { house(X, { w: ww - 0.01, d, floors: 1, near: 2, style: style ?? X.sc.houses, flat: true, fh: h - 0.06, lit: 0.95, door: i % 2 }) })
+    const n = Math.max(2, Math.round(w / 0.95)), ww = w / n; for (let i = 0; i < n; i++) k.in({ x: -w / 2 + ww * (i + 0.5), z: d / 2 }, () => { house(X, { w: ww - 0.01, d, floors: 1, near: 2, style: style ?? X.sc.houses, flat: true, fh: h - 0.06, lit: 0.95, door: i % 2, joins: [...(i ? [-1] : []), ...(i < n - 1 ? [1] : [])] }) })
     if (X.snow) k.add(k.box(w - 0.1, 0.03, d - 0.1, 0), '#dfe8ee', { y: h }); else k.add(k.box(w - 0.1, 0.012, d - 0.1, 0), { color: '#8a7a68', grain: 0.6 }, { y: h - 0.002 })
     if (!X.cold && (X.hot || X.sc.season === 'mild') && style !== 'adobe') { const col = k.pick(['#d8327e', '#e8508c', '#b83aa8', '#f07a3c']); for (const [q, m] of [[-0.42, 15], [0.02, 8], [0.4, 15]] as const) { const L: P3[][] = [[], [], []]; for (let i = 0; i < m * 6; i++) { const t = Math.pow(k.rnd(), 1.3), a = k.rnd(6.28), r = k.rnd(0.028, 0.045), x = q * w + k.rnd(-0.2, 0.2) * (1 - t * 0.6), y = h + 0.1 - t * (m > 10 ? 0.42 : 0.2), z = d / 2 + 0.03 + k.rnd(0.06) + 0.03 * Math.sin(t * 3), c = Math.cos(a) * r, e = Math.sin(a) * r, u = k.rnd(-0.02, 0.02); L[i % 3 ? i % 2 : 2].push([x - c, y - e, z], [x + e * 0.6, y - c * 0.6, z + 0.015 + u], [x + c, y + e, z + 0.012], [x - c, y - e, z], [x + c, y + e, z + 0.012], [x - e * 0.6, y + c * 0.6, z + 0.015 - u]) } L.forEach((l, i) => k.add(k.soup(l), { color: i === 2 ? k.pick(X.leaf) : i ? col : mix(col, '#ffffff', 0.18), grain: 0.2, anim: 'sway', vary: 0.08 })) } }
     for (const s of [-1, 1]) k.lamp(s * w * 0.3, h + 0.42, 0.1, { power: 0.8, reach: 0.7, color: '#ffc27a' })
@@ -539,7 +539,7 @@ function lane(X: Ctx) {
   row(X, [[-1.34, 2.7], [-1.24, 0.2], [-1.42, -1.0]], { floors: fl, near, w, d: 0.9 }); row(X, [[1.42, -1.0], [1.24, 0.2], [1.34, 2.7]], { floors: fl, near, w, d: 0.9 }); row(X, [[sd * 0.28 + 1.55, -2.55], [4.6, -2.0]].reverse() as P2[], { floors: fl, near: () => 1, w, d: 0.9 }); row(X, [[-4.6, -2.0], [sd * 0.28 - 1.55, -2.55]].reverse() as P2[], { floors: fl, near: () => 1, w, d: 0.9 })
   backdrop(X, sea ? 12 : 46, () => { const x = k.rnd(-5.5, 5.5), z = k.rnd(sea ? -3.4 : -5.8, 1.5); return Math.abs(x) < 2.3 && z > -2.9 ? null : [x, z] }, X.id === 'san-juan' ? [1, 2] : [1, 2, 2, 3]); if (sea) for (const [x, z, a] of [[-2, -5, 1.3], [1.4, -5.6, -1.2], [3.4, -4.9, 1.6]] as const) boat(X, x, z, a, 0.9, 'gozzo', k.pick(X.sc.houseColours))
   if (has(X, 'string-lights')) festoon(X, [-0.35, -0.95], 1.24)
-  for (const s of [-1, 1]) bulbs(X, [s * 1.3 + sd * 0.28, top + 0.5, -1.5], [sd * 0.28, top + 0.62, -2.4], 10, { sag: 0.1 }); for (const s of [-1, 1]) k.add(stick(0.012, 0.52, 5), '#2a2d34', { x: s * 1.3 + sd * 0.28, y: top, z: -1.5 }); k.add(stick(0.012, 0.64, 5), '#2a2d34', { x: sd * 0.28, y: top, z: -2.4 })
+  for (const s of [-1, 1]) bulbs(X, [s * 1.3 + sd * 0.28, top + 0.5, -2.43], [sd * 0.28, top + 0.62, -2.43], 10, { sag: 0.1 }); for (const s of [-1, 1]) k.add(stick(0.012, 0.52, 5), '#2a2d34', { x: s * 1.3 + sd * 0.28, y: top, z: -2.43 }); k.add(stick(0.012, 0.64, 5), '#2a2d34', { x: sd * 0.28, y: top, z: -2.43 }) // behind the team, so that he can come down from above
   if (has(X, 'paper-stars')) for (let i = 0; i < 9; i++) { const z = -0.25 - i * 0.1; star(X, -1.05 + ((i * 0.618) % 1) * 2.1, X.need(z) + k.rnd(0.4, 0.62), z, k.rnd(0.08, 0.13), [...X.pal, '#ff8fd0', '#ffe9a0'][i % 5], { cord: 0.12 }) }
   if (has(X, 'lanterns')) for (const [x, z] of [[-1.08, 1.1], [1.1, 0.4], [-1.08, -0.7], [1.12, -0.85]]) if (free(X, x, z)) streetlamp(X, x, z, 0.6, X.pal[0])
   if (plan.v === 'motos') { for (const [x, z, a] of [[0.95, 0.35, -2.5], [-1.0, -0.35, 0.6], [1.0, -0.6, 1.8], [-0.98, 1.75, 0.2]] as const) if (free(X, x, z, 0)) { vehicle(X, x, z, a, 'moto', k.pick(X.pal)) } } else if (has(X, 'traffic')) { vehicle(X, 1.9 * sd, -1.15, -sd * 1.5, 'car', '#c9c2b4'); vehicle(X, -2.2 * sd, -1.1, sd * 1.65, 'bus', '#c4472f') }
@@ -575,7 +575,7 @@ function boulevard(X: Ctx) {
   const { k, plan } = X, sd = X.side, t = -sd * 0.07; ground(X, { h: (x, z) => -0.8 * smooth(-5.6, -6.8, z), grain: 0.6, paint: (x, z) => { const q = z - x * -t; return q < -0.36 && q > -1.42 ? mix('#33363e', '#454750', 0.5 + 0.5 * k.noise(x * 3, z * 3)) : plan.v === 'acacia' && z < -3.4 ? grass(X, x, z) : '#5b5754' } })
   pave(X, (x, z) => { const q = z + x * t; return q > -0.28 || (q < -1.5 && q > -2.0) }, { kind: 'flag', x: [-3.0, 3.0], z: [-2.2, 3.5], ry: t, wet: X.cold ? 0.34 : 0.15 }); for (const q of [-0.31, -1.46]) k.add(k.box(9, 0.05, 0.07, 0), { color: '#a8a197', grain: 0.6 }, { y: 0, z: q, ry: t })
   for (let i = 0; i < 16; i++) { const x = -4 + i * 0.52; k.add(k.soup(quad([-0.13, 0.006, 0.012], [0.13, 0.006, 0.012], [0.13, 0.006, -0.012], [-0.13, 0.006, -0.012])), { color: '#d8d0bc', grain: 0.6 }, { x, z: -0.89 - x * t, ry: t }) } for (let i = 0; i < 8; i++) k.add(k.box(0.075, 0.008, 0.86, 0), { color: '#cfc8b8', grain: 0.7 }, { x: -sd * 1.05 + (i - 3.5) * 0.135, z: -0.88 + sd * 1.05 * t, ry: t })
-  const bh = Math.max(0.78, X.need(-2.6) + 0.02), top = landingBlock(X, sd * 0.26, -2.62, 2.7, 1.1, bh, t, 'flat-roof'); park(X, sd * 0.08, -2.56, top + 0.035, -sd * (1.15 + k.rnd(0.1))); for (const s of [-1, 1]) { k.add(stick(0.012, 0.55, 5), '#2a2d34', { x: sd * 0.26 + s * 1.28, y: top, z: -2.2 }) } bulbs(X, [sd * 0.26 - 1.28, top + 0.05, -2.08], [sd * 0.26 + 1.28, top + 0.05, -2.08], 24, { sag: 0.01, size: 0.017 }); bulbs(X, [sd * 0.26 - 1.28, top + 0.55, -2.2], [sd * 0.26 + 1.28, top + 0.55, -2.2], 18, { sag: 0.12 })
+  const bh = Math.max(0.78, X.need(-2.6) + 0.02), top = landingBlock(X, sd * 0.26, -2.62, 2.7, 1.1, bh, t, 'flat-roof'); park(X, sd * 0.08, -2.56, top + 0.035, -sd * (1.15 + k.rnd(0.1))); for (const s of [-1, 1]) { k.add(stick(0.012, 0.55, 5), '#2a2d34', { x: sd * 0.26 + s * 1.28, y: top, z: -3.1 }) } bulbs(X, [sd * 0.26 - 1.28, top + 0.05, -2.08], [sd * 0.26 + 1.28, top + 0.05, -2.08], 24, { sag: 0.01, size: 0.017 }); bulbs(X, [sd * 0.26 - 1.28, top + 0.55, -3.1], [sd * 0.26 + 1.28, top + 0.55, -3.1], 18, { sag: 0.12 }) // behind the team, so that he can come down from above
   const tall = plan.v === 'acacia' ? [6, 8, 10, 7] : X.id === 'tokyo' ? [6, 7, 8, 6] : [7, 9, 12, 8, 6]; row(X, [[6, -3.3], [sd * 0.26 + 1.5, -2.45 - (sd * 0.26 + 1.5) * t]], { floors: tall, near: x => (Math.abs(x) < 4 ? 2 : 1), w: [0.8, 1.15], d: 1 }); row(X, [[sd * 0.26 - 1.5, -2.45], [-6, -3.3]], { floors: tall, near: x => (Math.abs(x) < 4 ? 2 : 1), w: [0.8, 1.15], d: 1 })
   row(X, [[-1.75, 2.6], [-1.6, 0.1]], { floors: [4, 6, 5], near: () => 2, w: [0.9, 1.1], d: 1 }); row(X, [[1.6, 0.1], [1.75, 2.6]], { floors: [5, 4, 6], near: () => 2, w: [0.9, 1.1], d: 1 }); backdrop(X, 24, () => { const x = k.rnd(-5.6, 5.6); return Math.abs(x) < 1.7 ? null : [x, k.rnd(-5.6, -4.2)] }, plan.v === 'acacia' ? [6, 9, 8] : [8, 11, 14, 9], [0.7, 1]); backdrop(X, 9, () => [k.rnd(-1.8, 1.8), k.rnd(-5.4, -4.2)], [3, 4, 3], [0.6, 0.9])
   if (plan.v === 'signs') for (const [x, y, z, w, h] of [[sd * 0.26 + 1.72, 0.75, -2.3, 0.13, 0.62], [sd * 0.26 - 1.75, 0.85, -2.3, 0.14, 0.7], [-1.45, 0.72, -0.02, 0.12, 0.5], [1.45, 0.8, 0.0, 0.12, 0.55], [2.9, 1.1, -2.42, 0.16, 0.8], [-3.0, 1.0, -2.42, 0.16, 0.8]] as const) { const c = k.pick(X.pal), face = Math.abs(z) > 2 ? 0 : x < 0 ? 0.5 : -0.5; k.in({ x, y, z, ry: face }, () => { k.add(k.box(w + 0.03, h + 0.03, 0.05, 0), '#23262c'); const m = Math.round(h / 0.11); for (let i = 0; i < m; i++) k.add(pane(w * 0.86, (h / m) * 0.84), { color: i % 2 ? c : mix(c, '#fff0d8', 0.75), emit: 0.72, anim: 'window' }, { y: 0.02 + (i * h) / m, z: 0.028 }); k.lamp(0, h / 2, 0.24, { color: c, power: 1.1, reach: 0.7 }) }) }
@@ -811,8 +811,8 @@ async function one(id: string) {
 // thin out crowds, plants and far houses until the shapes fit the budget, then bake once
   const draft = process.argv.includes('--draft'); let lod = 1, k = new Kit(1), meta!: PlaceMeta; const make = () => { k = new Kit(hash(id) & 0xffff); meta = buildShared(k, data, prop, id, lm?.meta ?? null, lod) }; make()
   const thin = (goal: number, floor: number) => { for (let i = 0; i < 5 && k.tris.length > goal && lod > floor; i++) { lod = Math.max(floor, lod * Math.max(0.55, goal / k.tris.length - 0.06)); make() } }
-  const how: BakeOptions = { aoDist: 0.7, fine: 0.27, coarse: 1.4, maxTris: 38000 }; let was = 0, w = { nv: 0, kb: 0 }, tries = 0; thin(BASE, 0.12)
-  for (; ; tries++) { was = k.tris.length; seen(k, meta); snap(k); w = weigh(k, meta, how); const q = Math.min(FULL / w.kb, 44500 / w.nv); if (q >= 1 || tries > 3 || draft) break; how.fine = tries > 2 ? 0.55 : 0.36; how.coarse = tries > 2 ? 2.4 : 1.8; lod *= 0.98; make(); thin(was * q * 0.985, 0.05) }
+  const how: BakeOptions = { aoDist: 0.7, fine: 0.27, coarse: 1.4, maxTris: 38000 }; let was = 0, w = { nv: 0, kb: 0 }, tries = 0; const fit = PLAN[id].fit; if (fit) { [lod, how.fine, how.coarse] = fit; make() } else thin(BASE, 0.12)
+  for (; ; tries++) { was = k.tris.length; seen(k, meta); snap(k); w = weigh(k, meta, how); const q = Math.min(FULL / w.kb, 44500 / w.nv); if (q >= 1 || tries > 3 || draft || fit) break; how.fine = tries > 2 ? 0.55 : 0.36; how.coarse = tries > 2 ? 2.4 : 1.8; lod *= 0.98; make(); thin(was * q * 0.985, 0.05) }
   const out = bake(k, meta, { ...how, aoRays: draft ? 8 : 18 })
   fs.mkdirSync(path.join(root, 'public/pl'), { recursive: true }); fs.writeFileSync(path.join(root, `public/pl/${id}.bin`), out.data)
   console.log(`${id}: ${out.nt} triangles, ${out.nv} points, ${out.lamps} lamps, ${(out.data.length / 1024).toFixed(0)} KB, ${prop ? 'own hero' : 'STAND-IN HERO'}${lm ? '' : ', no landmark file'}${out.nv > 45000 || out.data.length > 520 * 1024 ? ', OVER BUDGET' : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s, lod ${lod.toFixed(2)}, base ${was}, tries ${tries}, guess ${w.kb.toFixed(0)}`)

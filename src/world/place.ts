@@ -14,6 +14,8 @@ export interface PlaceMeta extends MiniMeta {
   landmark: { x: number; y: number; z: number; s: number; turn?: number } | null
   /** Circle flown around the landmark: centre, radius, height. */
   circle: { x: number; y: number; z: number; r: number }
+  /** The way down and up. from: how much of the circle is left when he starts to come down (radians); drop: under 1 stays high for longer; glide: how far out he lines up; over: the part of the ten seconds after which he is right above his place and only sinks; lift: how far he rises before he sets off. */
+  fly?: { from?: number; drop?: number; glide?: number; over?: number; lift?: number }
   /** Things that can be tapped. */
   hot?: { id: string; label: string; p: [number, number, number]; r: number }[]
   palette: [string, string, string]
@@ -22,6 +24,46 @@ export interface PlaceMeta extends MiniMeta {
 export const DIVE_MS = 6000, CIRCLE_END = 34000, LAND_END = LANDED_MS, LEAVE = TAKEOFF_MS, RISE_END = 297000
 const smooth = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }
 const HOT = 8
+/**
+ * What is special about flying into one stop, worked out with tools/clearance.mjs so that he touches nothing. move is added to the scene's own landing place
+ * (x, y, z, heading), up to the height of the circle; the rest is PlaceMeta.fly.
+ */
+const OWN: Record<string, NonNullable<PlaceMeta['fly']> & { move?: [number, number, number, number]; up?: number }> = {
+  kiritimati: { move: [-0.016, 0, 0.067, 0.06] },
+  auckland: { move: [-0.017, 0, 0.067, 0.06], drop: 0.58 },
+  suva: { move: [-0.016, 0, 0.047, 0.06], drop: 0.7 },
+  sydney: { move: [-0.052, -0.01, 0.2, 0.25] },
+  'port-moresby': { move: [0.033, 0, 0.114, -0.12] },
+  tokyo: { move: [0.095, -0.01, 0.13, -0.25], up: 1, from: 1.4, drop: 0.58, over: 0.76, lift: 1.5 },
+  seoul: { move: [-0.081, -0.01, 0.065, 0.12], from: 1.7, glide: 2.5, over: 0.76 },
+  'san-fernando': { move: [-0.121, 0, -0.07, 0] },
+  'ho-chi-minh-city': { move: [-0.14, -0.01, 0.032, 0.12], drop: 0.58 },
+  kochi: { move: [-0.016, 0, 0.047, 0.06] },
+  lalibela: { move: [-0.047, -0.01, 0.221, 0.25], drop: 0.7, over: 0.88 },
+  nairobi: { move: [-0.046, -0.01, 0.081, 0.18], over: 0.88 },
+  kyiv: { move: [-0.05, 0, -0.087, 0], drop: 0.7, over: 0.88 },
+  'cape-town': { move: [0.182, 0.013, -0.261, 0.22], from: 1.7, drop: 0.7, over: 0.76 },
+  lagos: { move: [0, -0.01, 0, 0], drop: 0.58, over: 0.88 },
+  naples: { move: [-0.055, 0, 0.199, 0.25], drop: 0.7 },
+  barcelona: { move: [0.037, -0.01, 0.164, -0.18], drop: 0.7 },
+  london: { move: [0.032, 0, 0.114, -0.12] },
+  accra: { move: [-0.213, -0.03, -0.01, 0.25], from: 1.4, drop: 0.7, over: 0.88, lift: 1.2 },
+  reykjavik: { move: [0.033, 0, 0.057, -0.06] },
+  praia: { move: [0, -0.01, 0, 0] },
+  nuuk: { move: [-0.035, -0.02, 0.159, 0.18] },
+  salvador: { move: [0.007, 0, -0.033, -0.06] },
+  'buenos-aires': { move: [0, 0, 0.02, 0], from: 1.7, drop: 0.7, over: 0.76 },
+  caracas: { move: [-0.065, -0.01, 0.196, 0.25], drop: 0.7 },
+  'san-juan': { move: [-0.015, -0.01, 0.084, 0.12] },
+  bogota: { move: [0.074, 0.01, 0.258, -0.18], drop: 0.7 },
+  kingston: { move: [0.017, 0, 0.01, 0] },
+  'new-orleans': { move: [-0.038, -0.01, 0.144, 0.18] },
+  oaxaca: { move: [0.16, -0.01, 0.277, 0], from: 1.7, drop: 0.7, over: 0.76 },
+  vancouver: { move: [-0.033, 0, 0.094, 0.12] },
+  anchorage: { move: [-0.027, 0, 0.116, 0.12] },
+  honolulu: { move: [0.032, 0, 0.094, -0.12] },
+  'pago-pago': { move: [0.033, 0, 0.037, -0.06], from: 1.7 },
+}
 
 export class Place {
   scene = new THREE.Scene(); light: Light = makeLight(); mini!: Mini; landmark?: Mini; meta!: PlaceMeta; hot = { value: Array.from({ length: HOT }, () => new THREE.Vector4(0, -99, 0, 0)) }; hotR = { value: new Float32Array(HOT) }
@@ -32,7 +74,8 @@ export class Place {
   }
   async load() {
     const [d, l] = await Promise.all([fetchMini(`${this.base}pl/${this.id}.bin`), fetchMini(`${this.base}lm/${this.id}.bin`).catch(() => null)])
-    this.mini = makeMini(d, this.light); this.meta = d.head.meta as PlaceMeta; const m = this.meta
+    this.mini = makeMini(d, this.light); this.meta = structuredClone(d.head.meta as PlaceMeta); const m = this.meta, own = OWN[this.id]
+    if (own) { const { move, up = 0, ...fly } = own; m.fly = { ...m.fly, ...fly }; m.circle.y += up; move?.forEach((v, i) => (m.land[i] += v)) }
     const mat = this.mini.solid.material as THREE.ShaderMaterial; mat.uniforms.uHot = this.hot; mat.uniforms.uHotR = this.hotR
     mat.vertexShader = mat.vertexShader.replace('void main(){', `uniform vec4 uHot[${HOT}]; uniform float uHotR[${HOT}]; varying float vHot; void main(){ vHot=0.;`).replace('vCol=aCol;', `for(int i=0;i<${HOT};i++){ float hd=length(p.xz-uHot[i].xz); float k=uHot[i].w*smoothstep(uHotR[i],uHotR[i]*.6,hd)*step(uHot[i].y-.05,p.y)*step(p.y,uHot[i].y+uHotR[i]*2.2); p.y+=k*abs(sin(uTime*7.+float(i)))*.035; vHot=max(vHot,k); } vCol=aCol;`)
     mat.fragmentShader = mat.fragmentShader.replace('varying float vTw;', 'varying float vTw; varying float vHot;').replace('vec3 col=alb*light;', 'light+=vec3(1.,.78,.5)*vHot*1.1; vec3 col=alb*light;')
@@ -48,21 +91,24 @@ export class Place {
     const turn = (v: THREE.Vector3) => v.applyAxisAngle(new THREE.Vector3(0, 1, 0), face - Math.PI)
     const m = turn(loc(moon)); m.y = Math.max(m.y, 0.32); this.light.uMoonDir.value.copy(m.normalize()); void sun
   }
-  /** Where Santa is, ms after arriving. A pure function of time, like everything else about him. */
+  /** Where Santa is, ms after arriving, which way the team points (h, level) and how far it tips up or down (tip). A pure function of time, like everything else about him. */
   santa(ms: number, calm: boolean) {
-    const m = this.meta, C = m.circle, L = new THREE.Vector3(m.land[0], m.land[1], m.land[2]), turnMs = 11000, a0 = Math.atan2(L.x - C.x, L.z - C.z), at = (t: number) => { const a = a0 + 2.6 - ((t - CIRCLE_END) / turnMs) * Math.PI * 2 * -1; return new THREE.Vector3(C.x + Math.sin(a) * C.r, C.y + Math.sin(a * 2) * 0.25, C.z + Math.cos(a) * C.r) }
-    const path = (t: number): THREE.Vector3 => {
-      if (t < CIRCLE_END) return at(t)
-      const head = new THREE.Vector3(Math.sin(m.land[3]), 0, Math.cos(m.land[3]))
-      if (t < LAND_END) { const e = (t - CIRCLE_END) / (LAND_END - CIRCLE_END), p0 = at(CIRCLE_END), v0 = at(CIRCLE_END + 100).sub(p0).multiplyScalar((LAND_END - CIRCLE_END) / 100 * 0.55), v1 = head.clone().multiplyScalar(4.2), e2 = e * e, e3 = e2 * e; return p0.multiplyScalar(2 * e3 - 3 * e2 + 1).addScaledVector(v0, e3 - 2 * e2 + e).addScaledVector(L, -2 * e3 + 3 * e2).addScaledVector(v1, e3 - e2).setY(Math.max(L.y, 0) + (at(CIRCLE_END).y - L.y) * Math.pow(1 - smooth(e), 1.3)) }
-      if (t < LEAVE) { const e = (t - LAND_END) / 1000; return calm || e > 1.6 ? L.clone() : L.clone().setY(L.y + 0.075 * Math.exp(-3 * e) * Math.abs(Math.sin(e * 6.5))) } // the runners touch, bounce and settle
-      const e = (t - LEAVE) / (RISE_END - LEAVE); return L.clone().addScaledVector(head, 26 * e * e * e + 3 * e * e).setY(L.y + 13 * Math.pow(Math.max(0, e - 0.12), 2))
+    const m = this.meta, C = m.circle, L = new THREE.Vector3(m.land[0], m.land[1], m.land[2]), head = new THREE.Vector3(Math.sin(m.land[3]), 0, Math.cos(m.land[3])), { from = 2, drop = 0.85, glide = 4, over = 1, lift = 0.9 } = m.fly ?? {}
+    // He circles the way round that brings him to the landing place already facing along it, so the long team never has to swing about over the houses.
+    const w = ((Math.sin(m.land[3]) < 0 ? -1 : 1) * Math.PI * 2) / 11000, a1 = Math.atan2(L.x - C.x, L.z - C.z) - Math.sign(w) * from, T = LAND_END - CIRCLE_END, ang = (t: number) => a1 + (t - CIRCLE_END) * w, at = (t: number) => { const a = ang(t); return new THREE.Vector3(C.x + Math.sin(a) * C.r, C.y + Math.sin(a * 2) * 0.25, C.z + Math.cos(a) * C.r) }
+    const path = (t: number): { p: THREE.Vector3; h: THREE.Vector3 } => {
+      if (t < CIRCLE_END) { const a = ang(t) + (Math.sign(w) * Math.PI) / 2; return { p: at(t), h: new THREE.Vector3(Math.sin(a), 0, Math.cos(a)) } }
+      if (t < LAND_END) { // one even curve, slowing down all the way; he is over the landing place while still above the trees, and sinks the last bit almost straight down
+        const e = (t - CIRCLE_END) / T, u = 1 - Math.pow(1 - Math.min(1, e / over), 2), u2 = u * u, u3 = u2 * u, p0 = at(CIRCLE_END), v0 = path(CIRCLE_END - 1).h.multiplyScalar(Math.abs(w) * C.r * T * over * 0.5), v1 = head.clone().multiplyScalar(glide), y0 = p0.y - L.y
+        const p = p0.clone().multiplyScalar(2 * u3 - 3 * u2 + 1).addScaledVector(v0, u3 - 2 * u2 + u).addScaledVector(L, 3 * u2 - 2 * u3).addScaledVector(v1, u3 - u2), h = p0.multiplyScalar(6 * u2 - 6 * u).addScaledVector(v0, 3 * u2 - 4 * u + 1).addScaledVector(L, 6 * u - 6 * u2).addScaledVector(v1, 3 * u2 - 2 * u).setY(0).normalize()
+        return { p: p.setY(L.y + y0 * Math.pow(1 - smooth(e), drop) + 0.5 * Math.cos(a1 * 2) * w * T * e * Math.pow(1 - e, 4)), h }
+      }
+      if (t < LEAVE) { const e = (t - LAND_END) / 1000; return { p: calm || e > 1.6 ? L.clone() : L.clone().setY(L.y + 0.075 * Math.exp(-3 * e) * Math.abs(Math.sin(e * 6.5))), h: head } } // the runners touch, bounce and settle
+      const e = (t - LEAVE) / (RISE_END - LEAVE); return { p: L.clone().addScaledVector(head, 26 * e * e * e + 3 * e * e).setY(L.y + lift * smooth(e / 0.22) + 13 * Math.pow(Math.max(0, e - 0.12), 2)), h: head } // up first, then away
     }
-    const p = path(ms), f = path(ms + 350).sub(path(ms - 350)); // the way he is heading, smoothed over most of a second
-    const still = f.length() < 0.0006; if (still) f.set(Math.sin(m.land[3]), 0, Math.cos(m.land[3])); f.normalize()
-    if (ms < LEAVE) f.lerp(new THREE.Vector3(Math.sin(m.land[3]), 0, Math.cos(m.land[3])), smooth((ms - LAND_END + 1900) / 1800)).normalize() // level for the touchdown: the little bounce must not tip the sleigh
-    const run = ms < CIRCLE_END ? 1 : ms < LAND_END ? smooth((LAND_END - ms) / 3500) : ms < LEAVE ? 0 : smooth((ms - LEAVE + 1500) / 1500), bank = ms < CIRCLE_END ? (calm ? 0.12 : 0.36) : ms < LAND_END ? 0.36 * (1 - smooth((ms - CIRCLE_END) / 5000)) : 0
-    return { p, f, run, bank }
+    const { p, h } = path(ms), q = path(ms + 60).p.sub(p), up = p.y - L.y, tip = ms > LAND_END - 60 && ms < LEAVE ? 0 : Math.atan2(q.y, Math.max(Math.hypot(q.x, q.z), 0.07)) * smooth(up / (ms < LEAVE ? 1.6 : 0.7)) // near the ground the team stays level: no reindeer noses, no runners in the roof
+    const run = ms < CIRCLE_END ? 1 : ms < LAND_END ? smooth((LAND_END - ms) / 3500) : ms < LEAVE ? 0 : smooth((ms - LEAVE + 1500) / 2400), bank = Math.sign(w) * (ms < CIRCLE_END ? (calm ? 0.12 : 0.36) : ms < LAND_END ? (calm ? 0.12 : 0.36) * (1 - smooth((ms - CIRCLE_END) / 6000)) : 0)
+    return { p, f: h.clone().multiplyScalar(Math.cos(tip)).setY(Math.sin(tip)), run, bank }
   }
   poseTeam(team: Team, ms: number, calm: boolean) {
     const s = this.santa(ms, calm), T = team.group, k = this.meta.teamScale ?? 0.17, f = s.f, up = new THREE.Vector3(0, 1, 0).applyAxisAngle(f, -s.bank), r = new THREE.Vector3().crossVectors(up, f).normalize(); up.crossVectors(f, r)
