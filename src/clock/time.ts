@@ -22,12 +22,18 @@ export function parsePreview(search: string): { t: number; speed: number } | nul
   return { t, speed }
 }
 
-/** Reads the time from one response. The header has whole seconds, so aim for the middle of that second. */
-export function offsetFrom(dateHeader: string | null, ageHeader: string | null, sent: number, received: number): number | null {
+/**
+ * Reads the time from one response. The header has whole seconds, so aim for the middle of that second.
+ * Some networks keep the Date of the saved copy and say how old it is (Age); others, GitHub Pages among them, send a fresh Date
+ * and an Age as well. Adding the Age there would put the clock up to ten minutes fast. Expires tells the two apart, and if it
+ * is missing the reading nearest to this device's own clock is used.
+ */
+export function offsetFrom(dateHeader: string | null, ageHeader: string | null, sent: number, received: number, expires: string | null = null, cache: string | null = null): number | null {
   const d = dateHeader ? Date.parse(dateHeader) : NaN
   if (Number.isNaN(d)) return null
-  const age = Number(ageHeader) || 0
-  const off = d + age * 1000 + 500 - (sent + received) / 2
+  const age = (Number(ageHeader) || 0) * 1000, mid = (sent + received) / 2, fresh = d + 500 - mid, old = fresh + age
+  const life = Number(/max-age=(\d+)/.exec(cache ?? '')?.[1]) * 1000, made = Date.parse(expires ?? '') - life // when the saved copy was made
+  const off = !age ? fresh : Number.isFinite(made) ? (Math.abs(d - made - age) <= Math.abs(d - made) ? fresh : old) : Math.abs(fresh) <= Math.abs(old) ? fresh : old
   return Math.abs(off) < 1500 ? 0 : off
 }
 
@@ -43,7 +49,7 @@ export function createTimeSource(win: Window = window): TimeSource {
       url.search = '?clock=' + Math.floor(p0 * 1000).toString(36) + Math.random().toString(36).slice(2, 7)
       const r = await fetch(url, { method: 'HEAD', cache: 'no-store', credentials: 'omit' })
       const received = sent + (performance.now() - p0)
-      const o = offsetFrom(r.headers.get('date'), r.headers.get('age'), sent, received)
+      const o = offsetFrom(r.headers.get('date'), r.headers.get('age'), sent, received, r.headers.get('expires'), r.headers.get('cache-control'))
       if (o !== null) offset = o
     } catch { /* offline: keep what we have */ }
   }

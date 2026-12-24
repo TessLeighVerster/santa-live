@@ -88,9 +88,18 @@ export class Play {
   }
   tray(): NonNullable<SceneCode['tray']> { return this.code?.tray ?? (this.app.place?.meta.hot ?? []).slice(0, 1).map(q => ({ id: q.id, label: q.label, run: () => this.hot(q.id) })) }
 
+  /** Santa is always in his seat. If anything ever knocks a part of him out of place (a bad number, a lost parent), he is back in the next frame. */
+  private seat() {
+    const T = this.T, ok = (o: THREE.Object3D) => [o.position.x, o.position.y, o.position.z, o.rotation.x, o.rotation.y, o.rotation.z, o.scale.x].every(Number.isFinite)
+    const put = (o: THREE.Object3D, parent: THREE.Object3D, x: number, y: number, z: number, far: number, rx = 0) => { if (o.parent !== parent) parent.add(o); o.visible = true; if (!ok(o) || Math.hypot(o.position.x - x, o.position.y - y, o.position.z - z) > far) { o.position.set(x, y, z); o.rotation.set(rx, 0, 0); o.scale.setScalar(1) } }
+    put(T.santa, T.group, 0, 0.5, -0.03, 0.01); put(T.arm, T.santa, -0.22, 0.38, 0.02, 0.01); put(T.hat, T.santa, 0, 0.7, -0.012, this.hatT >= 0 ? 99 : 0.01, -0.12); T.santa.scale.setScalar(1)
+    if (![this.wave, this.idle, this.asleep].every(Number.isFinite)) { this.wave = this.idle = this.asleep = 0 }
+  }
+
   // ---------- every frame
   private frame(ms: number, dt: number, t: number) {
     this.t = t; const T = this.T, calm = this.app.calm; if (!T.deerInfo) return
+    this.seat()
     this.burst.px(this.app.renderer.domElement.height / (2 * Math.tan((this.cam.fov * Math.PI) / 360)))
     if (this.bubbleT > 0 && (this.bubbleT -= dt) <= 0) this.bubble.className = ''
     // waving, and nodding off
@@ -99,7 +108,7 @@ export class Play {
     if (this.asleep > 0) { this.asleep += dt; if (this.asleep > 8 && this.asleep - dt <= 8) { this.react(1, 'nudge', false); this.sound.api.shot('bells') } if (this.asleep > 9) { this.asleep = 0; this.idle = -45; this.wave = 1.6; this.speak(this.at(0, 2.2, 0), 'Oh! Ho ho!') } else if (Math.floor(this.asleep / 2.6) !== Math.floor((this.asleep - dt) / 2.6)) this.speak(this.at(0.1, 1.8, 0), 'z z z') }
     const doze = this.asleep > 0 ? ease(this.asleep / 2) : 0; T.santa.rotation.x += ((doze * 0.42 + (calm ? 0 : Math.sin(t * 1.3) * 0.02)) - T.santa.rotation.x) * Math.min(1, dt * 4); void flying
     // he turns round to wave at you
-    const local = T.group.worldToLocal(this.v.copy(this.cam.position)), turn = this.wave > 0.35 ? Math.max(-0.95, Math.min(0.95, Math.atan2(local.x, local.z))) : 0; T.santa.rotation.y += (turn - T.santa.rotation.y) * Math.min(1, dt * 7)
+    const local = T.group.worldToLocal(this.v.copy(this.cam.position)), turn = this.wave > 0.35 ? Math.max(-0.95, Math.min(0.95, Math.atan2(local.x, local.z) || 0)) : 0; T.santa.rotation.y += (turn - T.santa.rotation.y) * Math.min(1, dt * 7)
     // the hat falls off, a reindeer catches it, and gives it back
     if (this.hatT >= 0) { this.hatT += dt; const home = new THREE.Vector3(0, 0.7, -0.012), s = T.slots[this.hatHost], host = new THREE.Vector3(s.x, 1.27, s.z + 0.5).sub(T.santa.position).applyAxisAngle(new THREE.Vector3(0, 1, 0), -T.santa.rotation.y), a = this.hatT, go = ease(a / 1.1), back = ease((a - 5.2) / 1); const k = go - back; T.hat.position.copy(home).lerp(host, k); T.hat.position.y += Math.sin(Math.PI * k) * (k > 0 && k < 1 ? 0.75 : 0); T.hat.rotation.set(-0.12 - Math.sin(k * Math.PI) * 5, 0, k * 0.25); if (a > 1.05 && a - dt <= 1.05) { this.react(this.hatHost, 'eat', false); this.sound.api.shot('bells') } if (a > 6.3) { this.hatT = -1; T.hat.position.copy(home); T.hat.rotation.set(-0.12, 0, 0) } }
     // reindeer heads

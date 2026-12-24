@@ -87,6 +87,18 @@ group('time source', () => {
     expect(offsetFrom('Thu, 24 Dec 2026 22:00:00 GMT', '0', now - 50, now + 50)).toBe(0)
     expect(offsetFrom(null, null, now, now)).toBeNull()
   })
+  it('is not fooled by the age of a saved copy', () => {
+    const now = Date.parse('2026-12-24T17:03:10.400Z'), read = (date: string, age: string, exp: string | null, cc: string | null = 'max-age=600', device = now) => offsetFrom(date, age, device - 40, device + 40, exp, cc)!
+    // GitHub Pages: a fresh Date and the age of the copy as well
+    expect(read('Thu, 24 Dec 2026 17:03:10 GMT', '24', 'Thu, 24 Dec 2026 17:12:45 GMT')).toBe(0)
+    expect(read('Thu, 24 Dec 2026 17:03:10 GMT', '598', 'Thu, 24 Dec 2026 17:03:12 GMT')).toBe(0)
+    // a network that keeps the old Date
+    expect(read('Thu, 24 Dec 2026 16:53:12 GMT', '598', 'Thu, 24 Dec 2026 17:03:12 GMT')).toBe(0)
+    // no Expires: the reading nearest to the device wins
+    expect(read('Thu, 24 Dec 2026 17:03:10 GMT', '598', null, null)).toBe(0)
+    // a device that is an hour slow is still put right, with a fresh Date and an old copy
+    expect(Math.abs(read('Thu, 24 Dec 2026 17:03:10 GMT', '598', 'Thu, 24 Dec 2026 17:03:12 GMT', 'max-age=600', now - 3_600_000) - 3_600_000)).toBeLessThan(1000)
+  })
   it('reads the preview address', () => {
     expect(parsePreview('?t=2026-12-24T22:00:00Z&speed=60')).toEqual({ t: Date.parse('2026-12-24T22:00:00Z'), speed: 60 })
     expect(parsePreview('')).toBeNull()
