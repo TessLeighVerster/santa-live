@@ -11,9 +11,9 @@ export function build(k: Kit) {
   // ---- the dock: wet planks on beams and round piles
   for (let i = 0; i < 21; i++) { const x = -0.74 + i * 0.074, z0 = -0.27 + k.rnd(-0.006, 0.006), z1 = 0.47 + k.rnd(-0.012, 0.012), lim = Math.sqrt(0.885 ** 2 - x * x), b = Math.min(z1, lim); k.add(faces(0.0695, 0.02, b - z0, 'RLTF'), { color: k.pick(['#5d5148', '#6b5c4f', '#52483f', '#75665a']), grain: 0.65, metal: wet, vary: 0.12 }, { x, y: Y - 0.02 + k.rnd(0.0022), z: (z0 + b) / 2 }); for (const z of [z0 + 0.04, b - 0.05]) k.add(spot(k, 0.0038, 4), { color: '#1c1a1a', metal: 0.4 }, { x: x + 0.018, y: Y + 0.0025, z, rx: -Math.PI / 2 }) }
   for (const z of [0.43, 0.1]) k.add(faces(1.5, 0.036, 0.05, 'RLF'), { color: '#463a31', grain: 0.8, metal: 0.2 }, { y: Y - 0.056, z }); for (let i = 0; i < 6; i++) k.add(turned([[0.038, 0], [0.034, Y - 0.02]], 9), { color: '#4d4037', grain: 0.85, moss: 0.4, metal: 0.2 }, { x: -0.65 + i * 0.26, z: 0.445 })
-  // dark water in the gap and along the front, for the lights to lie in
+  // dark water in the gap, for the lights to lie in
   const pool = (z0: number, z1: number, y: number) => { const l: P3[] = [], n = 16, X = (u: number, z: number): P3 => [(u * 2 - 1) * Math.sqrt(Math.max(0, 0.885 ** 2 - z * z)), y, z]; for (let i = 0; i < n; i++) { const a = X(i / n, z1), b = X((i + 1) / n, z1), c = X((i + 1) / n, z0), d = X(i / n, z0); l.push(a, b, c, a, c, d) } k.water(k.soup(l), { color: '#0c2b3d', foam: 0.05 }) }
-  pool(-0.45, -0.2, 0.03); pool(0.3, 0.6, 0.012); pool(0.6, 0.82, 0.012)
+  pool(-0.45, -0.2, 0.03)
 
   // ---- the ship: a tall dark side, red below the waterline mark, brass-rimmed portholes
   const hullZ = (x: number, y: number) => -0.44 - 0.1 * Math.pow(Math.max(0, (x + 0.1) / 0.85), 2.2) * (1.25 - y * 0.55) - 0.05 * Math.pow(Math.max(0, -x - 0.45) / 0.4, 2), ny = 6, nx = 14, top = (x: number) => 0.72 + 0.11 * Math.pow(Math.max(0, x + 0.1) / 0.85, 2), hp: number[] = [], hc: number[] = []

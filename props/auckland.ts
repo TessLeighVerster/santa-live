@@ -51,7 +51,7 @@ export function build(k: Kit) {
   soil.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3)); k.add(new THREE.BufferGeometry().copy(soil), { color: '#ffffff', grain: 0.7, vary: 0 })
   const wt: P3[] = [], W = (a: number, r: number): P3 => [Math.sin(a) * r, 0.012, 0.36 + Math.cos(a) * r * 0.66]
   for (let i = 0; i < 16; i++) { const a = -1.75 + (i / 16) * 3.5, b = -1.75 + ((i + 1) / 16) * 3.5; for (const [r, s] of [[0, 0.4], [0.4, 0.78]]) wt.push(W(a, r), W(a, s), W(b, s), W(a, r), W(b, s), W(b, r)) }
-  k.water(k.soup(wt), { color: '#0f4358', foam: 0.12 })
+  k.add(k.soup(wt), { color: '#1f4a5a', grain: 0.45, metal: 0.4, vary: 0 }) // still, dark shallows: moving water here only mirrored the lamps as a gold patch on the lawn
   for (let i = 0; i < 15; i++) { const a = -1.5 + (i / 14) * 3 + k.rnd(-0.06, 0.06), e = edge(a) + k.rnd(-0.03, 0.05), s = k.rnd(0.12, 0.2); k.add(new THREE.IcosahedronGeometry(s / 2, 0), { color: k.pick(['#4c4a4b', '#5d5852', '#3f4146', '#6b635a']), grain: 0.95, moss: 0.35, metal: 0.12 }, { x: Math.sin(a) * e, z: Math.cos(a) * e, y: k.rnd(0.015, 0.05), rx: k.rnd(3), ry: k.rnd(3), sy: 0.75 }) }
   for (let i = 0; i < 7; i++) { const a = k.rnd(-1.2, 1.2); k.add(new THREE.OctahedronGeometry(k.rnd(0.02, 0.04), 0), { color: '#454649', grain: 0.9, metal: 0.2 }, { x: Math.sin(a) * 0.76, z: 0.38 + Math.cos(a) * k.rnd(0.3, 0.46), y: 0.012, ry: k.rnd(3) }) }
 

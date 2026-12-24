@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { Geo, Kit, M, P2, P3 } from '../tools/kit.ts'
 // A deep, frosted window in a pale yellow house. A grandfather holds a spoonful of kutia out to the frost; a girl peeps over the sill. Didukh, clay bowl, one candle.
-export const meta = { r: 0.9, h: 1.4, hot: [{ id: 'spoon', label: 'Spoonful of kutia', p: [-0.17, 0.55, 0.32], r: 0.12 }, { id: 'didukh', label: 'Didukh, a sheaf of wheat', p: [-0.41, 0.38, 0.13], r: 0.12 }, { id: 'star', label: 'First star', p: [0.42, 1.29, 0.05], r: 0.1 }] }
+export const meta = { r: 0.9, h: 1.4, hot: [{ id: 'spoon', label: 'Spoonful of kutia', p: [-0.17, 0.55, 0.32], r: 0.12 }, { id: 'didukh', label: 'Didukh, a sheaf of wheat', p: [-0.41, 0.38, 0.13], r: 0.12 }, { id: 'star', label: 'First star', p: [0.06, 2.62, 0.05], r: 0.1 }] }
 const flat = (pts: P2[]): Geo => { const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(...p)))); g.deleteAttribute('uv'); return g }
 /** Soft snow lying on something: w along x, d along z. */
 const drift = (k: Kit, w: number, d: number, h: number, nx: number, nz: number, lump = 0.4): Geo => {
@@ -79,5 +79,5 @@ export function build(k: Kit) {
   k.add(drift(k, 1.56, 0.46, 0.07, 24, 8, 0.5), SNOW, { z: 0.16 }); k.add(drift(k, 1.0, 0.3, 0.035, 14, 5, 0.5), SNOW, { x: 0.05, z: 0.4 })
   k.in({ x: 0.3, y: 0.045, z: 0.3, ry: -0.06 }, () => { k.add(k.box(0.46, 0.022, 0.12, 0.005), WOOD, { y: 0.09 }); for (const s of [-1, 1]) k.add(k.box(0.025, 0.1, 0.1, 0), WOOD, { x: s * 0.18, y: -0.01 }); k.add(drift(k, 0.43, 0.11, 0.03, 12, 3), SNOW, { y: 0.112 }) })
   k.in({ x: -0.6, y: 0.03, z: 0.3 }, () => { for (let i = 0; i < 11; i++) { const t = k.rnd(6.28), h = k.rnd(0.13, 0.25), q: P3 = [Math.cos(t) * h * 0.55, h, Math.sin(t) * h * 0.4]; k.add(k.bar([0, 0, 0], q, 0.0045, 3), { color: '#5a4032', grain: 0.6 }); if (i % 2) k.add(k.sphere(0.012, 5, 4), SNOW, { x: q[0], y: q[1] - 0.008, z: q[2] }); else k.add(k.sphere(0.009, 5, 4), { color: '#d63a34', grain: 0 }, { x: q[0] * 0.8, y: q[1] * 0.8 - 0.01, z: q[2] * 0.8 }) } })
-  const ray = (n: number, R: number, r: number): P2[] => Array.from({ length: n * 2 }, (_, i) => { const t = (i / (n * 2)) * 6.2832 + Math.PI / 2, q = i % 2 ? r : i % 4 ? R * 0.5 : R; return [Math.cos(t) * q, Math.sin(t) * q] }); k.add(k.extrude(ray(8, 0.07, 0.013), 0.008), { color: '#e8f3ff', emit: 1, anim: 'twinkle', vary: 0 }, { x: 0.42, y: 1.33, z: 0.05 }); k.mist(0.42, 1.33, 0.05, 0.14, 0.2, '#bfe0ff')
+  const ray = (n: number, R: number, r: number): P2[] => Array.from({ length: n * 2 }, (_, i) => { const t = (i / (n * 2)) * 6.2832 + Math.PI / 2, q = i % 2 ? r : i % 4 ? R * 0.5 : R; return [Math.cos(t) * q, Math.sin(t) * q] }); k.add(k.extrude(ray(8, 0.07, 0.013), 0.008), { color: '#e8f3ff', emit: 1, anim: 'twinkle', vary: 0 }, { x: 0.06, y: 2.65, z: 0.05 }); k.mist(0.06, 2.65, 0.05, 0.16, 0.2, '#bfe0ff')
 }

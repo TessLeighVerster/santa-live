@@ -7,7 +7,7 @@ const BAND: { id: string; label: string; x: number; z: number; ry: number; play:
 const street = (z: number) => 0.085 * Math.max(0, 1.2 - z) // the hill climbs away from us
 export const meta = {
   viewFrom: 0, height: 2.4, radius: 7, focus: [0, 0.56, -0.1], dist: 4.1, pitch: 0.12, fov: 34, land: [-0.86, street(-0.55) + 0.03, -0.6, 1.36],
-  landmark: { x: 0.2, y: -0.55, z: -14.5, s: 2.15 }, circle: { x: 0, y: 4.3, z: -8.5, r: 4.6 }, palette: ['#FFB24A', '#ff7a59', '#4fd0c0'], hot: BAND.map(b => ({ id: b.id, label: b.label, p: [b.x, street(b.z), b.z], r: 0.2 })), teamScale: 0.215,
+  landmark: { x: 0.2, y: -0.55, z: -14.5, s: 2.15 }, circle: { x: 0, y: 4.3, z: -8.5, r: 3 }, palette: ['#FFB24A', '#ff7a59', '#4fd0c0'], hot: BAND.map(b => ({ id: b.id, label: b.label, p: [b.x, street(b.z), b.z], r: 0.2 })), teamScale: 0.215,
 }
 export const bakeOptions = { aoDist: 0.7, fine: 0.13, coarse: 0.8, maxTris: 78000 }
 

@@ -18,13 +18,13 @@ export function build(k: Kit) {
   const H = (x: number, z: number) => land(k, x, z), snow = { color: '#c4d4e0', grain: 0.25, vary: 0.02 }
   // ---- ground and mountain in one piece: snow, with dark rock where it is too steep or windblown
   const R = 21, S = 54, pos: number[] = [], nor: number[] = [], col: number[] = [], e = 0.012, P = (i: number, j: number): P3 => { const r = (0.88 * i) / R, a = (j / S) * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r; return [x, i === R ? 0 : H(x, z), z] }
-  const put = (p: P3) => { const v = new THREE.Vector3(H(p[0] - e, p[2]) - H(p[0] + e, p[2]), 2 * e, H(p[0], p[2] - e) - H(p[0], p[2] + e)).normalize(), wild = k.fbm(p[0] * 7, p[2] * 7 + p[1] * 5, 3), star = smooth(0.37, 0.27, Math.hypot(p[0] - 0.03, p[1] - 0.6)), rock = p[1] < 0.12 ? 0 : smooth(-0.02, 0.2, wild + 0.3 * (0.42 - v.y) + 0.35 * Math.abs(v.x) - 0.06) * (1 - star * 0.86), c = new THREE.Color(mix('#b4c8d8', '#2f3b47', rock)); pos.push(...p); nor.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b) }
+  const put = (p: P3) => { const v = new THREE.Vector3(H(p[0] - e, p[2]) - H(p[0] + e, p[2]), 2 * e, H(p[0], p[2] - e) - H(p[0], p[2] + e)).normalize(), wild = k.fbm(p[0] * 7, p[2] * 7 + p[1] * 5, 3), star = smooth(0.33, 0.24, Math.hypot(p[0] - 0.03, p[1] - 0.6)), rock = p[1] < 0.12 ? 0 : smooth(-0.06, 0.12, wild + 0.24 * k.noise(p[0] * 15 + 4, p[1] * 2.4) /* gullies down the slope */ + 0.3 * (0.42 - v.y) + 0.35 * Math.abs(v.x) - 0.06) * (1 - star * 0.8), c = new THREE.Color(mix('#a9c6de', '#28333f', rock)); pos.push(...p); nor.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b) }
   for (let i = 0; i < R; i++) for (let j = 0; j < S; j++) { const a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), d = P(i, j + 1); for (const t of i ? [a, b, c, a, c, d] : [a, b, c]) put(t) }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); k.add(g, { color: '#ffffff', grain: 0.4, vary: 0 })
 
   // ---- the star: one zigzag line of warm bulbs lying on the slope, nothing in the middle
   const onFace = (x: number, y: number): P3 => { let z = 0.02; while (z > -0.6 && H(x, z) < y) z -= 0.004; return [x, y, z] }, cx = 0.03, cy = 0.6, tip = (i: number): P2 => { const a = (i * Math.PI) / 5, q = (i % 2 ? 0.105 : 0.25); return [cx + Math.sin(a) * q, cy + Math.cos(a) * q] }
-  for (let i = 0; i < 10; i++) { const a = tip(i), b = tip(i + 1); for (let j = 0; j < 7; j++) { const t = j / 7, p = onFace(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); k.add(k.sphere(j ? 0.0078 : 0.0092, 6, 4), { color: '#ffbe4a', emit: k.rnd(0.7, 0.85), vary: 0.03 }, { x: p[0], y: p[1] - 0.004, z: p[2] + 0.012 }); if (j === 0 || (j === 4 && i % 2 === 0)) k.lamp(p[0], p[1] + 0.01, p[2] + 0.055, { color: '#ffb23a', power: j ? 0.7 : 1, reach: 0.21 }) } }
+  for (let i = 0; i < 10; i++) { const a = tip(i), b = tip(i + 1); for (let j = 0; j < 7; j++) { const t = j / 7, p = onFace(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); k.add(k.sphere(j ? 0.0078 : 0.0092, 6, 4), { color: '#ffbe4a', emit: k.rnd(0.7, 0.85), vary: 0.03 }, { x: p[0], y: p[1] - 0.004, z: p[2] + 0.012 }); if (j === 0 || (j === 4 && i % 2 === 0)) k.lamp(p[0], p[1] + 0.01, p[2] + 0.055, { color: '#ffb23a', power: j ? 0.42 : 0.6, reach: 0.17 }) } }
 
   // ---- small wooden houses with snow on their roofs at the foot of the slope
   const cabin = (x: number, z: number, s: number, ry: number, c: string, lamp = 0) => k.in({ x, y: H(x, z) - 0.012, z, ry, s }, () => {
@@ -61,7 +61,7 @@ export function build(k: Kit) {
       }
     }); const ph = k.rnd(); for (let i = from; i < k.tris.length; i++) k.tris[i].phase = ph
   })
-  k.lamp(0.2, 0.3, 0.68, { color: '#ffd9a0', power: 1.25, reach: 0.42 }); k.lamp(0.1, 0.12, 0.5, { color: '#ffcf8c', power: 0.35, reach: 0.28 })
+  k.lamp(0.2, 0.3, 0.68, { color: '#ffe3bd', power: 0.85, reach: 0.38 }); k.lamp(0.1, 0.12, 0.5, { color: '#ffd9a8', power: 0.25, reach: 0.26 })
   for (let i = 0; i < 9; i++) { const x = 0.5 + i * 0.026 + (i % 2) * 0.02, z = 0.5 - i * 0.034 + (i % 2) * 0.034; k.add(turned([[0.0105, 0.0012], [0, 0.001]], 6), { color: '#5d7488', grain: 0.2 }, { x, y: H(x, z) + 0.0015, z, sz: 1.5, ry: 0.7 }) } // its tracks
 
   // ---- thin dark spruces with snow on their arms

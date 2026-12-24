@@ -17,7 +17,7 @@ function strung(k: Kit, p: Paint, kind: 'cuatro' | 'guitar', hip: number) {
 }
 
 export function build(k: Kit) {
-  const white = { color: '#e9e5da', grain: 0.3, vary: 0.02 }, iron = { color: '#1d2229', metal: 0.5, grain: 0.1 }, F = -0.2, blue = { color: '#2f7fc9', grain: 0.4, vary: 0 }, coral = { color: '#e8694c', grain: 0.4, vary: 0 }, wood = { color: '#7a4526', grain: 0.6 }
+  const white = { color: '#e9e5da', grain: 0.3, vary: 0.02 }, iron = { color: '#1d2229', metal: 0.5, grain: 0.1 }, F = -0.2, blue = { color: '#4a9fe6', grain: 0.36, vary: 0 }, coral = { color: '#e8694c', grain: 0.4, vary: 0 }, wood = { color: '#7a4526', grain: 0.6 }
   // the street of blue-grey glazed bricks that Old San Juan is known for, and a stone step along the wall
   k.add(turned([[0.88, 0], [0.87, 0.012], [0, 0.0125]], 36), { color: '#28323f', grain: 0.6, vary: 0 })
   for (let r = 0; r < 14; r++) for (let c = 0; c < 17; c++) { const x = -0.82 + c * 0.103 + (r % 2) * 0.05, z = -0.1 + r * 0.066; if (Math.hypot(x, z) > 0.82 || k.rnd() < 0.04) continue; const w = 0.047, d = 0.029; k.add(k.soup([[-w, 0, -d], [-w, 0, d], [w, 0, d], [-w, 0, -d], [w, 0, d], [w, 0, -d]]), { color: k.pick(['#5b7391', '#4c6583', '#6a7f98', '#587a8c', '#73809a']), grain: 0.55, metal: 0.28, vary: 0.14 }, { x, y: 0.0155 + k.rnd(0.003), z, ry: k.rnd(-0.04, 0.04) }) }

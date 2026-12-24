@@ -23,7 +23,7 @@ function wall(k: Kit, path: P2[], h: number, w: number) {
 }
 
 export function build(k: Kit) {
-  const clay = (c = '#b9784f') => ({ color: c, grain: 0.42, vary: 0.02 }), wood = { color: '#6d4a30', grain: 0.8, vary: 0.12 }, turq = { color: '#1fa5b0', grain: 0.45, vary: 0.02 }
+  const clay = (c = '#b9784f') => ({ color: c, grain: 0.42, vary: 0.02 }), wood = { color: '#6d4a30', grain: 0.8, vary: 0.12 }, turq = { color: '#1c86ea', grain: 0.45, vary: 0.02 }
   // packed earth with a paler lane that bends up to the door
   const lane = (z: number) => 0.2 * Math.sin((z + 0.2) * 1.9) - 0.06, inLane = (x: number, z: number) => Math.abs(x - lane(z)) < 0.135 && z > -0.3
   const R = 11, S = 36, pos: number[] = [], col: number[] = [], P = (i: number, j: number): P3 => { const r = (0.88 * i) / R, a = (j / S) * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r; return [x, i === R ? 0 : 0.02 + 0.005 * k.noise(x * 8, z * 8), z] }, put = (p: P3) => { const c = new THREE.Color(inLane(p[0], p[2]) ? mix('#a98560', '#bb9670', 0.5 + 0.5 * k.noise(p[0] * 9, p[2] * 9)) : mix('#7d5a40', '#94704f', 0.5 + 0.5 * k.noise(p[0] * 6, p[2] * 6))); pos.push(...p); col.push(c.r, c.g, c.b) }
