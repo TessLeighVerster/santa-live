@@ -17,3 +17,5 @@ fs.writeFileSync('dist/index.html', page('Santa, live: see where he is right now
 console.log(`${n} city pages`)
 
 for (const f of fs.existsSync('dist/pl') ? fs.readdirSync('dist/pl') : []) if (f.endsWith('-hero.bin')) fs.rmSync('dist/pl/' + f) // workbench tests, not scenes
+// HOLD_MUSIC=1 builds while recordings are still being cleared: every one without a full credit is left out of the site
+if (fs.existsSync('dist/audio')) { const ok = fs.existsSync('data/music/credits.json') ? JSON.parse(fs.readFileSync('data/music/credits.json', 'utf8')).map(c => c.file) : [], out = fs.readdirSync('dist/audio').filter(f => !ok.includes('audio/' + f)); if (out.length && !process.env.HOLD_MUSIC) throw new Error('uncredited recordings: ' + out.join(', ')); for (const f of out) fs.rmSync('dist/audio/' + f); if (out.length) console.log(`${out.length} recordings held back: no full credit yet`) }

@@ -24,7 +24,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .dock .sound{order:1;padding:0 16px;max-width:46vw;overflow:hidden}
 .dock .sound span{overflow:hidden;text-overflow:ellipsis}
 .dock #tray{order:2}
-@media(max-width:719px){.dock::after{content:"";order:2;flex-basis:100%;height:0}.dock .sound{font-size:15px;line-height:1.12;min-height:50px;padding:0 12px;gap:6px;max-width:calc(100vw - 32px - 224px)}.dock .sound.long{font-size:13.5px}.dock .sound span{white-space:normal;text-align:left}#tray .tool{width:41px}#tray .tool svg{width:25px;height:25px}.dock{gap:7px}}
+@media(max-width:719px){.dock::after{content:"";order:2;flex-basis:100%;height:0}.dock .sound{font-size:15px;line-height:1.12;min-height:50px;padding:0 12px;gap:6px;max-width:calc(100vw - 32px - 224px)}.dock .pill.sound{padding:0 10px;gap:5px}.dock .sound.long{font-size:13.5px}.dock .sound span{white-space:normal;text-align:left}#tray .tool{width:41px}#tray .tool svg{width:25px;height:25px}.dock{gap:7px}}
 @media(min-width:720px){.dock .ask{order:2}.dock #tray{order:3}}
 #tray{display:flex;padding:0 4px;border-radius:26px;gap:0}
 .slot{display:contents}
