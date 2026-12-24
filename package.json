@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run tests",
     "check:credits": "node scripts/check-credits.mjs",
-    "build": "npm run check:credits && node scripts/stops.mjs && npm run typecheck && vite build && node scripts/build-pages.mjs",
+    "build": "npm run check:credits && node scripts/stops.mjs && node scripts/check-scenes.mjs && npm run typecheck && vite build && node scripts/build-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

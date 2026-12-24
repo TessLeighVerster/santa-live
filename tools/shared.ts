@@ -13,7 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Kit, type Geo, type Mat, type P2, type P3, type Tri, lerp, mix, smooth } from './kit.ts'
-import { bake } from './bake.ts'
+import { bake, type BakeOptions } from './bake.ts'
 import type { PlaceMeta } from '../src/world/place.ts'
 
 export interface Scene { ground: string; season: 'snow' | 'cold' | 'mild' | 'tropical'; houses: string; houseColours: string[]; trees: string; treeAccent: string | null; glow: string[]; crowd: 'quiet' | 'some' | 'busy' }
@@ -175,10 +175,11 @@ function leafy(X: Ctx, x0: number, z: number, s: number, o: { y?: number; blosso
   const { k } = X, x = aside(X, x0, z, (o.flat ? 0.84 : 0.52) * s, 1.05 * s), y = o.y ?? X.H(x, z), lean = k.rnd(-0.1, 0.1)
   k.in({ x, y: y - 0.02, z, ry: k.rnd(6.28), s }, () => {
     const bark = { color: '#56402e', grain: 0.8 }, top = o.flat ? 0.78 : 0.6; k.add(fuse(k.tube([[0, 0, 0], [lean * 0.5, top * 0.5, 0], [lean, top, 0]], 0.05, 5, true, 4)), bark)
-    const far = z < -1.1 || Math.abs(x) > 2.1 || X.lod < 0.5, n = o.flat ? 8 : 7, spread = o.flat ? 0.46 : 0.27; for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.4; k.add(fuse(k.bar([lean * 0.7, top * 0.75, 0], [lean + Math.cos(a) * spread * 0.8, top + 0.14, Math.sin(a) * spread * 0.8], 0.02, 4)), bark) }
+    const far = z < -1.6 || Math.abs(x) > 2.6, n = o.flat ? 8 : 7, spread = o.flat ? 0.46 : 0.27; for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.4; k.add(fuse(k.bar([lean * 0.7, top * 0.75, 0], [lean + Math.cos(a) * spread * 0.8, top + 0.14, Math.sin(a) * spread * 0.8], 0.02, 4)), bark) }
     for (let i = 0; i < n; i++) { const a = i * 2.4, r = i ? spread * Math.sqrt(i / n) * 1.25 : 0, px = lean + Math.cos(a) * r, py = top + (o.flat ? 0.18 : 0.12 + (1 - r / spread) * 0.2) + k.rnd(0.06), pz = Math.sin(a) * r, R = o.flat ? k.rnd(0.2, 0.27) : k.rnd(0.22, 0.3); const bl = o.blossom && i % 3 !== 2
-      k.add(blob(k, R, o.flat ? 0.5 : 0.86, far ? 0 : 1), { color: bl ? mix(o.blossom!, '#7a1a1c', 0.15) : o.leaf ?? k.pick(X.leaf), grain: 0.85, anim: 'sway', vary: 0.14 }, { x: px, y: py, z: pz })
-      if (o.blossom) for (let j = 0; j < (far ? 4 : 7); j++) { const b = k.rnd(6.28), v = k.rnd(-0.1, 0.9); k.add(new THREE.TetrahedronGeometry(0.036, 0), { color: mix(o.blossom, '#ffd0a0', k.rnd(0.3)), grain: 0.1, vary: 0.2 }, { x: px + Math.cos(b) * R * 0.98 * Math.sqrt(1 - v * v), y: py + v * R * 0.9, z: pz + Math.sin(b) * R * 0.98 * Math.sqrt(1 - v * v) }) }
+      const sq = o.flat ? 0.5 : 0.86, base = o.leaf ?? k.pick(X.leaf); if (!far) { const L: P3[][] = [[], []], m = X.lod < 0.35 ? 15 : 22; for (let j = 0; j < m; j++) { const b = j * 2.4 + i, v = 1 - (1.55 * (j + 0.5)) / m, h = Math.sqrt(1 - v * v), D: P3 = [Math.cos(b) * h, v, Math.sin(b) * h], P0: P3 = [px + D[0] * R * 0.84, py + D[1] * R * 0.84 * sq, pz + D[2] * R * 0.84], l = k.rnd(0.12, 0.17), q = l * 0.36, S: P3 = [-Math.sin(b), 0, Math.cos(b)], U = 0.35 + 0.5 * Math.max(0, v), T: P3 = [P0[0] + D[0] * l, P0[1] + (D[1] * 0.6 + U * 0.35 - 0.25) * l, P0[2] + D[2] * l], M: P3 = [(P0[0] + T[0]) / 2, (P0[1] + T[1]) / 2 + l * 0.12, (P0[2] + T[2]) / 2]; L[j % 2].push(P0, [M[0] + S[0] * q, M[1], M[2] + S[2] * q], T, P0, T, [M[0] - S[0] * q, M[1], M[2] - S[2] * q]) } L.forEach((q, j) => k.add(k.soup(q), { color: j ? mix(base, '#b8d070', 0.16) : base, grain: 0.3, anim: 'sway', vary: 0.1 })) }
+      k.add(blob(k, far ? R : R * 0.93, sq, 0), { color: !far ? mix(base, '#0c1c14', 0.35) : bl ? mix(o.blossom!, '#7a1a1c', 0.15) : base, grain: 0.85, anim: 'sway', vary: 0.14 }, { x: px, y: py, z: pz })
+      if (o.blossom) for (let j = 0; j < (far ? 4 : bl ? 12 : 4); j++) { const b = k.rnd(6.28), v = k.rnd(-0.1, 0.9); k.add(new THREE.TetrahedronGeometry(far ? 0.036 : 0.045, 0), { color: mix(o.blossom, '#ffd0a0', k.rnd(0.3)), grain: 0.1, vary: 0.2 }, { x: px + Math.cos(b) * R * 0.98 * Math.sqrt(1 - v * v), y: py + v * R * 0.9, z: pz + Math.sin(b) * R * 0.98 * Math.sqrt(1 - v * v) }) }
       if (o.lit) for (let j = 0; j < 4; j++) { const b = k.rnd(6.28), v = k.rnd(-0.4, 0.8); k.add(dot(0.02), { color: X.pal[(i + j) % 3], emit: 0.85, anim: 'twinkle' }, { x: px + Math.cos(b) * R * 1.03 * Math.sqrt(1 - v * v), y: py + v * R * (o.flat ? 0.55 : 0.9), z: pz + Math.sin(b) * R * 1.03 * Math.sqrt(1 - v * v) }) } }
     if (o.lit) k.lamp(lean, top + 0.05, 0.34, { color: X.pal[0], power: 0.7, reach: 0.6 })
   }); block(X, x, z, 0.12 * s + 0.05)
@@ -616,7 +617,7 @@ function bay(X: Ctx) {
   const L: P2[] = [[hs * 1.95, 2.6], [hs * 1.75, 0.6], [hs * 1.95, -0.9], [hs * 2.3, -2.4], [hs * 2.0, -4]], fl = X.sc.houses === 'verandah' ? [1, 2, 1] : [1, 1, 2]; row(X, hs < 0 ? L : [...L].reverse(), { floors: fl, near: (_, z) => (z > -2.6 ? 2 : 1), w: X.sc.houses === 'open-walled' ? [0.95, 1.25] : [0.85, 1.05], d: 0.8, gap: 0.28 }); const M: P2[] = [[-hs * 1.75, 0.5], [-hs * 2.0, 2.7]]; row(X, hs > 0 ? M : [...M].reverse(), { floors: [1, 1, 2], near: () => 2, w: [0.9, 1.1], d: 0.8, gap: 0.3 }); backdrop(X, 26, () => [hs * k.rnd(3.4, 5.7), k.rnd(-4.6, 1.8)], [1, 1, 2])
   const bk: Boat[] = plan.v === 'yachts' ? ['yacht', 'yacht', 'gozzo'] : plan.v === 'gozzo' ? ['gozzo', 'gozzo', 'canoe'] : ['canoe', 'gozzo', 'canoe']; for (const [x, z, r, i] of [[-0.95 * sd, -1.6, 1.2, 0], [-2.4 * sd, -1.5, 1.9, 1], [1.0 * sd, -1.55, 1.75, 1], [-1.9 * sd, -3.6, 0.7, 0], [-3.3 * sd, -3.0, 1.0, 2], [0.5 * sd, -4.0, 1.6, 1], [-0.7 * sd, -4.9, 1.8, 0]] as const) boat(X, x, z, r, 0.9, bk[i], k.pick(['#2f7fae', '#c4472f', '#2f8f7a', '#d9a03a']))
   if (sand) boat(X, -sd * 1.32, -0.42, 0.7 * sd, 0.85, 'canoe', '#8a6440', X.H(-sd * 1.32, -0.42))
-  for (const [x, z, s] of [[-sd * 1.22, 0.15, 0.95], [sd * 1.25, -0.2, 1.0], [sd * 1.95, -1.75, 0.9], [-sd * 1.85, 1.3, 0.95], [sd * 1.85, 1.25, 0.95], [sd * 2.1, -3.1, 0.9], [sd * 3.2, 0.1, 1.1]] as const) if (free(X, x, z, -0.25)) anyTree(X, x, z, s, k.rnd() < 0.35)
+  for (const [x, z, s] of [[-sd * 1.22, 0.15, 0.95], [sd * 1.25, -0.2, 1.0], [sd * 1.95, -1.75, 0.9], [-sd * 1.85, 1.3, 0.95], [sd * 1.85, 1.25, 0.95], [sd * 2.1, -3.1, 0.9], [sd * 3.2, 0.1, 1.1]] as const) if (free(X, x, z, -0.25)) { if (X.id === 'auckland' && z > -1) palm(X, x, z, s * 0.72) /* tree ferns */; else anyTree(X, x, z, s, k.rnd() < 0.35) }
   if (has(X, 'light-tree')) { if (X.sc.trees === 'palm') palm(X, -sd * 1.0, -0.4, 0.95, { lit: true }); else lightTree(X, -sd * 1.12, -0.35, 0.72) } if (has(X, 'bonfires')) bonfire(X, -sd * 1.35, 0.75, 0.55)
   if (has(X, 'string-lights')) { festoon(X, [0.0, -0.6], 1.25); const q: P3[] = [[hs * 2.0, X.H(hs * 2, -3.3) + 0.6, -3.3], [hs * 2.0, X.H(hs * 2, -2.2) + 0.65, -2.2]]; bulbs(X, q[0], q[1], 9) }
   if (has(X, 'paper-stars')) for (let i = 0; i < 9; i++) { const x = -1.1 + ((i * 0.618) % 1) * 2.2, z = 0.02 - (i % 2) * 0.6; star(X, x, X.need(z) + k.rnd(0.3, 0.46), z, k.rnd(0.09, 0.14), [...X.pal, '#ff6fa8', '#fff0d0'][i % 5], { cord: 0.12 }) }
@@ -768,7 +769,8 @@ export function buildShared(k: Kit, data: Stop, prop: Prop | null, id: string, m
 const r2 = (v: number) => Math.round(v * 1000) / 1000
 
 // ---------------------------------------------------------------- baking
-const BASE = 35000 // triangles before lamplight cuts them finer
+const FULL = 512 // KB, a little under the 520 allowed
+const BASE = 36000 // triangles before lamplight cuts them finer
 const root = path.resolve(import.meta.dirname, '..')
 const load = async <T>(f: string): Promise<T | null> => { const p = path.join(root, f); if (!fs.existsSync(p)) return null; try { return (await import(pathToFileURL(p).href)) as T } catch (e) { console.log(`  ${f} could not be used: ${(e as Error).message.split('\n')[0]}`); return null } }
 /**
@@ -791,15 +793,19 @@ function snap(k: Kit) {
   const size = Math.max(...box.getSize(new THREE.Vector3()).toArray()), mid = box.getCenter(new THREE.Vector3()), done = new Set<THREE.Vector3>(), edge = (v: number, a: number, b: number) => v - a < 1e-6 || b - v < 1e-6
   for (const t of list) { for (const p of t.p) { if (done.has(p)) continue; done.add(p); const g = (size / 65534) * (Math.hypot(p.x, p.z - 0.6) < 1.05 && p.y < 1.4 ? 4 : 8); for (const a of ['x', 'y', 'z'] as const) if (!edge(p[a], box.min[a], box.max[a])) p[a] = mid[a] + Math.round((p[a] - mid[a]) / g) * g } for (const q of t.n) { if (done.has(q)) continue; done.add(q); q.set(Math.round(q.x * 31.75) / 31.75, Math.round(q.y * 31.75) / 31.75, Math.round(q.z * 31.75) / 31.75) } }
 }
+/** The size of the file, found without any light: about a second instead of ten. */
+function weigh(k: Kit, meta: PlaceMeta, o: BakeOptions) { const dark = Object.assign(Object.create(Kit.prototype) as Kit, k, { lamps: k.lamps.map(l => ({ ...l, power: 0 })) }), b = bake(dark, meta, { ...o, aoRays: 1 }); return { nv: b.nv, kb: b.data.length / 1024 + b.nv * LIGHT } }
+const LIGHT = 0.0030 // KB that shadow and lamplight add for each point
 async function one(id: string) {
   const t = Date.now(), data = JSON.parse(fs.readFileSync(path.join(root, `data/stops/${id}.json`), 'utf8')) as Stop, prop = await load<Prop>(`props/${id}.ts`), lm = await load<{ meta: Mark }>(`landmarks/${id}.ts`)
 // thin out crowds, plants and far houses until the shapes fit the budget, then bake once
   const draft = process.argv.includes('--draft'); let lod = 1, k = new Kit(1), meta!: PlaceMeta; const make = () => { k = new Kit(hash(id) & 0xffff); meta = buildShared(k, data, prop, id, lm?.meta ?? null, lod) }; make()
-  const LIMIT = 520 * 1024, thin = (goal: number) => { for (let i = 0; i < 5 && k.tris.length > goal && lod > 0.12; i++) { lod = Math.max(0.12, lod * Math.max(0.55, goal / k.tris.length - 0.06)); make() } }
-  thin(BASE); let was = k.tris.length, gone = seen(k, meta); snap(k); let out = bake(k, meta, { aoDist: 0.7, fine: 0.27, coarse: 1.4, maxTris: 38000, aoRays: draft ? 8 : 18 })
-  if (!draft && (out.nv > 45000 || out.data.length > LIMIT)) { const q = Math.min(LIMIT / out.data.length, 45000 / out.nv); make(); thin(was * q * 0.98); was = k.tris.length; gone = seen(k, meta); snap(k); out = bake(k, meta, { aoDist: 0.7, fine: 0.36, coarse: 1.8, maxTris: 38000, aoRays: 18 }) }
+  const thin = (goal: number, floor: number) => { for (let i = 0; i < 5 && k.tris.length > goal && lod > floor; i++) { lod = Math.max(floor, lod * Math.max(0.55, goal / k.tris.length - 0.06)); make() } }
+  const how: BakeOptions = { aoDist: 0.7, fine: 0.27, coarse: 1.4, maxTris: 38000 }; let was = 0, w = { nv: 0, kb: 0 }, tries = 0; thin(BASE, 0.12)
+  for (; ; tries++) { was = k.tris.length; seen(k, meta); snap(k); w = weigh(k, meta, how); const q = Math.min(FULL / w.kb, 44500 / w.nv); if (q >= 1 || tries > 3 || draft) break; how.fine = 0.36; how.coarse = 1.8; lod *= 0.98; make(); thin(was * q * 0.985, 0.05) }
+  const out = bake(k, meta, { ...how, aoRays: draft ? 8 : 18 })
   fs.mkdirSync(path.join(root, 'public/pl'), { recursive: true }); fs.writeFileSync(path.join(root, `public/pl/${id}.bin`), out.data)
-  console.log(`${id}: ${out.nt} triangles, ${out.nv} points, ${out.lamps} lamps, ${(out.data.length / 1024).toFixed(0)} KB, ${prop ? 'own hero' : 'STAND-IN HERO'}${lm ? '' : ', no landmark file'}${out.nv > 45000 || out.data.length > 520 * 1024 ? ', OVER BUDGET' : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s, lod ${lod.toFixed(2)}, base ${was}, unseen ${gone}`)
+  console.log(`${id}: ${out.nt} triangles, ${out.nv} points, ${out.lamps} lamps, ${(out.data.length / 1024).toFixed(0)} KB, ${prop ? 'own hero' : 'STAND-IN HERO'}${lm ? '' : ', no landmark file'}${out.nv > 45000 || out.data.length > 520 * 1024 ? ', OVER BUDGET' : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s, lod ${lod.toFixed(2)}, base ${was}, tries ${tries}, guess ${w.kb.toFixed(0)}`)
 }
 if (import.meta.filename === fs.realpathSync(process.argv[1])) {
   const args = process.argv.slice(2), ids = args.filter(a => !a.startsWith('--')), flags = args.filter(a => a.startsWith('--') && a !== '--one')
