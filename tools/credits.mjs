@@ -8,7 +8,7 @@ const one = async (c, i) => {
   const wide = i % 4 === 3, s = stops.find(x => x.id === c.stop), t = new Date(Date.parse(s.at) + 75000).toISOString(), x = await b.newContext({ viewport: wide ? { width: 1440, height: 900 } : { width: 390, height: 844 } }), p = await x.newPage(), got = []
   p.on('pageerror', e => bad.push(`${c.stop}: ${e.message}`)); p.on('response', r => /\.m4a/.test(r.url()) && got.push([r.status(), r.url().split('/').pop()]))
   try {
-    await p.goto(`http://localhost:${port}/santa-live/?q=low&t=${t}`); await p.waitForSelector('#tray', { timeout: 40000 }); await p.waitForTimeout(2500); await p.locator('.sound').click(); await p.waitForSelector('#credit', { timeout: 12000 }); await p.waitForTimeout(1500)
+    await p.goto(`http://localhost:${port}/${port == 5199 ? "santa-live/" : ""}?q=low&t=${t}`); await p.waitForSelector('#tray', { timeout: 40000 }); await p.waitForTimeout(2500); await p.locator('.sound').click(); await p.waitForSelector('#credit', { timeout: 12000 }); await p.waitForTimeout(1500)
     const m = await p.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), k = r('#credit'), l = r('#more'); return { text: document.getElementById('credit').textContent, below: k.top >= l.bottom - 1, tall: k.height, out: k.left < 0 || k.right > innerWidth, line: r('#line').width } })
     if (!m.below || m.out || m.tall > 88 || m.line < 150) bad.push(`${c.stop}: credit does not fit ${JSON.stringify(m)}`)
     if (!got.some(g => g[0] < 300 && g[1] === c.file.split('/').pop())) bad.push(`${c.stop}: its recording did not load ${JSON.stringify(got)}`)
