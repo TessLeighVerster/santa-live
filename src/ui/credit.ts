@@ -4,13 +4,14 @@ import { ROUTE } from '../clock/clock'
 import { h } from './sheet'
 
 const link = (href: string | undefined, text: string, rel = '') => (/^https?:\/\//.test(href ?? '') ? h('a', { href, target: '_blank', rel: `noopener noreferrer ${rel}`.trim() }, text) : text)
+const PLACE = / \(place sound\)$/
 const stopped = (t: string) => (/[.!?]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`)
 /** Public domain needs no permission, but it still gets its link. */
 const licence = (c: Credit) => link(c.licenceUrl, c.licence, 'license')
 const line = (c: Credit, full = false) => {
-  const e = h('p', { class: 'credit' }, isAmbience(c) ? 'Sound: ' : 'Music: ', h('cite', {}, c.title), ` by ${c.performer}`)
+  const e = h('p', { class: 'credit' }, isAmbience(c) || PLACE.test(c.title) ? 'Sound: ' : 'Music: ', h('cite', {}, c.title.replace(PLACE, '')), ` by ${c.performer}`)
   if (full && c.place) e.append(`, ${c.place}`)
-  e.append('. ', licence(c), '. ', link(c.source, 'Source'), '.'); if (c.changes) e.append(` Changes: ${stopped(c.changes)}`)
+  e.append('. ', licence(c), '. ', link(c.source, 'Source'), '.'); if (c.changes) e.append(full ? ` Changes: ${stopped(c.changes)}` : ' Shortened.')
   return e
 }
 /** Null when there is no recording for this stop: then only our own sounds are playing. */
