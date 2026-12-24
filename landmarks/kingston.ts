@@ -66,8 +66,9 @@ export function build(k: Kit) {
 
     // coffee slopes, cloud forest, gardens
     const grow = (x: number, z: number, lo: number, hi: number, s: number, thin: number): [number, number, number, number] | null => { const y = onGround(height, x, z); return y < lo || y > hi || Math.hypot(x, z) > 4.1 || !clear(x, z) || k.noise(x * 2.2 + 8, z * 2.2) < thin || homes.some(p => Math.hypot(p[0] - x, p[1] - z) < 0.1) ? null : [x, z, y - 0.025, s] }
-    k.foliage(400, () => grow(k.rnd(-3.6, 3.6), k.rnd(-2.0, 1.4), 0.12, 2.0, k.rnd(0.13, 0.27), -0.2), { kinds: ['tree', 'bush', 'bush', 'fern'], leaf: ['#2f6b38', '#437f3f', '#2a6250', '#64903f'] })
-    k.foliage(90, () => grow(k.rnd(-2.5, 2.5), k.rnd(-2.4, -0.6), 1.7, 3.3, k.rnd(0.12, 0.2), -0.1), { kinds: ['bush', 'tree'], leaf: ['#2f6a6a', '#3a7a78', '#2a5f70'] })
+    k.foliage(150, () => grow(k.rnd(-3.6, 3.6), k.rnd(-0.6, 1.4), 0.12, 0.75, k.rnd(0.13, 0.24), -0.1), { kinds: ['tree', 'bush', 'bush', 'fern'], leaf: ['#2f6b38', '#437f3f', '#2a6250', '#64903f'] })
+    k.foliage(560, () => { const p = grow(k.rnd(-3.6, 3.6), k.rnd(-2.0, 0.9), 0.6, 2.1, k.rnd(0.12, 0.24), 0.02); return p && [p[0], p[1], p[2] - 0.045, p[3]] }, { kinds: ['bush'], leaf: ['#2f6b38', '#437f3f', '#2a6250', '#64903f'] })
+    k.foliage(150, () => { const p = grow(k.rnd(-2.5, 2.5), k.rnd(-2.0, -0.6), 1.9, 2.9, k.rnd(0.09, 0.15), 0.08); return p && [p[0], p[1], p[2] - 0.035, p[3]] }, { kinds: ['bush'], leaf: ['#2f6a6a', '#3a7a78', '#2a5f70'] })
     blooms(k, 50, () => { const a = k.rnd(-0.75, 1.45), z = k.rnd(0.45, 1.45); return Math.abs(a - 0.35) < 0.8 && z > 0.45 && z < 1.3 ? null : [a, z, 0.07, k.rnd(0.13, 0.2)] }, ['#e0483e', '#e8568f', '#f0c03e'], ['#2f6b38', '#437f3f'])
     blooms(k, 26, () => grow(k.rnd(-3.2, 3.2), k.rnd(0.2, 1.5), 0.05, 0.6, k.rnd(0.13, 0.2), -0.1), ['#e0483e', '#e8568f', '#f0c03e'])
     for (const [x, z, s] of [[-0.72, 1.1, 0.62], [1.42, 1.12, 0.62], [-0.62, 0.62, 0.7], [1.36, 0.6, 0.72], [-2.1, 1.5, 0.46], [2.45, 1.4, 0.48], [-1.05, 1.52, 0.44], [2.05, 1.55, 0.42]]) palm(k, x, z, onGround(height, x, z) - 0.02, s, { h: k.rnd(1.5, 1.9) })

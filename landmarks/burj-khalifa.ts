@@ -20,7 +20,7 @@ const panel = (A: P2, B: P2, t0: number, t1: number, y0: number, y1: number, e =
 export function build(k: Kit) {
   const lake = (x: number, z: number) => { const u = (x - LX) * VX + (z - LZ) * VZ, v = (x - LX) * VZ - (z - LZ) * VX; return Math.hypot(u / 1.35, v / 2.6) + 0.09 * Math.sin(v * 2.2) }
   const height = (x: number, z: number) => 0.14 - 0.36 * smooth(1.06, 0.92, lake(x, z)) + 0.012 * k.noise(x * 2, z * 2)
-  k.island({ radius: 4.5, rings: 22, height, grain: 0.5, moss: 0, color: (x, z, y) => {
+  k.island({ radius: 4.5, rings: 27, height, grain: 0.5, moss: 0, color: (x, z, y) => {
     const l = lake(x, z), park = smooth(0.1, 0.35, k.noise(x * 1.1 + 5, z * 1.1))
     const c = l < 1.2 ? '#a08a6c' : mix('#8f7a5c', '#3f6238', park)
     return mix(c, '#14252c', 0.9 * smooth(3.8, 4.45, Math.hypot(x, z)))
@@ -30,6 +30,7 @@ export function build(k: Kit) {
   const spot = (t: number, f: number, q: number): P3 => { const x = LX + (VX * Math.cos(t) + VZ * Math.sin(t)) * q * f, z = LZ + (VZ * Math.cos(t) - VX * Math.sin(t)) * q * f; return [x, 0.05 - 0.11 * smooth(3.85, 4.42, Math.hypot(x, z)), z] }
   for (let i = 0; i < 40; i++) { const t = (i / 40) * 6.28319, n = ((i + 1) / 40) * 6.28319, p = edge(t), q = edge(n); for (const [a, b] of [[0, 0.4], [0.4, 0.75], [0.75, 0.9], [0.9, 1]]) wet.push(spot(t, a, p), spot(t, b, p), spot(n, b, q), spot(t, a, p), spot(n, b, q), spot(n, a, q)) }
   k.water(k.soup(wet), { color: '#0c4461', foam: 0 })
+  for (let i = 0; i < 64; i++) { const t = (i / 64) * 6.28319, n = ((i + 1) / 64) * 6.28319, p = edge(t), q = edge(n), A = spot(t, 1, p), B = spot(n, 1, q); if (Math.hypot(A[0], A[2]) > 4.15 || Math.hypot(B[0], B[2]) > 4.15) continue; const L = Math.hypot(B[0] - A[0], B[2] - A[2]); k.add(k.box(L + 0.02, 0.17, 0.07, 0), { color: '#b89a70', grain: 0.6 }, { x: (A[0] + B[0]) / 2, y: 0.01, z: (A[2] + B[2]) / 2, ry: -Math.atan2(B[2] - A[2], B[0] - A[0]) }) }
   // the water mirrors the four strongest lamps: three far below the ground take those places, so that the lake stays blue
   for (let i = 0; i < 3; i++) k.lamp(0, -60, 0, { power: 0.3, reach: 12 })
   // the tower and the shore lights broken up on the ripples
@@ -67,6 +68,8 @@ export function build(k: Kit) {
     if (i % 2) palm(k, x, z, k.rnd(0.24, 0.32), 0.12); else k.lantern(x, z, { y: 0.12, h: 0.16, power: 0.55 })
   }
   for (let i = 0; i < 9; i++) { const a = k.rnd(6.283), r = k.rnd(1.75, 3.6), x = Math.cos(a) * r, z = Math.sin(a) * r; if (lake(x, z) > 1.15) palm(k, x, z, k.rnd(0.2, 0.3), 0.12) }
+  // watered gardens between the towers and along the promenade
+  k.foliage(150, () => { const a = k.rnd(6.283), q = k.rnd(1.4, 3.9), x = Math.cos(a) * q, z = Math.sin(a) * q; return lake(x, z) < 1.16 || k.noise(x * 1.1 + 5, z * 1.1) < 0.02 ? null : [x, z, 0.12, k.rnd(0.1, 0.2)] }, { kinds: ['bush', 'flower', 'tree', 'tuft'], leaf: ['#3f7a3e', '#4a8244', '#5d8a42'], blossom: ['#d8468a', '#e8b04a', '#e9e2d4'] })
   // two small wooden boats with a lantern
   for (const [r, b, t] of [[-0.95, -3.45, 0.5], [1.25, -3.3, -0.6]]) { const [x, z] = at(r, b); k.in({ x, y: 0.03, z, ry: t }, () => {
     const wood = { color: '#7a4a2a', grain: 0.5, anim: 'bobbing' as const }
@@ -78,14 +81,14 @@ export function build(k: Kit) {
 }
 
 function tower(k: Kit) {
-  const H = 6.4, STEPS = 27, h = (n: number) => H * (0.1 + 0.62 * Math.pow(n / (STEPS - 1), 0.93)), R = (j: number) => 1.2 - j * 0.1, W = (j: number) => 0.47 - j * 0.021
+  const H = 6.4, STEPS = 27, h = (n: number) => H * (0.1 + 0.62 * Math.pow(n / (STEPS - 1), 0.93)), R = (j: number) => 0.26 + 0.8 * Math.pow(1 - j / 9, 1.45), W = (j: number) => 0.4 - j * 0.02
   k.in({ y: 0.13, ry: 0.42 }, () => {
     // entrance ring and podium
-    k.add(k.cyl(1.42, 1.48, 0.05, 24), { color: '#a99a84', grain: 0.4 })
+    k.add(k.cyl(1.25, 1.3, 0.05, 28), { color: '#a99a84', grain: 0.4 })
     // core: a six-sided shaft that outlives the wings
     const hex = (r: number): P2[] => Array.from({ length: 7 }, (_, i): P2 => [Math.sin(i * 1.0472) * r, Math.cos(i * 1.0472) * r])
     const shaft = (o: P2[], ys: number[], m: typeof GLASS) => { for (let e = 0; e < o.length - 1; e++) for (let i = 0; i < ys.length - 1; i++) k.add(k.soup(panel(o[e], o[e + 1], 0, 1, ys[i], ys[i + 1])), m) }
-    shaft(hex(0.27).map(([a, b]) => [a, b]), [0, 1.5, 3, 4.2, h(26) + 0.1], GLASS)
+    shaft(hex(0.215).map(([a, b]) => [a, b]), [0, 1.5, 3, 4.2, h(26) + 0.1], GLASS)
     for (let w = 0; w < 3; w++) k.in({ ry: (w * Math.PI * 2) / 3 }, () => {
       for (let j = 0; j < 9; j++) {
         const y0 = j ? h(3 * (j - 1) + w) : 0, y1 = h(3 * j + w), r = R(j), b = W(j) / 2, o: P2[] = [[-b, 0.1], [-b, r - b]]
@@ -113,12 +116,12 @@ function tower(k: Kit) {
     })
     // above the last terrace: stepped tubes, then the spire
     const top = h(26)
-    k.add(k.lathe([[0.2, top - 0.1], [0.19, top + 0.12], [0.185, top + 0.26], [0.13, top + 0.27], [0.125, top + 0.5], [0.12, top + 0.66], [0.075, top + 0.67], [0.07, top + 0.95], [0.04, top + 0.97], [0.032, H - 0.35], [0.014, H - 0.33], [0.005, H]], 12), { ...STEEL, color: '#a9bccb' })
-    for (const [y, r] of [[top + 0.27, 0.16], [top + 0.67, 0.1]]) k.ring(3, r + 0.035, () => k.lamp(0, y + 0.02, 0.02, { power: 0.9, reach: 0.34, color: '#ffd9a0' }))
+    k.add(k.lathe([[0.17, top - 0.1], [0.16, top + 0.12], [0.155, top + 0.26], [0.115, top + 0.27], [0.11, top + 0.5], [0.105, top + 0.66], [0.07, top + 0.67], [0.064, top + 0.95], [0.04, top + 0.97], [0.032, H - 0.35], [0.014, H - 0.33], [0.005, H]], 12), { ...STEEL, color: '#a9bccb' })
+    for (const [y, r] of [[top + 0.27, 0.14], [top + 0.67, 0.09]]) k.ring(3, r + 0.035, () => k.lamp(0, y + 0.02, 0.02, { power: 0.9, reach: 0.34, color: '#ffd9a0' }))
     k.add(k.sphere(0.022, 6, 5), { color: '#ff5a48', emit: 0.9, anim: 'beacon' }, { y: H - 0.35 })
     // floodlights at the foot, in the bays between the wings
-    k.ring(3, 0.95, () => k.lamp(0, 0.1, 0, { power: 2.6, reach: 0.8, color: '#ffbd70' }), Math.PI / 3, Math.PI / 3 + Math.PI * 2)
-    k.ring(3, 1.62, () => k.lamp(0, 0.12, 0, { power: 2.0, reach: 0.75, color: '#ffbd70' }))
+    k.ring(3, 0.8, () => k.lamp(0, 0.1, 0, { power: 2.6, reach: 0.8, color: '#ffbd70' }), Math.PI / 3, Math.PI / 3 + Math.PI * 2)
+    k.ring(3, 1.4, () => k.lamp(0, 0.12, 0, { power: 2.0, reach: 0.75, color: '#ffbd70' }))
   })
 }
 

@@ -3,7 +3,7 @@ import { type Kit, type P2, type P3, mix, smooth, lerp } from '../tools/kit.ts'
 // Pago Pago Harbour, Tutuila, looking in from its mouth in the south: a drowned volcanic crater with green walls.
 // Rainmaker Mountain (Pioa) rises on the right (east), usually with its own cloud; the Mount Alava ridge closes the bay behind; the bay bends away to the left (west).
 export const meta = { viewFrom: 200, height: 4.35, radius: 4.5 }
-export const bakeOptions = { fine: 0.4, coarse: 1.6 }
+export const bakeOptions = { fine: 0.44, coarse: 1.8 }
 
 const lin = (h: string) => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
 /** A coconut palm for about 75 points: bent trunk, arching fronds with soft normals. */
@@ -20,6 +20,12 @@ function palm(k: Kit, x: number, z: number, y: number, s: number, lean = 0.3) {
     }
     const g = k.soup(p), N = g.getAttribute('normal'), K = N.clone(); n.forEach((v, i) => { N.setXYZ(i, ...v); K.setXYZ(i, c[i][0], c[i][1], c[i][2]) }); g.setAttribute('color', K); k.add(g, { color: '#ffffff', grain: 0.2, anim: 'sway', vary: 0.12 })
   })
+}
+/** A weathered sea stack: broad foot, a notch cut by the waves, uneven sides, a sloping top. */
+function stack(k: Kit, r: number, h: number) {
+  const o = k.rnd(50), N = 13, prof: P2[] = [[1.12, -0.12], [1.02, 0.04], [0.9, 0.1], [0.98, h * 0.34], [0.86, h * 0.62], [0.74, h * 0.86], [0.5, h], [0.02, h * 1.04]], P = (i: number, j: number): P3 => { const a = ((j % N) / N) * 6.28319, c = Math.cos(a), s = Math.sin(a), q = r * prof[i][0] * (1 + 0.42 * k.noise(c * 1.5 + o, s * 1.5, i * 0.45) + 0.16 * k.noise(c * 4 + o, s * 4, i)); return [c * q * 1.2, prof[i][1] * (1 + 0.16 * c), s * q] }, l: P3[] = []
+  for (let i = 0; i + 1 < prof.length; i++) for (let j = 0; j < N; j++) l.push(P(i, j), P(i + 1, j + 1), P(i, j + 1), P(i, j), P(i + 1, j), P(i + 1, j + 1))
+  return k.soup(l)
 }
 // design space: s = to the right of the picture, d = away from the viewer (roughly east and north)
 const C = Math.cos(-20 / 57.2958), SN = Math.sin(-20 / 57.2958)
@@ -47,7 +53,7 @@ export function build(k: Kit) {
     return lerp(-0.14, lerp(0.03, y, smooth(4.42, 3.65, Math.hypot(x, z))), smooth(-0.04, 0.12, b))
   }
   k.island({ radius: 4.5, rings: 45, height, grain: 0.9, moss: 0.16, hole: (x, z) => height(x, z) < -0.1 && Math.hypot(x, z) < 4.35, color: (x, z, y, steep) => {
-    const n = k.noise(x * 4, z * 4), rock = smooth(2.3, 3.6, steep + 0.9 * n) * smooth(0.7, 1.5, y) * 0.85
+    const n = k.noise(x * 4, z * 4), rock = smooth(2.6, 4.2, steep + 1.1 * n) * smooth(0.7, 1.5, y) * 0.55
     return y < 0.075 ? '#c9ae7e' : mix(mix('#36593d', '#6b8350', 0.5 + 0.5 * k.noise(x * 2.4 + 3, z * 2.4) + 0.45 * k.noise(x * 7.5, y * 5 + z * 7.5)), '#776a5a', rock)
   } })
   k.water(k.sea(4.42, 0.05), { color: '#0d4b5a', foam: 0.1 })
@@ -81,7 +87,7 @@ export function build(k: Kit) {
   let made = 0
   for (let i = 0; i < 6000 && made < 36; i++) { const s = k.rnd(-3.4, 3.5), d = k.rnd(-3.7, 0.4), [x, z] = world(s, d), b = bay(s, d); if (b < 0.07 || b > 0.42 || Math.hypot(x, z) > 4.05 || !free(x, z, 0.02) || k.noise(s * 2.2, d * 2.2) < -0.25) continue; made++; spots.push([x, z, 0.04]); palm(k, x, z, height(x, z) - 0.02, k.rnd(0.26, 0.42), k.rnd(0.1, 0.5)) }
   const forest = (n: number, y0: number, y1: number, s0: number, s1: number, cut: number, steep: number, o: Parameters<Kit['foliage']>[2]) => k.foliage(n, () => { const x = k.rnd(-4, 4), z = k.rnd(-4, 4), y = height(x, z), [s, d] = design(x, z), e = 0.05, st = Math.hypot(height(x + e, z) - height(x - e, z), height(x, z + e) - height(x, z - e)) / (2 * e); return y < y0 || y > y1 || Math.hypot(x, z) > 4.1 || d > 1.6 || st > steep || !free(x, z, 0.04) || k.noise(s * 2 + 7, d * 2) < cut ? null : [x, z, y - 0.02 - 0.02 * st, k.rnd(s0, s1)] }, o)
-  forest(200, 0.6, 1.4, 0.13, 0.25, -0.05, 2.7, { kinds: ['bush', 'bush', 'bush', 'tree'], leaf: ['#37613c', '#4b7a45', '#2f5640', '#6b8a4a'] })
+  forest(150, 0.6, 1.4, 0.13, 0.25, -0.05, 2.7, { kinds: ['bush', 'bush', 'bush', 'tree'], leaf: ['#37613c', '#4b7a45', '#2f5640', '#6b8a4a'] })
   forest(330, 0.1, 0.42, 0.1, 0.21, -0.2, 2, { kinds: ['bush', 'bush', 'fern', 'flower'], leaf: ['#41723f', '#5a8447', '#37613c'], blossom: ['#e0483e', '#f0b04a', '#f0a0a8'] })
   // the thick green belt between the houses and the cliffs
   let belt = 0
@@ -89,7 +95,7 @@ export function build(k: Kit) {
   forest(700, 1.3, 3.6, 0.09, 0.16, -0.3, 1.5, { kinds: ['bush'], leaf: ['#37613c', '#4b7a45', '#2f5640'] })
 
   // ---- the Flower Pot rocks near the harbour mouth, a yacht, and a long village rowing boat drawn up on the sand
-  for (const [s, d, r, h] of [[-1.05, -3.5, 0.27, 0.46], [-0.68, -3.72, 0.19, 0.3]] as number[][]) { const [x, z] = world(s, d); k.add(k.lathe([[r * 0.8, -0.1], [r * 0.66, 0.08], [r * 0.78, h * 0.45], [r * 0.95, h * 0.8], [r * 0.7, h], [0, h * 1.08]], 9), { color: '#8a7a64', grain: 1, moss: 0.5 }, { x, z, ry: k.rnd(3), sx: 1.15 }); for (let i = 0; i < 3; i++) palm(k, x + k.rnd(-0.14, 0.14), z + k.rnd(-0.1, 0.1), h * 0.98, k.rnd(0.2, 0.28), k.rnd(0.1, 0.4)); k.foliage(9, () => { const a = k.rnd(6.283), q = k.rnd(r * 0.75); return [x + Math.sin(a) * q, z + Math.cos(a) * q, h * 0.93, k.rnd(0.12, 0.2)] }, { kinds: ['bush', 'fern'], leaf: ['#3a7a3c', '#4f8a3f'] }) }
+  for (const [s, d, r, h] of [[-1.05, -3.5, 0.27, 0.46], [-0.68, -3.72, 0.19, 0.3]] as number[][]) { const [x, z] = world(s, d); k.add(stack(k, r, h), { color: '#7d705e', grain: 1, moss: 0.7 }, { x, z }); for (let i = 0; i < 5; i++) { const a = i * 1.26 + k.rnd(0.5), q = r * k.rnd(0.95, 1.4); const b = k.rnd(0.05, 0.1); k.add(k.hull(Array.from({ length: 8 }, (_, j): P3 => [Math.cos(j * 2.4) * b * k.rnd(0.6, 1.1), (j % 3) * b * 0.6, Math.sin(j * 2.4) * b * k.rnd(0.6, 1.1)])), { color: '#6f6455', grain: 1, moss: 0.4 }, { x: x + Math.sin(a) * q, z: z + Math.cos(a) * q, y: 0.02 }) } for (let i = 0; i < 3; i++) palm(k, x + k.rnd(-0.14, 0.14), z + k.rnd(-0.1, 0.1), h * 0.98, k.rnd(0.2, 0.28), k.rnd(0.1, 0.4)); k.foliage(9, () => { const a = k.rnd(6.283), q = k.rnd(r * 0.75); return [x + Math.sin(a) * q, z + Math.cos(a) * q, h * 0.93, k.rnd(0.12, 0.2)] }, { kinds: ['bush', 'fern'], leaf: ['#3a7a3c', '#4f8a3f'] }) }
   { const [x, z] = world(-0.55, -3.2); k.lamp(x, 0.14, z, { color: '#ffb765', power: 0.6, reach: 0.6 }) }
   { const [x, z] = world(0.55, -1.55); k.in({ x, y: 0.035, z, ry: 0.75, s: 1.15 }, () => { k.add(k.hull([[-0.2, 0, -0.03], [0.12, 0, -0.03], [-0.2, 0, 0.03], [0.12, 0, 0.03], [-0.22, 0.07, -0.06], [0.14, 0.07, -0.06], [-0.22, 0.07, 0.06], [0.14, 0.07, 0.06], [0.3, 0.085, 0]]), '#d5ccba'); k.add(k.box(0.17, 0.045, 0.07, 0.005), '#b99a70', { x: -0.03, y: 0.07 }); k.add(k.bar([0.03, 0.07, 0], [0.03, 0.72, 0], 0.006, 4), '#d8cdb8'); k.add(k.bar([0.03, 0.17, 0], [-0.2, 0.15, 0], 0.012, 4), '#c9bda6'); for (const s of [-1, 1]) for (let i = 0; i < 2; i++) k.window(-0.07 + i * 0.07, 0.08, s * 0.024, 0.04, 0.022, { emit: 0.9, ry: s > 0 ? 0 : Math.PI }); k.string([0.29, 0.1, 0], [0.03, 0.72, 0], 6, { sag: 0.02, size: 0.013, power: 0.25 }); k.string([0.03, 0.72, 0], [-0.22, 0.09, 0], 6, { sag: 0.02, size: 0.013, power: 0.25 }); k.lamp(0, 0.16, 0.2, { power: 0.45, reach: 0.4 }) }) }
   { const [x, z] = world(0.05, -2.75); k.in({ x, y: 0.045, z, ry: 0.55, s: 1.15 }, () => { k.add(k.hull([[-0.42, 0, -0.012], [0.42, 0, -0.012], [-0.42, 0, 0.012], [0.42, 0, 0.012], [-0.5, 0.05, 0], [0.5, 0.06, 0], [-0.36, 0.035, -0.04], [0.36, 0.035, -0.04], [-0.36, 0.035, 0.04], [0.36, 0.035, 0.04]]), '#3f7a86'); k.add(k.box(0.7, 0.006, 0.05, 0), '#5c4030', { y: 0.036 }); for (let i = 0; i < 7; i++) { k.figure(-0.3 + i * 0.1, 0, { y: 0.02, ry: -Math.PI / 2, s: 0.62, arms: 'forward', coat: k.pick(['#d9a04a', '#c8553a', '#d8cdb8']) }); for (const s of [-1, 1]) if ((i + (s > 0 ? 1 : 0)) % 2) k.add(k.bar([-0.3 + i * 0.1, 0.06, s * 0.03], [-0.24 + i * 0.1, 0.0, s * 0.22], 0.005, 3), '#b98f5a') } k.add(k.box(0.025, 0.03, 0.025, 0), { color: '#FFC070', emit: 1, anim: 'flicker' }, { x: 0.43, y: 0.06 }); k.lamp(0.44, 0.13, 0.05, { power: 0.5, reach: 0.4 }) }) }

@@ -54,7 +54,7 @@ export function person(k: Kit, o: Body): Kit {
       k.add(k.sphere(R, 11, 7), skin, { y: -R })
       const on = (az: number, el: number, r: number, m: ReturnType<typeof paint>, n = 5, out = 1.012) => k.add(spot(k, r, n), m, { x: Math.sin(az) * Math.cos(el) * R * out, y: Math.sin(el) * R * out, z: Math.cos(az) * Math.cos(el) * R * out, ry: az, rx: -el })
       const tone = o.skin ?? '#a8714a'
-      for (const s of [-1, 1]) { on(s * 0.36, 0.06, 0.003, paint('#140d0b', 0)); on(s * 0.36 + 0.035, 0.105, 0.0009, paint('#e8eef2', 0), 4, 1.03); on(s * 0.62, -0.26, 0.0042, paint(mix(tone, '#ec5a4c', 0.42), 0), 5, 1.004) }
+      for (const s of [-1, 1]) { on(s * 0.36, 0.06, 0.003, paint('#140d0b', 0)); on(s * 0.36 + 0.035, 0.105, 0.0009, paint('#e8eef2', 0), 4, 1.03); on(s * 0.62, -0.26, 0.0042, paint(mix(tone, '#ec5a4c', 0.33), 0), 5, 1.004) }
       if (o.mouth === 'sing') on(0, -0.42, 0.0044, paint('#5a1c1c', 0), 7)
       else { const l: P3[] = [], P = (t: number, w: number): P3 => { const a = t * 0.34, e = -0.46 + t * t * 0.13 + w, q = R * 1.02; return [Math.sin(a) * Math.cos(e) * q, Math.sin(e) * q, Math.cos(a) * Math.cos(e) * q] }; for (let i = 0; i < 4; i++) { const a = -1 + i / 2, b = a + 0.5; l.push(P(a, -0.05), P(b, -0.05), P(b, 0.05), P(a, -0.05), P(b, 0.05), P(a, 0.05)) } k.add(k.soup(l), paint(mix(tone, '#3a0f0c', 0.8), 0)) }
       const S = o.style ?? 'short', cap = (r: number, y: number, m = hair) => k.add(turned([[r, 0], [r * 0.95, r * 0.34], [r * 0.7, r * 0.75], [0, r * 1.02]]), m, { y, rx: -0.42, z: -0.0015 })

@@ -9,7 +9,7 @@ import { celesta, finish, handbell, jingle, shotRate, SHOTS, shotSteps } from '.
 
 /** Where the six bands of a recording meet, in Hz. Band 0 and 1 together are still easy to hear on a phone. */
 export const SPLITS = [300, 650, 1200, 2200, 4200]
-const AHEAD = 1.1, SOFT = 0.34, THEME = 1, LOOP_IN = 0.5, LOOP_OUT = 3, LOOP_REST = 0.7
+const AHEAD = 1.1, SOFT = 0.5, THEME = 1.4, LOOP_IN = 0.5, LOOP_OUT = 3, LOOP_REST = 0.7
 /** The limiter turns quiet sounds up by a fixed 1.465; this takes that back out. */
 const TRIM = 1 / 1.465
 const wait = () => new Promise<void>(r => setTimeout(r))
@@ -94,7 +94,7 @@ export class Engine {
     const top = ctx.createWaveShaper(); top.curve = ceiling(); top.connect(ctx.destination); const trim = ctx.createGain(); trim.gain.value = TRIM; trim.connect(top)
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 8; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.2; lim.connect(trim)
     this.master = new Fader(ctx, lim, 1); this.sum = ctx.createGain(); this.sum.connect(this.master.node)
-    const verb = ctx.createConvolver(), ir = room(ctx.sampleRate), b = ctx.createBuffer(2, ir[0].length, ctx.sampleRate); b.getChannelData(0).set(ir[0]); b.getChannelData(1).set(ir[1]); verb.normalize = false; verb.buffer = b; const back = ctx.createGain(); back.gain.value = 0.5; verb.connect(back); back.connect(this.sum)
+    const verb = ctx.createConvolver(), ir = room(ctx.sampleRate, 1.4), b = ctx.createBuffer(2, ir[0].length, ctx.sampleRate); b.getChannelData(0).set(ir[0]); b.getChannelData(1).set(ir[1]); verb.normalize = false; verb.buffer = b; const back = ctx.createGain(); back.gain.value = 0.5; verb.connect(back); back.connect(this.sum)
     this.kit = new Kit(ctx, verb, rnd); this.theme = new Theme(this.kit, this.sum); this.shots = this.kit.gain(1, this.sum); this.shots.connect(this.kit.gain(0.22, verb))
   }
   /** Gets the first notes ready in small steps, so that the picture does not stutter. */

@@ -3,7 +3,7 @@ import { beam, blob, cottage, leafy, palmy, post, rim, sheets, spark, strip } fr
 
 // Mount Arayat, 1,026 m, alone on the flat rice plain of Pampanga, seen from San Fernando to the south-south-west.
 // Two summits with a broken crater between them. In front: paddies, a barrio and the star lanterns (parol) the city is known for.
-export const meta = { viewFrom: 198, height: 3.6, radius: 4.5 }
+export const meta = { viewFrom: 198, height: 3.1, radius: 4.5 }
 
 const PAROL = ['#ff4a3a', '#ffc23a', '#46d07a', '#ff6ab0', '#5ab4ff', '#fff0c8']
 
@@ -12,12 +12,12 @@ export function build(k: Kit) {
   const height = (x: number, z: number) => {
     const dx = x - cx, dz = z - cz, r = Math.hypot(dx, dz * 1.08), a = Math.atan2(dz, dx), w = k.fbm(x * 1.1 + 5, z * 1.1, 4)
     const gully = Math.abs(Math.sin(a * 7 + 1.6 * k.noise(r * 1.1, a * 2) + r * 0.6)), fine = Math.abs(Math.sin(a * 17 + 2.4 * k.noise(r * 1.8, a * 3, 4)))
-    let y = 3.35 * Math.pow(Math.max(0, 1 - r / 3.45), 1.55) * (1 + 0.1 * w)
-    y -= (0.2 * gully + 0.1 * fine) * smooth(0.2, 0.9, r) * smooth(2.9, 1.3, r)
+    let y = 3.05 * Math.pow(Math.max(0, 1 - r / 3.55), 1.5) * (1 + 0.1 * w)
+    y -= (0.3 * gully + 0.13 * fine) * smooth(0.45, 1.1, r) * smooth(3.0, 1.5, r)
     // the two summits and the breach that opens towards the viewer's left
-    y = Math.min(y, 2.5 + 0.22 * k.noise(x * 3.3, z * 3.3))
-    y += 0.58 * Math.exp(-(((dx + 0.2) / 0.36) ** 2) - ((dz + 0.12) / 0.4) ** 2) + 0.36 * Math.exp(-(((dx - 0.5) / 0.3) ** 2) - ((dz - 0.05) / 0.36) ** 2)
-    y -= 0.42 * Math.exp(-(((dx - 0.12 + dz * 0.3) / 0.17) ** 2)) * smooth(1.5, 0.2, Math.abs(dz - 0.5)) * smooth(-0.35, 0.1, dz)
+    y = Math.min(y, 2.12 + 0.24 * k.noise(x * 3.3, z * 3.3))
+    y += 0.6 * Math.exp(-(((dx + 0.3) / 0.6) ** 2) - ((dz + 0.12) / 0.5) ** 2) + 0.24 * Math.exp(-(((dx - 0.72) / 0.42) ** 2) - ((dz - 0.05) / 0.45) ** 2) + 0.2 * k.noise(x * 6.5, z * 6.5, 3) * smooth(1.25, 0.6, r)
+    y -= 0.3 * Math.exp(-(((dx - 0.12 + dz * 0.3) / 0.17) ** 2)) * smooth(1.5, 0.2, Math.abs(dz - 0.5)) * smooth(-0.35, 0.1, dz)
     return Math.max(0.09 + 0.02 * w, y)
   }
   // the paddies: a slightly turned grid, each field with its own colour, some of them under water
@@ -26,7 +26,7 @@ export function build(k: Kit) {
   k.island({ rings: 39, height, grain: 0.8, moss: 0.25, color: (x, z, y, steep) => {
     const n = 0.5 + 0.5 * k.noise(x * 2.4, z * 2.4), f = field(x, z)
     if (y < 0.16) return mix(f.t < 0.62 ? '#46683a' : f.t < 0.78 ? '#8c8a45' : '#5d7a3c', '#6e5c40', 0.25 * n)
-    return mix(mix(mix('#5a7a3e', '#2a5436', smooth(0.25, 0.95, y + 0.3 * n)), '#1f4634', smooth(1.4, 2.4, y) * 0.6 + 0.3 * (1 - n)), '#7a6e5c', smooth(1.5, 2.8, steep) * 0.7 + smooth(2.45, 3, y) * 0.45)
+    return mix(mix(mix('#6f8a44', '#3a6a3a', smooth(0.25, 0.95, y + 0.4 * n)), '#2a5a44', smooth(1.4, 2.4, y) * 0.5 + 0.3 * (1 - n)), '#8a7d66', smooth(1.3, 2.4, steep + 0.5 * k.noise(x * 5, z * 5)) * 0.65 + smooth(2.05, 2.6, y) * 0.35)
   } })
   for (let i = -8; i < 8; i++) for (let j = -12; j < 12; j++) {
     const at = (a: number, b: number): [number, number] => { const u = (i + a) * G, v = (j + b) * G * 0.62; return [(0.97 * u - 0.24 * v) / 0.9985, (0.24 * u + 0.97 * v) / 0.9985] }, [x, z] = at(0.5, 0.5)
@@ -36,7 +36,7 @@ export function build(k: Kit) {
     if (kind(i, j) < 0.62) k.water(sheets(k, [[P(0, 0.122), P(1, 0.122), P(2, 0.122), P(3, 0.122)]]), { color: '#1b4a5c', foam: 0 })
   }
   // forest on the slopes
-  for (let i = 0; i < 150; i++) { const a = k.rnd(6.283), r = k.rnd(0.8, 2.7), x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = height(x, z); if (y > 0.2 && y < 0.55 && Math.hypot(x, z) < 3.9 && k.noise(x * 1.6, z * 1.6, 8) > -0.1) k.add(blob(k, k.rnd(0.04, 0.085), 0, 0.75), { color: k.pick(['#2f5c36', '#3b6a3a', '#48743d']), grain: 0.9, vary: 0.2, anim: 'sway' }, { x, y: y + 0.02, z }) }
+  k.foliage(520, () => { const a = k.rnd(-0.6, 3.75), r = k.rnd(0.9, 3.1), x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = height(x, z); return y > 0.18 && y < 1.5 && Math.hypot(x, z) < 3.9 && k.noise(x * 1.9, z * 1.9, 8) > lerp(-0.25, 0.15, y / 1.5) ? [x, z, y - 0.03, k.rnd(0.1, 0.2)] : null }, { kinds: ['bush', 'bush', 'bush', 'tree'], leaf: ['#2f5c36', '#3f7040', '#4f7f40', '#6a8f48'] })
 
   // the barrio
   const spots: [number, number][] = []
@@ -63,9 +63,9 @@ export function build(k: Kit) {
   for (let i = 0, n = 0; i < 500 && n < 24; i++) { const x = k.rnd(-3.7, 3.7), z = k.rnd(0.7, 3.7); if (Math.hypot(x, z) > 3.9 || height(x, z) > 0.25 || !clear(x, z, 0.24)) continue; n++; spots.push([x, z]); if (n % 3 < 2) palmy(k, x, z, k.rnd(0.24, 0.36), 0.1, { n: 7 }); else leafy(k, x, z, k.rnd(0.24, 0.34), 0.1) }
   for (let i = 0; i < 9; i++) post(k, -2.4 + i * 0.6, 3.05 + 0.25 * Math.cos(i * 0.7 - 2.4) - Math.abs(i - 4) * 0.12, 0.09, 0.2, 0.5)
   // warm light on the lower slopes
-  for (const [x, z] of [[-1.7, 1.15], [-0.6, 1.35], [0.6, 1.35], [1.7, 1.05]]) k.lamp(x, 0.35, z, { power: 1.25, reach: 0.95, color: '#ffac58' })
+  for (const [x, z] of [[-1.8, 0.95], [-0.7, 1.15], [0.45, 1.2], [1.6, 0.95]]) k.lamp(x, height(x, z) + 0.32, z, { power: 1.4, reach: 1.05, color: '#ffac58' }); for (const [x, z] of [[-1.15, 0.1], [-0.05, 0.45], [1.1, 0.15]]) k.lamp(x, height(x, z) + 0.4, z, { power: 0.9, reach: 0.85, color: '#ffb765' })
   // evening cloud on the shoulder of the mountain
-  for (let i = 0; i < 9; i++) { const a = i * 0.7 + k.rnd(0.4); k.mist(cx + Math.cos(a) * 0.75, 2.15 + k.rnd(-0.12, 0.16), cz + Math.sin(a) * 0.7, k.rnd(0.35, 0.6), 0.2, '#c3d8e8') }
+  for (let i = 0; i < 9; i++) { const a = i * 0.7 + k.rnd(0.4); k.mist(cx + Math.cos(a) * 0.75, 1.75 + k.rnd(-0.12, 0.16), cz + Math.sin(a) * 0.7, k.rnd(0.35, 0.6), 0.2, '#c3d8e8') }
   for (let i = 0; i < 10; i++) k.mist(k.rnd(-2.8, 2.8), 0.3, k.rnd(0.3, 1.2), k.rnd(0.5, 0.9), 0.13)
   rim(k, 24)
 }

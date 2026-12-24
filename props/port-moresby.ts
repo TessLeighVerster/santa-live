@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 import type { Geo, Kit, P2, P3, Xf } from '../tools/kit.ts'
 // Port Moresby: neighbours singing carols by candlelight on the beach. Behind them the dark sea, and a village of tin-roofed houses on stilts.
-export const meta = { r: 0.9, h: 1.2, hot: [{ id: 'choir', label: 'The choir', p: [0, 0, -0.16] as P3, r: 0.24 }, { id: 'candles', label: 'Candles in paper collars', p: [0.02, 0, 0.42] as P3, r: 0.2 }, { id: 'stilts', label: 'Houses on stilts over the sea', p: [0.36, 0, -0.68] as P3, r: 0.2 }] }
-const SKIN = ['#5d3824', '#6b4028', '#4f2f1f', '#7b4c30', '#653b26']
+export const meta = { r: 0.9, h: 1.27, hot: [{ id: 'choir', label: 'The choir', p: [0, 0, -0.16] as P3, r: 0.24 }, { id: 'candles', label: 'Candles in paper collars', p: [0.02, 0, 0.42] as P3, r: 0.2 }, { id: 'stilts', label: 'Houses on stilts over the sea', p: [0.36, 0, -0.68] as P3, r: 0.2 }] }
+const SKIN = ['#7b4c30', '#6e4129', '#8a5636', '#5f3924', '#7a4a2e']
 type Part = [Geo, string, Xf?]
 const cyl = (a: number, b: number, h: number, n = 6): Geo => new THREE.CylinderGeometry(a, b, h, n, 1, true).translate(0, h / 2, 0)
 const ball = (r: number, w = 7, h = 5): Geo => new THREE.SphereGeometry(r, w, h)
@@ -91,10 +91,10 @@ export function build(k: Kit) {
   for (const [x, z, ry, s, t] of [[-0.3, 0.42, 2.5, 1.3, '#f2b52e'], [-0.16, 0.45, 2.95, 1.18, '#3f9fd0'], [0.13, 0.45, 3.3, 1.22, '#e8607a'], [0.29, 0.43, 3.75, 1.34, '#e6ddc6']] as const) sing(x, z, ry, s, { sit: true, top: t, low: k.pick(['#35506e', '#6a3a4a']) })
   k.in({ x: 0.0, z: 0.36, y: H(0, 0.36) }, () => { k.add(turned([[0.01, 0], [0.045, 0.01], [0.05, 0.035], [0.034, 0.06]], 10), { color: '#b03a48', grain: 0.8 }, { sz: 0.7 }); for (const [y, c] of [[0.016, '#e0a03a'], [0.034, '#23a08c']] as const) k.add(cyl(0.0505, 0.0505, 0.007, 10), { color: c, grain: 0.8 }, { y, sz: 0.7 }); k.add(k.tube([[-0.03, 0.055, 0], [-0.01, 0.1, 0.01], [0.03, 0.055, 0]], 0.004, 4, true, 6), '#b03a48') })
   // a few candles stood in the sand
-  for (let i = 0; i < 9; i++) { const a = -0.95 + i * 0.24, x = Math.sin(a) * 0.62, z = 0.08 + Math.cos(a) * 0.52; candle(x, H(x, z) + 0.012, z, 0, 1.5, [0, 0.004, 0]) }
+  for (let i = 0; i < 8; i++) { const a = -0.92 + i * 0.263, x = Math.sin(a) * 0.62, z = 0.08 + Math.cos(a) * 0.52; candle(x, H(x, z) + 0.012, z, 0, 1.5, [0, 0.004, 0]) }
 
   // candlelight on faces and sand, from chest height
-  for (const [x, z, p] of [[-0.15, 0.03, 0.6], [0.15, 0.03, 0.6], [-0.34, 0.12, 0.6], [0.34, 0.12, 0.6], [-0.56, 0.28, 0.45], [0.56, 0.28, 0.45], [-0.22, 0.33, 0.45], [0.22, 0.33, 0.45], [0, 0.2, 0.5]]) k.lamp(x, 0.17, z, { color: '#ffb050', power: p, reach: 0.3 }); for (const s of [-1, 1]) { k.lamp(s * 0.1, 0.3, -0.13, { color: '#ffb458', power: 0.4, reach: 0.24 }); k.lamp(s * 0.38, 0.1, 0.6, { color: '#ffb050', power: 0.35, reach: 0.3 }) }
+  for (const [x, z, p] of [[-0.15, 0.03, 0.95], [0.15, 0.03, 0.95], [-0.34, 0.12, 0.9], [0.34, 0.12, 0.9], [-0.56, 0.3, 0.7], [0.56, 0.3, 0.7], [-0.22, 0.33, 0.45], [0.22, 0.33, 0.45], [0, 0.2, 0.5]]) k.lamp(x, 0.17, z, { color: '#ffb050', power: p, reach: 0.3 }); for (const s of [-1, 1]) { k.lamp(s * 0.1, 0.3, -0.13, { color: '#ffb458', power: 0.7, reach: 0.26 }); k.lamp(s * 0.38, 0.1, 0.6, { color: '#ffb050', power: 0.35, reach: 0.3 }) }
   for (let i = 0; i < 7; i++) k.add(ball(k.rnd(0.008, 0.014), 5, 3), { color: k.pick(['#efe2cc', '#d8b0a0']), grain: 0.2 }, { x: k.rnd(-0.6, 0.6), z: k.rnd(0.5, 0.66), y: 0.03, sy: 0.6 })
   k.foliage(16, i => { const s = i % 2 ? 1 : -1; return [s * k.rnd(0.72, 0.86), k.rnd(-0.34, 0.12), 0.0, k.rnd(0.09, 0.2)] }, { kinds: ['fern', 'bush', 'tuft', 'flower'], leaf: ['#3f8a45', '#4f8f42', '#2f6f3c'], blossom: ['#ff6a7a', '#ffd24a'] })
   k.mist(-0.4, 0.05, -0.85, 0.3, 0.12); k.mist(0.45, 0.05, -0.85, 0.3, 0.12)

@@ -2,10 +2,10 @@ import { type Geo, type Kit, type P2, type P3, mix, smooth, lerp } from '../tool
 
 // Biete Ghiorgis, Lalibela: one church, cut as a single block downwards out of the red volcanic rock in the plan of a Greek cross.
 // Three crosses, one inside the other, lie on the roof, level with the ground around the pit. Seen from the west-south-west, where the hill falls away.
-export const meta = { viewFrom: 240, height: 3.9, radius: 4.5, sacred: true, note: 'Best from above (elevation 25 to 35 degrees): then the three crosses on the roof show.' }
+export const meta = { viewFrom: 240, height: 3.3, radius: 4.5, sacred: true, note: 'Best from above (elevation 25 to 35 degrees): then the three crosses on the roof show.' }
 
 const TURN = -Math.PI / 6 // the west front points a little to the left of the visitor
-const TUFF = ['#bd9078', '#b4866e', '#c69b82'], H = 2.72, FLOOR = 0.1
+const TUFF = ['#bd9078', '#b4866e', '#c69b82'], H = 2.72, FLOOR = 0.1, LOW = 0.82 // LOW: the block a little lower than life, so that the roof can be seen from the path
 const lin = (h: string): P3 => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }) as P3
 /** Triangles with shared smooth normals and a colour for every point. */
 function skin(k: Kit, pts: P3[], paint?: (x: number, y: number, z: number, up: number) => string): Geo {
@@ -28,7 +28,7 @@ export function build(k: Kit) { k.in({ ry: Math.PI - (meta.viewFrom * Math.PI) /
 function scene(k: Kit) {
   // ---------- the hill and the pit, as rings round the church. a = angle from the visitor's side
   const SEG = 96, pit = (a: number) => { const b = a - TURN, c = Math.abs(Math.cos(b)), s = Math.abs(Math.sin(b)); return 2.18 / Math.pow(Math.pow(c, 7) + Math.pow(s, 7), 1 / 7) + 0.05 * k.noise(a * 5, 3) }
-  const lip = (a: number) => lerp(H + 0.06, 0.34, smooth(-0.02, 0.72, Math.cos(a)))
+  const lip = (a: number) => lerp(H * LOW + 0.2, 0.34, smooth(-0.02, 0.72, Math.cos(a)))
   const top = (a: number, r: number) => { const x = Math.sin(a) * r, z = Math.cos(a) * r; return lip(a) * smooth(4.5, 3.45 - 0.6 * smooth(0.2, 0.9, Math.cos(a)), r + 0.22 * k.noise(x * 1.6, z * 1.6)) + 0.07 * k.fbm(x * 1.7, z * 1.7, 3) * smooth(2.3, 2.7, r) - 0.17 * smooth(4.1, 4.5, r) }
   const rockC = (x: number, y: number, z: number, up: number) => {
     const n = k.noise(x * 2.2, z * 2.2 + y), band = 0.5 + 0.5 * Math.sin(y * 13 + 2.2 * k.noise(x * 1.4, z * 1.4))
@@ -50,7 +50,10 @@ function scene(k: Kit) {
   const rs = [0, 0.1, 0.24, 0.4, 0.55, 0.68, 0.78, 0.87, 0.94, 1]
   k.add(skin(k, flip(quads(rs.map(t => ringAt(a => lerp(pit(a) + 0.07, 4.5, t), top)))), rockC), { ...rock, moss: 0.25 })
 
-  church(k)
+  // the rock slopes towards the visitor, and the church was cut to follow it: the roof tips forward a little and shows its crosses
+  const from = k.tris.length; church(k)
+  const va = (meta.viewFrom * Math.PI) / 180, vx = Math.sin(va), vz = -Math.cos(va)
+  for (const t of k.tris.slice(from)) for (let i = 0; i < 3; i++) { const p = t.p[i]; p.y -= (p.x * vx + p.z * vz) * 0.13 * Math.max(0, (p.y - FLOOR - 0.2) / (H * LOW)); if (t.n[i].y > 0.8) { t.n[i].x += vx * 0.13; t.n[i].z += vz * 0.13; t.n[i].normalize() } }
 
   // ---------- light on the pit walls, kept low
   for (const [a, p] of [[1.35, 1.7], [2.2, 1.5], [3.0, 1.7], [3.9, 1.5], [4.75, 1.8]]) { const r = pit(a) - 0.32; k.lamp(Math.sin(a) * r, FLOOR + 0.1, Math.cos(a) * r, { power: p * 1.3, reach: 0.95, color: '#ffd096' }) }
@@ -81,16 +84,17 @@ function scene(k: Kit) {
     for (let j = 0; j < 4; j++) { const q = j * 1.7 + k.rnd(1), c = Math.cos(q), s = Math.sin(q), h = k.rnd(0.07, 0.14); l.push([-s * 0.012, 0, c * 0.012], [s * 0.012, 0, -c * 0.012], [c * 0.05, h, s * 0.05]) }
     k.add(k.soup(l), { color: k.pick(['#b39a55', '#9c8c4a', '#7f8447']), grain: 0.3, anim: 'sway' }, { x, y, z })
   }
+  k.foliage(170, () => { const front = k.rnd() < 0.6, a = front ? k.rnd(-1.0, 1.0) : k.rnd(1.2, 5.1), r = k.rnd(2.55, 4.0), x = Math.sin(a) * r, z = Math.cos(a) * r; return (front && Math.abs(x + 0.05) < 0.42) || k.noise(x * 1.9 + 2, z * 1.9) < -0.05 ? null : [x, z, top(a, r) - 0.02, k.rnd(0.1, 0.22)] }, { kinds: ['bush', 'tuft', 'tuft', 'bush', 'fern'], leaf: ['#6f7a42', '#4f6a3c', '#8c8448', '#3d5c3a'] })
   for (let i = 0; i < 7; i++) { const z = 2.62 + i * 0.2, x = -0.1 + 0.16 * Math.sin(i * 1.3), a = Math.atan2(x, z); k.add(cull(k, k.box(0.42 + k.rnd(0.08), 0.05, 0.15, 0), (_x, ny) => ny > -0.5), { color: '#b08a74', grain: 0.8 }, { x, y: top(a, Math.hypot(x, z)) - 0.015, z, ry: k.rnd(-0.15, 0.15) }) }
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.12, 0.12, Math.sin(a) * 4.12, k.rnd(0.6, 1.05), 0.24) }
-  for (let i = 0; i < 9; i++) { const a = k.rnd(1.6, 4.7); k.mist(Math.sin(a) * 2.9, H + 0.12, Math.cos(a) * 2.9, k.rnd(0.4, 0.7), 0.12, '#b9c4c8') }
+  for (let i = 0; i < 9; i++) { const a = k.rnd(1.6, 4.7); k.mist(Math.sin(a) * 2.9, H * LOW + 0.12, Math.cos(a) * 2.9, k.rnd(0.4, 0.7), 0.12, '#b9c4c8') }
 }
 
 function church(k: Kit) {
   const W = 1.5, A = 0.7 // half length of an arm, half its width
   const cross = (g: number): P2[] => { const w = W + g, a = A + g; return [[-a, -w], [a, -w], [a, -a], [w, -a], [w, a], [a, a], [a, w], [-a, w], [-a, a], [-w, a], [-w, -a], [-a, -a]] }
   const slab = (g: number, y: number, h: number, m: object) => k.add(cull(k, k.at(k.extrude(cross(g), h), { rx: -Math.PI / 2 }), (_x, ny) => ny > -0.5), { color: '#ba8c74', grain: 0.65, moss: 0.12, vary: 0.04, ...m }, { y: y + h / 2 })
-  k.in({ ry: TURN, y: FLOOR }, () => {
+  k.in({ ry: TURN, y: FLOOR, sy: LOW }, () => {
     // the stepped foot
     slab(0.2, 0, 0.07, {}); slab(0.13, 0.07, 0.07, {}); slab(0.06, 0.14, 0.08, {})
     // walls: each storey leans in a little less than the one below; belts of rock between them
@@ -103,9 +107,9 @@ function church(k: Kit) {
     }
     // cornice and the three crosses on the roof
     slab(-0.01, H - 0.12, 0.1, { color: '#caa088', moss: 0.3 })
-    slab(-0.05, H - 0.02, 0.035, { color: '#a87d66', moss: 0.45 })
-    const ring = (w: number, a: number, w2: number, a2: number, c: string) => { const o = (W: number, A: number): P2[] => [[-A, -W], [A, -W], [A, -A], [W, -A], [W, A], [A, A], [A, W], [-A, W], [-A, A], [-W, A], [-W, -A], [-A, -A]]; k.add(cull(k, k.at(k.extrude(o(w, a), 0.075, w2 ? [o(w2, a2)] : []), { rx: -Math.PI / 2 }), (_x, ny) => ny > -0.5), { color: c, grain: 0.6, moss: 0.35, vary: 0.03 }, { y: H + 0.05 }) }
-    ring(1.44, 0.64, 1.31, 0.51, '#c19980'); ring(1.21, 0.42, 1.08, 0.29, '#c8a188'); ring(0.98, 0.18, 0, 0, '#cda890')
+    slab(-0.05, H - 0.02, 0.035, { color: '#6f4a3a', moss: 0.1 })
+    const ring = (w: number, a: number, w2: number, a2: number, c: string) => { const o = (W: number, A: number): P2[] => [[-A, -W], [A, -W], [A, -A], [W, -A], [W, A], [A, A], [A, W], [-A, W], [-A, A], [-W, A], [-W, -A], [-A, -A]]; k.add(cull(k, k.at(k.extrude(o(w, a), 0.13, w2 ? [o(w2, a2)] : []), { rx: -Math.PI / 2 }), (_x, ny) => ny > -0.5), { color: c, grain: 0.5, moss: 0.08, vary: 0.03 }, { y: H + 0.07 }) }
+    ring(1.44, 0.64, 1.31, 0.51, '#d2ab92'); ring(1.19, 0.4, 1.06, 0.27, '#d8b49c'); ring(0.94, 0.15, 0, 0, '#dcbaa2')
     // twelve faces: a window or door below, a window with a pointed, curling arch above
     for (let arm = 0; arm < 4; arm++) k.in({ ry: (arm * Math.PI) / 2 }, () => {
       face(k, 0, W, arm === 0 ? 'main' : arm === 2 ? 'blind' : 'door')

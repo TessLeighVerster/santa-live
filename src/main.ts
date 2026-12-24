@@ -31,7 +31,8 @@ $('more').addEventListener('click', () => void import('./ui/about').then(m => m.
 const stand = () => app ?? ({ time } as unknown as App)
 const arrived = () => { if (here) void reach().then(m => { const c = m.CITIES.find(x => x.slug === here); if (c) m.openCard(stand(), c, true) }) }
 
-try { if (q.has('still')) throw new Error('still picture asked for'); app = new App($<HTMLCanvasElement>('view'), time) } catch (e) {
+const gl = () => { try { const c = document.createElement('canvas').getContext('webgl2'); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c } catch { return false } }
+try { if (q.has('still') || !gl()) throw new Error('this device cannot draw 3D'); app = new App($<HTMLCanvasElement>('view'), time) } catch (e) {
   // no WebGL on this device: a still picture, and everything in words
   console.info('Showing a still picture:', (e as Error).message); root.classList.add('still'); document.body.style.backgroundImage = `url(${import.meta.env.BASE_URL}still-${innerWidth < innerHeight ? 'tall' : 'wide'}.webp)`; document.body.dataset.sharp = document.body.dataset.ready = '1'; arrived()
 }

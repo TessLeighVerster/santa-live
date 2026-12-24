@@ -9,11 +9,12 @@ export const meta = { viewFrom: 330, height: 2.9, radius: 4.5 }
 const H = 2.05
 // Written with the viewer on the +z side; the curve is the lip of the falls from left to right.
 const LIP = new THREE.CatmullRomCurve3(([[-4.3, 1.75], [-3.3, 1.45], [-2.45, 0.85], [-1.75, 0.1], [-1.2, -0.95], [-0.62, -1.8], [0.1, -2.05], [0.75, -1.65], [1.1, -0.7], [1.6, 0.05], [2.45, 0.5], [3.35, 0.95], [4.3, 1.15]] as [number, number][]).map(([x, z]) => new THREE.Vector3(x, 0, z)))
+const snap = (v: number) => Math.round(v * 1024) / 1024 // short numbers pack smaller
 const N = 260, PTS = Array.from({ length: N + 1 }, (_, i) => LIP.getPointAt(i / N)), DIR = PTS.map((_, i) => { const t = LIP.getTangentAt(i / N); return new THREE.Vector3(-t.z, 0, t.x).normalize() }) // points into the gorge
 
 export function build(k: Kit) {
   k.in({ ry: facing(meta.viewFrom) }, () => scene(k))
-  rim(k, 22)
+  rim(k, 20)
 }
 
 function scene(k: Kit) {
@@ -31,7 +32,7 @@ function scene(k: Kit) {
   const height = (x: number, z: number) => {
     const w = k.fbm(x * 1.6, z * 1.6, 3), d = dist(x, z)
     const bank = smooth(1.45, 2.35, Math.abs(x - channel(z)) + 0.3 * w) * smooth(1.6, 2.5, z + 0.35 * Math.abs(x) + 0.3 * w)
-    return Math.max(lerp(0.0, H - 0.05, smooth(0.14, 0.36, d)), bank * (0.42 + 0.2 * w), isle(x, z) * 0.62 * (1 + 0.3 * w))
+    return Math.max(lerp(0.0, H - 0.05, smooth(0.14, 0.36, d)), bank * (0.42 + 0.2 * w), isle(x, z) * 0.44 * (1 + 0.3 * w))
   }
   k.island({ rings: 25, height, grain: 1, moss: 0.6, color: (x, z, y, steep) => mix(mix('#24502c', '#437236', 0.5 + 0.5 * k.noise(x * 3, z * 3)), '#5a4234', smooth(1, 2.4, steep)) })
 
@@ -50,14 +51,18 @@ function scene(k: Kit) {
 
   // the falling water
   for (const [c, w, kind] of falls) {
-    const nu = Math.max(3, Math.round(w * 170)), rows = [-0.42, -0.12, 0, 0.12, 0.3, 0.5, 0.52, 0.66, 0.84, 1]
+    const nu = Math.max(4, Math.round(w * 125)), rows = [-0.42, -0.12, 0, 0.08, 0.2, 0.36, 0.46, 0.53, 0.6, 0.72, 0.86, 1]
+    // over the lip, an arc down to the ledge, a slide across it, then an arc into the gorge
     const path = (s: number, t: number): [number, number] => {
-      const e = ledgeW(s), y = ledgeY(s), f = 0.05 * k.noise(s * 170, 1.5) + 0.03 * k.noise(s * 400, 4)
-      if (t <= 0) return [t + 0.04, H + 0.03 - 0.02 * (1 + t)]
-      if (t <= 0.5) { const q = t / 0.5; return [0.1 + 0.12 * Math.sqrt(q) + f * q, lerp(H, y + 0.06, q)] }
-      const q = (t - 0.5) / 0.5, a = kind === 2 ? 0.02 : 0.1; return [0.2 + e * smooth(0, 0.06, q) + a * Math.sqrt(q) + f, lerp(y + 0.04, 0.1, Math.pow(q, 1.15))]
+      const e = ledgeW(s), y = ledgeY(s), f = 0.06 * k.noise(s * 170, 1.5) + 0.035 * k.noise(s * 400, 4)
+      if (t <= 0) return [t + 0.06, H + 0.03 - 0.02 * (1 + t)]
+      if (t <= 0.46) { const q = t / 0.46; return [0.1 + 0.15 * Math.sqrt(q) + f * q, lerp(H + 0.01, y + 0.13, Math.pow(q, 1.25))] }
+      if (t <= 0.6) { const q = (t - 0.46) / 0.14; return [0.25 + f + (e + 0.02) * q, y + 0.13 - 0.17 * q * q] }
+      const q = (t - 0.6) / 0.4, a = kind === 2 ? 0.04 : 0.13; return [0.27 + e + f + a * Math.sqrt(q), lerp(y - 0.04, 0.1, Math.pow(q, 1.2))]
     }
-    k.water(grid(nu, rows.length - 1, (u, v) => { const s = c + (u * 2 - 1) * w * (1 + 0.25 * v), [o, y] = path(s, rows[Math.round(v * (rows.length - 1))]), [x, z] = at(s, o); return [x, y * ease(x, z), z] }, { uv: (u, v) => { const t = rows[Math.round(v * (rows.length - 1))], s = c + (u * 2 - 1) * w; return [s * 4.2, t * 1.7 + 0.5 * k.noise(s * 40, 8)] }, flip: true }), { color: '#8fbccb', foam: 1, fall: 1 })
+    // each fall frays: narrow where it leaves the lip, wider and more ragged as it drops
+    const spread = (u: number, t: number) => { const g = Math.max(0, t), side = u * 2 - 1; return c + side * w * (0.86 + 0.42 * g) + (Math.abs(side) > 0.9 ? 0.0035 * k.noise(c * 90 + side * 5, t * 7) * smooth(0, 0.2, g) * (kind === 2 ? 1.6 : 1) : 0) }
+    k.water(grid(nu, rows.length - 1, (u, v) => { const t = rows[Math.round(v * (rows.length - 1))], s = spread(u, t), [o, y] = path(s, t), [x, z] = at(s, o); return [x, y * ease(x, z), z] }, { uv: (u, v) => { const t = rows[Math.round(v * (rows.length - 1))], s = c + (u * 2 - 1) * w; return [snap(s * 4.2), snap(t * 1.7 + 0.5 * k.noise(s * 40, 8))] }, flip: true }), { color: '#8fbccb', foam: 1, fall: 1 })
   }
   // the wide river above, sliding between the trees
   k.water(grid(16, 7, (u, v) => { const x = lerp(-3.25, 3.25, u), z = lerp(edge(x) - 0.28, Math.min(edge(x) - 0.3, -Math.sqrt(3.5 * 3.5 - x * x)), v); return [x, H + 0.004, z] }), { color: '#17506a', foam: 0.35 })
@@ -66,12 +71,14 @@ function scene(k: Kit) {
   k.water(grid(48, 2, (s, v) => { const q = lerp(0.08, 0.93, s), [x, z] = at(q, ledgeW(q) + 0.2 + v * lerp(0.5, 0.8, 0.5 + 0.5 * k.noise(q * 20, 6))); return [x, 0.17 - 0.07 * v, z] }, { flip: true }), { color: '#6f9ba6', foam: 0.95 })
 
   // jungle: on the plateau, on the islands between the falls, along the ledge and on the banks
-  const leaf = ['#2a5f35', '#357040', '#437a3a', '#1f4a36', '#5d8a42', '#2f5a2c'], bush = (x: number, z: number, y: number, r: number, d = 0) => k.add(blob(k, r, d, k.rnd(0.7, 1.05), d ? 0.65 : 0.55), { color: k.pick(leaf), grain: 1, vary: 0.22, moss: 0.3, anim: 'sway' }, { x, y: y + r * 0.45, z, ry: k.rnd(6.28), rx: k.rnd(-0.4, 0.4), sx: k.rnd(0.85, 1.3) })
-  for (let i = 0; i < 330; i++) { const x = k.rnd(-3.9, 3.9), z = k.rnd(-3.9, 0.9), d = dist(x, z); if (d < 0.75 + 0.3 * k.noise(x * 2, z * 2) || Math.hypot(x, z) > 3.95 || k.noise(x * 1.3, z * 1.3, 5) < -0.28 && d < 1.7) continue; bush(x, z, H * ease(x, z), k.rnd(0.09, 0.22)) }
-  for (let i = 0; i < 260; i++) { const s = k.rnd(0.07, 0.94); if (wet(s, 0.007)) continue; const o = 0.06 - 0.7 * Math.pow(k.rnd(), 1.6), [x, z] = at(s, o); if (Math.hypot(x, z) < 3.95) bush(x, z, H * ease(x, z), k.rnd(0.06, 0.15)) }
-  for (let i = 0; i < 260; i++) { const s = k.rnd(0.07, 0.94), v = k.rnd() < 0.55 ? k.rnd(0.43, 0.56) : k.rnd(0.04, 0.9); if (wet(s, 0.006)) continue; const [o, y] = cliff(s, v), [x, z] = at(s, o); if (Math.hypot(x, z) < 3.95) bush(x, z, (y - 0.03) * ease(x, z), k.rnd(0.045, 0.1)) }
-  for (let i = 0; i < 250; i++) { const x = k.rnd(-3.9, 3.9), z = k.rnd(0.9, 3.9), y = height(x, z) * ease(x, z); if (y < 0.22 || dist(x, z) > -0.5 || Math.hypot(x, z) > 3.95) continue; bush(x, z, y, k.rnd(0.08, 0.17), 1) }
-  let n = 0; for (let i = 0; i < 300 && n < 24; i++) { const x = k.rnd(-3.6, 3.6), z = k.rnd(-2.8, 3.4), d = dist(x, z), y = height(x, z) * ease(x, z); if (Math.hypot(x, z) > 3.8 || y < 0.25 || d > -0.4 && d < 0.4) continue; n++; palmy(k, x, z, k.rnd(0.24, 0.38), y, { n: 7 }) }
+  const leaf = ['#2a5f35', '#357040', '#437a3a', '#1f4a36', '#5d8a42', '#2f5a2c']
+  const jungle = { leaf, blossom: ['#e8b04a', '#d8566a', '#e6d9f0'] }
+  k.foliage(230, () => { const x = k.rnd(-3.9, 3.9), z = k.rnd(-3.9, 0.9), d = dist(x, z); return d < 0.7 + 0.3 * k.noise(x * 2, z * 2) || Math.hypot(x, z) > 3.95 || k.noise(x * 1.3, z * 1.3, 5) < -0.2 && d < 1.8 ? null : [x, z, H * ease(x, z) - 0.02, k.rnd(0.17, 0.33)] }, { ...jungle, kinds: ['tree', 'tree', 'bush'] })
+  k.foliage(250, () => { const s = k.rnd(0.07, 0.94); if (wet(s, 0.006)) return null; const [x, z] = at(s, 0.06 - 0.6 * Math.pow(k.rnd(), 1.5)); return Math.hypot(x, z) > 3.95 ? null : [x, z, H * ease(x, z) - 0.02, k.rnd(0.12, 0.26)] }, { ...jungle, kinds: ['tree', 'bush', 'bush', 'fern', 'flower'] })
+  k.foliage(420, () => { const s = k.rnd(0.07, 0.94), v = k.rnd() < 0.6 ? k.rnd(0.42, 0.57) : k.rnd(0.03, 0.9); if (wet(s, 0.005)) return null; const [o, y] = cliff(s, v), [x, z] = at(s, o); return Math.hypot(x, z) > 3.95 ? null : [x, z, (y - 0.04) * ease(x, z), k.rnd(0.09, 0.19)] }, { ...jungle, kinds: ['bush', 'fern', 'fern', 'tuft', 'flower'] })
+  k.foliage(60, () => { const x = -1.05 + k.rnd(-0.62, 0.62), z = 1.75 + k.rnd(-0.5, 0.5), y = height(x, z) * ease(x, z); return y < 0.12 ? null : [x, z, y - 0.02, k.rnd(0.12, 0.24)] }, { ...jungle, kinds: ['tree', 'bush', 'fern', 'fern', 'flower'] })
+  k.foliage(520, () => { const x = k.rnd(-3.9, 3.9), z = k.rnd(0.6, 3.9), y = height(x, z) * ease(x, z); return y < 0.14 || dist(x, z) > -0.45 || Math.hypot(x, z) > 3.95 || k.noise(x * 2.2, z * 2.2, 3) < -0.25 ? null : [x, z, y - 0.02, k.rnd(0.12, 0.26) * (y < 0.22 ? 0.7 : 1)] }, { ...jungle, kinds: ['tree', 'bush', 'bush', 'fern', 'flower'] })
+  let n = 0; for (let i = 0; i < 300 && n < 20; i++) { const x = k.rnd(-3.6, 3.6), z = k.rnd(-2.8, 3.4), d = dist(x, z), y = height(x, z) * ease(x, z); if (Math.hypot(x, z) > 3.8 || y < 0.25 || d > -0.4 && d < 0.4) continue; n++; palmy(k, x, z, k.rnd(0.3, 0.46), y, { n: 7 }) }
   // boulders in the white water
   for (let i = 0; i < 30; i++) { const s = k.rnd(0.1, 0.92), [x, z] = at(s, ledgeW(s) + k.rnd(0.35, 0.7)); k.add(blob(k, k.rnd(0.06, 0.14), 0, 0.7, 0.5), { color: k.pick(['#4b3a32', '#5d4738', '#3a302b']), grain: 1, moss: 0.35 }, { x, y: 0.11, z }) }
 
@@ -87,7 +94,7 @@ function scene(k: Kit) {
   k.add(k.cyl(0.24, 0.24, 0.03, 10), { color: '#9a7550', grain: 0.6 }, { x: 0.58, y: 0.385, z: 0.62 }); k.lamp(0.58, 0.62, 0.62, { power: 0.9, reach: 0.8 })
   for (let i = 0; i < 5; i++) k.figure(0.58 + k.rnd(-0.14, 0.14), 0.62 + k.rnd(-0.14, 0.14), { y: 0.415, ry: Math.PI + k.rnd(-0.5, 0.5) })
   // the four strongest lamps colour the water: dim amber ones, so that it stays moonlit with only a breath of warmth
-  for (const [s, o] of [[0.485, 1], [0.515, 1.1], [0.27, 0.7], [0.7, 0.7]]) { const [x, z] = at(s, ledgeW(s) + o); k.lamp(x, 0.3, z, { power: 2, reach: 1.3, color: '#a08a58' }) }
+  for (const [s, o] of [[0.485, 0.7], [0.27, 0.55], [0.69, 0.55], [0.835, 0.55]]) { const [x, z] = at(s, ledgeW(s) + o); k.lamp(x, 0.3, z, { power: 1.6, reach: 1.1, color: '#b98548' }) }
   // floodlights at the foot of the falls
   const [tx, tz] = at(0.5, 1.15); k.lamp(tx, 0.35, tz, { power: 1.15, reach: 1, color: '#ffc27a' })
   for (const [s, p] of [[0.29, 1.15], [0.69, 1.15], [0.17, 1.1], [0.8, 1.1], [0.38, 0.9], [0.63, 0.9], [0.235, 0.9], [0.745, 0.9]]) { const [x, z] = at(s, ledgeW(s) + 0.6); k.lamp(x, 0.3, z, { power: p, reach: 0.9, color: '#ffa850' }) }
@@ -95,5 +102,6 @@ function scene(k: Kit) {
 
   // spray: a tall plume out of the throat, low veils elsewhere
   for (let i = 0; i < 12; i++) { const t = i / 11, [x, z] = at(0.5, 0.75 - t * 0.5); k.mist(x + k.rnd(-0.35, 0.35), 0.35 + t * 2.4, z + k.rnd(-0.2, 0.2), 0.5 + 0.35 * t, 0.3 - 0.14 * t, '#d3e6ef') }
-  for (let i = 0; i < 22; i++) { const s = 0.1 + (i / 21) * 0.82, [x, z] = at(s, ledgeW(s) + k.rnd(0.35, 0.6)); k.mist(x, 0.28 + k.rnd(0.12), z, k.rnd(0.3, 0.5), 0.24, '#cfe3ec') }
+  for (const s of [0.13, 0.243, 0.328, 0.402, 0.676, 0.766, 0.835]) { const [x, z] = at(s, ledgeW(s) * 0.6 + 0.25); k.mist(x, ledgeY(s) + 0.08, z, 0.24, 0.24, '#dcebf2') }
+  for (let i = 0; i < 20; i++) { const s = 0.1 + (i / 19) * 0.82, [x, z] = at(s, ledgeW(s) + k.rnd(0.35, 0.6)); k.mist(x, 0.28 + k.rnd(0.12), z, k.rnd(0.3, 0.5), 0.24, '#cfe3ec') }
 }

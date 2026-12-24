@@ -83,7 +83,7 @@ export function build(k: Kit) {
     { const A: P3 = [-1.35, 1.75, -1.5], C: P3 = [1.75, 1.8, -1.45]; for (let i = 0; i <= 22; i++) { const t = i / 22, y = lerp(A[1], C[1], t) - 0.42 * 4 * t * (1 - t) * 0.5; bulb(k, lerp(A[0], C[0], t), y, lerp(A[2], C[2], t) + 0.35 * Math.sin(t * 3.14), 0.024, ['#FFD08A', '#ff7a5c', '#6fe8d8', '#ffe08a'][i % 4], 0.95) } }
 
     // shore scrub, beach vines, hibiscus
-    const plant = (s: number, thin: number, lo = -0.75, hi = 0.75) => (): [number, number, number, number] | null => { const a = k.rnd(-3.14, 3.14), [x, z] = P(a, wide(a) * k.rnd(lo, hi) - 0.1 * smooth(1.7, 3, Math.abs(a))), y = onGround(height, x, z); return y < 0.12 || k.noise(x * 2.4 + 3, z * 2.4) < thin || (Math.abs(x) < 1.35 && z < -1.35) ? null : [x, z, y - 0.02, s * k.rnd(0.7, 1.3)] }
+    const plant = (s: number, thin: number, lo = -0.75, hi = 0.75) => (): [number, number, number, number] | null => { const a = k.rnd(-3.14, 3.14), [x, z] = P(a, wide(a) * k.rnd(lo, hi) - 0.1 * smooth(1.7, 3, Math.abs(a))), y = onGround(height, x, z); return y < 0.17 || Math.abs(a) < 0.84 || k.noise(x * 2.4 + 3, z * 2.4) < thin || (Math.abs(x) < 1.35 && z < -1.35) ? null : [x, z, y - 0.02, s * k.rnd(0.7, 1.3)] }
     k.foliage(300, plant(0.2, -0.3), { kinds: ['bush', 'bush', 'tuft', 'fern', 'bush'], leaf: ['#2f7340', '#4a8f48', '#276040', '#74a050'] }); k.foliage(60, plant(0.3, -0.1, 0.1, 0.7), { kinds: ['bush', 'tree'], leaf: ['#2f7340', '#276040'] })
     blooms(k, 46, plant(0.2, -0.1), ['#f0c03e', '#e8568f', '#f2e6d0'], ['#2f7340', '#4a8f48'])
     rim(k, 24, 0.17)

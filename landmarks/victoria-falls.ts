@@ -8,6 +8,7 @@ export const meta = { viewFrom: 180, height: 3.7, radius: 4.5 }
 export const bakeOptions = { fine: 0.3, coarse: 1.4 }
 
 const LIP = 2.85
+const snap = (v: number) => Math.round(v * 1024) / 1024 // short numbers pack smaller
 // x, half width, how far it sticks out, and the stretch of the wall (0 foot, 1 lip) where it breaks through the water
 const NOSES: [number, number, number, number, number][] = [[-2.4, 0.2, 0.5, 0, 1.2], [-0.05, 0.23, 0.56, 0, 1.2], [1.12, 0.12, 0.44, 0, 1.2], [2.28, 0.14, 0.46, 0, 1.2], [-1.52, 0.1, 0.36, 0.52, 1.2], [-0.86, 0.13, 0.42, 0, 0.42], [0.55, 0.09, 0.36, 0, 0.3], [1.72, 0.1, 0.38, 0.0, 0.5], [-1.95, 0.1, 0.36, 0, 0.35], [-3.5, 0.3, 0.45, 0, 1.2], [3.5, 0.3, 0.45, 0, 1.2]]
 
@@ -84,7 +85,7 @@ export function build(k: Kit) {
     const d = Math.max(0, (v - 0.14) / 0.86), y = v < 0.14 ? lip(x) + 0.035 - 0.03 * (v / 0.14) ** 2 : lerp(lip(x) + 0.005, foot, d)
     const z = v < 0.14 ? lerp(z0 - 0.4, z0 + 0.06, v / 0.14) : z0 + 0.06 + 0.24 * Math.sqrt(d) + fold * smooth(0, 0.35, d)
     return [x, y * ease(x, z), z]
-  }, undefined, (u, v) => { const x = lerp(a, b, u); return [x * 0.42 + 0.06 * k.noise(x * 2, v * 2.5), (1 - v) * -LIP * 0.8 + 0.5 * k.noise(x * 3, 8)] }), { color: '#86b4c6', foam: 1, fall: 1 })
+  }, undefined, (u, v) => { const x = lerp(a, b, u); return [snap(x * 0.42 + 0.06 * k.noise(x * 2, v * 2.5)), snap((1 - v) * -LIP * 0.8 + 0.5 * k.noise(x * 3, 8))] }), { color: '#86b4c6', foam: 1, fall: 1 })
   fall(-3.35, 3.35, 0, 0.08)
   // the wide river above, sliding between its palm islands
   // (a solid, wet surface: the water shader would mirror the floodlights that stand below the cliff)
@@ -93,15 +94,20 @@ export function build(k: Kit) {
   k.water(seaDisc(4.38, 0.1, 26), { color: '#0d4852', foam: 0.14 })
   k.water(sheet(34, 3, (u, v) => { const x = lerp(-3.4, 3.4, u); return [x, (0.24 - 0.13 * v + 0.05 * k.noise(x * 5, v * 3)) * ease(x, 0), edge(x) + 0.15 + v * 0.75] }), { color: '#5d8d9c', foam: 1 })
   for (let i = 0; i < 26; i++) { const x = k.rnd(-3, 3), z = edge(x) + k.rnd(0.35, 0.75) + nose(x) * 0.5; k.add(lump(k, k.rnd(0.07, 0.17), 0.8, 0.7, 6, 4), { color: k.pick(['#4b3c33', '#5b483b', '#3a322d']), grain: 1, moss: 0.25 }, { x, z, y: 0.09, ry: k.rnd(6) }) }
-  for (let i = 0; i < 12; i++) { const z = k.rnd(1.5, 3.6), s = k.pick([-1, 1]); k.add(lump(k, k.rnd(0.07, 0.14), 0.8, 0.7, 6, 4), { color: '#4d4038', grain: 1, moss: 0.25 }, { x: chan(z) + s * k.rnd(0.75, 1.0), z, y: 0.09, ry: k.rnd(6) }) }
+  for (let i = 0; i < 12; i++) { const z = k.rnd(1.5, 3.6), s = k.pick([-1, 1]); k.add(lump(k, k.rnd(0.07, 0.14), 0.8, 0.7, 6, 4), { color: '#4d4038', grain: 1, moss: 0.25 }, { x: chan(z) + s * k.rnd(0.85, 1.05), z, y: 0.09, ry: k.rnd(6) }) }
 
   // cheap leafy crowns: rainforest on the rim, fed all year by the spray
   const bush = (x: number, z: number, s: number, y: number) => {
     k.add(k.cyl(0.02 * s, 0.035 * s, 0.6 * s, 3, true), { color: '#4a3828', grain: 0.6 }, { x, y, z })
     for (let i = 0; i < 3; i++) { k.add(lump(k, s * k.rnd(0.26, 0.4), 0.75, 0.45, 6, 4), { color: k.pick(['#2b6136', '#38743a', '#234f30', '#4a7d3a']), grain: 0.8, anim: 'sway' }, { x: x + k.rnd(-0.2, 0.2) * s, y: y + s * k.rnd(0.5, 0.85), z: z + k.rnd(-0.2, 0.2) * s }) }
   }
-  for (let i = 0; i < 58; i++) { const x = k.rnd(-3.3, 3.3), z = k.rnd(1.6, 3.2), y = height(x, z); if (y > 0.8 && Math.hypot(x, z) < 3.55 && Math.abs(z - 2.62) > 0.16) bush(x, z, k.rnd(0.3, 0.5) * (Math.abs(x) < 1.7 ? 0.75 : 1), y - 0.02) }
-  for (const [cx, cz, rx, rz] of ISLES) for (let i = 0; i < Math.ceil(rx * rz * 15); i++) { const a = k.rnd(6.28), r = Math.sqrt(k.rnd(0.4)); const x = cx + Math.cos(a) * r * rx, z = cz + Math.sin(a) * r * rz; bush(x, z, k.rnd(0.28, 0.46), LIP * ease(x, z) + 0.05) }
+  for (let i = 0; i < 26; i++) { const x = k.rnd(-3.3, 3.3), z = k.rnd(1.6, 3.2), y = height(x, z); if (y > 0.8 && Math.hypot(x, z) < 3.55 && Math.abs(z - 2.62) > 0.16) bush(x, z, k.rnd(0.3, 0.5) * (Math.abs(x) < 1.7 ? 0.75 : 1), y - 0.02) }
+  for (const [cx, cz, rx, rz] of ISLES) for (let i = 0; i < Math.ceil(rx * rz * 8); i++) { const a = k.rnd(6.28), r = Math.sqrt(k.rnd(0.4)); const x = cx + Math.cos(a) * r * rx, z = cz + Math.sin(a) * r * rz; bush(x, z, k.rnd(0.28, 0.46), LIP * ease(x, z) + 0.05) }
+  // undergrowth: ferns, creepers and flowers in clumps on the wet rim, the islands and down the gorge walls
+  const lush = { leaf: ['#2f6b3a', '#4a7d3a', '#255236', '#5f8f45'], blossom: ['#e8a04a', '#d8566a', '#f0e2c0'] }
+  k.foliage(300, () => { const x = k.rnd(-3.7, 3.7), z = k.rnd(1.45, 3.7), y = height(x, z) * ease(x, z), r = Math.hypot(x, z); return r > 3.95 || y < 0.3 || Math.abs(z - 2.62) < 0.15 && Math.abs(x) < 1.7 || k.noise(x * 2.3, z * 2.3, 5) < -0.15 ? null : [x, z, y - 0.02, k.rnd(0.11, 0.25)] }, { ...lush, kinds: ['bush', 'fern', 'fern', 'flower', 'tree'] })
+  k.foliage(80, () => { const [cx, cz, rx, rz] = k.pick(ISLES), a = k.rnd(6.28), q = Math.sqrt(k.rnd()) * 0.95, x = cx + Math.cos(a) * q * rx, z = cz + Math.sin(a) * q * rz; return [x, z, LIP * ease(x, z) + 0.02, k.rnd(0.12, 0.26)] }, { ...lush, kinds: ['bush', 'fern', 'tree'] })
+  k.foliage(60, () => { const [x0, w, , a0] = k.pick(NOSES), v = k.rnd(0.25, 0.95), x = x0 + k.rnd(-w, w) * 0.8; return a0 > 0.1 || Math.abs(x0) > 3 || nose(x, v) < 0.2 ? null : [x, faceZ(x, v) - 0.01, v * lip(x), k.rnd(0.07, 0.15)] }, { ...lush, kinds: ['bush', 'fern', 'tuft'] })
   for (const [x, z, s] of [[-2.32, -0.8, 0.36], [-0.12, -0.75, 0.42], [0.1, -1.1, 0.34], [2.3, -0.85, 0.3], [-1.2, -1.85, 0.36], [1.5, -2.0, 0.36], [-1.75, 1.95, 0.34], [2.0, 2.0, 0.36]] as P3[]) palm(k, x, z, z < 0 ? LIP + 0.04 : height(x, z) - 0.02, s)
 
   // the bridge: one trussed steel arch from wall to wall, the road and the railway on top
@@ -131,7 +137,7 @@ export function build(k: Kit) {
 
   for (const [x, z] of [[-1.05, 3.45], [1.2, 3.4], [-2.2, 3.75], [2.3, 3.7]]) k.lamp(x, 0.3, z, { power: 1.1, reach: 0.7, color: '#FFA550' })
   // floodlights at the foot of the falls: gold at the bottom, moonlight at the top
-  for (const [x, p] of [[-1.75, 2.3], [-0.6, 2.2], [1.75, 2.3], [0.62, 2.2]]) k.lamp(x, 0.28, edge(x) + 0.72, { power: p, reach: 1.1, color: '#FFAE55' })
+  for (const [x, p] of [[-1.75, 2.3], [-0.6, 2.2], [1.75, 2.3], [0.62, 2.2]]) k.lamp(x, 0.28, edge(x) + 0.62, { power: p * 0.62, reach: 1.1, color: '#FFAE55' })
   for (const x of [-2.9, -2.4, -0.05, 1.09, 2.26, 2.9]) k.lamp(x, 0.35, edge(x) + 0.85, { power: 1.9, reach: 0.75, color: '#FF9C46' })
 
   // the smoke that thunders: spray standing above the lip, and a lunar rainbow in it

@@ -20,7 +20,7 @@ export function build(k: Kit) {
   const toPath = (x: number, z: number) => { let d = 9; for (let i = 0; i + 1 < path.length; i++) { const [a, b] = path[i], [c, e] = path[i + 1], u = c - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v))); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)) } return d }
   k.island({ radius: 4.5, rings: 31, height, grain: 1, moss: 0.12, color: (x, z, y, steep) => {
     const dry = mix('#a08a4e', '#66743a', 0.5 + 0.75 * k.noise(x * 1.8, z * 1.8)), worn = smooth(0.15, 0.5, k.noise(x * 1.3 + 5, z * 1.3)) * (y > P - 0.1 ? 0.6 : 0.15)
-    return mix(mix(mix(dry, '#b49a68', worn), '#86704e', smooth(0.75, 1.5, steep) * 0.8), '#cdb283', smooth(0.13, 0.06, toPath(x, z)))
+    return mix(mix(mix(dry, '#b49a68', worn), '#86704e', smooth(0.75, 1.5, steep) * 0.8), '#b09a6a', smooth(0.13, 0.05, toPath(x, z)))
   } })
 
   // ---- building blocks. Each platform stands on y = 0 with its stair facing +z.
@@ -97,25 +97,26 @@ export function build(k: Kit) {
   })
 
   // ---- the lights of Oaxaca in the valley at the foot of the hill, colour-washed walls and flat roofs
-  for (let i = 0; i < 64; i++) {
-    const a = k.rnd(-0.75, 1.25), r = k.rnd(3.35, 4.05), x = Math.sin(a) * r, z = -Math.cos(a) * r, y = height(x, z); if (y > 0.4 || toPath(x, z) < 0.16) continue
-    const w = k.rnd(0.1, 0.17), h = k.rnd(0.07, 0.13)
-    k.in({ x, y: y * smooth(4.5, 3.6, r) - 0.02, z, ry: Math.PI - a + k.rnd(-0.25, 0.25) }, () => { k.add(k.box(w, h, w * 0.8, 0), { color: k.pick(['#c9784a', '#d9a648', '#4f86a0', '#c65f5a', '#d8c7a4', '#6f9a72', '#b86a8a']), grain: 0.3 }); for (const s of [-1, 1]) if (k.rnd() < 0.75) k.window(s * w * 0.24, h * 0.3, w * 0.4, w * 0.22, h * 0.42, { emit: k.rnd(0.45, 0.85), color: k.pick(['#FFB24A', '#FFD08A', '#ff9a4a']) }) })
-    if (i % 4 === 0) k.lamp(x * 1.04, 0.2, z * 1.04, { color: '#FFAA45', power: 0.5, reach: 0.45 })
+  const homes: P2[] = []
+  for (let i = 0; i < 2400 && homes.length < 112; i++) {
+    const a = k.rnd(-0.95, 1.4), r = k.rnd(3.15, 4.12), x = Math.sin(a) * r, z = -Math.cos(a) * r, y = height(x, z); if (y > 0.46 || toPath(x, z) < 0.09 || homes.some(p => Math.hypot(p[0] - x, p[1] - z) < 0.115) || k.noise(x * 1.7 + 2, z * 1.7) < -0.12) continue
+    homes.push([x, z]); const w = k.rnd(0.075, 0.115), h = k.rnd(0.04, 0.075), gy = y * smooth(4.5, 3.6, r)
+    k.in({ x, y: gy - 0.03, z, ry: Math.PI - a + k.rnd(-0.3, 0.3) }, () => { k.add(k.box(w * 1.25, h + 0.03, w * 0.75, 0), { color: k.pick(['#c08058', '#cda25a', '#7f98a0', '#b8685a', '#d8c7a4', '#cdb590', '#cdb590', '#a8745e']), grain: 0.35 }); for (const s of [-1, 1]) if (k.rnd() < 0.8) k.window(s * w * 0.24, 0.03 + h * 0.3, w * 0.375 + 0.002, w * 0.26, h * 0.5, { emit: k.rnd(0.45, 0.85), color: k.pick(['#FFB24A', '#FFD08A', '#ff9a4a']) }) })
+    if (homes.length % 5 === 0) k.lamp(x * 1.03, gy + 0.13, z * 1.03, { color: '#FFAA45', power: 0.5, reach: 0.38 })
   }
 
   // ---- dry-season plants: golden grass, scrub, white-flowering casahuate trees, a few candelabra cacti
   const plant = (r0: number, r1: number, lo: number, hi: number, cut: number, s0: number, s1: number) => (): [number, number, number, number] | null => { const a = k.rnd(6.283), r = k.rnd(r0, r1), x = Math.sin(a) * r, z = Math.cos(a) * r, y = height(x, z) * smooth(4.5, 3.6, r); return y < lo || y > hi || k.noise(x * 1.9 + 3, z * 1.9) < cut ? null : [x, z, y - 0.02, k.rnd(s0, s1)] }
   const clear = (f: () => [number, number, number, number] | null) => () => { const q = f(); return q && (toPath(q[0], q[1]) < 0.14 || (q[1] < -1.9 && q[2] > P - 0.25)) ? null : q }
-  k.foliage(250, clear(plant(2.7, 4.1, 0.05, P - 0.04, -0.1, 0.12, 0.24)), { kinds: ['bush', 'bush', 'tree', 'tuft'], leaf: ['#4e6a34', '#6b7a3c', '#3d5c33', '#80803f'] })
+  k.foliage(200, clear(plant(2.7, 4.1, 0.05, P - 0.04, -0.2, 0.1, 0.2)), { kinds: ['bush', 'tuft', 'tree', 'tuft'], leaf: ['#4e6a34', '#6b7a3c', '#3d5c33', '#80803f'] })
   k.foliage(90, clear(plant(2.6, 4.0, 0.08, P - 0.04, 0.12, 0.2, 0.34)), { kinds: ['tree', 'tree', 'bush'], leaf: ['#3f5f34', '#56713a', '#47662f'] })
-  const clumps: P2[] = [[-1.75, -2.95], [-0.15, -3.36], [2.0, -3.0], [0.25, -2.82], [-1.55, -3.6], [1.75, -3.55], [2.75, -2.3], [-2.65, -2.3]]
-  k.foliage(120, clear(() => { const [a, b] = k.pick(clumps), x = a + k.rnd(-0.3, 0.3) + k.rnd(-0.2, 0.2), z = b + k.rnd(-0.14, 0.14); return [x, z, height(x, z) * smooth(4.5, 3.6, Math.hypot(x, z)) - 0.02, k.rnd(0.12, 0.27)] }), { kinds: ['bush', 'bush', 'bush', 'tree', 'tuft'], leaf: ['#4e6a34', '#6b7a3c', '#3d5c33', '#587238'] })
+  const clumps: P2[] = [[0.9, -3.3], [1.55, -3.2], [-0.45, -3.25], [-1.2, -3.1], [0.35, -3.35], [2.35, -2.75], [-1.75, -2.95], [-0.15, -3.36], [2.0, -3.0], [0.25, -2.82], [-1.55, -3.6], [1.75, -3.55], [2.75, -2.3], [-2.65, -2.3]]
+  k.foliage(160, clear(() => { const [a, b] = k.pick(clumps), x = a + k.rnd(-0.3, 0.3) + k.rnd(-0.2, 0.2), z = b + k.rnd(-0.14, 0.14); return [x, z, height(x, z) * smooth(4.5, 3.6, Math.hypot(x, z)) - 0.02, k.rnd(0.1, 0.22)] }), { kinds: ['bush', 'bush', 'bush', 'tree', 'tuft'], leaf: ['#4e6a34', '#6b7a3c', '#3d5c33', '#587238'] })
   k.foliage(30, clear(plant(2.7, 3.9, 0.15, P - 0.1, -0.4, 0.2, 0.28)), { kinds: ['tree'], leaf: ['#d6d0b8', '#c9c6a8'] })
   k.foliage(80, () => { const x = k.rnd(-2.3, 2.3), z = k.rnd(-2.0, 1.0); return Math.abs(x) < 0.75 || (Math.abs(x) > 1.2 && z > -2) || k.noise(x * 3, z * 3) < 0 ? null : [x, z, P, k.rnd(0.06, 0.13)] }, { kinds: ['tuft', 'tuft', 'bush'], leaf: ['#8c8048', '#6f7a3e', '#a08c50'] })
   k.foliage(20, () => { const s = k.pick([-1, 1]); return [s * k.rnd(2.25, 2.5), k.rnd(-1.3, 2.4), P - 0.03, k.rnd(0.24, 0.36)] }, { kinds: ['tree'], leaf: ['#466534', '#587238'] })
-  for (const [x, z] of [[0.95, -3.72], [0.1, -3.7], [-0.6, -3.66], [-1.1, -3.38], [-0.2, -3.05], [0.6, -3.0], [1.35, -2.92]] as P2[]) k.lantern(x, z, { y: height(x, z) - 0.01, h: 0.13, power: 0.55 })
+  for (const [x, z] of [[0.95, -3.72], [0.1, -3.7], [-0.6, -3.66], [-1.1, -3.38], [-0.2, -3.05], [0.6, -3.0], [1.35, -2.92]] as P2[]) k.in({ x, y: height(x, z) - 0.01, z, s: 0.42 }, () => k.lantern(0, 0, { h: 0.22, power: 0.9 }))
   for (let i = 0; i < 5; i++) { const a = k.rnd(-0.9, 0.9), r = k.rnd(3.0, 3.3), x = Math.sin(a) * r, z = -Math.cos(a) * r, y = height(x, z); k.in({ x, y: y - 0.02, z, s: k.rnd(0.24, 0.34) }, () => { for (let j = 0; j < 5; j++) k.add(k.cyl(0.045, 0.055, k.rnd(0.6, 1.1), 5), { color: '#4a7048', grain: 0.6 }, { x: k.rnd(-0.18, 0.18), z: k.rnd(-0.18, 0.18), rz: k.rnd(-0.12, 0.12) }) }) }
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.1, 0.12, Math.sin(a) * 4.1, k.rnd(0.6, 1.1), 0.18) }
-  for (let i = 0; i < 10; i++) { const a = k.rnd(6.283); k.mist(Math.cos(a) * 3.3, k.rnd(0.35, 0.6), Math.sin(a) * 3.3, k.rnd(0.5, 0.8), 0.13) }
+  for (let i = 0; i < 8; i++) { const a = k.rnd(-0.6, 3.74); k.mist(Math.cos(a) * 3.3, k.rnd(0.35, 0.6), Math.sin(a) * 3.3, k.rnd(0.5, 0.8), 0.13) }
 }

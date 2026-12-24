@@ -49,7 +49,7 @@ export function build(k: Kit) {
 
   // ---- middle storey: the open stage
   const S0 = Y + 0.286, SH = 0.27, W = 0.44
-  k.add(k.extrude([[-W / 2, 0], [W / 2, 0], [W / 2, SH], [-W / 2, SH]], 0.05, [k.archPoints(0, 0.02, 0.27, 0.215, 8, 0.25)]), foil(VIOLET), { y: S0, z: 0.1 }); box(0, S0, -0.13, W, SH, 0.02, '#1a2f80'); both(s => box(s * (W / 2 - 0.01), S0, -0.02, 0.02, SH, 0.22, VIOLET)); box(0, S0, 0.03, W + 0.02, 0.02, 0.24, GOLD); box(0, S0 + SH, 0.0, W + 0.03, 0.022, 0.3, GOLD)
+  k.add(k.extrude([[-W / 2, 0], [W / 2, 0], [W / 2, SH], [-W / 2, SH]], 0.05, [k.archPoints(0, 0.02, 0.27, 0.215, 8, 0.25)]), foil(VIOLET), { y: S0, z: 0.1 }); k.add(k.box(W, SH, 0.02, 0), { color: '#3f6fe0', grain: 0.12, vary: 0 }, { y: S0, z: -0.13 }); both(s => box(s * (W / 2 - 0.01), S0, -0.02, 0.02, SH, 0.22, VIOLET)); box(0, S0, 0.03, W + 0.02, 0.02, 0.24, GOLD); box(0, S0 + SH, 0.0, W + 0.03, 0.022, 0.3, GOLD)
   const ap = k.archPoints(0, 0.02, 0.285, 0.224, 12, 0.25).slice(2); ap.forEach(([x, y], i) => { stud(x, S0 + y, 0.127, 0.026, 0.026, [GOLD, RUBY, GOLD, AQUA][i % 4]) }); both(s => { for (let i = 0; i < 4; i++) stud(s * 0.142, S0 + 0.036 + i * 0.027, 0.127, 0.024, 0.026, [RUBY, GOLD][i % 2]); for (let i = 0; i < 6; i++) stud(s * 0.19, S0 + 0.045 + i * 0.039, 0.127, 0.036, 0.037, [GREEN, GOLD, PINK][i % 3]); stud(s * 0.143, S0 + 0.226, 0.127, 0.04, 0.05, BLUE) })
   for (let i = 0; i < 14; i++) k.add(gem(0.0055), { color: '#ffe6a0', emit: 0.9 }, { x: k.rnd(-0.12, 0.12), y: S0 + k.rnd(0.09, 0.21), z: -0.112 }); rosette(0, S0 + 0.185, -0.1, 0.035, 8, '#ffd76a', '#ffb93a', '#fff0b8')
   row(-0.23, 0.23, S0 + SH + 0.011, 0.152, 12, [GOLD, PINK, AQUA], 0.02)

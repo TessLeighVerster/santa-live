@@ -44,9 +44,10 @@ export function build(k: Kit) {
   const wide = (x: number) => 0.4 + 0.62 * smooth(-0.5, -3.9, x) + 0.1 * k.noise(x * 1.4, 3)
   const rim = (side: number, seed: number, lift: number, snow: number) => {
     const R = 4.18, pts: P2[] = [], dir: P2[] = [], spur: number[] = [], nC = 88, nR = 44, xs = 3.95
-    for (let i = 0; i < nC; i++) { const x = lerp(-xs, xs, i / (nC - 1)); pts.push([x, river(x) + side * wide(x)]); dir.push([-Math.sign(x) * 0.7 * smooth(2.5, 3.95, Math.abs(x)), side * lerp(1, 0.75, smooth(2.8, 3.95, Math.abs(x)))]); const e = smooth(3.9, 2.6, Math.abs(x)); spur.push(e * (0.42 * smooth(-0.35, 0.5, k.noise(x * 1.15 + seed, seed)) + 0.2 * k.noise(x * 2.9, seed + 4) + 0.1 * k.noise(x * 5.3, seed + 9)) * 0.95) }
+    for (let i = 0; i < nC; i++) { const x = lerp(-xs, xs, i / (nC - 1)); pts.push([x, river(x) + side * wide(x)]); dir.push([-Math.sign(x) * 0.6 * smooth(1.9, 3.95, Math.abs(x)), side * lerp(1, 0.8, smooth(2.8, 3.95, Math.abs(x)))]); const e = smooth(3.9, 2.6, Math.abs(x)); spur.push(e * (0.42 * smooth(-0.35, 0.5, k.noise(x * 1.15 + seed, seed)) + 0.2 * k.noise(x * 2.9, seed + 4) + 0.1 * k.noise(x * 5.3, seed + 9)) * 0.95) }
     const a0 = Math.atan2(pts[nC - 1][1], pts[nC - 1][0]), a1 = Math.atan2(pts[0][1], pts[0][0]), span = side > 0 ? ((a1 - a0 + 6.28319) % 6.28319) : -((a0 - a1 + 6.28319) % 6.28319)
-    for (let i = 1; i < nR; i++) { const a = a0 + (span * i) / nR; pts.push([Math.cos(a) * R, Math.sin(a) * R]); dir.push([-Math.cos(a) * 0.62, -Math.sin(a) * 0.62]); spur.push(0.2 * k.noise(i * 0.42, seed) + 0.12 * k.noise(i * 0.95, seed + 2)) }
+    for (let i = 1; i < nR; i++) { const a = a0 + (span * i) / nR; pts.push([Math.cos(a) * R, Math.sin(a) * R]); const s = Math.abs(span) * R * Math.min(i, nR - i) / nR, turn = 0.8 * Math.exp(-s / 1.9); dir.push([-Math.cos(a) * 0.62, -Math.sin(a) * 0.62 * (1 - turn) + side * turn]); // the corners lean back both ways, so the upper terraces never cross
+      spur.push(0.2 * k.noise(i * 0.42, seed) + 0.12 * k.noise(i * 0.95, seed + 2)) }
     for (let q = 0; q < 5; q++) { const c = dir.map((_, i) => { const n = dir.length, s: P2 = [0, 0]; for (let e = -1; e <= 1; e++) { s[0] += dir[(i + e + n) % n][0] / 3; s[1] += dir[(i + e + n) % n][1] / 3 } return s }); c.forEach((v, i) => { dir[i] = v }) }
     return stack(pts, dir, { spur, seed, lift, snow })
   }
@@ -73,7 +74,7 @@ export function build(k: Kit) {
   const lampAt = (rings: P2[][], l: number, i: number, out: number, side: number, y: number, power: number, reach: number, color = '#ffc07c') => { const p = rings[l][i]; k.lamp(p[0], y, p[1] - side * out, { color, power, reach }) }
   for (const i of [7, 17, 27, 38, 50, 62]) { lampAt(south, 5, i, 0.14, 1, 0.98, 1.35, 0.8); lampAt(north, 5, i + 3, 0.14, -1, 0.98, 1.35, 0.8) }
   for (const x of [-3.5, -2.3, -1.0, 0.4, 1.8, 3.0]) for (const s of [-1, 1]) k.lamp(x, 0.2, river(x) + s * 0.3, { color: '#ffc07c', power: 0.95, reach: 0.7 })
-  for (const [x, z, y, p] of [[0.05, -1.05, 1.0, 1.3], [1.0, -0.15, 0.95, 1.3], [-2.35, -1.45, 0.95, 1.1], [-1.6, -0.75, 0.9, 1.1], [1.9, 1.0, 0.95, 1.1], [-3.9, 1.75, 0.35, 1.2], [-3.8, -1.95, 0.35, 1.2]] as number[][]) k.lamp(x, y, z, { color: '#ffbe78', power: p, reach: 0.8 })
+  for (const [x, z, y, p] of [[0.05, -1.05, 1.0, 1.3], [1.0, -0.15, 0.95, 1.3], [-2.35, -1.45, 0.95, 1.1], [-1.6, -0.75, 0.9, 1.1], [1.9, 1.0, 0.95, 1.1], [-4.05, 1.75, 0.3, 1.7], [-3.95, -2.0, 0.3, 1.7], [-3.3, -2.95, 0.3, 1.2], [-3.3, 2.95, 0.3, 1.2]] as number[][]) k.lamp(x, y, z, { color: '#ffbe78', power: p, reach: 0.8 })
   for (const i of [12, 30, 46]) { lampAt(south, 13, i, 0.12, 1, 2.2, 0.55, 0.5); lampAt(north, 13, i + 6, 0.12, -1, 2.3, 0.55, 0.5) }
 
   // ---- South Rim: the village with its long timber lodge, and the stone watchtower further east

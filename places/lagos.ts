@@ -23,7 +23,7 @@ const HOT = [
   { id: 'balcony-left', label: 'Balcony party on the left', p: [-1.35, 0.68, -1.75], r: 0.62 }, { id: 'balcony-right', label: 'Balcony party on the right', p: [1.5, 0.68, -2.2], r: 0.62 },
 ]
 export const meta = {
-  viewFrom: 14, height: 2.6, radius: 7, focus: [0, 0.32, -0.1], dist: 4.6, pitch: 0.235, fov: 38, land: [0.56, 0.02, -1.98, -0.74],
+  viewFrom: 14, height: 2.6, radius: 7, focus: [0, 0.32, -0.1], dist: 4.6, pitch: 0.235, fov: 38, land: [0.74, 0.02, -2.2, -0.55],
   landmark: { x: 1.9, y: -0.6, z: -15, s: 1.75 }, circle: { x: 0.4, y: 4.5, z: -9, r: 4.4 }, palette: [GOLD, PINK, SKY], hot: HOT, teamScale: 0.185,
 }
 export const bakeOptions = { aoDist: 0.7, fine: 0.14, coarse: 0.85, maxTris: 66000 }

@@ -48,11 +48,11 @@ export function build(k: Kit) {
   }
 
   // ---------- Khufu
-  const KX = 0.72, KZ = -0.5, KB = 4.0, KH = 2.55, KY = 0.12
+  const KX = 0.72, KZ = -0.28, KB = 4.0, KH = 2.55, KY = 0.12
   k.in({ x: KX, y: KY, z: KZ }, () => {
     stepped(KB, KH, 30, { to: 28, w: 0.27 })
     // the flat, broken top
-    for (let i = 0; i < 6; i++) k.add(k.box(k.rnd(0.06, 0.1), k.rnd(0.03, 0.07), k.rnd(0.06, 0.1), 0), { color: k.pick(STONE), grain: 0.8 }, { x: k.rnd(-0.06, 0.06), y: 2.36, z: k.rnd(-0.06, 0.06), ry: k.rnd(1) })
+    k.add(k.box(0.25, 0.05, 0.25, 0), { color: STONE[1], grain: 0.8 }, { y: 2.345 }); for (const [x, z, h] of [[-0.05, 0.05, 0.05], [0.05, -0.05, 0.035], [0.05, 0.055, 0.06]]) k.add(k.box(0.09, h, 0.085, 0), { color: k.pick(STONE), grain: 0.8 }, { x, z, y: 2.39 })
     // low foundation course of white casing stones that still lies along the foot
     for (const s of [0, 1, 2, 3]) k.in({ ry: (s * Math.PI) / 2 }, () => { for (let u = -1.95; u < 1.95; u += 0.3) if (k.rnd() < 0.6) k.add(k.box(0.27, 0.05, 0.12, 0), { color: '#cdb487', grain: 0.5 }, { x: u, y: -0.01, z: 2.05 }) })
     // the old entrance on the north face, under its big gable stones
@@ -68,13 +68,13 @@ export function build(k: Kit) {
   })
 
   // ---------- Khafre, on slightly higher ground, with the smooth casing left at the top
-  k.in({ x: -2.15, y: 0.2, z: 1.95 }, () => {
-    const B = 2.2, H = 1.55
+  k.in({ x: -2.32, y: 0.2, z: 2.0 }, () => {
+    const B = 2.02, H = 1.46
     stepped(B, H, 20, { to: 15, w: 0.28, rough: 0.012 })
     const t = 15 / 20, c = B * (1 - t) + 0.09
     k.add(k.frustum(c, c, 0.012, 0.012, H * (1 - t) + 0.05), { color: '#d9c6a0', grain: 0.35 }, { y: H * t - 0.01 })
     for (let i = 0; i < 4; i++) k.in({ ry: (i * Math.PI) / 2, y: H * t - 0.03 }, () => { for (let u = -c / 2; u < c / 2 - 0.04; u += 0.085) if (k.rnd() < 0.75) k.add(k.box(0.075, k.rnd(0.025, 0.05), 0.05, 0), { color: '#cbb58a', grain: 0.5 }, { x: u + 0.04, z: c / 2 - 0.035, y: -0.03 - k.rnd(0.03) }) })
-    for (const u of [-0.6, 0.5]) { k.lamp(1.42, 0.08, u, { power: 2.3, reach: 0.85, color: '#ffb05c' }); k.lamp(u, 0.08, 1.42, { power: 1.8, reach: 0.75, color: '#ffb05c' }) }
+    for (const u of [-0.6, 0.5]) { k.lamp(1.32, 0.08, u, { power: 2.3, reach: 0.85, color: '#ffb05c' }); k.lamp(u, 0.08, 1.42, { power: 1.8, reach: 0.75, color: '#ffb05c' }) }
     k.lamp(-0.2, 0.08, -1.4, { power: 1.1, reach: 0.7, color: '#ffb05c' }); k.lamp(-1.4, 0.08, 0, { power: 1.1, reach: 0.7, color: '#ffb05c' })
   })
 
@@ -91,16 +91,20 @@ export function build(k: Kit) {
   })
 
   // ---------- the Sphinx, looking east from its hollow
-  k.in({ x: 3.32, y: 0.0, z: 0.95, s: 0.92 }, () => {
+  k.in({ x: 3.2, y: 0.0, z: 0.98, s: 1.15 }, () => {
     const st = { color: '#b48a55', grain: 0.8, vary: 0.05 }
     k.add(k.hull([[-0.55, 0, -0.17], [-0.55, 0, 0.17], [-0.5, 0.24, -0.1], [-0.5, 0.24, 0.1], [0.24, 0, -0.17], [0.24, 0, 0.17], [0.22, 0.26, -0.12], [0.22, 0.26, 0.12], [-0.3, 0.29, 0], [0.18, 0.3, 0]]), st)
     for (const s of [-1, 1]) { k.add(k.box(0.52, 0.085, 0.09, 0.015), st, { x: 0.44, z: s * 0.12 }); k.add(k.hull([[-0.58, 0, s * 0.1], [-0.58, 0, s * 0.24], [-0.25, 0, s * 0.1], [-0.22, 0, s * 0.24], [-0.5, 0.17, s * 0.15], [-0.36, 0.19, s * 0.15]]), st) }
     for (let i = 0; i < 4; i++) k.add(k.box(0.76, 0.012, 0.36 - i * 0.05, 0), { color: '#96703f', grain: 0.8 }, { x: -0.16, y: 0.05 + i * 0.055 })
-    // neck, face and the striped headcloth
-    k.add(k.cyl(0.075, 0.11, 0.12, 8), st, { x: 0.2, y: 0.25 })
-    k.add(k.at(k.sphere(0.088, 10, 8), { sy: 1.15 }), { color: '#c0955e', grain: 0.5 }, { x: 0.235, y: 0.32 })
-    k.add(k.hull([[0.2, 0.55, -0.07], [0.2, 0.55, 0.07], [0.27, 0.5, -0.075], [0.27, 0.5, 0.075], [0.1, 0.52, -0.09], [0.1, 0.52, 0.09], [0.21, 0.29, -0.17], [0.21, 0.29, 0.17], [0.1, 0.27, -0.15], [0.1, 0.27, 0.15], [0.23, 0.4, -0.13], [0.23, 0.4, 0.13]]), { color: '#a87d49', grain: 0.75 })
-    k.add(k.box(0.02, 0.012, 0.1, 0), { color: '#6b4a28' }, { x: 0.313, y: 0.435 }); k.add(k.box(0.02, 0.01, 0.05, 0), { color: '#6b4a28' }, { x: 0.32, y: 0.375 })
+    // neck, face and the striped headcloth: wide at the shoulders, a brow band, shaded eyes, the lost nose
+    k.add(k.cyl(0.08, 0.12, 0.14, 8), st, { x: 0.2, y: 0.24 })
+    const cloth = { color: '#a87d49', grain: 0.6 }
+    k.add(k.hull([[0.13, 0.575, -0.075], [0.13, 0.575, 0.075], [0.25, 0.56, -0.07], [0.25, 0.56, 0.07], [0.05, 0.5, -0.1], [0.05, 0.5, 0.1], [0.2, 0.47, -0.135], [0.2, 0.47, 0.135], [0.06, 0.3, -0.17], [0.06, 0.3, 0.17], [0.19, 0.32, -0.19], [0.19, 0.32, 0.19]]), cloth)
+    for (const q of [-1, 1]) { k.add(k.hull([[0.19, 0.34, q * 0.09], [0.19, 0.34, q * 0.19], [0.25, 0.22, q * 0.07], [0.25, 0.22, q * 0.14], [0.27, 0.33, q * 0.09], [0.25, 0.33, q * 0.17]]), cloth); for (let i = 0; i < 4; i++) k.add(k.box(0.012, 0.012, 0.06, 0), { color: '#7d5a30' }, { x: 0.262 - i * 0.004, y: 0.25 + i * 0.05, z: q * (0.1 + i * 0.012), rx: q * 0.2 }) }
+    k.add(k.at(k.sphere(0.09, 12, 9), { sy: 1.28, sz: 0.95 }), { color: '#c79a62', grain: 0.35 }, { x: 0.225, y: 0.325 })
+    k.add(k.box(0.03, 0.03, 0.16, 0), { color: '#b98a52', grain: 0.4 }, { x: 0.275, y: 0.512 })
+    for (const q of [-1, 1]) k.add(k.box(0.012, 0.016, 0.034, 0), { color: '#4d3218' }, { x: 0.302, y: 0.462, z: q * 0.034 })
+    k.add(k.box(0.02, 0.035, 0.022, 0), { color: '#b98a52', grain: 0.4 }, { x: 0.308, y: 0.42 }); k.add(k.box(0.01, 0.007, 0.042, 0), { color: '#7d5a30' }, { x: 0.309, y: 0.388 })
     k.lamp(0.62, 0.2, 0.0, { power: 1.0, reach: 0.5, color: '#ffc27a' }); k.lamp(0.0, 0.1, -0.38, { power: 0.8, reach: 0.45, color: '#ffb566' }); k.lamp(0.0, 0.1, 0.4, { power: 0.8, reach: 0.45, color: '#ffb566' })
   })
 
@@ -112,6 +116,8 @@ export function build(k: Kit) {
   for (const [x, z, w, h] of [[3.62, -2.02, 0.22, 0.15], [3.3, -2.5, 0.2, 0.12], [3.05, -2.42, 0.2, 0.2], [3.85, -1.55, 0.17, 0.12], [2.8, -3.0, 0.2, 0.14]]) k.in({ x, y: ground(x, z) - 0.05, z, ry: k.rnd(-0.2, 0.2) }, () => {
     k.add(k.box(w, h, w * 0.9, 0), { color: k.pick(['#a77f55', '#b89468', '#94704a']), grain: 0.5 }); k.add(k.box(w * 0.5, 0.05, w * 0.4, 0), '#9c7a52', { x: -w * 0.15, y: h }); for (const s of [-1, 1]) k.window(w / 2, h * 0.4, s * w * 0.22, 0.026, 0.045, { ry: Math.PI / 2, emit: 0.5 }); k.lamp(w / 2 + 0.12, 0.1, 0, { power: 0.4, reach: 0.4 })
   })
+  // dry scrub by the village wells, nothing on the plateau itself
+  k.foliage(46, i => { const [cx, cz] = [[3.4, -2.0], [3.0, -2.7], [2.85, 2.55]][i % 3], x = cx + k.rnd(-0.5, 0.5), z = cz + k.rnd(-0.4, 0.4); return Math.hypot(x, z) > 4.05 ? null : [x, z, ground(x, z) - 0.04, k.rnd(0.08, 0.17)] }, { kinds: ['tuft', 'bush', 'tuft'], leaf: ['#6f7a3e', '#8a8147', '#55703a'] })
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.15, 0.08, Math.sin(a) * 4.15, k.rnd(0.7, 1.15), 0.3, '#a9b4bd') }
   for (let i = 0; i < 8; i++) k.mist(k.rnd(-2.6, -0.9), 0.3, k.rnd(1.6, 3.2), k.rnd(0.5, 0.8), 0.1, '#c0b299')
 }

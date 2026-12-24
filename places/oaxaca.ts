@@ -3,10 +3,10 @@ import { type Kit, type Geo, type Mat, type P2, type P3, mix, smooth } from '../
 // Midnight on Christmas Eve in Oaxaca's main square. A calenda comes round the bandstand: a glowing cloth globe, two dancing giants, lanterns, a band.
 // Laurels wrapped in light, arcades of green stone with cafe tables, rows of cut-paper flags. In front a star pinata hangs from a branch.
 // The giants, the globe, the girl with the stick and the pinata move, so they are separate files in actors/ and are placed by src/scenes/oaxaca.ts.
-export const PINATA: P3 = [0.33, 1.5, 1.5] // top of the rope
+export const PINATA: P3 = [0.42, 1.45, 1.05] // top of the rope
 export const meta = {
-  viewFrom: 14, height: 2.2, radius: 7, focus: [0, 0.5, 0], dist: 4.1, pitch: 0.2, fov: 34, land: [-0.74, 0.03, -2.0, 1.27],
-  landmark: { x: 0, y: -1.7, z: -15, s: 1.4 }, circle: { x: 0, y: 3.5, z: -8.6, r: 4.4 }, palette: ['#ff4fa3', '#ffb627', '#22d3c5'],
+  viewFrom: 14, height: 2.2, radius: 7, focus: [0, 0.42, 0], dist: 4.1, pitch: 0.2, fov: 34, land: [-0.86, 0.03, -2.12, 1.27],
+  landmark: { x: 0.1, y: 1.12, z: -11, s: 0.54 }, circle: { x: 0, y: 3.7, z: -10, r: 4.6 }, palette: ['#ff4fa3', '#ffb627', '#22d3c5'],
   hot: [{ id: 'pinata', label: 'Swing at the piñata', p: [PINATA[0], 0.07, PINATA[2]], r: 0.62 }], teamScale: 0.172,
 }
 export const bakeOptions = { aoDist: 0.7, fine: 0.13, coarse: 0.8, maxTris: 78000 }
@@ -45,15 +45,15 @@ export function build(k: Kit) {
   })
   // ---------- ground: big slabs of green and grey stone
   k.island({ radius: 7, rings: 24, height: (x, z) => -0.02 + 0.5 * smooth(-5.7, -6.4, z), hole: (x, z) => Math.abs(x) < 2.2 && z > -4.0 && z < 3.2 && Math.hypot(x, z + 3.35) > 0.95, grain: 0.8, moss: 0.2, color: (x, z) => mix('#5d6658', '#7b7a62', 0.5 + 0.5 * k.noise(x * 1.6, z * 1.6)) })
-  const slab = (w: number, d: number): Geo => { const a = w / 2, b = d / 2, e = 0.007, t = 0.016, T: P3[] = [[-a + e, t, -b + e], [-a + e, t, b - e], [a - e, t, b - e], [a - e, t, -b + e]], B: P3[] = [[-a, 0, -b], [-a, 0, b], [a, 0, b], [a, 0, -b]], l: P3[] = [T[0], T[1], T[2], T[0], T[2], T[3]]; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; l.push(T[i], B[i], B[j], T[i], B[j], T[j]) } return k.soup(l) }
+  const slab = (w: number, d: number): Geo => { const a = w / 2, b = d / 2, e = 0.006, t = 0.013, T: P3[] = [[-a + e, t, -b + e], [-a + e, t, b - e], [a - e, t, b - e], [a - e, t, -b + e]], B: P3[] = [[-a, 0, -b], [-a, 0, b], [a, 0, b], [a, 0, -b]], l: P3[] = [T[0], T[1], T[2], T[0], T[2], T[3]]; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; l.push(T[i], B[i], B[j], T[i], B[j], T[j]) } return k.soup(l) }
   const G = 0.3
   for (let r = 0; r < 27; r++) for (let c = 0; c < 17; c++) {
     const x = (c - 8) * G, z = 3.55 - r * G; if (Math.abs(x) > 2.45 || z < -4.25 || Math.hypot(x * 0.96, z + 3.35) < 0.74) continue
     const band = c % 5 === 3 || r % 5 === 3, col = band ? k.pick(['#a98a78', '#b3937c', '#9d8272']) : (r + c) % 2 ? k.pick(['#7f9079', '#87987f', '#75876f']) : k.pick(['#8e9384', '#979a8a', '#848a7c'])
-    k.add(slab(G * 0.965, G * 0.965), { color: col, grain: 0.75, metal: 0.2, vary: 0.09 }, { x, z, y: -0.004 + k.rnd(-0.003, 0.002), ry: k.rnd(-0.012, 0.012) })
+    k.add(slab(G * 0.984, G * 0.984), { color: col, grain: 0.75, metal: 0.2, vary: 0.09 }, { x, z, y: -0.004 + k.rnd(-0.003, 0.002), ry: k.rnd(-0.012, 0.012) })
   }
   // bits of cut paper that have already come down
-  for (let i = 0; i < 170; i++) { const near = i < 100, a = k.rnd(6.283), q = Math.sqrt(k.rnd()) * (near ? 0.75 : 2), x = (near ? PINATA[0] - 0.12 : 0) + Math.cos(a) * q, z = (near ? PINATA[2] : 0.4) + Math.sin(a) * q * (near ? 0.9 : 0.8); k.add(new THREE.PlaneGeometry(0.02, 0.014).rotateX(-Math.PI / 2), { color: k.pick(PAPER), grain: 0, vary: 0.1 }, { x, z, y: 0.0165, ry: k.rnd(6.28) }) }
+  for (let i = 0; i < 170; i++) { const near = i < 100, a = k.rnd(6.283), q = Math.sqrt(k.rnd()) * (near ? 0.75 : 2), x = (near ? PINATA[0] - 0.12 : 0) + Math.cos(a) * q, z = (near ? PINATA[2] : 0.4) + Math.sin(a) * q * (near ? 0.9 : 0.8); k.add(new THREE.PlaneGeometry(0.02, 0.014).rotateX(-Math.PI / 2), { color: k.pick(PAPER), grain: 0, vary: 0.1 }, { x, z, y: 0.0135, ry: k.rnd(6.28) }) }
 
   // ---------- plants and light
   const bulbs = ['#FFC670', '#FFD694', '#FFB24A']
@@ -73,27 +73,27 @@ export function build(k: Kit) {
     for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + k.rnd(0.3), q = r * k.rnd(0.6, 0.84); noche(Math.sin(a) * q, Math.cos(a) * q, 0.07, k.rnd(0.1, 0.145)) }
     k.foliage(12, () => { const a = k.rnd(6.283), q = r * k.rnd(0.3, 0.8); return [Math.sin(a) * q, Math.cos(a) * q, 0.07, k.rnd(0.1, 0.18)] }, { kinds: ['fern', 'tuft', 'bush'] })
   })
-  /** An Indian laurel: several stems grown together, wrapped in lights, under a wide dense crown. */
-  const laurel = (x: number, z: number, s: number, o: { y?: number; crown?: number; low?: number } = {}) => k.in({ x, z, y: o.y ?? 0.06, s, ry: k.rnd(6.28) }, () => {
-    const bark: Mat = { color: '#75624d', grain: 0.8, vary: 0.05 }, top = 0.98, W = o.crown ?? 1
-    for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.4, c = Math.cos(a), q = Math.sin(a); k.add(k.tube([[c * 0.12, 0, q * 0.12], [c * 0.062, 0.12, q * 0.062], [c * 0.045, 0.5, q * 0.045], [c * 0.09, 0.8, q * 0.09], [c * 0.3, 1.12, q * 0.3]], 0.05, 5, true, 7), bark) }
-    for (let i = 0; i < 34; i++) { const t = i / 34, a = t * 6.2832 * 5.4, r = 0.108 - 0.02 * Math.sin(t * 3) + 0.05 * smooth(0.75, 1, t); bulb([Math.cos(a) * r, 0.1 + t * 0.78, Math.sin(a) * r], bulbs[i % 3], 0.0115) }
+  /** An Indian laurel: several stems grown together, wrapped in lights, under a wide dense crown. lift raises the crown out of the way of the camera. */
+  const laurel = (x: number, z: number, s: number, o: { crown?: number; lift?: number } = {}) => k.in({ x, z, y: 0.06, s, ry: k.rnd(6.28) }, () => {
+    const bark: Mat = { color: '#75624d', grain: 0.8, vary: 0.05 }, L = o.lift ?? 0, top = 0.98 + L, W = o.crown ?? 1
+    for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.4, c = Math.cos(a), q = Math.sin(a); k.add(k.tube([[c * 0.12, 0, q * 0.12], [c * 0.062, 0.12, q * 0.062], [c * 0.045, 0.5 + L * 0.5, q * 0.045], [c * 0.09, 0.8 + L, q * 0.09], [c * 0.32, top + 0.16, q * 0.32]], 0.05, 5, true, 7), bark) }
+    for (let i = 0; i < 34; i++) { const t = i / 34, a = t * 6.2832 * 5.4, r = 0.108 - 0.02 * Math.sin(t * 3) + 0.05 * smooth(0.75, 1, t); bulb([Math.cos(a) * r, 0.1 + t * (0.78 + L), Math.sin(a) * r], bulbs[i % 3], 0.0115) }
     for (const a of [0.4, 2.5, 4.6]) k.lamp(Math.cos(a) * 0.27, 0.45, Math.sin(a) * 0.27, { power: 0.75, reach: 0.5, color: '#ffc27a' })
-    const blobs: [number, number, number, number][] = [[0, top + 0.42, 0, 0.42]]; for (let i = 0; i < 7; i++) { const a = i * 0.8976 + k.rnd(0.3); blobs.push([Math.cos(a) * 0.46 * W, top + k.rnd(0.12, 0.3), Math.sin(a) * 0.46 * W, k.rnd(0.27, 0.36)]) }
-    for (const [bx, by, bz, r] of blobs) {
-      k.add(lump(r, 0.78), { color: k.pick(LEAF), grain: 0.85, anim: 'sway', vary: 0.1 }, { x: bx, y: by, z: bz })
-      k.foliage(7, () => { const a = k.rnd(6.283), e = k.rnd(-0.5, 1); return [bx + Math.cos(a) * r * 0.92 * Math.cos(e), bz + Math.sin(a) * r * 0.92 * Math.cos(e), by + Math.sin(e) * r * 0.7 - 0.05, k.rnd(0.13, 0.22)] }, { kinds: ['bush', 'fern', 'fern'], leaf: LEAF })
-      for (let i = 0; i < 3; i++) { const a = k.rnd(6.283), e = k.rnd(-0.9, -0.1); bulb([bx + Math.cos(a) * r * Math.cos(e) * 1.04, by + Math.sin(e) * r * 0.82, bz + Math.sin(a) * r * Math.cos(e) * 1.04]) }
-    }
-    k.lamp(0, top - 0.12, 0, { power: 1.3, reach: 0.65, color: '#ffc985' })
+    // a dark heart, then many small clumps of leaves over it
+    for (let i = 0; i < 4; i++) { const a = i * 1.7, q = i ? 0.3 * W : 0; k.add(lump(i ? 0.3 : 0.36, 0.7), { color: '#1f4229', grain: 0.9, anim: 'sway', vary: 0.1 }, { x: Math.cos(a) * q, y: top + 0.26 + (i ? 0 : 0.1), z: Math.sin(a) * q }) }
+    const shell = (e: number, a: number, q: number): [number, number, number] => [Math.cos(a) * Math.cos(e) * 0.62 * W * q, Math.sin(a) * Math.cos(e) * 0.62 * W * q, top + 0.24 + Math.sin(e) * (e > 0 ? 0.44 : 0.2) * q]
+    k.foliage(30, i => { const [sx, sz, sy] = shell(-0.75 + 2.1 * ((i + 0.5) / 30), i * 2.4 + k.rnd(0.5), k.rnd(0.86, 1.04)); return [sx, sz, sy - 0.1, k.rnd(0.27, 0.4)] }, { kinds: ['bush'], leaf: LEAF })
+    k.foliage(22, () => { const [sx, sz, sy] = shell(k.rnd(-0.8, 1.3), k.rnd(6.283), 1.1); return [sx, sz, sy - 0.04, k.rnd(0.12, 0.2)] }, { kinds: ['fern', 'tuft'], leaf: LEAF })
+    for (let i = 0; i < 20; i++) { const [sx, sz, sy] = shell(k.rnd(-1, 0.5), i * 2.4, 1.16); bulb([sx, sy - 0.04, sz], bulbs[i % 3], 0.012) }
+    k.lamp(0, top - 0.12, 0, { power: 1.3, reach: 0.65, color: '#ffc985' }); k.ring(3, 0.62 * W + 0.12, () => { k.lamp(0, top + 0.02, 0, { power: 0.45, reach: 0.5, color: '#ffc985' }) }, 0.5)
   })
-  for (const [x, z, s, r] of [[-1.62, -0.85, 1, 0.42], [1.66, -1.05, 0.96, 0.42], [-1.78, -3.0, 0.92, 0.38], [1.8, -3.1, 0.96, 0.38]] as const) { bed(x, z, r); laurel(x, z, s) }
+  for (const [x, z, s, r] of [[-1.95, -0.75, 1, 0.42], [1.98, -0.85, 0.96, 0.42], [-1.42, -2.95, 0.92, 0.36], [1.46, -3.05, 0.94, 0.36]] as const) { bed(x, z, r); laurel(x, z, s) }
   // the big tree beside us: its branch carries the pinata
-  bed(1.36, 1.42, 0.36, 15); laurel(1.36, 1.42, 1.12, { crown: 1.0 }); bed(-1.72, 1.35, 0.38, 14); laurel(-1.78, 1.35, 1.06)
-  const [px, py, pz] = PINATA, bough: P3[] = [[1.3, 1.16, 1.42], [0.98, 1.4, 1.45], [0.62, 1.52, 1.49], [px, py + 0.03, pz], [px - 0.2, py + 0.075, pz + 0.02]]
+  bed(1.44, 1.0, 0.36, 15); laurel(1.44, 1.0, 1.1, { lift: 0.4 }); bed(-1.72, 1.35, 0.38, 14); laurel(-1.75, 1.35, 1.06, { lift: 0.42 })
+  const [px, py, pz] = PINATA, bough: P3[] = [[1.4, 1.16, 1.0], [1.08, 1.36, 1.02], [0.72, 1.47, 1.04], [px, py + 0.03, pz], [px - 0.2, py + 0.075, pz + 0.02]]
   k.add(k.tube(bough, 0.034, 7, true, 18), { color: '#75624d', grain: 0.8 }); for (const q of [0, 1]) k.add(k.tube([[px + 0.12 - q * 0.22, py + 0.05, pz], [px + 0.06 - q * 0.26, py + 0.14, pz + 0.03], [px - q * 0.32, py + 0.2, pz + 0.05]], 0.012, 5), { color: '#75624d', grain: 0.8 })
   k.add(k.torus(0.036, 0.0085, 10), { color: '#c9a56a', grain: 0.6 }, { x: px, y: py + 0.03, z: pz, ry: Math.PI / 2 })
-  k.foliage(44, () => { const t = k.rnd(), x = px - 0.34 + t * 1.0; return [x, pz + k.rnd(-0.12, 0.12), py + 0.075 + k.rnd(-0.03, 0.12) + 0.04 * Math.sin(t * 9), k.rnd(0.09, 0.17)] }, { kinds: ['bush', 'fern', 'fern', 'tuft'], leaf: LEAF })
+  k.foliage(40, () => { const t = k.rnd(), x = px - 0.32 + t * 1.0; return [x, pz + k.rnd(-0.12, 0.12), py + 0.075 + k.rnd(-0.03, 0.12) + 0.04 * Math.sin(t * 9), k.rnd(0.09, 0.17)] }, { kinds: ['bush', 'fern', 'fern', 'tuft'], leaf: LEAF })
   for (let i = 0; i < 26; i++) { const t = i / 26, a = t * 6.2832 * 5; const q = new THREE.CatmullRomCurve3(bough.map(p => new THREE.Vector3(...p))).getPoint(t); bulb([q.x, q.y + Math.cos(a) * 0.042, q.z + Math.sin(a) * 0.042], bulbs[i % 3], 0.0095) }
   k.lamp(px + 0.3, py - 0.1, pz + 0.12, { power: 0.6, reach: 0.45, color: '#ffc985' }); k.lamp(px - 0.12, py - 0.1, pz + 0.15, { power: 0.5, reach: 0.4, color: '#ffc985' })
 
@@ -112,13 +112,13 @@ export function build(k: Kit) {
     k.lamp(0, 0.86, 0, { power: 2.3, reach: 0.75, color: '#ffc27a', bulb: 0.045 }); k.ring(4, 1.05, () => { k.lamp(0, 0.92, 0, { power: 0.75, reach: 0.55, color: '#ffc98a' }) }, 0.4); k.lamp(0, 1.32, 0.75, { power: 0.9, reach: 0.5, color: '#ffd29a' }); k.lamp(-0.6, 1.3, 0.55, { power: 0.6, reach: 0.45 })
     k.ring(10, 0.64, i => { if (i !== 0) for (let j = -1; j <= 1; j++) noche(j * 0.1, 0.05, 0.345, 0.11) }, 0.3)
   })
-  k.ring(26, 0.93, i => { if (Math.abs(((i + 13) % 26) - 13) > 2) { noche(k.rnd(-0.03, 0.03), k.rnd(-0.05, 0.08), 0.0, k.rnd(0.13, 0.17)) } })
+  k.in({ z: -3.35 }, () => k.ring(26, 0.93, i => { if (Math.abs(((i + 13) % 26) - 13) > 2) { noche(k.rnd(-0.03, 0.03), k.rnd(-0.05, 0.08), 0.0, k.rnd(0.13, 0.17)) } }))
 
   // ---------- arcades of green stone, painted upper floors, cafe tables
-  const portal = (bays: number, w: number, first: number, lively: number) => {
+  const portal = (bays: number, w: number, first: number, lively: number, low = 0) => {
     let c = WALLS[first % WALLS.length], hh = 0.6
     for (let i = 0; i < bays; i++) k.in({ x: (i - (bays - 1) / 2) * w }, () => {
-      if (i % 3 === 0) { c = WALLS[(first + i / 3) % WALLS.length]; hh = k.rnd(0.54, 0.68) }
+      if (i % 3 === 0) { c = WALLS[(first + i / 3) % WALLS.length]; hh = k.rnd(0.54, 0.68) - low }
       const wall: Mat = { color: c, grain: 0.45, vary: 0.02 }
       k.add(k.extrude([[-w / 2, 0], [w / 2, 0], [w / 2, 0.93], [-w / 2, 0.93]], 0.13, [k.archPoints(0, 0.0001, w * 0.7, 0.8, 9)]), STONE)
       k.add(k.box(w * 0.31, 0.09, 0.17, 0), PALE, { x: -w / 2 }); k.add(k.box(w * 0.32, 0.035, 0.165, 0), PALE, { x: -w / 2, y: 0.5 }); k.add(k.box(0.07, 0.1, 0.15, 0), PALE, { y: 0.775 }); k.add(k.box(w + 0.01, 0.045, 0.2, 0), PALE, { y: 0.92 })
@@ -143,11 +143,11 @@ export function build(k: Kit) {
       })
     })
   }
-  k.in({ z: -4.75 }, () => portal(9, 0.78, 0, 0.45)); k.in({ x: -3.0, z: -0.95, ry: Math.PI / 2 - 0.09 }, () => portal(8, 0.86, 1, 0.75)); k.in({ x: 3.0, z: -0.95, ry: -Math.PI / 2 + 0.09 }, () => portal(8, 0.86, 3, 0.75))
+  k.in({ z: -4.75 }, () => portal(9, 0.78, 0, 0.45, 0.13)); k.in({ x: -3.0, z: -0.95, ry: Math.PI / 2 - 0.09 }, () => portal(8, 0.86, 1, 0.75)); k.in({ x: 3.0, z: -0.95, ry: -Math.PI / 2 + 0.09 }, () => portal(8, 0.86, 3, 0.75))
   // the town behind, going up the hill
-  for (let i = 0; i < 40; i++) { const x = k.rnd(-5, 5), z = k.rnd(-6.5, -5.75), h = k.rnd(0.9, 1.45); if (Math.hypot(x, z) > 7.2) continue; k.in({ x, z, y: 0.25, ry: k.rnd(-0.15, 0.15) }, () => { k.add(k.box(k.rnd(0.5, 0.8), h, 0.5, 0), { color: k.pick(WALLS), grain: 0.35 }); k.window(k.rnd(-0.15, -0.05), h - 0.32, 0.251, 0.09, 0.14, { emit: 0.6 }); k.window(0.14, h - 0.32, 0.251, 0.09, 0.14, { emit: k.rnd(0.08, 0.6) }) }) }
+  for (let i = 0; i < 40; i++) { const x = k.rnd(-5, 5), z = k.rnd(-6.5, -5.75), h = k.rnd(0.8, 1.15); if (Math.hypot(x, z) > 7.2) continue; k.in({ x, z, y: 0.25, ry: k.rnd(-0.15, 0.15) }, () => { k.add(k.box(k.rnd(0.5, 0.8), h, 0.5, 0), { color: k.pick(WALLS), grain: 0.35 }); k.window(k.rnd(-0.15, -0.05), h - 0.32, 0.251, 0.09, 0.14, { emit: 0.6 }); k.window(0.14, h - 0.32, 0.251, 0.09, 0.14, { emit: k.rnd(0.08, 0.6) }) }) }
   for (const s of [-1, 1]) for (let i = 0; i < 22; i++) { const x = s * k.rnd(4.0, 5.6), z = k.rnd(-4.4, 3.4), h = k.rnd(1.2, 1.9); k.in({ x, z, ry: s * -1.57 + k.rnd(-0.1, 0.1) }, () => { k.add(k.box(k.rnd(0.5, 0.9), h, 0.6, 0), { color: k.pick(WALLS), grain: 0.35 }); k.window(0, h - 0.4, 0.301, 0.1, 0.16, { emit: k.rnd(0.1, 0.6) }) }) }
-  k.foliage(46, i => { const s = i % 2 ? 1 : -1, x = s * k.rnd(0.4, 5.4), z = k.rnd(-6.3, -5.5); return [x, z, 0.3 + k.rnd(0.6, 1.2), k.rnd(0.3, 0.5)] }, { kinds: ['tree', 'bush'], leaf: LEAF })
+  k.foliage(46, i => { const s = i % 2 ? 1 : -1, x = s * k.rnd(0.4, 5.4), z = k.rnd(-6.3, -5.5); return [x, z, 0.3 + k.rnd(0.5, 0.85), k.rnd(0.3, 0.5)] }, { kinds: ['tree', 'bush'], leaf: LEAF })
 
   // ---------- strings of cut paper and lights
   const sagged = (a: P3, b: P3, sag: number) => (t: number): P3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]
@@ -156,18 +156,18 @@ export function build(k: Kit) {
     const f = sagged(a, b, sag), ry = -Math.atan2(b[2] - a[2], b[0] - a[0]); k.add(k.tube([f(0), f(0.25), f(0.5), f(0.75), f(1)], 0.0035, 3, true, 14), { color: '#d9cdb4', grain: 0.2 })
     for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, p = f(t), q = f(t + 0.01), sl = Math.atan2(q[1] - p[1], Math.hypot(q[0] - p[0], q[2] - p[2])); k.add(far ? FARS[i % 2] : FLAGS[(i + hue) % 4], { color: PAPER[(i * 2 + hue) % 7], emit: 0.11, anim: 'cloth', vary: 0.05 }, { x: p[0], y: p[1], z: p[2], ry, rz: sl, s }) } hue += 3
   }
-  papers([-1.7, 1.86, 0.55], [1.36, 1.92, 0.5], 15, 0.17, 1.06); papers([-1.62, 1.62, -0.75], [1.66, 1.66, -0.95], 17, 0.16, 1, true); papers([-1.75, 1.42, -2.2], [1.78, 1.46, -2.3], 18, 0.15, 1, true)
-  for (const s of [-1, 1]) { papers([s * 1.7, 1.5, 0.4], [s * 2.85, 1.45, 0.7], 6, 0.08, 1, true); papers([s * 1.7, 1.45, -1.9], [s * 2.85, 1.4, -1.7], 6, 0.08, 1, true) }
+  papers([-1.75, 1.6, -0.4], [1.75, 1.64, -0.55], 18, 0.2, 1.04); papers([-1.3, 1.46, -2.0], [1.34, 1.5, -2.1], 14, 0.16, 1, true)
+  for (const s of [-1, 1]) { papers([s * 1.72, 1.5, 1.05], [s * 2.8, 1.42, 0.5], 6, 0.08, 1, true); papers([s * 1.98, 1.4, -0.9], [s * 2.85, 1.3, -1.9], 6, 0.08, 1, true) }
   const lights = (a: P3, b: P3, n: number, sag: number, power: number) => { const f = sagged(a, b, sag); k.add(k.tube([f(0), f(0.33), f(0.67), f(1)], 0.004, 3, true, 8), '#1a1a1f'); for (let i = 0; i < n; i++) { const q = f((i + 0.5) / n), c = cols[i % 5]; bulb([q[0], q[1] - 0.012, q[2]], c, 0.0145); if (i % 4 === 1) k.lamp(q[0], q[1] - 0.06, q[2], { color: c, power, reach: 0.7 }) } }
   const cols = ['#FFB24A', '#ff6fae', '#4fd0c0', '#FFE0A0', '#ff8a4a']
-  for (const s of [-1, 1]) { lights([s * 0.3, 1.34, -3.1], [s * 1.62, 1.2, -0.85], 15, 0.13, 0.4); lights([s * 0.55, 1.12, -3.35], [s * 2.7, 1.25, -3.0], 13, 0.12, 0.35); lights([s * 1.65, 1.25, 1.3], [s * 2.75, 1.3, -0.4], 11, 0.1, 0.35) }
+  for (const s of [-1, 1]) { lights([s * 0.33, 1.36, -3.05], [s * 1.85, 1.2, -0.75], 16, 0.13, 0.4); lights([s * 0.55, 1.12, -3.35], [s * 2.7, 1.25, -3.0], 13, 0.12, 0.35); lights([s * 1.65, 1.25, 1.3], [s * 2.75, 1.3, -0.4], 11, 0.1, 0.35) }
 
   // ---------- lamp posts with five globes
   const farol = (x: number, z: number) => k.in({ x, z, ry: k.rnd(1) }, () => {
     k.add(k.lathe([[0.05, 0], [0.05, 0.03], [0.026, 0.06], [0.016, 0.16], [0.011, 0.66], [0.022, 0.7]], 6), IRON); k.ring(4, 0, () => k.add(k.tube([[0, 0.64, 0], [0, 0.6, 0.06], [0, 0.66, 0.1]], 0.006, 3, true, 4), IRON))
     const g = (gx: number, gy: number, gz: number) => k.add(k.sphere(0.031, 7, 5), { color: '#ffdfa8', emit: 0.8, anim: 'flicker', vary: 0.03 }, { x: gx, y: gy, z: gz }); g(0, 0.72, 0); k.ring(4, 0.1, () => g(0, 0.655, 0)); k.lamp(0, 0.6, 0, { power: 1.5, reach: 0.72, color: '#ffc27a' })
   })
-  for (const [x, z] of [[-1.12, 0.1], [1.16, 0.12], [-1.1, -2.55], [1.12, -2.6], [-2.35, -1.7], [2.35, -1.8]] as const) farol(x, z)
+  for (const [x, z] of [[-1.18, -1.0], [1.42, -0.2], [-0.98, -2.72], [1.0, -2.78], [-2.35, -1.7], [2.35, -1.8]] as const) farol(x, z)
 
   // ---------- people of the calenda
   const FOLK = 'people' as const
@@ -180,16 +180,20 @@ export function build(k: Kit) {
     k.add(k.tube([[-0.028, 0.114, 0], [-0.052, 0.128, 0.004], [-0.034, 0.172, 0]], 0.0078, 5, true, 6), m('#f3e9da')); k.add(k.tube([[0.028, 0.114, 0], [0.055, 0.095, 0.01], [0.066, 0.062, 0.018]], 0.0078, 5, true, 6), m('#f3e9da'))
     k.add(k.lathe([[0.02, 0], [0.034, 0.022]], 10), { color: '#b98a4a', grain: 0.7, anim: FOLK, vary: 0 }, { y: 0.169 }); for (let i = 0; i < 9; i++) { const a = i * 0.785, q = i === 8 ? 0 : 0.0235; k.add(new THREE.OctahedronGeometry(0.0135, 0), { color: k.pick(['#ff4fa3', '#ffb627', '#e8303f', '#f3e9da', '#ff8a1e']), grain: 0.1, anim: FOLK, vary: 0.05 }, { x: Math.cos(a) * q, y: 0.196 + (i === 8 ? 0.012 : 0), z: Math.sin(a) * q }) }
   })
-  dancer(-0.98, 0.72, 0.5, '#d8327e'); dancer(-0.42, 0.02, 0.2, '#20a096'); dancer(-0.78, -0.22, 0.5, '#8a4fb0'); dancer(-0.12, -0.35, -0.2, '#e8622c'); dancer(-1.22, -0.05, 0.7, '#2f7fb8')
-  /** Neighbours with coloured paper lanterns on sticks. */
-  const lantern = (x: number, z: number, ry: number, c: string) => { k.in({ x, z, ry, y: 0.021 }, () => { folk(0, 0, { y: 0, ry: 0, s: 1.5, arms: 'forward', skirt: k.rnd() < 0.5 }); k.add(k.bar([0.02, 0.11, 0.075], [0.02, 0.42, 0.1], 0.0046, 5), '#8a6236'); k.add(k.lathe([[0.012, 0], [0.036, 0.022], [0.04, 0.045], [0.034, 0.07], [0.012, 0.088]], 7), { color: c, emit: 0.42, anim: 'flicker', vary: 0.03 }, { x: 0.02, y: 0.4, z: 0.1 }); k.lamp(0.02, 0.38, 0.14, { color: mix(c, '#ffc27a', 0.5), power: 0.7, reach: 0.42 }) }) }
-  lantern(-0.95, 0.35, 0.5, '#ff5fa0'); lantern(-1.3, 0.38, 0.8, '#ffb03a'); lantern(-0.62, -0.5, 0.3, '#35d0c0'); lantern(1.0, -0.42, -0.5, '#ff5fa0'); lantern(1.28, 0.45, -0.7, '#35d0c0'); lantern(-1.12, -0.42, 0.7, '#ff8a3a'); lantern(0.12, -0.62, 0, '#ffb03a')
+  dancer(-0.95, 0.42, 0.5, '#d8327e'); dancer(-0.42, -0.42, 0.2, '#20a096'); dancer(-0.8, -0.3, 0.5, '#8a4fb0'); dancer(-0.06, -0.62, -0.1, '#e8622c'); dancer(-1.25, 0.1, 0.7, '#2f7fb8')
+  /** Neighbours with paper lanterns on sticks, a different colour for each neighbourhood. */
+  const lantern = (x: number, z: number, ry: number, c: string) => k.in({ x, z, ry, y: 0.021 }, () => {
+    folk(0, 0, { y: 0, ry: 0, s: 1.5, arms: 'forward', skirt: k.rnd() < 0.5 }); k.add(k.bar([0.02, 0.11, 0.075], [0.02, 0.43, 0.1], 0.0046, 4), '#8a6236')
+    k.in({ x: 0.02, y: 0.335, z: 0.115, ry: 0.5 }, () => { k.add(k.frustum(0.044, 0.044, 0.068, 0.068, 0.082), { color: c, emit: 0.34, anim: 'flicker', vary: 0.03 }); k.add(k.box(0.05, 0.007, 0.05, 0), '#5a3a26', { y: -0.006 }); k.add(k.box(0.078, 0.007, 0.078, 0), '#5a3a26', { y: 0.081 }); k.add(k.frustum(0.074, 0.074, 0.018, 0.018, 0.028), { color: mix(c, '#3a1a20', 0.35), grain: 0.2 }, { y: 0.088 }); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) k.add(k.bar([a * 0.022, 0, b * 0.022], [a * 0.0345, 0.082, b * 0.0345], 0.003, 3), '#5a3a26') })
+    k.lamp(0.02, 0.34, 0.2, { color: mix(c, '#ffc27a', 0.5), power: 0.7, reach: 0.42 })
+  })
+  lantern(-0.72, 0.12, 0.5, '#ff5fa0'); lantern(-1.35, 0.5, 0.8, '#ffb03a'); lantern(-0.62, -0.78, 0.3, '#35d0c0'); lantern(1.0, -0.62, -0.5, '#ff5fa0'); lantern(1.28, 0.2, -0.7, '#35d0c0'); lantern(-1.15, -0.5, 0.7, '#ff8a3a'); lantern(0.22, -0.8, 0, '#ffb03a')
 
   // ---------- the band: straw hats, white shirts, shining brass
   const player = (x: number, z: number, ry: number, play: 'tuba' | 'trumpet' | 'trombone' | 'clarinet' | 'drum' | 'snare') => k.in({ x, y: 0.015, z, ry, s: 1.62 }, () => {
     const m = (color: string, grain = 0.12): Mat => ({ color, grain, anim: FOLK, vary: 0 }), skin = m(k.pick(SKIN), 0), shirt = m('#efe6d3'), dark = m('#27303f'), brass: Mat = { color: '#eab048', metal: 0.85, grain: 0.05, anim: FOLK, vary: 0 }, straw = m('#e3bd6e', 0.35), red = m('#e0303c')
     for (const s of [-1, 1]) { k.add(k.cyl(0.0138, 0.012, 0.072, 6), dark, { x: s * 0.017 }); k.add(k.box(0.021, 0.011, 0.034, 0), m('#33221a'), { x: s * 0.017, z: 0.005 }) }
-    k.add(k.lathe([[0.028, 0.064], [0.034, 0.085], [0.031, 0.117], [0.013, 0.13]], 9), shirt); k.add(k.at(k.torus(0.0165, 0.0055, 9), { rx: Math.PI / 2 }), red, { y: 0.128 }); k.add(k.sphere(0.0215, 10, 8), skin, { y: 0.129 }); k.add(k.lathe([[0.02, 0], [0.039, -0.002], [0.042, 0.003], [0.022, 0.006], [0.02, 0.022], [0, 0.025]], 12), straw, { y: 0.158 }); k.add(k.lathe([[0.0225, 0.005], [0.0215, 0.012]], 10), red, { y: 0.158 })
+    k.add(k.lathe([[0.028, 0.064], [0.034, 0.085], [0.031, 0.117], [0.013, 0.13]], 7), shirt); k.add(k.at(k.torus(0.0165, 0.0055, 9), { rx: Math.PI / 2 }), red, { y: 0.128 }); k.add(k.sphere(0.0215, 8, 6), skin, { y: 0.129 }); k.add(k.lathe([[0.02, 0], [0.039, -0.002], [0.042, 0.003], [0.022, 0.006], [0.02, 0.022], [0, 0.025]], 9), straw, { y: 0.158 }); k.add(k.lathe([[0.0225, 0.005], [0.0215, 0.012]], 10), red, { y: 0.158 })
     const arm = (s: number, e: P3, h: P3) => { k.add(k.tube([[s * 0.029, 0.117, 0], e, h], 0.0086, 5, true, 6), shirt); k.add(k.sphere(0.009, 6, 4), skin, { x: h[0], y: h[1] - 0.009, z: h[2] }) }, bell = (r: number, h: number) => k.lathe([[r * 0.18, 0], [r * 0.3, h * 0.55], [r * 0.62, h * 0.86], [r, h], [r * 0.9, h * 0.985], [r * 0.2, h * 0.55]], 14)
     if (play === 'tuba') { arm(1, [0.056, 0.095, 0.02], [0.03, 0.09, 0.05]); arm(-1, [-0.055, 0.09, 0.02], [-0.02, 0.078, 0.055]); k.add(k.at(k.torus(0.03, 0.0095, 16), { sy: 1.45 }), brass, { x: 0.008, y: 0.088, z: 0.052 }); k.add(k.torus(0.016, 0.006, 12), brass, { x: 0.008, y: 0.086, z: 0.058 }); k.add(k.tube([[0.038, 0.085, 0.052], [0.046, 0.13, 0.046], [0.046, 0.165, 0.038]], 0.0115, 7), brass); k.add(k.at(bell(0.054, 0.062), { rx: 0.28, rz: -0.1 }), brass, { x: 0.046, y: 0.16, z: 0.036 }); k.add(k.bar([0, 0.141, 0.025], [0.02, 0.128, 0.05], 0.004, 5), brass) }
     if (play === 'trumpet') { arm(1, [0.05, 0.12, 0.03], [0.012, 0.142, 0.055]); arm(-1, [-0.05, 0.12, 0.03], [-0.01, 0.14, 0.064]); k.add(k.bar([0, 0.146, 0.026], [0, 0.158, 0.1], 0.0044, 6), brass); k.add(k.at(bell(0.021, 0.034), { rx: Math.PI / 2 - 0.16 }), brass, { y: 0.157, z: 0.096 }); k.add(k.at(k.torus(0.0125, 0.0034, 10), { ry: Math.PI / 2, sx: 1.8 }), brass, { y: 0.142, z: 0.066 }) }
@@ -198,17 +202,17 @@ export function build(k: Kit) {
     if (play === 'drum') { arm(1, [0.06, 0.1, 0.03], [0.06, 0.1, 0.075]); arm(-1, [-0.06, 0.1, 0.03], [-0.06, 0.12, 0.07]); k.in({ y: 0.078, z: 0.066, rz: Math.PI / 2 }, () => { k.add(k.cyl(0.048, 0.048, 0.046, 18), m('#d8327e'), { y: -0.023 }); for (const q of [-0.025, 0.021]) { k.add(k.cyl(0.0505, 0.0505, 0.006, 18), m('#ffc524'), { y: q }); } for (const q of [-0.0262, 0.0265]) k.add(k.cyl(0.046, 0.046, 0.0012, 18), shirt, { y: q }) }); k.add(k.bar([0.06, 0.1, 0.075], [0.034, 0.085, 0.07], 0.003, 4), m('#8a6236')); k.add(k.sphere(0.009, 6, 5), m('#f3e9da'), { x: 0.036, y: 0.077, z: 0.07 }) }
     if (play === 'snare') { arm(1, [0.055, 0.09, 0.02], [0.035, 0.098, 0.055]); arm(-1, [-0.055, 0.09, 0.02], [-0.03, 0.108, 0.055]); k.add(k.cyl(0.034, 0.034, 0.03, 14), m('#20a096'), { y: 0.054, z: 0.062 }); for (const y of [0.053, 0.083]) k.add(k.at(k.torus(0.034, 0.003, 14), { rx: Math.PI / 2 }), brass, { y, z: 0.062 }); k.add(k.cyl(0.032, 0.032, 0.002, 14), shirt, { y: 0.084, z: 0.062 }); for (const s of [-1, 1]) k.add(k.bar([s * 0.032, 0.103, 0.055], [s * 0.008, 0.089, 0.07], 0.002, 4), m('#8a6236')) }
   })
-  player(0.3, 0.12, -0.1, 'tuba'); player(0.56, 0.2, -0.25, 'trumpet'); player(0.82, 0.12, -0.35, 'trombone'); player(0.44, -0.16, -0.1, 'clarinet'); player(0.7, -0.14, -0.2, 'drum'); player(0.94, -0.1, -0.35, 'snare')
+  player(0.03, -0.03, 0, 'tuba'); player(0.29, 0.06, -0.15, 'trumpet'); player(0.56, 0.0, -0.25, 'trombone'); player(0.16, -0.3, -0.05, 'clarinet'); player(0.42, -0.3, -0.15, 'drum'); player(0.72, -0.24, -0.3, 'snare')
 
   // ---------- children round the pinata, and the man who holds the rope
-  for (const [x, z, a, s, arms, c, sk] of [[0.04, 1.06, 0.35, 1.05, 'up', '#ffc524', 0], [0.27, 0.93, 0, 0.98, 'up', '#e8303f', 1], [0.5, 0.95, -0.2, 1.1, 'up', '#20a096', 0], [0.72, 1.1, -0.8, 1.0, 'one-up', '#d8327e', 1], [0.8, 1.68, -1.9, 0.95, 'up', '#ff8a1e', 0], [0.62, 1.98, 3.6, 0.92, 'up', '#9a4fd6', 1]] as const) person(x, z, { ry: a, s, arms, coat: c, skirt: !!sk })
-  k.in({ x: 0.98, z: 1.9, ry: -2.2, y: 0.021 }, () => { k.figure(0, 0, { ry: 0, s: 1.6, skin: SKIN[1], coat: '#efe6d3', hat: '#e3bd6e', arms: 'forward' }); k.add(k.lathe([[0.036, 0], [0.066, -0.002], [0.068, 0.004], [0.036, 0.006]], 12), { color: '#e3bd6e', grain: 0.4, anim: 'people' }, { y: 0.246 }) }); k.add(k.tube([[px, py + 0.066, pz], [0.72, 0.9, 1.72], [0.92, 0.17, 1.83]], 0.0052, 4, true, 14), { color: '#c9a56a', grain: 0.6 })
+  for (const [x, z, a, s, arms, c, sk] of [[0.1, 0.62, 0.35, 1.05, 'up', '#ffc524', 0], [0.33, 0.5, 0, 0.98, 'up', '#e8303f', 1], [0.58, 0.52, -0.2, 1.1, 'up', '#20a096', 0], [0.8, 0.66, -0.8, 1.0, 'one-up', '#d8327e', 1], [0.92, 1.12, -1.7, 0.95, 'up', '#ff8a1e', 0], [0.72, 1.52, 3.7, 0.92, 'up', '#9a4fd6', 1]] as const) person(x, z, { ry: a, s, arms, coat: c, skirt: !!sk })
+  k.in({ x: 1.06, z: 1.42, ry: -2.0, y: 0.021 }, () => { k.figure(0, 0, { ry: 0, s: 1.6, skin: SKIN[1], coat: '#efe6d3', hat: '#e3bd6e', arms: 'forward' }); k.add(k.lathe([[0.036, 0], [0.066, -0.002], [0.068, 0.004], [0.036, 0.006]], 12), { color: '#e3bd6e', grain: 0.4, anim: 'people' }, { y: 0.246 }) }); k.add(k.tube([[px, py + 0.066, pz], [px + 0.3, py + 0.075, pz + 0.02], [px + 0.62, py - 0.01, pz + 0.05]], 0.0052, 4, true, 8), { color: '#c9a56a', grain: 0.6 }); k.add(k.bar([px + 0.62, py - 0.01, pz + 0.05], [0.985, 0.18, 1.38], 0.0052, 4), { color: '#c9a56a', grain: 0.6 })
 
   // ---------- sellers
   // balloons
-  k.in({ x: 0.98, z: -0.95 }, () => {
+  k.in({ x: 0.92, z: -1.0 }, () => {
     person(0, 0, { ry: -0.3, s: 1.6, arms: 'one-up', coat: '#2f7fb8', hat: '#e3bd6e' })
-    for (let i = 0; i < 24; i++) { const a = i * 2.4, q = 0.05 + 0.052 * Math.sqrt(i) * 1.02, y = 1.02 + 0.25 * Math.cos(q * 6) + k.rnd(-0.05, 0.05), x = Math.cos(a) * q + 0.05, z = Math.sin(a) * q, c = PAPER[i % 7]; k.add(k.sphere(k.rnd(0.052, 0.064), 8, 6), { color: c, emit: 0.075, metal: 0.25, grain: 0, vary: 0.05 }, { x, y: y - 0.06, z, sy: 1.12 }); if (i % 2) k.add(k.bar([x, y - 0.06, z], [0.075, 0.3, 0.01], 0.0014, 3), '#cfc4ad') }
+    for (let i = 0; i < 24; i++) { const a = i * 2.4, q = 0.05 + 0.052 * Math.sqrt(i) * 1.02, y = 1.02 + 0.25 * Math.cos(q * 6) + k.rnd(-0.05, 0.05), x = Math.cos(a) * q + 0.05, z = Math.sin(a) * q, c = PAPER[i % 7]; k.add(k.sphere(k.rnd(0.052, 0.064), 7, 6), { color: c, emit: 0.075, metal: 0.25, grain: 0, vary: 0.05 }, { x, y: y - 0.06, z, sy: 1.12 }); if (i % 2) k.add(k.bar([x, y - 0.06, z], [0.075, 0.3, 0.01], 0.0014, 3), '#cfc4ad') }
     k.lamp(-0.32, 0.92, 0.4, { power: 1.1, reach: 0.5, color: '#ffcf8a' }); k.lamp(0.3, 0.7, 0.3, { power: 0.7, reach: 0.4, color: '#ffc27a' })
   })
   // the stall with bunuelos, thin golden fritters eaten from clay plates on this night
@@ -226,12 +230,12 @@ export function build(k: Kit) {
   // ---------- everyone else: strolling, filming, sitting on the walls
   const phone = (x: number, z: number, ry: number) => k.in({ x, z, ry, y: 0.021 }, () => { folk(0, 0, { y: 0, ry: 0, s: 1.55, arms: 'up' }); k.add(k.box(0.052, 0.032, 0.005, 0), '#1b1d26', { y: 0.262, z: 0.02 }); k.add(new THREE.PlaneGeometry(0.045, 0.026).rotateY(Math.PI), { color: '#bfe4ff', emit: 0.5, vary: 0 }, { y: 0.278, z: 0.0165 }) })
   phone(-1.18, 1.05, 1.2); phone(1.28, -0.35, -1.0); phone(-0.72, 2.12, 2.6)
-  const clear = (x: number, z: number) => !(z < -1.15 && z > -2.55 && Math.abs(x) < 1.15) && !(Math.abs(x) < 1.35 && z > -0.8) && Math.hypot(x, z + 3.35) > 1.12 && ![[-1.62, -0.85], [1.66, -1.05], [-1.78, -3.0], [1.8, -3.1], [1.36, 1.42], [-1.72, 1.35], [-1.62, 0.32], [1.75, 0.28]].some(([a, b]) => Math.hypot(x - a, z - b) < 0.52)
-  for (let i = 0, n = 0; i < 400 && n < 36; i++) { const x = k.rnd(-2.25, 2.25), z = k.rnd(-4.1, 2.2); if (!clear(x, z)) continue; n++; folk(x, z, { ry: Math.atan2(-x * 0.6, 0.6 - z) + k.rnd(-0.5, 0.5), arms: k.pick(['down', 'down', 'forward', 'one-up', 'up']), skirt: k.rnd() < 0.45, s: k.rnd() < 0.25 ? 1.05 : k.rnd(1.42, 1.62) }) }
-  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) folk(s * (1.2 + i * 0.025), -2.35 + i * 0.2, { ry: s * -1.3 + k.rnd(-0.3, 0.3), arms: k.pick(['one-up', 'up', 'forward']), skirt: i % 2 === 0 })
+  const clear = (x: number, z: number) => !(z < -1.15 && z > -2.55 && Math.abs(x) < 1.15) && !(Math.abs(x) < 1.35 && z > -0.8) && Math.hypot(x, z + 3.35) > 1.12 && ![[-1.95, -0.75], [1.98, -0.85], [-1.42, -2.95], [1.46, -3.05], [1.44, 1.0], [-1.72, 1.35], [-1.62, 0.32], [1.75, 0.28]].some(([a, b]) => Math.hypot(x - a, z - b) < 0.52)
+  for (let i = 0, n = 0; i < 400 && n < 28; i++) { const x = k.rnd(-2.25, 2.25), z = k.rnd(-4.1, 2.2); if (!clear(x, z)) continue; n++; folk(x, z, { ry: Math.atan2(-x * 0.6, 0.6 - z) + k.rnd(-0.5, 0.5), arms: k.pick(['down', 'down', 'forward', 'one-up', 'up']), skirt: k.rnd() < 0.45, s: k.rnd() < 0.25 ? 1.05 : k.rnd(1.42, 1.62) }) }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) folk(s * (1.22 + i * 0.04), -2.2 + i * 0.2, { ry: s * -1.3 + k.rnd(-0.3, 0.3), arms: k.pick(['one-up', 'up', 'forward']), skirt: i % 2 === 0 })
 
   // ---------- pools of light on the stone, and mist round the edge
-  for (const [x, z, p] of [[-0.3, 1.75, 0.95], [0.45, 1.7, 1.1], [-0.55, 0.95, 0.95], [0.6, 0.45, 0.85], [-0.4, -0.2, 0.7], [0.35, -0.75, 0.55], [-0.35, -1.5, 0.75], [0.55, -1.45, 0.75], [0.05, 2.5, 0.55]] as const) k.lamp(x, 0.72, z, { power: p, reach: 0.68, color: '#ffc27a' })
+  for (const [x, z, p] of [[-0.35, 1.5, 1.0], [0.4, 1.35, 1.15], [-0.6, 0.7, 0.95], [0.5, 0.35, 0.85], [-0.4, -0.3, 0.7], [0.35, -0.85, 0.6], [-0.45, -1.65, 0.85], [0.5, -1.55, 0.85], [0.0, 2.3, 0.6]] as const) k.lamp(x, 0.72, z, { power: p, reach: 0.68, color: '#ffc27a' })
   for (let i = 0; i < 26; i++) { const a = k.rnd(6.283), r = k.rnd(5.6, 6.8); k.mist(Math.cos(a) * r, 0.15, Math.sin(a) * r, k.rnd(0.8, 1.5), 0.2) }
   for (let i = 0; i < 12; i++) k.mist(k.rnd(-5, 5), 0.9, k.rnd(-7.4, -6.4), k.rnd(1, 1.7), 0.22)
 }

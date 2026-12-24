@@ -13,7 +13,8 @@ const loader = new THREE.TextureLoader()
 const tex = (url: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) => loader.load(url, t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; ok(t) }, undefined, no))
 const tileTex = (url: string) => tex(url, /\/d\d/.test(url)).then(t => { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8; t.needsUpdate = true; return t })
 
-interface Placed { mini: Mini; p: RoutePoint; mid: THREE.Vector3; view: THREE.Vector3; up: THREE.Vector3 }
+interface Placed { mini: Mini; p: RoutePoint; mid: THREE.Vector3; view: THREE.Vector3; up: THREE.Vector3; base: THREE.Matrix4; show: number }
+const TMP = new THREE.Matrix4()
 export class World {
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(40, 1, 0.12, 2400); light = makeLight(); globe!: Globe; team = new Team(this.light); trail: THREE.Mesh; rig: Rig
   frame!: Frame; calm = false; near = new Map<string, Placed>(); private asked = new Set<string>(); private puffs: THREE.Mesh; private lamps: THREE.Points
@@ -45,7 +46,12 @@ export class World {
     const off = mini.head.meta.radius * 0.95, at = up.clone().multiplyScalar(R).addScaledVector(view, -off), u2 = at.clone().normalize(); at.copy(u2).multiplyScalar(R - 0.02)
     const n2 = north.clone().addScaledVector(u2, -north.dot(u2)).normalize(), e2 = new THREE.Vector3().crossVectors(n2, u2).normalize()
     mini.group.matrixAutoUpdate = false; mini.group.matrix.makeBasis(e2, u2, n2.clone().negate()).setPosition(at); mini.group.matrixWorldNeedsUpdate = true
-    this.scene.add(mini.group); this.near.set(id, { mini, p, mid: at.clone().addScaledVector(u2, mini.head.meta.height * 0.45), view, up: u2 })
+    this.scene.add(mini.group); this.near.set(id, { mini, p, mid: at.clone().addScaledVector(u2, mini.head.meta.height * 0.45), view, up: u2, base: mini.group.matrix.clone(), show: 0 })
+  }
+  /** On this small globe some places are neighbours (Paris and London, Nairobi and Kilimanjaro): only the one that matters now stands there. */
+  private makeRoom(ms: number, dt: number, now?: Placed) {
+    let act = now, best = Infinity; if (!act) for (const l of this.near.values()) { const d = Math.abs(l.p.t - ms); if (d < best) { best = d; act = l } }
+    for (const l of this.near.values()) { const want = !act || l === act || l.mid.distanceTo(act.mid) > l.mini.head.meta.radius + act.mini.head.meta.radius + 1 ? 1 : 0; if (l.show === want) continue; l.show = this.firstView || dt === 0 ? want : Math.max(0, Math.min(1, l.show + Math.sign(want - l.show) * dt / 0.9)); const e = Math.max(0.001, ease(l.show)); l.mini.group.visible = l.show > 0; l.mini.group.matrix.copy(l.base).multiply(TMP.makeScale(e, e, e)); l.mini.group.matrixWorldNeedsUpdate = true }
   }
   landmarkOf(p: RoutePoint) { return this.near.get(p.type === 'START' || p.type === 'END' ? 'north-pole' : p.id) }
 
@@ -57,8 +63,9 @@ export class World {
     // fly-past: 20 s before to 20 s after a landmark he does not stop at
     const via = !this.fast && s.passing && Math.abs(s.passingMs) < FLYPAST_MS + 3000 ? s.passing : null, lm = via ? this.landmarkOf(via) : undefined
     const inFly = lm ? ease((FLYPAST_MS + 3000 - Math.abs(s.passingMs)) / 5000) : 0; this.flypast = inFly
-    const k = s.passingMs / FLYPAST_MS // -1 to 1
-    if (lm) f.h = f.h * (1 - inFly) + inFly * Math.max(1.7, lm.mini.head.meta.height * 0.55 + (this.calm ? 0 : Math.sin(k * 2.2) * 0.5))
+    this.makeRoom(ms, dt, lm ?? (s.stop ? this.landmarkOf(s.stop) : undefined))
+    const k = s.passingMs / FLYPAST_MS, holy = !!lm?.mini.head.meta.sacred // k runs from -1 to 1. Well above sacred places, never across them
+    if (lm) f.h = f.h * (1 - inFly) + inFly * Math.max(1.7, lm.mini.head.meta.height * (holy ? 1 : 0.55) + (holy ? 1.15 : 0) + (this.calm ? 0 : Math.sin(k * 2.2) * 0.5))
     f.pos.copy(f.up).multiplyScalar(R + f.h)
     const bank = f.bank + inFly * (this.calm ? 0 : Math.sin((k + 0.15) * 2.6) * 0.42), T = this.team.group
     const sway = f.run * (this.calm ? 0.3 : 1), up = f.up.clone().applyAxisAngle(f.fwd, bank + Math.sin(t * 0.9) * 0.03 * sway), fw = f.fwd.clone().applyAxisAngle(f.right, f.pitch * f.run + Math.sin(t * 0.7) * 0.02 * sway), rt = new THREE.Vector3().crossVectors(up, fw).normalize(); up.crossVectors(fw, rt)
@@ -76,10 +83,10 @@ export class World {
     if (lm || stop) {
       const l = (lm ?? stop)!, wgt = (lm ? inFly : 1) * (this.rig.free ? 0 : 1), rr = l.mini.head.meta, side = new THREE.Vector3().crossVectors(l.up, l.view).normalize()
       this.mixView += (wgt - this.mixView) * (1 - Math.exp(-dt * 2.2)); const m = this.film || this.firstView ? wgt : this.mixView
-      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 12 : 11) + (lm ? k * k * 2.5 : 1.5), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
+      const a = lm ? (this.calm ? 0.25 : -k * 0.95) : Math.sin(t * 0.06) * 0.75, tall = asp < 0.8, D = (tall ? 12 : 11) + (lm ? k * k * 2.5 + (holy ? (tall ? 3.2 : 5) : 0) : 1.5), h = lm ? 1.5 + 0.9 * ease((k + 1) / 2) : 2.2
       const hh = h + (tall ? 0.7 : 0)
       const c = f.up.clone().multiplyScalar(R).addScaledVector(l.view, Math.cos(a) * (D - rr.radius)).addScaledVector(side, Math.sin(a) * D * 0.85), cu = c.clone().normalize(); c.copy(cu).multiplyScalar(Math.max(R + 1.1, R + hh))
-      const tl = l.mid.clone().lerp(T.position, lm ? 0.36 : 0.3).addScaledVector(f.up, tall ? 0.75 : 0.25)
+      const tl = l.mid.clone().lerp(T.position, holy ? 0.44 : lm ? 0.36 : 0.3).addScaledVector(f.up, tall ? 0.75 : 0.25)
       pos.lerp(c, m); look.lerp(tl, m); upv.lerp(cu, m).normalize(); if (lm && !this.calm) upv.applyAxisAngle(look.clone().sub(pos).normalize(), Math.sin(k * 2.4) * 0.07 * m); fov = fov + ((tall ? 47 : 36) - fov) * m; this.focusK += (0.045 - this.focusK) * m
     } else this.mixView = 0
     if (this.orbit > 0) { const o = f.up.clone().multiplyScalar(R * (asp < 0.8 ? 4.6 : 3.5)).addScaledVector(f.right, 60), e = this.orbit; const pr = pos.length() - R, or = o.length() - R, q = pos.clone().normalize().lerp(o.clone().normalize(), e).normalize(); pos.copy(q).multiplyScalar(R + Math.exp(Math.log(Math.max(0.5, pr)) * (1 - e) + Math.log(or) * e)); look.lerp(new THREE.Vector3(), ease(e)); upv.lerp(new THREE.Vector3(0, 1, 0), ease(e)).normalize() }

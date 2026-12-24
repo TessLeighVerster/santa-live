@@ -53,7 +53,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .panel .route p{margin:6px 0 4px}
 .panel .route .fact{color:var(--snow)}
 .route time{line-height:30px}
-.still canvas#view,.still #tray,.still .sound,.still #veil{display:none}
+.still .art,.still canvas#view,.still #tray,.still .sound,.still #veil{display:none}
 .still body{background:var(--night) center/cover no-repeat}
 .pill{min-height:52px;padding:0 22px;border-radius:26px;font-weight:600;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .2s var(--ease),background .2s;white-space:nowrap}
 .pill:active{transform:scale(.97)}

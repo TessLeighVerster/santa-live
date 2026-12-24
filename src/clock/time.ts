@@ -64,7 +64,7 @@ export function createTimeSource(win: Window = window): TimeSource {
   if (pv) play = { from: Number.isNaN(pv.t) ? real() : pv.t, at: performance.now(), speed: pv.speed }
   return {
     now: () => (play ? play.from + (performance.now() - play.at) * play.speed : real()),
-    preview: !!pv,
+    get preview() { return !!pv && !!play },
     offset: () => offset,
     ready,
     playFrom(ms, speed = 1) { play = { from: ms, at: performance.now(), speed } },

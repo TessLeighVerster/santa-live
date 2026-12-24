@@ -3,7 +3,7 @@ import { type Kit, type P2, type P3, mix, smooth, lerp } from '../tools/kit.ts'
 
 // Praia, on Santiago, looking west: the flat-topped Plateau with its old pastel houses, the sea, and Pico do Fogo standing on the horizon.
 // Fogo is a broad shield; its caldera wall (the Bordeira) is broken open to the east, towards us, and the young cone rises out of the gap. No eruption is going on, only a wisp of steam.
-export const meta = { viewFrom: 90, height: 3.9, radius: 4.5 }
+export const meta = { viewFrom: 90, height: 3.4, radius: 4.5 }
 export const bakeOptions = { fine: 0.32, coarse: 1.5 }
 
 /** Smooth grid surface from a function of u and v, both 0 to 1. */
@@ -47,7 +47,7 @@ export function build(k: Kit) {
 }
 
 function praia(k: Kit) {
-  const TAU = 6.28319, FX = 0.25, FZ = -1.75
+  const TAU = 6.28319, FX = 0.25, FZ = -1.75, SX = 1.22
   // ---------- ground and sea
   const land = (x: number, z: number) => smooth(1.06, 0.93, Math.hypot((x + 0.05) / 2.95, (z - 1.95) / 1.5) + 0.07 * k.noise(x * 1.6, z * 1.6))
   const low = (x: number, z: number) => lerp(-0.12, 0.11 + 0.05 * k.noise(x * 1.5, z * 1.5) + 0.16 * smooth(1.7, 2.6, Math.abs(x + 0.05)) * smooth(3.1, 2.2, z), land(x, z))
@@ -56,15 +56,15 @@ function praia(k: Kit) {
 
   // ---------- Fogo
   const fogo = (x: number, z: number) => {
-    const dx = (x - FX) / 1.05, dz = z - FZ, r = Math.hypot(dx, dz), a = Math.atan2(dz, dx), c = Math.cos(a), n = Math.sin(a), rib = Math.abs(k.noise(c * 6, n * 6, r)), fine = Math.abs(k.noise(c * 15, n * 15, r * 2))
+    const dx = (x - FX) / SX, dz = z - FZ, r = Math.hypot(dx, dz), a = Math.atan2(dz, dx), c = Math.cos(a), n = Math.sin(a), rib = Math.abs(k.noise(c * 6, n * 6, r)), fine = Math.abs(k.noise(c * 15, n * 15, r * 2))
     const gap = smooth(0.35, 0.95, n), rim = 1.86 + 0.1 * k.noise(c * 3, n * 3, 2) - 0.62 * gap, s = Math.max(0, (r - 1.4) / 1.12)
     const shield = rim * Math.max(0, 1 - s) ** 1.35 - (rib * 0.24 + fine * 0.1) * smooth(0, 0.2, s) * smooth(1, 0.6, s), floor = lerp(1.18, 1.05, gap), bowl = lerp(floor, shield, smooth(1.24, 1.4, r + 0.05 * k.noise(c * 8, n * 8)))
-    const q = Math.min(1, r / 1.22), cone = 1.02 + 2.82 * (1 - q) ** 1.1 - 9 * smooth(0.96, 1, q) - (0.09 * rib + 0.07 * fine) * smooth(0.1, 0.4, q) * smooth(1, 0.7, q) - 0.15 * smooth(0.1, 0.03, r) + 0.03 * k.noise(c * 2, n * 2, 9)
-    return Math.max(bowl, Math.min(cone, 3.6 - 0.2 * smooth(0.17, 0.05, r) + 0.06 * c))
+    const q = Math.min(1, r / 1.22), cone = 1.02 + 2.3 * (1 - q) ** 1.16 - 9 * smooth(0.96, 1, q) - (0.09 * rib + 0.07 * fine) * smooth(0.1, 0.4, q) * smooth(1, 0.7, q) - 0.15 * smooth(0.1, 0.03, r) + 0.03 * k.noise(c * 2, n * 2, 9)
+    return Math.max(bowl, Math.min(cone, 3.08 - 0.2 * smooth(0.17, 0.05, r) + 0.06 * c))
   }
-  k.add(sheet(110, 32, (u, v) => { const a = u * TAU, r = v < 0.66 ? 1.5 * Math.max(0.002, v / 0.66) : lerp(1.5, 2.56, (v - 0.66) / 0.34), x = FX + Math.cos(a) * r * 1.05, z = FZ + Math.sin(a) * r; return [x, Math.max(-0.1, fogo(x, z) - 0.04), z] }, ([x, y, z]) => {
-    const m = k.noise(x * 6, z * 6, y * 5), n = k.noise(x * 2.2, y * 3, z * 2.2), r = Math.hypot((x - FX) / 1.05, z - FZ)
-    let c = mix('#5f5450', '#75615a', 0.5 + 0.5 * m); c = mix(c, '#8a4f3a', smooth(0.05, 0.5, n) * smooth(1.2, 2.2, y) * 0.8); c = mix(c, '#a5764c', smooth(3.1, 3.5, y + 0.12 * m)); return r > 1.36 ? mix(c, '#55603a', smooth(1.3, 0.35, y + 0.3 * n) * 0.75) : c
+  k.add(sheet(110, 32, (u, v) => { const a = u * TAU, r = v < 0.66 ? 1.5 * Math.max(0.002, v / 0.66) : lerp(1.5, 2.56, (v - 0.66) / 0.34), x = FX + Math.cos(a) * r * SX, z = FZ + Math.sin(a) * r; return [x, Math.max(-0.1, fogo(x, z) - 0.04), z] }, ([x, y, z]) => {
+    const m = k.noise(x * 6, z * 6, y * 5), n = k.noise(x * 2.2, y * 3, z * 2.2), r = Math.hypot((x - FX) / SX, z - FZ)
+    let c = mix('#5f5450', '#75615a', 0.5 + 0.5 * m); c = mix(c, '#8a4f3a', smooth(0.05, 0.5, n) * smooth(1.2, 2.2, y) * 0.8); c = mix(c, '#a5764c', smooth(2.6, 3.0, y + 0.12 * m)); return r > 1.36 ? mix(c, '#55603a', smooth(1.3, 0.35, y + 0.3 * n) * 0.75) : c
   }), { color: '#ffffff', grain: 0.95, moss: 0, vary: 0 })
   for (const [dx, dz, y, p, r] of [[-2.0, 1.45, 0.5, 1.6, 0.85], [-0.8, 2.2, 0.5, 1.6, 0.85], [0.6, 2.25, 0.5, 1.6, 0.85], [1.95, 1.5, 0.5, 1.6, 0.85], [-0.85, 1.25, 1.55, 1.5, 0.75], [0.05, 1.5, 1.6, 1.8, 0.9], [0.95, 1.15, 1.55, 1.4, 0.7]] as number[][]) k.lamp(FX + dx, y, FZ + dz, { power: p, reach: r, color: '#FF9148' })
   // the vineyard village inside the caldera
@@ -104,6 +104,8 @@ function praia(k: Kit) {
   for (let i = 0; i < 60; i++) { const s = k.rnd() < 0.5 ? -1 : 1, x = -0.05 + s * k.rnd(1.3, 2.75), z = k.rnd(0.9, 3.1), a = Math.atan2(z - PZ, x - PX); if (land(x, z) < 0.98 || Math.hypot(x - PX, z - PZ) < edge(a) + 0.42 || used.some(p => p[1] > 0 && Math.hypot(p[0] - x, p[2] - z) < 0.3)) continue; used.push([x, 1, z]); house(x, low(x, z) - 0.02, z, k.rnd(0.18, 0.28), 0.2, k.rnd(0.13, 0.3), k.rnd(-0.25, 0.25), k.rnd() < 0.3); if (k.rnd() < 0.55) k.lamp(x, low(x, z) + 0.12, z + 0.24, { power: 0.8, reach: 0.4 }) }
   for (const [x, z, s] of [[-2.45, 2.2, 0.5], [2.4, 2.35, 0.5], [-0.75, 3.1, 0.44], [0.95, 3.08, 0.48], [1.35, 2.98, 0.4], [-1.55, 2.92, 0.42]] as P3[]) palm(k, x, z, low(x, z) - 0.02, s, 8)
   for (const x of [-1.15, -0.35, 0.4, 1.7]) k.lantern(x, 3.02 - 0.1 * x * x * 0.3, { y: low(x, 3.0), h: 0.24, power: 0.55 })
+  k.foliage(150, () => { const a = k.rnd(0.25, 2.95), R = edge(a), q = k.rnd(0.06, 0.62), r = R + q, x = PX + Math.cos(a) * r, z = PZ + Math.sin(a) * r, y = q < 0.42 ? lerp(T - 0.12, 0.1, smooth(0.04, 0.36, q)) : low(x, z), t = (2.55 - a) / 1.43; return k.noise(x * 2.3 + 4, z * 2.3) < 0 || (t > 0 && t < 1.05 && Math.abs(q - lerp(0.42, 0, t ** 0.8)) < 0.16) || land(x, z) < 0.9 ? null : [x, z, y - 0.03, k.rnd(0.1, 0.19)] }, { kinds: ['bush', 'tuft', 'bush', 'fern'], leaf: ['#6d7a44', '#4f6c3c', '#87864c'] })
+  k.foliage(46, () => { const a = k.rnd(0.3, 2.9), r = edge(a) - k.rnd(0.03, 0.12), x = PX + Math.cos(a) * r, z = PZ + Math.sin(a) * r; return Math.abs(x - 0.35) < 0.4 || k.noise(x * 3, z * 3 + 5) < -0.1 ? null : [x, z, T - 0.01, k.rnd(0.12, 0.2)] }, { kinds: ['flower', 'bush', 'flower'], leaf: ['#4f6c3c', '#3f6a3c'], blossom: ['#d8468a', '#e0603a', '#c84fb0'] })
   const boat = (x: number, z: number, ry: number, s: number, c: string, y = 0.02, lit = true) => k.in({ x, z, ry, s, y }, () => {
     const hull = (u: number, v: number): P3 => { const t = 1 - u * 2, w = 0.14 * (1 - Math.abs(t) ** 2.4), a = (v - 0.5) * 2; return [t * 0.42, 0.02 + 0.13 * Math.abs(a) ** 1.6 + 0.08 * Math.abs(t) ** 4, a * w] }
     k.add(sheet(10, 4, hull), { color: c, grain: 0.3 }); for (const q of [-1, 1]) k.add(sheet(10, 1, (u, v) => { const p = hull(q > 0 ? u : 1 - u, q > 0 ? 1 : 0); return [p[0], p[1] - (1 - v) * 0.04 + 0.006, p[2] + q * 0.006] }), '#e8dfca'); if (lit) { k.add(k.bar([0.24, 0.06, 0], [0.24, 0.34, 0], 0.009, 3), '#6b4d32'); k.add(k.box(0.05, 0.065, 0.05, 0), { color: '#FFB24A', emit: 0.95, anim: 'flicker' }, { x: 0.24, y: 0.3 }); k.lamp(0.2, 0.34, 0.03, { power: 0.9, reach: 0.55 }) }
@@ -114,5 +116,5 @@ function praia(k: Kit) {
   // haze on the horizon at the foot of Fogo, and steam at the top
   for (let i = 0; i < 13; i++) { const a = lerp(-0.35, 3.5, i / 12); k.mist(FX + Math.cos(a) * 2.5, 0.42 + k.rnd(-0.1, 0.12), FZ + Math.sin(a) * 2.0, k.rnd(0.5, 0.75), 0.34, '#a8c6da') }
   for (let i = 0; i < 6; i++) k.mist(FX - 2.0 + i * 0.82, 1.7 + k.rnd(-0.15, 0.15), FZ + 1.2 - 0.3 * Math.abs(i - 2.5), k.rnd(0.35, 0.5), 0.26, '#bcd2e0')
-  for (const [x, y, s, a] of [[0.05, 3.72, 0.22, 0.4], [0.2, 3.92, 0.3, 0.3], [0.45, 4.12, 0.4, 0.2], [0.8, 4.28, 0.5, 0.12]] as number[][]) k.mist(FX + x, y, FZ, s, a, '#e8c8b0')
+  for (const [x, y, s, a] of [[0.05, 3.2, 0.22, 0.4], [0.2, 3.4, 0.3, 0.3], [0.45, 3.6, 0.4, 0.2], [0.8, 3.76, 0.5, 0.12]] as number[][]) k.mist(FX + x, y, FZ, s, a, '#e8c8b0')
 }
