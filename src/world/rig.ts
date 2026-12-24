@@ -7,6 +7,10 @@ export class Rig {
   private tYaw = 0; private tPitch = 0; private tZoom = 1; private last = -1e9; private pts = new Map<number, { x: number; y: number }>(); private span = 0
   moved = 0; enabled = true
   onTap?: (x: number, y: number) => void
+  /** While the whole globe is open, drags and pinches turn the globe instead. */
+  hand: { turn(yaw: number, pitch: number): void; zoom(k: number): void; tap(x: number, y: number): void } | null = null
+  /** Zoomed out as far as he can still be seen: the whole globe opens. */
+  onOut?: () => void
   onDrag?: (e: PointerEvent, kind: 'down' | 'move' | 'up') => boolean
   pos = new THREE.Vector3(); look = new THREE.Vector3(); up = new THREE.Vector3(0, 1, 0); fov = 40
   constructor(el: HTMLElement) {
@@ -20,12 +24,12 @@ export class Rig {
       if (this.pts.size === 1) { if (this.moved > 6) this.nudge(-dx * 0.006, dy * 0.005) }
       else { const [a, b] = [...this.pts.values()], s = Math.hypot(a.x - b.x, a.y - b.y); if (this.span) this.scale(this.span / s); this.span = s }
     })
-    const end = (e: PointerEvent) => { if (this.onDrag?.(e, 'up')) return; if (this.pts.delete(e.pointerId) && this.moved < 8 && e.type === 'pointerup') this.onTap?.(e.clientX, e.clientY); this.span = 0 }
+    const end = (e: PointerEvent) => { if (this.onDrag?.(e, 'up')) return; if (this.pts.delete(e.pointerId) && this.moved < 8 && e.type === 'pointerup') { if (this.hand) this.hand.tap(e.clientX, e.clientY); else this.onTap?.(e.clientX, e.clientY) }; this.span = 0 }
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end)
     el.addEventListener('wheel', e => { e.preventDefault(); this.scale(Math.exp(e.deltaY * 0.0016)) }, { passive: false })
   }
-  nudge(y: number, p: number) { this.tYaw += y; this.tPitch = Math.max(-0.55, Math.min(1.35, this.tPitch + p)); this.last = performance.now() }
-  scale(k: number) { this.tZoom = Math.max(0.55, Math.min(38, this.tZoom * k)); this.last = performance.now() }
+  nudge(y: number, p: number) { if (this.hand) return this.hand.turn(y, p); this.tYaw += y; this.tPitch = Math.max(-0.55, Math.min(1.35, this.tPitch + p)); this.last = performance.now() }
+  scale(k: number) { if (this.hand) return this.hand.zoom(k); const z = this.tZoom * k; if (z > 3.4 && this.onOut) { this.reset(); this.onOut(); return } this.tZoom = Math.max(0.55, Math.min(38, z)); this.last = performance.now() }
   reset() { this.tYaw = Math.round(this.tYaw / 6.28319) * 6.28319; this.tPitch = 0; this.tZoom = 1; this.last = -1e9 }
   get free() { return performance.now() - this.last < 8000 }
   update(dt: number) {

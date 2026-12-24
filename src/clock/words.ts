@@ -1,4 +1,5 @@
-import type { RoutePoint, SantaState } from './clock'
+import { LANDED_MS, TAKEOFF_MS, type RoutePoint, type SantaState } from './clock'
+import { overAt, overNext } from './over'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -30,17 +31,24 @@ export const stopTime = (ms: number, p: RoutePoint) => localTime(ms, p.tz!, p.of
 export const withThe = (p: RoutePoint) => (p.the ? 'the ' : '') + p.name
 export const fullName = (p: RoutePoint) => (p.country ? `${p.name}, ${p.country}` : p.name)
 
-export interface Status { line: string; detail: string }
+/** third: a small extra, such as the local time or the next country. */
+export interface Status { line: string; detail: string; third?: string }
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
 
 /** The status line. The same words feed the screen reader description. */
 export function statusWords(s: SantaState): Status {
-  const to = s.next ? (s.next.type === 'END' ? 'Home to the North Pole' : `Next stop ${s.next.name}`) : ''
   if (s.phase === 'before') return { line: 'Santa is packing the sleigh', detail: `He leaves in ${countdown(s.from.t - (s.next!.t - s.nextMs))}` }
   if (s.phase === 'home') return { line: 'Santa is home', detail: 'Good night from the North Pole' }
-  if (s.stop) return { line: `Santa is visiting ${s.stop.name}`, detail: `${to} in ${countdown(s.nextMs)}` }
-  if (s.passing) return { line: `Passing ${withThe(s.passing)}`, detail: `${s.passing.country ? s.passing.country + '. ' : ''}${to} in ${countdown(s.nextMs)}` }
-  if (s.next?.type === 'END') return { line: 'Santa is flying home', detail: `North Pole in ${countdown(s.nextMs)}` }
-  return { line: `Santa is flying to ${s.next!.name}`, detail: `He lands in ${countdown(s.nextMs)}` }
+  const now = s.next!.t - s.nextMs, end = s.next!.type === 'END'
+  if (s.stop) {
+    const third = `Local time ${stopTime(now, s.stop)}`, to = end ? 'home to the North Pole' : `for ${fullName(s.next!)}`
+    if (s.stopMs < LANDED_MS) return { line: `Santa is landing in ${s.stop.name}`, detail: `On the ground in ${countdown(LANDED_MS - s.stopMs)}`, third }
+    if (s.stopMs < TAKEOFF_MS) return { line: `Santa has landed in ${s.stop.name}`, detail: `Takes off in ${countdown(TAKEOFF_MS - s.stopMs)} ${to}`, third }
+    return { line: `Santa is taking off from ${s.stop.name}`, detail: end ? 'Next, home to the North Pole' : `Next, ${fullName(s.next!)} in ${countdown(s.nextMs)}`, third }
+  }
+  const over = overAt(now), n = overNext(now), third = n && n.t < s.next!.t ? `${cap(n.name)} in ${countdown(n.t - now)}` : undefined, lands = end ? `Home in ${countdown(s.nextMs)}` : `Lands in ${fullName(s.next!)} in ${countdown(s.nextMs)}`
+  if (s.passing) return { line: `Passing ${withThe(s.passing)}`, detail: lands, third: `Over ${over}` }
+  return { line: `Santa is flying ${end ? 'home ' : ''}over ${over}`, detail: lands, third }
 }
 
 const OCEANS = (lat: number, lon: number) => `${Math.abs(lat).toFixed(0)}° ${lat < 0 ? 'south' : 'north'}, ${Math.abs(lon).toFixed(0)}° ${lon < 0 ? 'west' : 'east'}`

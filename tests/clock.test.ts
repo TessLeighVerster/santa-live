@@ -1,6 +1,7 @@
 import { describe as group, expect, it } from 'vitest'
 import { ROUTE, STOPS, VIAS, DEPART, HOME, santaAt, distanceKm, giftsAt, STOP_MS } from '../src/clock/clock'
 import { countdown, deviceOffset, statusWords, stopTime } from '../src/clock/words'
+import { overAt, overNext } from '../src/clock/over'
 import { offsetFrom, parsePreview } from '../src/clock/time'
 
 const at = (s: string) => santaAt(Date.parse(s))
@@ -22,9 +23,11 @@ group('route', () => {
 })
 
 group('santaAt', () => {
-  it('reads "visiting Cape Town" at 22:00 UTC', () => {
+  it('lands in Cape Town at 22:00 UTC, then counts down to the next take-off and country', () => {
     const s = at('2026-12-24T22:00:00Z')
-    expect(statusWords(s).line).toBe('Santa is visiting Cape Town')
+    expect(statusWords(s).line).toBe('Santa is landing in Cape Town')
+    const down = statusWords(at('2026-12-24T22:01:44Z')); expect(down.line).toBe('Santa has landed in Cape Town'); expect(down.detail).toBe('Takes off in 3:00 for Lagos, Nigeria'); expect(down.third).toBe('Local time 00:01')
+    expect(statusWords(at('2026-12-24T22:04:50Z')).line).toBe('Santa is taking off from Cape Town')
     expect(stopTime(s.stop!.t, s.stop!)).toBe('00:00')
     expect(s.next!.name).toBe('Lagos')
   })
@@ -60,7 +63,12 @@ group('santaAt', () => {
     expect(at('2026-12-24T08:00:00Z').phase).toBe('before')
     expect(statusWords(at('2026-12-24T08:59:00Z')).detail).toBe('He leaves in 1:00')
     expect(statusWords(at('2026-12-25T12:30:00Z')).line).toBe('Santa is home')
-    expect(statusWords(at('2026-12-25T12:00:00Z')).line).toBe('Santa is flying home')
+    expect(statusWords(at('2026-12-25T12:00:00Z')).line).toBe('Santa is flying home over the Bering Sea')
+  })
+  it('names the country or sea below him all the way, and the next one', () => {
+    expect(statusWords(at('2026-12-24T16:45:00Z')).line).toBe('Santa is flying over Vietnam')
+    for (let t = DEPART; t < HOME; t += 60000) { expect(overAt(t).length).toBeGreaterThan(2); const n = overNext(t); if (n) { expect(n.t).toBeGreaterThan(t); expect(overAt(n.t)).toBe(n.name); expect(overAt(n.t - 1)).toBe(overAt(t)) } }
+    for (const p of STOPS) expect([p.name, overAt(p.t + 1000).replace(/^the /, '')]).toEqual([p.name, p.country])
   })
   it('gift estimate only ever grows', () => {
     let g = -1

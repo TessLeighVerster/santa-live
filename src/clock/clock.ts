@@ -39,6 +39,8 @@ export const ROUTE: RoutePoint[] = RAW_ROUTE.map((p, index) => {
 })
 export const STOPS = ROUTE.filter(p => p.type === 'STOP')
 export const VIAS = ROUTE.filter(p => p.type === 'VIA')
+/** Within a stop: wheels down after 44 seconds, up again after 4 minutes 44. */
+export const LANDED_MS = 44_000, TAKEOFF_MS = 284_000
 export const DEPART = ROUTE[0].t
 export const HOME = ROUTE[ROUTE.length - 1].t
 

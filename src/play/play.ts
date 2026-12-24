@@ -4,7 +4,8 @@ import { DEER } from '../world/team'
 import { fetchMini, makeMini, solidMaterial } from '../world/mini'
 import { makeFlakes, type Place } from '../world/place'
 import { R } from '../world/globe'
-import { latLonToVec } from '../clock/clock'
+import { LANDED_MS, TAKEOFF_MS, latLonToVec } from '../clock/clock'
+import { fullName } from '../clock/words'
 import type { SceneApi, SceneCode } from '../scenes/types'
 import { Burst } from './burst'
 import type { SoundBox } from './soundbox'
@@ -14,7 +15,7 @@ const codes = import.meta.glob<{ scene: SceneCode }>('../scenes/*.ts'), ease = (
 const DAY = 'santa-live-lantern'
 /** Everything you can do with Santa. Nothing here can be failed, and nothing changes where he is. */
 export class Play {
-  private burst: Burst; private v = new THREE.Vector3(); private u = new THREE.Vector3(); private taps = 0; private tapAt = -9; private wave = 0; private idle = 0; private asleep = 0; private hatT = -1; private hatHost = 3; private nod: { i: number; t: number; kind: 'eat' | 'no' | 'sneeze' | 'steal' | 'glow' | 'nudge' }[] = []; private fed = 0; private refused = false; private thief = false; private balls: { m: THREE.Mesh; from: THREE.Vector3; to: THREE.Vector3; t: number; back: boolean; hit: boolean }[] = []; private ballGeo = new THREE.IcosahedronGeometry(1, 2); private snow: THREE.Points | null = null; private snowing = 0; private nose = 0; private code: SceneCode | null = null; private penguin: THREE.Group | null = null; private flap = 0; private lantern: THREE.Points | null = null; private bubble = h('div', { id: 'bubble', 'aria-hidden': 'true' }); private bubbleT = 0; private t = 0; onTray?: () => void; private moonTaps = 0
+  private burst: Burst; private v = new THREE.Vector3(); private u = new THREE.Vector3(); private taps = 0; private tapAt = -9; private wave = 0; private idle = 0; private asleep = 0; private hatT = -1; private hatHost = 3; private nod: { i: number; t: number; kind: 'eat' | 'no' | 'sneeze' | 'steal' | 'glow' | 'nudge' }[] = []; private fed = 0; private refused = false; private thief = false; private balls: { m: THREE.Mesh; from: THREE.Vector3; to: THREE.Vector3; t: number; back: boolean; hit: boolean }[] = []; private ballGeo = new THREE.IcosahedronGeometry(1, 2); private snow: THREE.Points | null = null; private snowing = 0; private nose = 0; private code: SceneCode | null = null; private penguin: THREE.Group | null = null; private flap = 0; private lantern: THREE.Points | null = null; private bubble = h('div', { id: 'bubble', 'aria-hidden': 'true' }); private bubbleT = 0; private t = 0; onTray?: () => void; private moonTaps = 0; private before = -1
   constructor(private app: App, private sound: SoundBox, private say: (t: string) => void) {
     this.burst = new Burst(app.world.light); app.world.scene.add(this.burst.points); document.body.append(this.bubble); app.world.rig.onTap = (x, y) => this.tap(x, y); app.onFrame.push((ms, dt, t) => this.frame(ms, dt, t)); app.onPlace.push(p => void this.enter(p)); this.shake(); void this.stowaway()
     const saved = this.saved(); if (saved) this.setLantern(saved.lat, saved.lon); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { this.idle = 0 }, { passive: true })
@@ -112,5 +113,11 @@ export class Play {
     // snow, wherever you are
     if (this.snowing > 0) { this.snowing -= dt; if (!this.snow) { this.snow = makeFlakes(this.app.inPlace && this.app.place ? this.app.place.light : this.app.world.light, 5, 1500, 2.3); this.scene.add(this.snow) } const S = this.snow; (S.material as THREE.ShaderMaterial).uniforms.uAmount.value = ease(this.snowing / 2) * ease((14 - this.snowing) / 1.5); const up = this.up(); S.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up); S.position.copy(this.cam.position).addScaledVector(up, -2.8); (S.material as THREE.ShaderMaterial).uniforms.uPx.value = this.app.renderer.domElement.height / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); if (this.snowing <= 0) { S.removeFromParent(); this.snow = null } }
     this.code?.update?.(dt, t, this.app.world.frame.state.stopMs); void ms
+    // wheels down, and up again
+    const st = this.app.world.frame.state, now = st.stop ? st.stopMs : -1, was = this.before; this.before = now; const past = (at: number) => was >= 0 && was < at && now >= at && now - was < 2500
+    if (this.app.inPlace && st.stop) {
+      if (past(LANDED_MS)) { for (const z of [-0.6, 1.4, 3.6]) this.burst.fire(this.at(0, 0.05, z), this.up(), { colors: ['#fff3d6', '#ffd58a', '#cfe3f7'], speed: this.unit() * 1.7, size: this.unit() * 0.055, n: 34, life: 1.5, fall: this.unit() * 0.7, bright: 1.6 }); this.wave = 2.4; this.speak(this.at(0, 2.2, 0), 'Ho ho ho!'); this.say(`Touchdown in ${st.stop.name}!`); this.sound.api.shot('bells'); setTimeout(() => this.sound.api.shot('hoho'), 500) }
+      if (past(TAKEOFF_MS)) { this.say(st.next?.type === 'END' ? 'Up, up and home to the North Pole!' : `Up, up and away to ${fullName(st.next!)}!`); this.sound.api.shot('bells'); this.sound.api.shot('whoosh') }
+    }
   }
 }

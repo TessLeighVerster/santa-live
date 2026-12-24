@@ -6,6 +6,7 @@ import { frameAt, makeTrail, type Frame } from './path'
 import { sunDir, moonDir } from './astro'
 import { Team } from './team'
 import { Rig } from './rig'
+import { makeBorders } from './borders-mesh'
 
 const ease = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }
 export const SLEIGH = 0.52
@@ -20,6 +21,9 @@ export class World {
   frame!: Frame; calm = false; near = new Map<string, Placed>(); private asked = new Set<string>(); private puffs: THREE.Mesh; private lamps: THREE.Points
   /** 0 = normal, 1 = looking from orbit. The dive animates it. */
   orbit = 0; flypast = 0; private step = 0; focusDist = 6; focusK = 0.05; wantTiles = 0
+  /** The whole globe: where we stand above it, how high, and how far we have moved out there (0 to 1). */
+  tour = { on: false, follow: true, moving: false, v: new THREE.Vector3(0, 0, 1), to: new THREE.Vector3(0, 0, 1), alt: 300, toAlt: 300, k: 0 }
+  borders: THREE.Mesh | null = null
   /** Lets the "film" button and the test page force a view. */
   film = false
   /** The replay runs too fast for fly-pasts and stops: he only flies. */
@@ -32,6 +36,7 @@ export class World {
     const T = this.base + 'tex/', [d, n, c] = await Promise.all([tex(T + 'day-1k.webp', true), tex(T + 'night-1k.webp', false), tex(T + 'clouds.webp', false), this.team.load(this.base)])
     this.globe = new Globe(this.light, T, { day: d, night: n, cloud: c }); this.scene.add(this.globe.group)
   }
+  async lines() { if (this.borders) return; this.borders = await makeBorders(this.base + 'tex/borders.bin', this.light); this.scene.add(this.borders) }
   async sharper() { const T = this.base + 'tex/', [d, n] = await Promise.all([tex(T + 'day-4k.webp', true), tex(T + 'night-4k.webp', false)]); const o = this.globe.uniforms, od = o.uDay.value, on = o.uNight.value; this.globe.setBase(d, n); od.dispose(); on.dispose() }
   /** Landmarks: the last one, this one and the next two. The nearest in time comes first; the others wait until the page has settled, so the first visit stays light. */
   private wantLandmarks(ms: number) {
@@ -62,7 +67,7 @@ export class World {
   update(ms: number, dt: number, t: number) {
     const L = this.light, f = (this.frame = frameAt(ms)), s = f.state
     L.uTime.value = t; L.uMoonDir.value.set(...moonDir(ms)); const g = this.globe.uniforms; g.uSun.value.set(...sunDir(ms)); g.uDrift.value = ((ms / 86400000) * 0.35) % 1; g.uSantaV.value.copy(f.up)
-    this.wantLandmarks(ms)
+    if (!this.tour.on) this.wantLandmarks(ms)
     const speed = this.calm ? 0.4 : 1; this.step += dt * 8.2 * speed * f.run; this.team.uRun.value = f.run; this.team.uStep.value = this.step
     // fly-past: 20 s before to 20 s after a landmark he does not stop at
     const via = !this.fast && s.passing && Math.abs(s.passingMs) < FLYPAST_MS + 3000 ? s.passing : null, lm = via ? this.landmarkOf(via) : undefined
@@ -73,13 +78,13 @@ export class World {
     if (!lm) for (const l of this.near.values()) if (l.mini.head.meta.sacred && l.p.type === 'STOP' && l.show > 0) { const w = ease((15 - f.up.distanceTo(TV.set(...l.p.v)) * R) / 9); f.h = Math.max(f.h, w * (l.mini.head.meta.height + 1.7)); f.run = Math.max(f.run, w * 0.45) }
     if (lm) f.h = f.h * (1 - inFly) + inFly * Math.max(1.7, lm.mini.head.meta.height * (holy ? 1 : 0.55) + (holy ? 1.15 : 0) + (this.calm ? 0 : Math.sin(k * 2.2) * 0.5))
     f.pos.copy(f.up).multiplyScalar(R + f.h)
-    const bank = f.bank + inFly * (this.calm ? 0 : Math.sin((k + 0.15) * 2.6) * 0.42), T = this.team.group
+    const bank = f.bank + inFly * (this.calm ? 0 : Math.sin((k + 0.15) * 2.6) * 0.42), T = this.team.group, U = this.tour; U.k = Math.max(0, Math.min(1, U.k + (U.on ? dt : -dt) / (this.calm ? 0.01 : 1.5))); const tk = ease(U.k), tall0 = this.cam.aspect < 0.8, big = 1 + tk * Math.max(0, Math.min(tall0 ? 9 : 6.5, U.alt / (tall0 ? 42 : 38)) - 0.4); this.team.uFill.value = 0.42 + tk * 0.8; T.scale.setScalar(SLEIGH * big)
     const sway = f.run * (this.calm ? 0.3 : 1), up = f.up.clone().applyAxisAngle(f.fwd, bank + Math.sin(t * 0.9) * 0.03 * sway), fw = f.fwd.clone().applyAxisAngle(f.right, f.pitch * f.run + Math.sin(t * 0.7) * 0.02 * sway), rt = new THREE.Vector3().crossVectors(up, fw).normalize(); up.crossVectors(fw, rt)
-    T.position.copy(f.pos).addScaledVector(f.up, (Math.sin(t * 1.1) * 0.05 + 0.02) * sway).addScaledVector(f.fwd, -1.6); T.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rt, up, fw)); T.updateMatrixWorld()
+    T.position.copy(f.pos).addScaledVector(f.up, (Math.sin(t * 1.1) * 0.05 + 0.02) * sway).addScaledVector(f.fwd, -1.6 * big).addScaledVector(f.up, (big - 1) * 0.75); T.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rt, up, fw)); T.updateMatrixWorld()
     this.team.lampAt(L.uSanta.value); L.uSantaCol.value.set('#FFB24A').multiplyScalar(1.9 + inFly * 5); this.team.noseAt(L.uNose.value); L.uNoseCol.value.setRGB(1, 0.1, 0.05).multiplyScalar(1.5 + 0.25 * Math.sin(t * 2.4))
-    const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uHead.value = ms >= HOME ? 1e3 : s.from.index + s.progress; tr.uNear.value.copy(T.position)
+    const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uHead.value = ms >= HOME ? 1e3 : s.from.index + s.progress; tr.uNear.value.copy(T.position); tr.uAll.value = tk; tr.uWide.value = 1 + tk * 0.7
     ;(this.lamps.material as THREE.ShaderMaterial).uniforms.uHead.value = s.from.index + s.progress
-    const pu = (this.puffs.material as THREE.ShaderMaterial).uniforms; pu.uM.value.makeBasis(f.right, f.up, f.fwd).setPosition(f.pos); pu.uRun.value += dt * f.run * (this.calm ? 0.3 : 1); pu.uShow.value = Math.min(1, f.h / 3) * (1 - inFly * 0.7)
+    const pu = (this.puffs.material as THREE.ShaderMaterial).uniforms; pu.uM.value.makeBasis(f.right, f.up, f.fwd).setPosition(f.pos); pu.uRun.value += dt * f.run * (this.calm ? 0.3 : 1); pu.uShow.value = Math.min(1, f.h / 3) * (1 - inFly * 0.7) * (1 - tk)
 
     // camera
     this.rig.update(dt); const asp = this.cam.aspect, high = Math.min(1, f.h / 5), parked = 1 - f.run
@@ -96,8 +101,13 @@ export class World {
       pos.lerp(c, m); look.lerp(tl, m); upv.lerp(cu, m).normalize(); if (lm && !this.calm) upv.applyAxisAngle(look.clone().sub(pos).normalize(), Math.sin(k * 2.4) * 0.07 * m); fov = fov + ((tall ? 47 : 36) - fov) * m; this.focusK += (0.045 - this.focusK) * m
     } else this.mixView = 0
     if (this.orbit > 0) { const o = f.up.clone().multiplyScalar(R * (asp < 0.8 ? 4.6 : 3.5)).addScaledVector(f.right, 60), e = this.orbit; const pr = pos.length() - R, or = o.length() - R, q = pos.clone().normalize().lerp(o.clone().normalize(), e).normalize(); pos.copy(q).multiplyScalar(R + Math.exp(Math.log(Math.max(0.5, pr)) * (1 - e) + Math.log(or) * e)); look.lerp(new THREE.Vector3(), ease(e)); upv.lerp(new THREE.Vector3(0, 1, 0), ease(e)).normalize() }
+    if (tk > 0) { // out to the whole globe, turned as the visitor likes
+      if (U.follow) U.to.copy(f.up).setY(Math.max(-0.93, Math.min(0.93, f.up.y))).normalize(); const q = 1 - Math.exp(-dt * (U.follow ? 4.5 : 11)); if (this.calm || dt === 0) U.v.copy(U.to); else U.v.lerp(U.to, q).normalize(); U.alt += (U.toAlt - U.alt) * (this.calm ? 1 : 1 - Math.exp(-dt * 8))
+      const pr = Math.max(0.5, pos.length() - R), dir = pos.clone().normalize().lerp(U.v, tk).normalize(), n = new THREE.Vector3(0, 1, 0).addScaledVector(dir, -dir.y).normalize(); pos.copy(dir).multiplyScalar(R + Math.exp(Math.log(pr) * (1 - tk) + Math.log(U.alt) * tk)); look.lerp(new THREE.Vector3(), tk); upv.lerp(n, tk).normalize(); this.focusK *= 1 - tk
+    }
     if (this.cue) { const c = this.cue; c.t += dt; const e = ease(c.t / 1.6) * ease((6.5 - c.t) / 1.6), n = new THREE.Vector3(0, 1, 0).addScaledVector(c.v, -c.v.y).normalize(), o = c.v.clone().multiplyScalar(R + 24).addScaledVector(n, -22), a = pos.clone().normalize(), b = o.clone().normalize(), q = a.lerp(b, e).normalize(), hop = Math.sin(Math.PI * Math.min(1, e)) * Math.min(120, a.distanceTo(b) * 60 + pos.distanceTo(o) * 0.35); pos.copy(q).multiplyScalar(THREE.MathUtils.lerp(pos.length(), o.length(), e) + (e < 1 ? hop : 0)); look.lerp(c.v.clone().multiplyScalar(R), e); upv.lerp(n, e).normalize(); if (c.t > 6.5) this.cue = null }
     this.cam.position.copy(pos); this.cam.up.copy(upv); this.cam.lookAt(look); this.cam.fov = fov; const dc = pos.length() - R; this.cam.near = Math.max(0.12, Math.min(20, dc * 0.04)); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld()
+    if (this.borders) { const b = (this.borders.material as THREE.ShaderMaterial).uniforms, hi = ease((dc - 26) / 70); b.uHigh.value = hi; b.uLift.value = 1.0004 + hi * 0.0016; b.uShow.value = Math.min(1, b.uShow.value + dt * 0.6); (b.uSize.value as THREE.Vector2).set(innerWidth, innerHeight); this.borders.visible = !this.film }
     this.focusDist = pos.distanceTo(T.position); g.uClear.value = Math.max(0, 1 - dc / 60); this.firstView = false
     if (this.wantTiles && this.orbit < 0.2) this.globe.sharpen(f.up, this.wantTiles, tileTex)
   }
@@ -108,7 +118,7 @@ export class World {
   setNoseGlow(k: number) { (this.puffs.material as THREE.ShaderMaterial).uniforms.uRed.value = k; if (k > 0) this.light.uNoseCol.value.multiplyScalar(1 + k * 6) }
   /** Sets up the picture behind a city card: the city in the middle, the golden trail, and the sleigh large enough to see. */
   poseCard(ms: number, city: [number, number, number], aspect: number) {
-    this.update(ms, 0, this.light.uTime.value); const f = this.frame, v = new THREE.Vector3(...city), s = f.up.clone(), ang = v.angleTo(s), tall = aspect < 0.8, sq = !tall && aspect < 1.2
+    const tk0 = this.tour.k, on0 = this.tour.on; this.tour.k = 0; this.tour.on = false; this.update(ms, 0, this.light.uTime.value); this.tour.k = tk0; this.tour.on = on0; if (this.borders) this.borders.visible = false; const f = this.frame, v = new THREE.Vector3(...city), s = f.up.clone(), ang = v.angleTo(s), tall = aspect < 0.8, sq = !tall && aspect < 1.2
     // at his closest the city is straight out to one side: stand behind it and look across at him
     const lm = ang < 0.02 && !this.bare ? this.landmarkOf(f.state.stop ?? f.state.passing ?? f.state.from) : undefined, side = lm ? lm.view.clone() : ang < 0.004 ? f.right.clone() : v.clone().addScaledVector(s, -v.dot(s)).normalize(); side.addScaledVector(s, -side.dot(s)).normalize()
     const gap = ang * R, back = (tall ? 21 : sq ? 18 : 16) + gap * 0.35, a = (gap + back) / R, cu = s.clone().multiplyScalar(Math.cos(a)).addScaledVector(side, Math.sin(a)), high = 5.2 + gap * 0.3 + back * (sq ? 0.24 : tall ? 0.18 : 0.12)
@@ -133,7 +143,7 @@ export class World {
     const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1.4; tr.uAhead.value = 0
   }
   private posed: Placed | null = null
-  unposeCard(aspect: number) { if (this.posed) { this.posed.mini.group.matrix.copy(this.posed.base); this.posed.mini.group.matrixWorldNeedsUpdate = true; this.posed = null } this.team.group.scale.setScalar(SLEIGH); this.team.uFill.value = 0.42; this.puffs.visible = true; this.cam.clearViewOffset(); this.cam.aspect = aspect; const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1; tr.uAhead.value = 0.35; this.cam.updateProjectionMatrix() }
+  unposeCard(aspect: number) { if (this.borders) this.borders.visible = true; if (this.posed) { this.posed.mini.group.matrix.copy(this.posed.base); this.posed.mini.group.matrixWorldNeedsUpdate = true; this.posed = null } this.team.group.scale.setScalar(SLEIGH); this.team.uFill.value = 0.42; this.puffs.visible = true; this.cam.clearViewOffset(); this.cam.aspect = aspect; const tr = (this.trail.material as THREE.ShaderMaterial).uniforms; tr.uWide.value = 1; tr.uAhead.value = 0.35; this.cam.updateProjectionMatrix() }
   screenOf(v: THREE.Vector3) { const p = v.clone().project(this.cam); return { x: p.x * 0.5 + 0.5, y: 0.5 - p.y * 0.5, front: p.z < 1 } }
   private mixView = 0; private firstView = true
   setPixels(h: number) { const k = h / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); this.team.setPixels(k); (this.lamps.material as THREE.ShaderMaterial).uniforms.uPx.value = h / 900; (this.globe.stars.material as THREE.ShaderMaterial).uniforms.uPx.value = Math.max(1, h / 900) }

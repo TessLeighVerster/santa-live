@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { RoutePoint } from '../clock/clock'
+import { LANDED_MS, TAKEOFF_MS, type RoutePoint } from '../clock/clock'
 import { fetchMini, makeLight, makeMini, TONE, type Light, type Mini, type MiniMeta } from './mini'
 import type { Team } from './team'
 import type { Rig } from './rig'
@@ -19,7 +19,7 @@ export interface PlaceMeta extends MiniMeta {
   palette: [string, string, string]
   snow?: boolean; sea?: boolean; teamScale?: number
 }
-export const DIVE_MS = 6000, CIRCLE_END = 34000, LAND_END = 44000, LEAVE = 284000, RISE_END = 297000
+export const DIVE_MS = 6000, CIRCLE_END = 34000, LAND_END = LANDED_MS, LEAVE = TAKEOFF_MS, RISE_END = 297000
 const smooth = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }
 const HOT = 8
 
@@ -55,7 +55,7 @@ export class Place {
       if (t < CIRCLE_END) return at(t)
       const head = new THREE.Vector3(Math.sin(m.land[3]), 0, Math.cos(m.land[3]))
       if (t < LAND_END) { const e = (t - CIRCLE_END) / (LAND_END - CIRCLE_END), p0 = at(CIRCLE_END), v0 = at(CIRCLE_END + 100).sub(p0).multiplyScalar((LAND_END - CIRCLE_END) / 100 * 0.55), v1 = head.clone().multiplyScalar(4.2), e2 = e * e, e3 = e2 * e; return p0.multiplyScalar(2 * e3 - 3 * e2 + 1).addScaledVector(v0, e3 - 2 * e2 + e).addScaledVector(L, -2 * e3 + 3 * e2).addScaledVector(v1, e3 - e2).setY(Math.max(L.y, 0) + (at(CIRCLE_END).y - L.y) * Math.pow(1 - smooth(e), 1.3)) }
-      if (t < LEAVE) return L.clone()
+      if (t < LEAVE) { const e = (t - LAND_END) / 1000; return calm || e > 1.6 ? L.clone() : L.clone().setY(L.y + 0.075 * Math.exp(-3 * e) * Math.abs(Math.sin(e * 6.5))) } // the runners touch, bounce and settle
       const e = (t - LEAVE) / (RISE_END - LEAVE); return L.clone().addScaledVector(head, 26 * e * e * e + 3 * e * e).setY(L.y + 13 * Math.pow(Math.max(0, e - 0.12), 2))
     }
     const p = path(ms), q = path(ms + 60), f = q.clone().sub(p); const still = f.length() < 0.0006; if (still) f.set(Math.sin(m.land[3]), 0, Math.cos(m.land[3])); f.normalize()
@@ -72,7 +72,7 @@ export class Place {
     const m = this.meta, tall = aspect < 0.8, s = this.santa(ms, calm).p, top = tall ? 0.27 : 0.42, watch = ms < CIRCLE_END ? top : ms < LAND_END ? top - (top - 0.15) * smooth((ms - CIRCLE_END) / 9000) : ms > LEAVE ? 0.15 + 0.5 * smooth((ms - LEAVE) / 9000) : 0.15
     const fly = ms < CIRCLE_END ? 1 : ms < LAND_END ? 1 - smooth((ms - CIRCLE_END) / 9000) : ms > LEAVE ? smooth((ms - LEAVE) / 9000) : 0, yaw = rig.yaw + (calm ? 0 : Math.sin(t * 0.07) * 0.2), pitch = Math.max(0.02, Math.min(1.25, m.pitch + rig.pitch)), D = m.dist * (tall ? 1.3 : 1) * Math.min(3, rig.zoom) * (1 + 0.35 * fly)
     const arrive = calm ? 0 : Math.pow(1 - smooth((ms - DIVE_MS * 0.55) / (DIVE_MS * 0.75)), 2), F = new THREE.Vector3(...m.focus); F.y -= 0.13
-    this.cam.pos.set(Math.sin(yaw) * Math.cos(pitch) * D, Math.sin(pitch) * D + arrive * 16, Math.cos(yaw) * Math.cos(pitch) * D + arrive * 6).add(F); this.cam.pos.y = Math.max(0.12, this.cam.pos.y); const free = rig.free ? 0 : 1; this.cam.look.copy(F).lerp(s, watch * free); this.cam.fov = (m.fov ?? 38) * (tall ? 1.24 : 1); this.cam.dist = this.cam.pos.distanceTo(F)
+    this.cam.pos.set(Math.sin(yaw) * Math.cos(pitch) * D, Math.sin(pitch) * D + arrive * 16, Math.cos(yaw) * Math.cos(pitch) * D + arrive * 6).add(F); this.cam.pos.y = Math.max(0.12, this.cam.pos.y); const free = rig.free ? 0 : 1, shut = calm ? 0 : smooth((ms - LAND_END + 7500) / 5000) * smooth((LAND_END + 9000 - ms) / 4500) * free; this.cam.look.copy(F).lerp(s, watch * free + (0.94 - watch * free) * shut); this.cam.look.y += 0.1 * shut; this.cam.fov = (m.fov ?? 38) * (tall ? 1.24 : 1) * (1 - 0.44 * shut); this.cam.dist = this.cam.pos.distanceTo(F)
   }
   update(t: number, dt: number, cam: THREE.PerspectiveCamera) {
     this.light.uTime.value = t; for (const h of this.hot.value) h.w = Math.max(0, h.w - dt * 0.35); this.sky.position.copy(cam.position)
