@@ -135,7 +135,7 @@ export function build(k: Kit) {
   for (let i = 0; i < 9; i++) { const p = E((i * N) / 9, -1.35, 0.95); k.lamp(p[0], p[1], p[2], { power: 1.5, reach: 0.8, color: '#FFB765' }) }
   k.lamp(0, 0.7, 0, { power: 0.8, reach: 0.9, color: '#ffc98a' })
   for (let i = 0; i < 14; i++) { const p = E(i * 4 + 1, 0.42, 0.13); k.lamp(p[0], p[1], p[2], { power: 0.6, reach: 0.5, color: '#FFB765' }) }
-  for (let i = a0 + 1.5; i < a1; i += 3) { const p = E(i, 0.2, aty + 0.02); k.lamp(p[0], p[1], p[2], { power: 0.5, reach: 0.4, color: '#FFC98f' }) }
+  for (let i = a0 + 1.5; i < a1; i += 3) { const p = E(i, 0.2, aty + 0.02); k.lamp(p[0], p[1], p[2], { power: 0.8, reach: 0.45, color: '#FFC98f' }) }
   for (let i = a0 + 2; i < a1; i += 5) { const p = E(i, 1.1, aty + 0.75); k.lamp(p[0], p[1], p[2], { power: 0.55, reach: 1.1, color: '#a9c6e4' }) }
   for (const i of [a1 + 3.2, a1 + 6.5, a1 + 10, a1 + 15, a1 + 20, a1 + 25]) { const p = E(i, -0.1, F[2] + 0.05); k.lamp(p[0], p[1], p[2], { power: 1.2, reach: 0.5, color: '#FFB24A' }) }
 
@@ -149,6 +149,10 @@ export function build(k: Kit) {
   for (const b of [36, 44, 100, 134, 180, 188, 250]) { const [x, z] = at(b, k.rnd(3.8, 4)); const h = k.rnd(0.75, 1); k.add(blob(k, 0.5, 1, 0.2), { color: k.pick(['#234a35', '#2a5239']), grain: 0.8, anim: 'sway' }, { x, z, y: h * 0.48, sx: 0.2, sz: 0.2, sy: h }) }
   // the Arch of Constantine, south-west
   { const [x, z] = at(228, 3.62); k.in({ x, z, y: 0.05, ry: Math.PI - 228 * D, s: 1 }, () => { const m = { color: '#cbb596', grain: 0.8 }; k.add(k.extrude([[-0.42, 0], [0.42, 0], [0.42, 0.72], [-0.42, 0.72]], 0.24, [k.archPoints(0, 0.0001, 0.2, 0.46, 6), k.archPoints(-0.27, 0.0001, 0.12, 0.3, 5), k.archPoints(0.27, 0.0001, 0.12, 0.3, 5)]), m); k.add(k.box(0.9, 0.035, 0.32, 0), m, { y: 0.52 }); k.add(k.box(0.88, 0.03, 0.3, 0), m, { y: 0.72 }); for (const s of [-1, 1]) for (const c of [-0.38, -0.155, 0.155, 0.38]) k.add(k.cyl(0.017, 0.02, 0.5, 6, true), m, { x: c, z: s * 0.145, y: 0.02 }); for (const s of [-1, 1]) k.lamp(0, 0.1, s * 0.32, { power: 0.8, reach: 0.5 }) }) }
+  // the Colosseum is famous for its wild plants: grass and capers on the ledges, laurel, oleander and long grass round the piazza
+  const wild = { leaf: ['#3f6238', '#587844', '#2f5236', '#7a8048'], blossom: ['#d8566a', '#e8e0d0', '#c06aa8'] }
+  k.foliage(420, () => { const a = k.rnd(360), r = k.rnd(3.5, 4.12), [x, z] = at(a, r); return smooth(3.6, 4.0, T(x, z) + 0.7 * k.noise(x * 0.9, z * 0.9)) < 0.45 || k.noise(x * 1.8 + 4, z * 1.8) < -0.12 ? null : [x, z, 0.05 - 0.16 * smooth(3.6, 4.5, r), k.rnd(0.12, 0.27)] }, { ...wild, kinds: ['bush', 'tuft', 'tuft', 'flower', 'fern'] })
+  k.foliage(90, () => { const i = k.rnd(a1 + 0.5, N + a0 - 0.5), f = k.pick([1, 2]), p = E(i, k.pick([-0.32, -0.4]), 0); return k.noise(i * 0.9, f * 5) < 0 ? null : [p[0], p[2], f === 1 ? F[0] + 0.6 : F[2] + rag(Math.floor(i)) * 0.7, k.rnd(0.06, 0.13)] }, { ...wild, kinds: ['bush', 'tuft', 'fern'] })
   // fallen column drums and blocks, street lanterns, late walkers
   for (let i = 0; i < 12; i++) { const [x, z] = at(k.rnd(360), k.rnd(3.35, 3.75)); if (k.rnd() < 0.5) k.add(k.cyl(0.05, 0.055, k.rnd(0.07, 0.22), 8), stone(), { x, z, y: 0.04 }); else k.add(k.box(k.rnd(0.1, 0.18), 0.08, 0.1, 0.01), stone(), { x, z, y: 0.04, ry: k.rnd(6) }) }
   for (const b of [278, 304, 328, 352, 80, 130, 190]) { const [x, z] = at(b, 3.72); post(k, x, z, 0.04, 0.34); k.lamp(x, 0.42, z, { power: 0.6, reach: 1.3 }) }

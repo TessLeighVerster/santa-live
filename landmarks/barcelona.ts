@@ -57,6 +57,8 @@ function scene(k: Kit) {
   for (const [x, z, r] of [[-2.05, 2.35, 0.23], [-2.45, 2.85, 0.2], [2.05, 2.35, 0.23], [2.5, 2.8, 0.2], [-1.9, 3.35, 0.19], [1.95, 3.3, 0.19], [-2.75, 1.95, 0.2], [2.8, 1.9, 0.2], [-1.05, 3.8, 0.17]]) leafy(x, z, r)
   for (const [x, z, s] of [[-1.72, 2.5, 0.36], [1.74, 2.52, 0.38]]) palm(k, x, z, s, 0.1)
   for (const [x, z] of [[-1.2, 2.14], [-0.4, 2.12], [0.4, 2.12], [1.2, 2.14], [-2.2, 1.75], [2.2, 1.75]]) k.lantern(x, z, { y: 0.1, h: 0.26, power: 0.7 })
+  // oleander, myrtle and reeds round the pond, shrubs under the plane trees
+  k.foliage(420, () => { const x = k.rnd(-3.1, 3.1), z = k.rnd(1.9, 3.95), p = pond(x, z); return p < 1.1 || Math.hypot(x, z) > 4.02 || (Math.abs(x) < 1.75 && z < 2.3) || k.noise(x * 2.1 + 2, z * 2.1) < (p < 1.32 ? -0.1 : 0.08) ? null : [x, z, 0.1, p < 1.32 ? k.rnd(0.09, 0.15) : k.rnd(0.12, 0.24)] }, { kinds: ['bush', 'bush', 'tuft', 'flower', 'fern'], leaf: ['#4c6b3a', '#5f7a3e', '#35593a', '#74854a'], blossom: ['#e07a9a', '#f0ece0', '#e8b04a'] })
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.12, 0.12, Math.sin(a) * 4.12, k.rnd(0.6, 1.05), 0.22) }
 }
 

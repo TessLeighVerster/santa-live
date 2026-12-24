@@ -119,5 +119,9 @@ export function build(k: Kit) {
   for (const [x, z] of [[0.62, 0.62], [-0.62, 0.62], [0.62, -0.62], [-0.62, -0.62]]) { k.add(k.box(0.06, 0.04, 0.06, 0), '#2b2e33', { x, z, y: YB + 0.05 }); k.lamp(x, 0.22, z, { power: 3.6, reach: 1.75, color: '#FFCB8C' }) }
   k.lamp(0, 0.24, 0.72, { power: 2.0, reach: 1.75, color: '#FFCB8C' }); for (const [x, z] of [[0.75, 0.75], [-0.75, 0.75], [0, -0.95]]) k.lamp(x, 2.7, z, { power: 1.3, reach: 1.2, color: '#ffe0bd' })
   for (const [x, z] of [[3.35, 2.3], [-3.35, 2.3], [3.95, 0.6], [-3.95, 0.6], [3.4, -2.3], [-3.4, -2.3], [2.6, -3.15], [-2.6, -3.15]]) k.lamp(x, 0.2, z, { power: 0.9, reach: 0.7, color: '#FFB24A' })
+  // agapanthus, box and grass on the green strips, flower beds round the plaza
+  const strips = (i: number): [number, number, number, number] | null => { const c = [-1.68, 0, 1.68][i % 3], x = c + k.rnd(-0.09, 0.09), z = k.pick([-1, 1]) * k.rnd(c ? 0.8 : 1.5, 3.85); return Math.hypot(x, z) > 4 || k.noise(x + 4, z * 2.1) < -0.45 ? null : [x, z, G(x, z) + 0.03, k.rnd(0.09, 0.17)] }
+  k.foliage(190, strips, { kinds: ['bush', 'tuft', 'tuft', 'flower', 'fern'], leaf: ['#2f5f34', '#3f7a3e', '#5a8a44'], blossom: ['#8f7ae0', '#e9e2d4', '#d8566a', '#e8b04a'] })
+  k.foliage(44, () => { const a = k.rnd(6.283), q = k.rnd(0.76, 0.98); return Math.abs(Math.sin(a * 2)) < 0.42 ? null : [Math.cos(a) * q, Math.sin(a) * q, YB + 0.045, k.rnd(0.08, 0.13)] }, { kinds: ['flower', 'flower', 'tuft'], leaf: ['#3f7a3e', '#5a8a44'], blossom: ['#d8566a', '#e8b04a', '#e9e2d4'] })
   for (let i = 0; i < 26; i++) { const a = k.rnd(6.283); k.mist(Math.cos(a) * 4.15, 0.1, Math.sin(a) * 4.15, k.rnd(0.6, 1.1), 0.17) }
 }

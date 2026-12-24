@@ -151,6 +151,11 @@ function temple(k: Kit) {
   }
   for (const [x, z, h] of [[-3.05, 2.0, 1.5], [-3.35, 1.3, 1.15], [2.95, 2.1, 1.35], [3.3, 1.5, 1.7], [-3.55, -0.2, 1.4], [2.75, 2.75, 1.0], [-2.95, 2.55, 0.95], [3.6, -0.4, 1.45], [1.0, 3.75, 0.8], [-1.9, 3.75, 0.72]] as P3[]) sugarPalm(x, z, h)
   for (let i = 0; i < 20; i++) { const a = k.rnd(0.12, Math.PI - 0.12), r = k.rnd(3.55, 3.95), x = Math.cos(a) * r, z = -Math.sin(a) * r, s = k.rnd(0.5, 0.95); if (z > -0.3) continue; k.add(k.cyl(0.02, 0.04, 0.5 * s, 3, true), '#4a3828', { x, z }); for (let j = 0; j < 2; j++) k.add(lump(k, s * k.rnd(0.3, 0.44), 0.85, 0.5, 6, 4), { color: k.pick(['#254f30', '#2e5f38', '#1f4530']), grain: 0.9, anim: 'sway' }, { x: x + k.rnd(-0.14, 0.14), y: s * k.rnd(0.45, 0.85), z: z + k.rnd(-0.14, 0.14) }) }
+  // frangipani, ferns by the ponds and undergrowth along the foot of the outer gallery
+  const lawn = (x: number, z: number) => { const ax = Math.abs(x), pond = ax > 0.45 && ax < 2.8 && Math.abs(z - 2.95) < 0.68; return !pond && ax > 0.62 && Math.hypot(x, z) < 4.0 && !(ax > 1.1 && ax < 2.0 && z < 2.42) && (z > 1.85 || ax > 3.02) }
+  k.foliage(420, () => { const x = k.rnd(-3.9, 3.9), z = k.rnd(-2.6, 3.95); return lawn(x, z) && k.noise(x * 1.9 + 3, z * 1.9) > 0.05 ? [x, z, -0.01, k.rnd(0.13, 0.27)] : null }, { kinds: ['bush', 'bush', 'fern', 'tuft', 'flower'], leaf: ['#3a6a34', '#4d7d3c', '#2c5832', '#6a8a42'], blossom: ['#efe3cc', '#e9b7c0', '#f0c860'] })
+  k.foliage(110, () => { const s = k.pick([-1, 1]), side = k.rnd() < 0.7, u = k.rnd(-1.12, 1.12), x = s * 1.62 + (side ? u : Math.sign(u) * k.rnd(1.16, 1.26)), z = 2.95 + (side ? k.pick([-1, 1, 1]) * k.rnd(0.63, 0.72) : k.rnd(-0.55, 0.55)); return Math.abs(x) < 0.56 || Math.hypot(x, z) > 4.05 || k.noise(x * 3, z * 3 + 7) < -0.05 ? null : [x, z, -0.01, k.rnd(0.1, 0.19)] }, { kinds: ['fern', 'tuft', 'bush'], leaf: ['#4d7d3c', '#5f8f45', '#35653a'] })
+
   // ground mist lying in the courts
   for (let i = 0; i < 14; i++) k.mist(k.rnd(-2.6, 2.6), k.rnd(0.1, 0.3), k.rnd(1.7, 3.6), k.rnd(0.35, 0.6), 0.16, '#c8d4d8')
   for (let i = 0; i < 6; i++) k.mist(k.rnd(-2.4, 2.4), k.rnd(0.7, 1.1), -2.9, k.rnd(0.6, 0.9), 0.22, '#9fc4dc')

@@ -88,6 +88,8 @@ function scene(k: Kit) {
     const x = k.rnd(-3.9, 3.9), z = k.rnd(-3.9, 3.8), y = floor(x, z), r = Math.hypot(x, z); if (r > 3.95 || Math.abs(x - 0.2 - axis(z)) < 0.24 && z > 1 || y > 0.45 || y > 0.2 && k.rnd() < 0.5) continue
     k.add(blob(k, k.rnd(0.07, 0.16), 0, 0.85, 0.5), { color: k.pick(['#28542f', '#356a38', '#1f4a34', '#4a7a3a']), grain: 1, vary: 0.2, moss: 0.3, anim: 'sway' }, { x, y: (y + 0.04 + 0.2 * smooth(3.6, 2, r)) * smooth(1, 0.8, r / 4.5), z, ry: k.rnd(6) })
   }
+  // grasses, ferns and orchids that have crept along the terraces, in clumps
+  k.foliage(760, () => { const x = k.rnd(-3.0, 3.0), z = k.rnd(-0.8, 3.7), y = floor(x, z), town = Math.abs(x - axis(z)) < 1.42 && z < 1.75, e = F(x, z) / T; return y < 0.12 || town || Math.abs(x - 0.2 - axis(z)) < 0.2 || Math.hypot(x + 1.05, z - 1.95) < 0.42 || e - Math.floor(e) < 0.2 || k.noise(x * 1.8 + 4, z * 1.8) < 0.04 ? null : [x, z, y - 0.015, k.rnd(0.08, 0.17)] }, { kinds: ['tuft', 'bush', 'fern', 'bush', 'flower'], leaf: ['#4a7a3a', '#6f9a48', '#356a38', '#8a9a50'], blossom: ['#c86ab0', '#f0c03e', '#e0603a'] })
   // lights: lanterns down the stair, floodlights along the terraces and at the foot of the peak
   for (let i = 0; i < 8; i++) { const z = 3.1 - i * 0.52, x = 0.36 + axis(z); post(k, x, z, floor(x, z), 0.1, 0.7) }
   for (const s of [-1, 1]) for (const z of [-0.6, 0.5, 1.5]) k.lamp(s * 2.0, F(s * 2, z) + 0.25, z, { power: 1.2, reach: 0.6, color: '#ffae52' })

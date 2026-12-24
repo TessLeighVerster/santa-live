@@ -33,7 +33,7 @@ export function build(k: Kit) {
     const grass = mix('#a8843f', '#7d7238', 0.5 + 0.7 * k.noise(x * 1.8, z * 1.8)), town = mix('#5a564f', '#4a5b3a', smooth(0.1, 0.5, k.noise(x * 2, z * 2)))
     return mix(mix(town, grass, smooth(0.95, 1.35, z)), '#6d5436', smooth(1.25, 0.95, pool(x, z)))
   } })
-  k.water(sheet(26, 2, (u, v) => { const a = u * 6.28319, r = [0.001, 0.7, 1.12][Math.round(v * 2)] * POOL[2]; return [POOL[0] + Math.cos(a) * r * 1.35, 0.045, POOL[1] + Math.sin(a) * r] }), { color: '#123d52', foam: 0 })
+  k.water(sheet(26, 2, (u, v) => { const a = u * 6.28319, r = [0.001, 0.7, 1.05][Math.round(v * 2)] * POOL[2] * (1 - 0.13 * k.noise(Math.cos(a) * 2, Math.sin(a) * 2)); return [POOL[0] + Math.cos(a) * r * 1.35, 0.045, POOL[1] + Math.sin(a) * r] }), { color: '#123d52', foam: 0 })
 
   const quad = (l: P3[], a: P3, b: P3, c: P3, d: P3) => { l.push(a, b, c, a, c, d) }
   const GLOW = ['#FFB24A', '#FFD08A', '#FFE3B8', '#FF9A4A', '#BFE0FF']
@@ -112,15 +112,21 @@ export function build(k: Kit) {
   })
   acacia(-1.75, 1.95, 1.35, 0.85); acacia(2.15, 2.2, 1.05, 0.68); acacia(-2.95, 1.45, 0.85, 0.52); acacia(3.1, 1.35, 0.8, 0.5); acacia(1.95, 3.15, 0.55, 0.38); acacia(1.15, 1.45, 0.55, 0.36)
   const giraffe = (x: number, z: number, ry: number, s: number, bow = 0) => k.in({ x, z, ry, s, y: height(x, z) - 0.01 }, () => {
-    const c = { color: '#c98f4a', grain: 0.85 }, dark = { color: '#a8703a', grain: 0.8 }
-    k.add(sheet(8, 6, (u, v) => { const a = -u * 6.28319, t = v * 2 - 1, r = 0.075 * Math.sqrt(Math.max(0, 1 - t * t)) ** 0.7; return [t * 0.15, 0.42 + 0.045 * t + Math.sin(a) * r, Math.cos(a) * r * 0.75] }), c)
+    const c = { color: '#d3a262', grain: 0.4 }, dark = { color: '#8a5528', grain: 0.4 }, coatm = { color: '#ffffff', grain: 0.3, vary: 0 }, patch = ([X, Y, Z]: P3) => (k.noise(X * 21 + 3, Y * 21, Z * 21) > -0.12 ? '#93592a' : '#e0b878')
+    k.add(sheet(12, 9, (u, v) => { const a = -u * 6.28319, t = v * 2 - 1, r = 0.082 * Math.sqrt(Math.max(0, 1 - t * t)) ** 0.7; return [t * 0.15, 0.42 + 0.045 * t + Math.sin(a) * r, Math.cos(a) * r * 0.75] }, patch), coatm)
     for (const [lx, lz] of [[-0.11, 0.035], [-0.11, -0.035], [0.1, 0.035], [0.1, -0.035]]) k.add(k.tube([[lx, 0, lz], [lx + 0.012, 0.2, lz], [lx, 0.4, lz]], 0.014, 4, true, 3), c)
-    const H: P3 = [0.34 + bow * 0.1, 0.94 - bow * 0.22, 0]; k.add(k.bar([0.1, 0.43, 0], H, 0.03, 6), c); k.add(k.bar([0.09, 0.48, 0], [H[0] - 0.02, H[1] + 0.01, 0], 0.012, 3), dark)
+    const H: P3 = [0.27 + bow * 0.12, 1.02 - bow * 0.24, 0]
+    k.add(sheet(7, 10, (u, v) => { const a = -u * 6.28319, r = lerp(0.052, 0.021, Math.pow(v, 0.7)), x = lerp(0.1, H[0], Math.pow(v, 1.25)), y = lerp(0.42, H[1], v); return [x + Math.cos(a) * r, y + 0.25 * r * Math.cos(a), Math.sin(a) * r * 0.8] }, patch), coatm); k.add(k.bar([0.1, 0.52, 0], [H[0] - 0.03, H[1] + 0.01, 0], 0.01, 3), dark)
     k.add(lump(k, 0.04, 0.8, 0.1, 6, 4), c, { x: H[0] + 0.015, y: H[1] + 0.01 }); k.add(k.bar([H[0] + 0.02, H[1], 0], [H[0] + 0.1, H[1] - 0.045, 0], 0.02, 5), c); for (const q of [-1, 1]) k.add(k.bar([H[0], H[1] + 0.03, q * 0.015], [H[0] - 0.01, H[1] + 0.085, q * 0.02], 0.006, 3), dark); k.add(k.bar([-0.14, 0.42, 0], [-0.175, 0.25, 0], 0.007, 3), dark)
   })
-  giraffe(-0.95, 2.45, 0.2, 1.12); giraffe(-0.78, 3.0, 0.35, 0.92, 1)
+  giraffe(-1.02, 2.35, 0.25, 1.3); giraffe(-0.95, 3.0, 0.1, 1.0, 1)
   k.lamp(-0.55, 0.35, 3.3, { power: 1.5, reach: 0.8, color: '#FFB768' }); k.lamp(-1.2, 0.3, 2.95, { power: 1.0, reach: 0.6, color: '#FFB768' })
   for (let i = 0; i < 60; i++) { const x = k.rnd(-3.4, 3.4), z = k.rnd(1.35, 3.75); if (Math.hypot(x, z) > 3.9 || pool(x, z) < 1.1) continue; const l: P3[] = []; for (let j = 0; j < 4; j++) { const a = k.rnd(6.28), r = k.rnd(0.03, 0.07), h = k.rnd(0.06, 0.13); l.push([Math.cos(a) * 0.012, 0, Math.sin(a) * 0.012], [-Math.cos(a) * 0.012, 0, -Math.sin(a) * 0.012], [Math.sin(a) * r, h, Math.cos(a) * r]) } k.add(k.soup(l), { color: k.pick(['#a5883f', '#8c7a3a', '#6f7a3a']), grain: 0.3, anim: 'sway' }, { x, z, y: height(x, z) - 0.01 }) }
+  // savanna thicket: croton and acacia scrub in clumps, dry grass between them, reeds round the water, gardens along the road
+  const wild = { leaf: ['#5c6f35', '#74803f', '#48602f', '#8f8a45'] }, ez = (x: number, z: number) => smooth(1, 0.8, Math.hypot(x, z) / 4.5)
+  k.foliage(420, () => { const x = k.rnd(-3.8, 3.8), z = k.rnd(1.35, 3.95), n = k.noise(x * 1.9 + 5, z * 1.9); return Math.hypot(x, z) > 4 || pool(x, z) < 1.3 || n < 0.02 || (Math.abs(x + 0.9) < 0.42 && Math.abs(z - 2.7) < 0.6) ? null : [x, z, height(x, z) * ez(x, z) - 0.01, k.rnd(0.1, 0.2) + 0.12 * Math.max(0, n)] }, { ...wild, kinds: ['bush', 'tuft', 'tuft', 'fern', 'tree'] })
+  k.foliage(64, i => { const a = (i / 64) * 6.283, r = POOL[2] * k.rnd(1.02, 1.16) * (1 - 0.1 * k.noise(Math.cos(a) * 2, Math.sin(a) * 2)); return k.noise(a * 2.4, 4) < -0.2 ? null : [POOL[0] + Math.cos(a) * r * 1.35, POOL[1] + Math.sin(a) * r, 0.03, k.rnd(0.13, 0.24)] }, { kinds: ['tuft', 'tuft', 'fern', 'bush'], leaf: ['#5f7a3a', '#7f8a48', '#4a6a35'] })
+  k.foliage(90, () => { const x = k.rnd(-3.4, 3.4), z = 0.98 + 0.2 * Math.sin(((x + 3.75) / 7.5) * 5.2 + 0.4) + k.pick([-0.32, 0.3]) + k.rnd(-0.08, 0.08); return k.noise(x * 3, z) < -0.1 ? null : [x, z, 0.04, k.rnd(0.12, 0.24)] }, { kinds: ['bush', 'flower', 'tree'], leaf: ['#3f6a38', '#527a3f'], blossom: ['#b86ad0', '#e0567a', '#f0b04a'] })
   for (const [x, z] of [[-1.6, 2.5], [1.75, 2.75], [2.5, 1.75], [-2.5, 2.0]]) k.lamp(x, 0.22, z, { power: 0.9, reach: 0.75, color: '#FFA850' })
   // what the waterhole mirrors: four dim lights under the floor, below the brightest towers
   for (const [x, z, c] of [[0.05, -0.35, '#a8702f'], [1.3, -0.9, '#2e1d0c'], [-1.2, -1.5, '#1c2836'], [-0.05, -0.5, '#3a240e']] as [number, number, string][]) k.lamp(x, -1.7, z, { power: 3.6, reach: 1.4, color: c })

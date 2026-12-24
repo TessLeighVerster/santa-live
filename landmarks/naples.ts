@@ -63,8 +63,8 @@ function scene(k: Kit) {
     })
   }
   for (let i = 0, made = 0; i < 700 && made < 112; i++) {
-    const x = k.rnd(-3.7, 0.4), z = k.rnd(-1.0, 1.3), y = G(x, z); if (y < 0.08 || y > 0.95 || z > shore(x) - 0.05 || k.rnd() < 0.55 * smooth(-1.4, 0.4, x)) continue
-    house(x, z, k.rnd(0.12, 0.2), k.rnd(0.12, 0.3)); if (made++ % 5 === 0) k.lamp(x, y + 0.2, z + 0.2, { power: 0.75, reach: 0.45, color: '#ffae52' })
+    const x = k.rnd(-3.7, 0.4), z = k.rnd(-1.0, 1.3), y = G(x, z), steep = Math.hypot(G(x + 0.08, z) - G(x - 0.08, z), G(x, z + 0.08) - G(x, z - 0.08)) / 0.16; if (y < 0.08 || y > (x > -1.7 ? 0.5 : 0.95) || steep > 0.95 || z > shore(x) - 0.05 || k.rnd() < 0.55 * smooth(-1.4, 0.4, x)) continue
+    house(x, z, k.rnd(0.11, 0.18), k.rnd(0.1, 0.26) * (1 - 0.45 * smooth(0.3, 0.6, y))); if (made++ % 5 === 0) k.lamp(x, y + 0.2, z + 0.2, { power: 0.75, reach: 0.45, color: '#ffae52' })
   }
   // Sant'Elmo on the hill above
   { const x = -3.05, z = 0.1, y = G(x, z) - 0.05; k.in({ x, y, z, ry: 0.3 }, () => { k.add(k.frustum(0.72, 0.5, 0.62, 0.42, 0.3), { color: '#c19a62', grain: 0.8 }); k.add(block(k, 0.3, 0.12, 0.24), { color: '#cda870', grain: 0.6 }, { y: 0.3 }); k.lamp(-0.2, 0.1, 0.48, { power: 1.4, reach: 0.5, color: '#ffbd6c' }); k.lamp(0.25, 0.1, 0.48, { power: 1.4, reach: 0.5, color: '#ffbd6c' }) }) }
@@ -91,7 +91,11 @@ function scene(k: Kit) {
   pine(k, -1.98, G(-1.98, 2.62) - 0.05, 2.62, 1.0, 0.16); pine(k, -2.75, G(-2.75, 2.2) - 0.03, 2.3, 0.72, -0.12)
   for (const [x, z, s] of [[3.15, -0.1, 0.36], [2.8, -0.3, 0.3], [3.5, 0.2, 0.3], [-3.55, 0.75, 0.32], [-2.4, 0.15, 0.3], [0.2, 0.0, 0.24], [1.5, 0.12, 0.22]]) pine(k, x, G(x, z) - 0.02, z, s, k.rnd(-0.12, 0.12), true)
 
-  for (let i = 0; i < 60; i++) { const x = k.rnd(-3.6, -0.7), z = k.rnd(2.3, 3.95), y = G(x, z); if (y < 0.12 || (Math.abs(x + 1.62) < 0.72 && z > 2.5 && z < 3.27)) continue; const g = k.sphere(k.rnd(0.06, 0.13), 6, 4), p = g.getAttribute('position'), o = k.rnd(60); for (let j = 0; j < p.count; j++) { const f = 1 + 0.5 * k.noise(p.getX(j) * 14 + o, p.getY(j) * 14, p.getZ(j) * 14); p.setXYZ(j, p.getX(j) * f, p.getY(j) * 0.75, p.getZ(j) * f) } g.computeVertexNormals(); k.add(g, { color: k.pick(['#4c6b3e', '#5d7748', '#3f5f3c', '#7d7a4a']), grain: 1, anim: 'sway' }, { x, y: y - 0.04, z }) }
+  for (let i = 0; i < 0; i++) { const x = k.rnd(-3.6, -0.7), z = k.rnd(2.3, 3.95), y = G(x, z); if (y < 0.12 || (Math.abs(x + 1.62) < 0.72 && z > 2.5 && z < 3.27)) continue; const g = k.sphere(k.rnd(0.06, 0.13), 6, 4), p = g.getAttribute('position'), o = k.rnd(60); for (let j = 0; j < p.count; j++) { const f = 1 + 0.5 * k.noise(p.getX(j) * 14 + o, p.getY(j) * 14, p.getZ(j) * 14); p.setXYZ(j, p.getX(j) * f, p.getY(j) * 0.75, p.getZ(j) * f) } g.computeVertexNormals(); k.add(g, { color: k.pick(['#4c6b3e', '#5d7748', '#3f5f3c', '#7d7a4a']), grain: 1, anim: 'sway' }, { x, y: y - 0.04, z }) }
+  // maquis, broom and prickly bushes on the cape; vineyards, chestnut woods and gardens up the lower slopes
+  const green = { leaf: ['#4c6b3e', '#5d7748', '#3f5f3c', '#7d7a4a'], blossom: ['#e8b83c', '#d8566a', '#c06ad0'] }
+  k.foliage(330, () => { const x = k.rnd(-3.8, -0.5), z = k.rnd(2.0, 3.98), y = G(x, z); return y < 0.08 || Math.hypot(x, z) > 4.1 || (Math.abs(x + 1.62) < 0.66 && z > 2.5 && z < 3.2) || k.noise(x * 2.6, z * 2.6, 2) < -0.22 ? null : [x, z, y - 0.02, k.rnd(0.12, 0.26)] }, { ...green, kinds: ['bush', 'bush', 'tuft', 'fern', 'flower'] })
+  k.foliage(420, () => { const x = k.rnd(-3.7, 3.7), z = k.rnd(-1.5, 1.1), y = G(x, z); return y < 0.1 || y > 1.15 || z > shore(x) - 0.03 || Math.hypot(x, z) > 4 || k.noise(x * 2.2 + 3, z * 2.2) < 0.02 + 0.25 * smooth(0.6, 1.1, y) ? null : [x, z, y - 0.015, k.rnd(0.08, 0.17)] }, { ...green, kinds: ['tree', 'bush', 'bush', 'tuft'], leaf: ['#3f6a3c', '#557a42', '#2f5638', '#6f7d45'] })
   // ---------- fishing boats, each with its lamp
   for (const [x, z, a, c] of [[0.55, 2.55, 0.4, '#3f7f9a'], [1.35, 3.15, -0.5, '#b5463a'], [2.35, 1.75, 0.9, '#d8c9a4']] as [number, number, number, string][]) k.in({ x, y: 0.035, z, ry: a, s: 1.35 }, () => {
     const m = { color: c, grain: 0.3, anim: 'bobbing' as const }

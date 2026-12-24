@@ -60,6 +60,8 @@ export function build(k: Kit) {
   // round garden trees on the lawns
   const leafy = (r: number) => { const g = k.sphere(r, 7, 5), p = g.getAttribute('position'), o = k.rnd(90); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) - r, z = p.getZ(i), f = 1 + 0.4 * k.noise((x / r) * 1.6 + o, (y / r) * 1.6, (z / r) * 1.6); p.setXYZ(i, x * f, y * f * 0.85 + r, z * f) } g.computeVertexNormals(); return g }
   const bush = (x: number, z: number, r: number) => { for (let i = 0; i < 3; i++) k.add(leafy(r * k.rnd(0.56, 0.78)), { color: k.pick(['#3a6a3a', '#467a40', '#2f5a34']), grain: 1, anim: 'sway' }, { x: x + Math.cos(i * 2.1) * r * 0.45, y: 0.1 + r * (0.75 + 0.28 * i), z: z + Math.sin(i * 2.1) * r * 0.45, ry: k.rnd(6) }); k.add(k.cyl(0.018, 0.028, r * 1.3, 5), '#4a3526', { x, y: 0.08, z }) }
+  // flower beds along the paths and the red terrace, loose shrubs under the trees
+  k.foliage(330, () => { const s = k.pick([-1, 1]), bed = k.rnd() < 0.5, x = s * (bed ? k.rnd(0.8, 1.0) : k.rnd(1.0, 3.5)), z = bed ? k.rnd(2.3, 3.95) : k.rnd(2.2, 3.95); return Math.hypot(x, z) > 4.02 || k.noise(x * 2.3 + 6, z * 2.3) < (bed ? -0.2 : z < 2.4 ? -0.15 : 0.12) ? null : [x, z, 0.09, bed ? k.rnd(0.09, 0.15) : k.rnd(0.12, 0.22)] }, { kinds: ['bush', 'flower', 'bush', 'tuft'], leaf: ['#3a6a3a', '#4f7f42', '#2f5a34', '#5f8a48'], blossom: ['#d8566a', '#efe3cc', '#e8a040'] })
   for (const s of [-1, 1]) for (const [x, z, r] of [[1.3, 2.75, 0.2], [1.75, 3.1, 0.17], [1.15, 3.45, 0.18], [2.2, 2.6, 0.21], [2.55, 2.95, 0.17], [1.7, 3.65, 0.15], [3.0, 2.45, 0.19]]) bush(s * x + k.rnd(-0.08, 0.08), z + k.rnd(-0.08, 0.08), r)
 
   k.in({ z: Z }, () => {

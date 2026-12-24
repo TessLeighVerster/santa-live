@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { ROUTE, FLYPAST_MS, HOME, type RoutePoint } from '../clock/clock'
+import { ROUTE, FLYPAST_MS, HOME, STOP_MS, type RoutePoint } from '../clock/clock'
 import { fetchMini, makeLight, makeMini, TONE, type Mini } from './mini'
 import { Globe, R } from './globe'
 import { frameAt, makeTrail, type Frame } from './path'
@@ -33,10 +33,10 @@ export class World {
     this.globe = new Globe(this.light, T, { day: d, night: n, cloud: c }); this.scene.add(this.globe.group)
   }
   async sharper() { const T = this.base + 'tex/', [d, n] = await Promise.all([tex(T + 'day-4k.webp', true), tex(T + 'night-4k.webp', false)]); const o = this.globe.uniforms, od = o.uDay.value, on = o.uNight.value; this.globe.setBase(d, n); od.dispose(); on.dispose() }
-  /** Landmarks: the last one, this one and the next two. */
+  /** Landmarks: the last one, this one and the next two. The nearest in time comes first; the others wait until the page has settled, so the first visit stays light. */
   private wantLandmarks(ms: number) {
-    const i = this.frame.state.from.index, keep = new Set<string>()
-    for (let k = Math.max(0, i - 1); k <= Math.min(ROUTE.length - 1, i + 2); k++) { const p = ROUTE[k], id = p.type === 'START' || p.type === 'END' ? 'north-pole' : p.id; if (id === 'north-pole' && keep.has(id)) continue; keep.add(id); if (this.asked.has(id)) continue; this.asked.add(id); fetchMini(`${this.base}lm/${id}.bin`).then(d => this.place(p, id, makeMini(d, this.light, id === 'north-pole' ? 1 : 1))).catch(() => { /* its lamp glows instead */ }) }
+    const i = this.frame.state.from.index, keep = new Set<string>(), settled = this.light.uTime.value > 25, soon = ROUTE.slice(Math.max(0, i - 1), i + 3).sort((a, b) => Math.abs(a.t - ms) - Math.abs(b.t - ms))[0]
+    for (let k = Math.max(0, i - 1); k <= Math.min(ROUTE.length - 1, i + 2); k++) { const p = ROUTE[k], id = p.type === 'START' || p.type === 'END' ? 'north-pole' : p.id; if (id === 'north-pole' && keep.has(id)) continue; keep.add(id); if (this.asked.has(id)) continue; const away = Math.abs(p.t - ms); if (away > (p === soon ? 14 : settled ? 25 : 0) * 60000 && !(p.type === 'STOP' && ms >= p.t && ms < p.t + STOP_MS)) continue; this.asked.add(id); fetchMini(`${this.base}lm/${id}.bin`).then(d => this.place(p, id, makeMini(d, this.light, id === 'north-pole' ? 1 : 1))).catch(() => { /* its lamp glows instead */ }) }
     for (const [id, l] of this.near) if (!keep.has(id)) { this.scene.remove(l.mini.group); l.mini.dispose(); l.mini.solid.geometry.dispose(); this.near.delete(id); this.asked.delete(id) }
   }
   private place(p: RoutePoint, id: string, mini: Mini) {

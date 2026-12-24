@@ -7,7 +7,7 @@ export const PINATA: P3 = [0.42, 1.45, 1.05] // top of the rope
 export const meta = {
   viewFrom: 14, height: 2.2, radius: 7, focus: [0, 0.42, 0], dist: 4.1, pitch: 0.2, fov: 34, land: [-0.86, 0.03, -2.12, 1.27],
   landmark: { x: 0.1, y: 1.12, z: -11, s: 0.54 }, circle: { x: 0, y: 3.7, z: -10, r: 4.6 }, palette: ['#ff4fa3', '#ffb627', '#22d3c5'],
-  hot: [{ id: 'pinata', label: 'Swing at the piñata', p: [PINATA[0], 0.07, PINATA[2]], r: 0.62 }], teamScale: 0.172,
+  hot: [{ id: 'pinata', label: 'Swing at the piñata', p: [0.4, 0.07, 0.72], r: 0.72 }], teamScale: 0.172,
 }
 export const bakeOptions = { aoDist: 0.7, fine: 0.13, coarse: 0.8, maxTris: 78000 }
 

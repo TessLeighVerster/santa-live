@@ -97,6 +97,11 @@ function scene(k: Kit) {
   for (const [x, s] of [[-2.75, 0.34], [-0.05, 0.3], [1.72, 0.32]]) pohutukawa(k, x, 0.12, shore(x) - 0.16, s)
   k.in({ x: -1.42, y: G(-1.42, 2.95) - 0.01, z: 2.95, ry: Math.PI + 0.3 }, () => { k.add(block(k, 0.26, 0.018, 0.08), '#8a5f3a', { y: 0.075 }); k.add(block(k, 0.26, 0.07, 0.014), '#8a5f3a', { y: 0.105, z: -0.045 }); for (const s of [-1, 1]) k.add(block(k, 0.016, 0.08, 0.07), '#33383c', { x: s * 0.1 }) })
   k.lantern(-1.68, 3.12, { y: G(-1.68, 3.12) - 0.02, h: 0.42, power: 1.2 }); k.lantern(2.0, 3.12, { y: Math.max(0.1, G(2.0, 3.12)) - 0.02, h: 0.34, power: 0.9 }); k.lantern(-2.62, 3.25, { y: G(-2.62, 3.25) - 0.02, h: 0.4, power: 1.0 })
+  // flax, tree ferns and grass on the headlands, small trees along the waterfront, bush on the old cones
+  const fern = ['#3f7040', '#5a8040', '#2f5f38', '#7a8a48'], at = (x: number, z: number, s: number): [number, number, number, number] | null => { const y = G(x, z); return y < 0.09 || Math.hypot(x, z) > 4.05 ? null : [x, z, y - 0.03, s] }
+  k.foliage(150, () => { const w = k.rnd() < 0.62, x = w ? k.rnd(-3.5, -1.0) : k.rnd(1.7, 3.4), z = k.rnd(2.5, 3.8); return k.noise(x * 2.6, z * 2.6) < -0.3 ? null : at(x, z, k.rnd(0.1, 0.22)) }, { kinds: ['tuft', 'fern', 'bush', 'flower'], leaf: fern, blossom: ['#d8303a', '#e8b04a', '#e9e2d4'] })
+  k.foliage(70, () => { const x = k.rnd(-3.3, 3.3); return Math.abs(x - 0.95) < 0.62 ? null : at(x, shore(x) - k.rnd(0.12, 0.34), k.rnd(0.12, 0.2)) }, { kinds: ['tree', 'bush', 'bush'], leaf: fern })
+  k.foliage(80, () => at(k.rnd(-3.2, 3.2), k.rnd(-3.7, -2.4), k.rnd(0.15, 0.3)), { kinds: ['tree', 'bush', 'fern'], leaf: fern })
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283 + k.rnd(0.2); k.mist(Math.cos(a) * 4.12, 0.12, Math.sin(a) * 4.12, k.rnd(0.6, 1.05), 0.22) }
 }
 

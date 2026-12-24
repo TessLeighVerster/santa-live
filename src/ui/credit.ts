@@ -3,10 +3,10 @@ import { CREDITS, isAmbience, recordingFor, type Credit } from '../audio/credits
 import { ROUTE } from '../clock/clock'
 import { h } from './sheet'
 
-const link = (href: string | undefined, text: string) => (/^https?:\/\//.test(href ?? '') ? h('a', { href, target: '_blank', rel: 'noopener noreferrer license' }, text) : text)
+const link = (href: string | undefined, text: string, rel = '') => (/^https?:\/\//.test(href ?? '') ? h('a', { href, target: '_blank', rel: `noopener noreferrer ${rel}`.trim() }, text) : text)
 const stopped = (t: string) => (/[.!?]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`)
 /** Public domain needs no permission, but it still gets its link. */
-const licence = (c: Credit) => link(c.licenceUrl, c.licence)
+const licence = (c: Credit) => link(c.licenceUrl, c.licence, 'license')
 const line = (c: Credit, full = false) => {
   const e = h('p', { class: 'credit' }, isAmbience(c) ? 'Sound: ' : 'Music: ', h('cite', {}, c.title), ` by ${c.performer}`)
   if (full && c.place) e.append(`, ${c.place}`)

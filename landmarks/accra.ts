@@ -114,6 +114,11 @@ function square(k: Kit) {
   for (const [x, z] of [[-0.8, 2.75], [0.8, 2.75], [-0.8, 3.7], [0.8, 3.7], [-2.7, -0.4], [-2.2, -1.8], [2.35, -0.6]]) k.lantern(x, z, { y: 0.03, h: 0.46, power: 0.9 })
   for (const [x, z, c, a] of [[-0.35, 1.75, '#e09f3e', 'one-up'], [-0.2, 1.68, '#b23a48', 'down'], [0.38, 2.2, '#3a7d5c', 'down'], [0.3, 1.35, '#d8d2c4', 'up'], [-0.45, 2.55, '#2f6690', 'down']] as [number, number, string, 'down' | 'up' | 'one-up'][]) k.figure(x, z, { y: 0.075, s: 1.35, coat: c, arms: a, skirt: k.rnd() < 0.5, ry: k.rnd(-0.6, 0.6) })
 
+  // hedges, hibiscus and ground cover on the lawns
+  const lawn = { leaf: ['#3c6a34', '#4f7f3c', '#2f5a34', '#648a45'], blossom: ['#e0406a', '#f0b02c', '#d9583c', '#f0d8e0'] }
+  k.foliage(330, () => { const a = k.rnd(TAU), r = k.pick([k.rnd(2.76, 3.04), k.rnd(3.78, 4.02), k.rnd(3.78, 4.02)]), x = Math.sin(a) * r, z = Math.cos(a) * r; return Math.abs(x) < 0.8 || x > 2.5 || (z < -0.6 && x > 1.2) || k.noise(x * 2.1, z * 2.1, 3) < -0.12 ? null : [x, z, (0.08 * smooth(1, 0.8, r / 4.5) - 0.16 * smooth(0.8, 1, r / 4.5)) - 0.03, k.rnd(0.14, 0.28)] }, { ...lawn, kinds: ['bush', 'flower', 'tuft', 'fern'] })
+  k.foliage(90, () => { const s = k.pick([-1, 1]), t = k.rnd(), x = s * lerp(0.95, 2.2, t) + k.rnd(-0.1, 0.1), z = lerp(1.35, 1.25, t) + k.rnd(-0.06, 0.1); return Math.hypot(x, z) > 2.6 || k.noise(x * 3, 7) < -0.15 ? null : [x, z, 0.07, k.rnd(0.12, 0.22)] }, { ...lawn, kinds: ['flower', 'bush', 'fern'] })
+
   // ---------- the Independence Arch by the sea, small in the distance: a parabola over a two-storey stand
   k.in({ x: 3.22, z: -1.05, ry: -0.35, s: 0.8 }, () => {
     const c = { color: '#dcc196', grain: 0.3 }, P = (t: number, r: number): P3 => { const a = Math.PI * t; return [Math.cos(a) * r * 0.92, Math.sin(a) ** 0.85 * r * 1.35, 0] }

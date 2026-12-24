@@ -4,6 +4,8 @@ import { type Geo, type Kit, type P2, type P3, mix, smooth, lerp } from '../tool
 // Three crosses, one inside the other, lie on the roof, level with the ground around the pit. Seen from the west-south-west, where the hill falls away.
 export const meta = { viewFrom: 240, height: 3.3, radius: 4.5, sacred: true, note: 'Best from above (elevation 25 to 35 degrees): then the three crosses on the roof show.' }
 
+export const bakeOptions = { fine: 0.2, coarse: 0.62 }
+
 const TURN = -Math.PI / 6 // the west front points a little to the left of the visitor
 const TUFF = ['#bd9078', '#b4866e', '#c69b82'], H = 2.72, FLOOR = 0.1, LOW = 0.82 // LOW: the block a little lower than life, so that the roof can be seen from the path
 const lin = (h: string): P3 => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }) as P3

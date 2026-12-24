@@ -16,7 +16,7 @@ const LAYERS: [number, number, string][] = [
 export function build(k: Kit) {
   /** One stack of layers standing on a closed outline. inward[i] is the direction the layers step back in. */
   const stack = (base: P2[], inward: P2[], o: { top?: number; depth?: number; lift?: number; spur: number[]; seed: number; snow?: number; flute?: number }): P2[][] => {
-    const n = base.length, top = o.top ?? LAYERS.length - 1, rings: P2[][] = []
+    const n = base.length, top = o.top ?? LAYERS.length - 1, rings: P2[][] = [], turned = base.reduce((s, p, i) => { const q = base[(i + 1) % n]; return s + p[0] * q[1] - q[0] * p[1] }, 0) < 0 // outline drawn the other way round: turn the faces so that they still look outwards
     for (let l = 0; l <= top; l++) rings.push(base.map((p, i) => {
       const flute = (0.07 * k.noise(i * 0.83 + o.seed, Math.floor(l / 3) * 1.7) + 0.05 * k.noise(i * 0.37, o.seed + l * 0.21)) * (o.flute ?? 1), deep = smooth(0.5, 1.02, LAYERS[l][0]) * o.spur[i]
       const d = LAYERS[l][1] * (o.depth ?? 1) + deep + (l ? flute : 0); return [p[0] + inward[i][0] * d, p[1] + inward[i][1] * d]
@@ -28,7 +28,7 @@ export function build(k: Kit) {
       const base2 = LAYERS[l][2], ledge = (LAYERS[l][1] - LAYERS[l - 1][1]) > (yb - ya) * 0.8
       const paint = (i: number, y: number) => { let c = mix(base2, ledge ? '#7a6444' : '#6a3d2e', 0.6 * smooth(0.05, 0.6, k.noise(i * 0.8 + l * 5, y * 6 + o.seed))); if (ledge && o.snow) c = mix(c, '#cfdbe4', o.snow * smooth(-0.3, 0.3, k.noise(i * 0.4, l)) * smooth(1.5, 2.6, y)); return lin(c) }
       const vn = (i: number): P3 => { const p = fn[(i + n - 1) % n], q = fn[i], c: P3 = [p[0] + q[0], p[1] + q[1], p[2] + q[2]], s = Math.hypot(...c) || 1; return [c[0] / s, c[1] / s, c[2] / s] }
-      for (let i = 0; i < n; i++) { const j = (i + 1) % n, A: P3 = [a[i][0], ya, a[i][1]], B: P3 = [a[j][0], ya, a[j][1]], C: P3 = [b[j][0], yb, b[j][1]], D: P3 = [b[i][0], yb, b[i][1]]; pos.push(A, C, B, A, D, C); nor.push(vn(i), vn(j), vn(j), vn(i), vn(i), vn(j)); const p = paint(i, ya), q = paint(j, ya), r = paint(j, yb), s = paint(i, yb); col.push(p, r, q, p, s, r) }
+      for (let i = 0; i < n; i++) { const j = (i + 1) % n, A: P3 = [a[i][0], ya, a[i][1]], B: P3 = [a[j][0], ya, a[j][1]], C: P3 = [b[j][0], yb, b[j][1]], D: P3 = [b[i][0], yb, b[i][1]]; const p = paint(i, ya), q = paint(j, ya), r = paint(j, yb), s = paint(i, yb); if (turned) { pos.push(A, B, C, A, C, D); nor.push(vn(i), vn(j), vn(j), vn(i), vn(j), vn(i)); col.push(p, q, r, p, r, s) } else { pos.push(A, C, B, A, D, C); nor.push(vn(i), vn(j), vn(j), vn(i), vn(i), vn(j)); col.push(p, r, q, p, s, r) } }
       const g: Geo = k.soup(pos), N = g.getAttribute('normal'), K = N.clone(); let flip = 0
       for (let i = 0; i < nor.length; i += 7) flip += nor[i][0] * N.getX(i) + nor[i][1] * N.getY(i) + nor[i][2] * N.getZ(i)
       const f = flip < 0 ? -1 : 1; nor.forEach((v, i) => { N.setXYZ(i, v[0] * f, v[1] * f, v[2] * f); K.setXYZ(i, col[i][0], col[i][1], col[i][2]) }); g.setAttribute('color', K)
@@ -74,7 +74,7 @@ export function build(k: Kit) {
   const lampAt = (rings: P2[][], l: number, i: number, out: number, side: number, y: number, power: number, reach: number, color = '#ffc07c') => { const p = rings[l][i]; k.lamp(p[0], y, p[1] - side * out, { color, power, reach }) }
   for (const i of [7, 17, 27, 38, 50, 62]) { lampAt(south, 5, i, 0.14, 1, 0.98, 1.35, 0.8); lampAt(north, 5, i + 3, 0.14, -1, 0.98, 1.35, 0.8) }
   for (const x of [-3.5, -2.3, -1.0, 0.4, 1.8, 3.0]) for (const s of [-1, 1]) k.lamp(x, 0.2, river(x) + s * 0.3, { color: '#ffc07c', power: 0.95, reach: 0.7 })
-  for (const [x, z, y, p] of [[0.05, -1.05, 1.0, 1.3], [1.0, -0.15, 0.95, 1.3], [-2.35, -1.45, 0.95, 1.1], [-1.6, -0.75, 0.9, 1.1], [1.9, 1.0, 0.95, 1.1], [-4.05, 1.75, 0.3, 1.7], [-3.95, -2.0, 0.3, 1.7], [-3.3, -2.95, 0.3, 1.2], [-3.3, 2.95, 0.3, 1.2]] as number[][]) k.lamp(x, y, z, { color: '#ffbe78', power: p, reach: 0.8 })
+  for (const [x, z, y, p] of [[0.05, -1.05, 1.0, 1.3], [1.0, -0.15, 0.95, 1.3], [-2.35, -1.45, 0.95, 1.1], [-1.6, -0.75, 0.9, 1.1], [1.9, 1.0, 0.95, 1.1], [-4.05, 1.75, 0.3, 1.7], [-4.2, -1.6, 0.35, 1.5], [-4.15, -1.9, 0.95, 0.7], [-3.3, -2.95, 0.3, 1.2], [-3.3, 2.95, 0.3, 1.2]] as number[][]) k.lamp(x, y, z, { color: '#ffbe78', power: p, reach: 0.8 })
   for (const i of [12, 30, 46]) { lampAt(south, 13, i, 0.12, 1, 2.2, 0.55, 0.5); lampAt(north, 13, i + 6, 0.12, -1, 2.3, 0.55, 0.5) }
 
   // ---- South Rim: the village with its long timber lodge, and the stone watchtower further east

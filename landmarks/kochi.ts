@@ -135,4 +135,9 @@ function shore(k: Kit) {
   for (const [x, z, c] of [[0.85, 0.7, '#a86a2c'], [-1.2, -1.0, '#8a4a2a'], [1.95, -1.2, '#80502a'], [-2.6, 0.2, '#7a4c22']] as [number, number, string][]) k.lamp(x, -1.7, z, { power: 3.2, reach: 1.4, color: c })
   for (let i = 0; i < 9; i++) k.mist(k.rnd(-3.4, 3.4), k.rnd(0.1, 0.25), k.rnd(0.6, 3.2), k.rnd(0.4, 0.7), 0.13, '#a9c8d8')
   for (let i = 0; i < 6; i++) k.mist(k.rnd(-3, 3), k.rnd(0.6, 1.2), -3.0, k.rnd(0.7, 1.0), 0.2, '#9fc4dc')
+  // the gardens of Fort Kochi: ferns and grass behind the sea wall, crotons and hibiscus at the verandas, banana clumps
+  const houses: [number, number, number][] = [[-2.55, -1.7, 0.52], [0.35, -1.95, 0.62], [-0.1, -3, 0.5], [2.95, -1.15, 0.42], [1.1, -3.05, 0.46]], leaf = ['#2f6b3a', '#3f7d3c', '#4f8640', '#2c6138', '#6a9444']
+  const bed = (x: number, z: number, s: number, cut: number): [number, number, number, number] | null => z > coast(x) - 0.24 || Math.hypot(x, z) > 4 || houses.some(h => Math.hypot(h[0] - x, (h[1] - z) * 1.3) < h[2]) || k.noise(x * 2 + 5, z * 2) < cut ? null : [x, z, height(x, z) - 0.03, s]
+  k.foliage(130, () => { const x = k.rnd(-3.8, 3.8); return bed(x, coast(x) - k.rnd(0.26, 0.62), k.rnd(0.12, 0.22), -0.15) }, { kinds: ['tuft', 'fern', 'bush', 'tuft', 'flower'], leaf, blossom: ['#e8468a', '#f0c03e', '#e8603e'] })
+  k.foliage(180, () => bed(k.rnd(-3.8, 3.8), k.rnd(-3.7, -0.9), k.rnd(0.15, 0.32), -0.1), { kinds: ['bush', 'fern', 'fern', 'bush', 'flower'], leaf, blossom: ['#e8468a', '#f0c03e', '#e9e2d4', '#e8603e'] })
 }

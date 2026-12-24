@@ -21,9 +21,9 @@ export function build(k: Kit) {
     const body = crest(x) * Math.pow(1 - t, 1.12), swell = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.9)
     return Math.max(0.12, body + front * swell * (0.4 * spur + 0.17 * fine - 0.08) + 0.04 * k.noise(x * 7, z * 7))
   }
-  k.add(grid(122, 26, (u, v) => { const x = lerp(-4.05, 4.05, u), a = zr(x), z = v < 0.3 ? lerp(-Math.min(3.9, Math.sqrt(19.6 - x * x)), a, v / 0.3) : lerp(a, foot(x) + 0.05, Math.pow((v - 0.3) / 0.7, 0.92)); return [x, mount(x, z) * ease(x, z) - 0.12 * smooth(3.7, 4.4, Math.hypot(x, z)), z] }, { flip: true, col: ([x, y, z]) => {
-    const n = 0.5 + 0.5 * k.noise(x * 2.4, z * 2.4), m = smooth(-0.1, 0.4, k.noise(x * 5, z * 5, 3)); return mix(mix(mix('#2f6238', '#5d8040', n), '#234d38', m * 0.7), y > 2.4 ? '#8b8468' : '#7d6c4e', smooth(0.25, 0.6, k.noise(x * 3.6, y * 3, z * 3)) * 0.5 + smooth(2.4, 3.3, y) * 0.35)
-  } }), { color: '#ffffff', grain: 0.95, moss: 0.35, vary: 0 })
+  k.add(grid(110, 23, (u, v) => { const x = lerp(-4.05, 4.05, u), a = zr(x), z = v < 0.3 ? lerp(-Math.min(3.9, Math.sqrt(19.6 - x * x)), a, v / 0.3) : lerp(a, foot(x) + 0.05, Math.pow((v - 0.3) / 0.7, 0.92)); return [x, mount(x, z) * ease(x, z) - 0.12 * smooth(3.7, 4.4, Math.hypot(x, z)), z] }, { flip: true, col: ([x, y, z]) => {
+    const n = 0.5 + 0.5 * k.noise(x * 2.4, z * 2.4), m = smooth(-0.1, 0.4, k.noise(x * 5, z * 5, 3)); return mix(mix(mix('#3c5e3c', '#74804a', n), '#2a4a3a', m * 0.7), y > 2.2 ? '#99917a' : '#8a7454', smooth(0.05, 0.5, k.noise(x * 3.6, y * 3, z * 3)) * 0.7 + smooth(2.1, 3.2, y) * 0.5)
+  } }), { color: '#ffffff', grain: 0.95, moss: 0.12, vary: 0 })
   // ---------- the valley, with low hills at both ends and on the near side
   const hillE = (x: number, z: number) => 0.75 * Math.exp(-(((x - 3.0) / 0.75) ** 2) - ((z - 1.35) / 0.75) ** 2) + 0.6 * Math.exp(-(((x + 2.95) / 0.7) ** 2) - ((z - 1.6) / 0.8) ** 2)
   const height = (x: number, z: number) => 0.09 + hillE(x, z) * (1 + 0.2 * k.noise(x * 3, z * 3)) + 0.03 * k.noise(x * 1.5, z * 1.5)
@@ -48,14 +48,14 @@ export function build(k: Kit) {
   // a slender office tower with a slanted lit crown
   k.in({ x: 0.95, y: 0.08, z: 1.35 }, () => { k.add(k.hull([[-0.12, 0, 0.1], [0.12, 0, 0.1], [0, 0, -0.12], [-0.12, 0.86, 0.1], [0.12, 0.86, 0.1], [0, 1.08, -0.12]]), { color: '#8a9098', metal: 0.3, grain: 0.15 }); panes(0.22, 0.84, 0.2, 0, 0.055, 0.04, true, 0.9); k.add(sheets(k, [strip([-0.12, 0.87, 0.104], [0.12, 0.87, 0.104], 0.03, [0, 0, 1])]), { color: '#ffd98a', emit: 0.9 }); k.lamp(0, 0.14, 0.26, { power: 0.9, reach: 0.45 }) })
   let made = 0
-  for (let i = 0; i < 1500 && made < 108; i++) {
+  for (let i = 0; i < 1500 && made < 98; i++) {
     const x = k.rnd(-2.75, 2.75), z = k.rnd(0.62, 3.6), c = Math.exp(-((x / 1.7) ** 2)), r = k.rnd(0.09, 0.13)
     if (Math.abs(z - roadZ(x)) < 0.27 || hillE(x, z) > 0.22 || !free(x, z, r * 0.95) || Math.hypot(x, z) > 3.8) continue
     taken.push([x, z, r]); made++; const h = z > 2.55 ? k.rnd(0.1, 0.24) : k.rnd() < 0.55 * c ? k.rnd(0.4, 0.85) : k.rnd(0.14, 0.36); block(x, z, r * k.rnd(1.3, 1.65), h, r * k.rnd(1.2, 1.6), k.rnd(-0.12, 0.12))
     if (made % 3 === 0) k.lamp(x + r, 0.16, z + r * 1.4, { power: 0.75, reach: 0.4, color: k.pick(['#FFAA45', '#ffb860']) })
   }
   // the barrios: small bright houses climbing the hills at both ends of the valley
-  for (let i = 0, n = 0; i < 1400 && n < 92; i++) {
+  for (let i = 0, n = 0; i < 1400 && n < 80; i++) {
     const s = k.rnd() < 0.55 ? 1 : -1, x = s > 0 ? k.rnd(2.1, 3.85) : k.rnd(-3.75, -2.1), z = k.rnd(0.5, 2.7), q = hillE(x, z); if (q < 0.16 || Math.hypot(x, z) > 3.85 || !free(x, z, 0.055)) continue
     taken.push([x, z, 0.05]); n++; const w = k.rnd(0.11, 0.15), h = k.rnd(0.09, 0.17); k.in({ x, y: height(x, z) * ease(x, z) - 0.03, z, ry: k.rnd(-0.3, 0.3) }, () => { k.add(shell(w, h, w), { color: k.pick(['#c46a48', '#d99a4a', '#6f9a9a', '#b8574a', '#c9b08a', '#7f8fb0', '#b0704e']), grain: 0.4, vary: 0.14 }); k.add(sheets(k, [[[-w * 0.24, 0.05, w / 2 + 0.004], [w * 0.2, 0.05, w / 2 + 0.004], [w * 0.2, 0.05 + h * 0.36, w / 2 + 0.004], [-w * 0.24, 0.05 + h * 0.36, w / 2 + 0.004]]]), { color: k.pick(WIN), emit: k.rnd(0.35, 0.7), anim: 'window' }) })
     if (n % 5 === 0) k.lamp(x, height(x, z) + 0.13, z + 0.13, { power: 0.7, reach: 0.38, color: '#ffa648' })
@@ -75,6 +75,12 @@ export function build(k: Kit) {
   // ---------- trees: park palms and the dark forest edge at the foot of the slope
   for (let i = 0, n = 0; i < 900 && n < 74; i++) { const x = k.rnd(-3.7, 3.7), z = foot(x) + k.rnd(-0.55, 0.12), y = mount(x, z); if (Math.hypot(x, z) > 3.8 || y > 0.75) continue; n++; k.add(blob(k, k.rnd(0.06, 0.12), 0, 0.85, 0.5), { color: k.pick(['#2c5f38', '#3b7440', '#4c7f3c', '#234e36']), grain: 1, vary: 0.2, anim: 'sway' }, { x, y: Math.max(0.1, y) + 0.03, z, ry: k.rnd(6) }) }
   for (let i = 0, n = 0; i < 600 && n < 24; i++) { const x = k.rnd(-2.9, 2.9), z = k.rnd(0.7, 3.65); if (Math.hypot(x, z) > 3.75 || hillE(x, z) > 0.3 || Math.abs(z - roadZ(x)) < 0.24 || !free(x, z, 0.09)) continue; taken.push([x, z, 0.08]); n++; if (n % 3) leafy(k, x, z, k.rnd(0.2, 0.3), 0.09, { n: 2 }); else palmy(k, x, z, k.rnd(0.2, 0.28), 0.09, { n: 6 }) }
+  // cloud forest in the ravines, savanna scrub on the spurs, gardens between the blocks and along the near bank
+  const leaf = ['#2f5f3a', '#3f7442', '#55803f', '#28503a'], blossom = ['#d8567a', '#e8b04a', '#b06ac8']
+  k.foliage(330, () => { const x = k.rnd(-3.6, 3.6), z = lerp(zr(x) + 0.1, foot(x), k.rnd()), y = mount(x, z); return Math.hypot(x, z) > 3.8 || y < 0.5 || y > 2.5 || k.noise(x * 2.6 + 2, z * 2.2) < 0.05 || (Math.abs(x) < 0.4 && Math.abs(z - cz) < 0.4) ? null : [x, z, y * ease(x, z) - 0.015, k.rnd(0.08, 0.17)] }, { kinds: ['tree', 'bush', 'bush', 'tuft'], leaf })
+  k.foliage(420, () => { const x = k.rnd(-3.6, 3.6), z = k.rnd(0.5, 3.95), y = height(x, z) * ease(x, z), r = Math.hypot(x, z); return r > 3.98 || Math.abs(z - roadZ(x)) < 0.21 || !free(x, z, 0.02) || (z < 3 && k.noise(x * 2.4, z * 2.4, 6) < -0.1) || k.noise(x * 1.9, z * 1.9, 2) < -0.35 ? null : [x, z, y - 0.01, k.rnd(0.09, 0.2)] }, { kinds: ['tree', 'bush', 'bush', 'flower', 'tuft'], leaf, blossom })
+  k.foliage(90, () => { const a = k.rnd(-0.85, 0.85), q = k.rnd(3.35, 3.95), x = Math.sin(a) * q, z = Math.cos(a) * q; return !free(x, z, 0.02) || k.noise(x * 3, z * 3, 8) < -0.15 ? null : [x, z, height(x, z) * ease(x, z) - 0.01, k.rnd(0.12, 0.24)] }, { kinds: ['tree', 'bush', 'flower', 'fern'], leaf, blossom })
+  for (const x of [-1.9, -0.4, 1.2]) k.lamp(x, 0.3, 3.55, { power: 0.9, reach: 0.7, color: '#ffae58' })
   // light on the lower slopes, dark ridges between
   for (const x of [-2.5, -1.5, -0.5, 0.6, 1.5, 2.5]) k.lamp(x, 0.62, foot(x) + 0.32, { power: 1.35, reach: 0.95, color: '#ffb062' })
   // cloud lying on the ridge

@@ -21,7 +21,7 @@ class Theme {
   constructor(private k: Kit, sum: AudioNode) {
     this.out = new Fader(k.ctx, sum); this.tail = new Fader(k.ctx, k.verb); const o = this.out.node, room = this.tail.node
     const part = (v: number, side: number, wet: number) => { const g = k.gain(v, k.pan(side, o)); g.connect(k.gain(wet, room)); return g }
-    this.hoofs = new Fader(k.ctx, part(0.44, 0.05, 0.14), 1); const pads = k.gain(0.032, k.filter('lowpass', 950, -2, o)); pads.connect(k.filter('lowpass', 950, -2, k.gain(0.5, room)))
+    this.hoofs = new Fader(k.ctx, part(0.44, 0.05, 0.14), 1); const pads = k.gain(0.042, k.filter('lowpass', 950, -2, o)); pads.connect(k.filter('lowpass', 950, -2, k.gain(0.5, room)))
     this.to = { lead: part(0.3, -0.08, 0.55), bell: part(0.34, 0.16, 0.8), arpL: part(0.3, -0.5, 0.5), arpR: part(0.3, 0.5, 0.5), pad: pads, bass: k.gain(0.09, o), jingle: this.hoofs.node }
   }
   /** soft: Santa has landed, so no hooves. */
@@ -33,8 +33,8 @@ class Theme {
   private tone(n: Note, t: number) {
     const c = this.k.ctx, g = c.createGain(), pad = n.v === 'pad', f = 440 * 2 ** ((n.midi - 69) / 12), up = pad ? 0.9 : 0.06, down = pad ? 1.5 : 0.5, end = t + n.dur; g.connect(this.to[n.v])
     g.gain.setValueAtTime(0, t); for (let i = 1; i <= 6; i++) g.gain.linearRampToValueAtTime(n.vel * fadeAt(0, 1, i / 6), t + (up * i) / 6); g.gain.setValueAtTime(n.vel, Math.max(t + up, end - 0.05)); g.gain.setTargetAtTime(0, Math.max(t + up, end - 0.05), down / 4)
-    const r = 1.2 + this.k.rnd() * 2.6 // two strings a hair apart, never by the same amount, so that nothing throbs
-    for (const d of pad ? [-r, r] : [0]) { const o = c.createOscillator(); o.type = pad ? 'sawtooth' : 'triangle'; o.frequency.value = f; o.detune.value = d; o.connect(g); o.start(t); o.stop(end + down * 1.6); if (d >= 0) o.onended = () => g.disconnect() }
+    const strings: [cents: number, loud: number][] = pad ? [[0, 1], [2 + this.k.rnd() * 4, 0.42]] : [[0, 1]] // the second a hair apart and softer: warmth without a throb
+    strings.forEach(([cents, loud], i) => { const o = c.createOscillator(); o.type = pad ? 'sawtooth' : 'triangle'; o.frequency.value = f; o.detune.value = cents; o.connect(loud < 1 ? this.k.gain(loud, g) : g); o.start(t); o.stop(end + down * 1.6); if (!i) o.onended = () => g.disconnect() })
   }
   /** Works out one sound that will be needed soon. Returns false when there is nothing left to do. */
   warm(bars = 4) { for (let i = 0; i < bars; i++) for (const n of bar(this.n + i)) if (n.v !== 'pad' && n.v !== 'bass' && !this.k.has(this.key(n))) { this.wave(n); return true } return false }

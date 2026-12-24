@@ -4,13 +4,13 @@ import type { SceneApi, SceneCode } from './types'
 // Honk a danfo and the street answers. Three danfos on springs, one of them rolling in, stopping and driving on; a crowd that dances harder when something happens.
 
 /** Where the danfos stand (x, z, heading) and how they sound. The same numbers as DANFO in places/lagos.ts. */
-const BUS = [{ at: [-0.36, 0.12, 0.56], pitch: 1, name: 'danfo-1' }, { at: [0.66, 0.6, Math.PI + 0.04], pitch: 0.8, name: 'danfo-2' }, { at: [-0.74, -2.55, 0.08], pitch: 1.22, name: 'danfo-3' }]
+const BUS = [{ at: [-0.42, 0.14, 0.56], pitch: 1, name: 'danfo-1' }, { at: [0.66, 0.6, Math.PI + 0.04], pitch: 0.8, name: 'danfo-2' }, { at: [-0.74, -2.55, 0.08], pitch: 1.22, name: 'danfo-3' }]
 /** Dancers in the road: x, z, heading, size. The same numbers as DANCERS in places/lagos.ts. */
 const CROWD = [[-0.47, 1.22, 0.5, 1.82], [-0.13, 1.25, 0.15, 1.86], [0.18, 1.2, -0.5, 1.78], [-0.33, 1.55, 0.35, 1.8], [0, 1.6, -0.1, 1.84], [0.31, 1.53, -0.45, 1.86], [0.24, 0.36, 0.1, 1.76], [-0.62, 1.5, 0.9, 1.3]]
 const GONE = -99, BEAT = 1.75, ease = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }
 
 // ---------- the round of the rolling danfo: in from behind us, a stop for passengers, off round the corner
-const LOOP = 58, IN = 4, STOP = 12.5, GO = 42, OUT = 53
+const LOOP = 50, IN = 3, STOP = 11, GO = 36, OUT = 47
 const way = new THREE.CatmullRomCurve3(([[0.94, 7.6], [0.9, 5], [0.76, 2.6], [0.675, 1.3], [0.66, 0.6], [0.72, 0.28], [1.02, 0.07], [1.5, 0.04], [2.2, 0.05], [2.9, 0.0], [3.3, -0.4], [3.38, -1.4], [3.4, -2.6], [3.42, -4.2]] as [number, number][]).map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal')
 const total = way.getLength(), halt = (() => { let best = 0, d = 9; for (let i = 0; i <= 400; i++) { const p = way.getPointAt(i / 400), e = Math.hypot(p.x - 0.66, p.z - 0.6); if (e < d) { d = e; best = i / 400 } } return best * total })()
 /** Distance along the road, seconds after Santa arrived. The first round starts with the danfo already at its stop. */
@@ -44,8 +44,8 @@ const CROWD_POSE = /* glsl */ `
 const FLOOR_VS = 'attribute vec2 aQ; attribute float aK; varying vec2 q; varying float k; void main(){ q=aQ; k=aK; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }'
 const FLOOR_FS = `varying vec2 q; varying float k; uniform vec2 uGlow; ${TONE}
 float box(vec2 p,vec2 b,float r){ vec2 d=abs(p)-b; return length(max(d,0.))+min(max(d.x,d.y),0.)-r; }
-void main(){ if(k>.5){ gl_FragColor=vec4(0.,0.,0.,.55*smoothstep(1.,.15,length(q))); return; }
-  float sh=.72*smoothstep(.12,-.1,box(q,vec2(.15,.4),.04)); float a=q.y-.5; vec3 c=vec3(0.);
+void main(){ if(k>.5){ gl_FragColor=vec4(0.,0.,0.,.74*smoothstep(1.,.2,length(q))); return; }
+  float sh=.86*smoothstep(.14,-.1,box(q,vec2(.15,.4),.04)); float a=q.y-.5; vec3 c=vec3(0.);
   for(int i=0;i<2;i++){ float x=q.x+(i==0?.125:-.125); float w=.07+a*.34; c+=vec3(1.,.72,.38)*step(0.,a)*exp(-x*x/(w*w))*smoothstep(0.,.1,a)*exp(-a*2.6)*smoothstep(1.35,.8,a)*uGlow.x; }
   float r=length(vec2(q.x*.8,q.y+.6)); c+=vec3(1.,.1,.05)*smoothstep(.42,0.,r)*step(q.y,-.44)*uGlow.y; gl_FragColor=finish(c,sh); if(uDirect>.5) gl_FragColor=vec4(filmic(c)*.7,sh); }`
 
@@ -86,7 +86,7 @@ export const scene: SceneCode = {
       const move = new THREE.Vector4(), lamp = new THREE.Vector4(0.6, 0.6, 0, api.calm ? 0 : 1), glow = new THREE.Vector2(), g = new THREE.Group(), m = solidMaterial(L, { scale: 2, extra: BUS_EXTRA, pose: BUS_POSE, uniforms: { uMove: { value: move }, uLamp: { value: lamp }, uKind: { value: i }, uFill: { value: 0.1 } } }), o = new THREE.Mesh(bus.solid, m); mats.push(m); o.frustumCulled = false
       g.add(o, floorPiece([{ x: 0, z: 0.35, w: 0.85, l: 1.5, k: 0 }], glow)); g.position.set(q.at[0], 0, q.at[1]); g.rotation.y = q.at[2]; group.add(g); buses.push({ g, move, lamp, glow, y: 0, v: 0, roll: 0, rv: 0, pitch: 0, hold: 0, bright: 0, cool: 0, kick: 0, s: halt, sp: 0, here: true })
     })
-    if (folk) { const m = solidMaterial(L, { scale: 3, extra: CROWD_EXTRA, pose: CROWD_POSE, uniforms: { uAt: { value: CROWD.map(c => new THREE.Vector4(...(c as [number, number, number, number]))) }, uDance: dance, uFill: { value: 0.14 } } }), o = new THREE.Mesh(folk.solid, m); mats.push(m); o.frustumCulled = false; group.add(o, floorPiece(CROWD.map(([x, z, , s]) => ({ x, z, w: s * 0.05, l: s * 0.045, k: 1 })), new THREE.Vector2())) }
+    if (folk) { const m = solidMaterial(L, { scale: 3, extra: CROWD_EXTRA, pose: CROWD_POSE, uniforms: { uAt: { value: CROWD.map(c => new THREE.Vector4(...(c as [number, number, number, number]))) }, uDance: dance, uFill: { value: 0.14 } } }), o = new THREE.Mesh(folk.solid, m); mats.push(m); o.frustumCulled = false; group.add(o, floorPiece(CROWD.map(([x, z, , s]) => ({ x, z, w: s * 0.066, l: s * 0.056, k: 1 })), new THREE.Vector2())) }
     const h = api.place.meta.hot?.find(k => k.id === 'danfo-2'); home = h ? [...h.p] : null
   },
   update(dt, t, ms) {
@@ -104,7 +104,7 @@ export const scene: SceneCode = {
       // springs: up and down, and a roll from side to side
       for (let k = 0; k < 4; k++) { const e = d / 4; b.v += (-210 * b.y - 7.5 * b.v) * e; b.y += b.v * e; b.rv += (-150 * b.roll - 5.5 * b.rv) * e; b.roll += b.rv * e } if (b.y < -0.022) { b.y = -0.022; b.v = Math.abs(b.v) * 0.3 } b.pitch += (lean - b.pitch) * Math.min(1, d * 6)
       const idle = calm ? 0 : 0.0011 * Math.sin(t * 38 + i * 2) + 0.0016 * Math.sin(t * 2.3 + i * 4); b.move.x = b.y + idle; b.move.y = b.pitch - b.v * 0.035; b.move.z = b.roll * 0.55
-      b.lamp.x = 0.5 + b.bright * 0.9; b.lamp.y = 0.35 + brake * 0.45 + b.bright * 0.2; b.glow.set(0.2 + b.bright * 0.42, 0.05 + brake * 0.07)
+      b.lamp.x = 0.5 + b.bright * 0.9; b.lamp.y = 0.35 + brake * 0.45 + b.bright * 0.2; b.glow.set(0.55 + b.bright * 1.05, 0.12 + brake * 0.2)
     })
   },
   tap(id) {

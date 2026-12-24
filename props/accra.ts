@@ -1,0 +1,70 @@
+import * as THREE from 'three'
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import type { Geo, Kit, M, P2, P3 } from '../tools/kit.ts'
+// A Christmas hut of palm branches, as children in Ghana used to build: bamboo poles, woven fronds, a lantern, a shared bowl of rice, a drum and a dance.
+export const meta = { r: 0.9, h: 1.4, hot: [{ id: 'drum', label: 'Drummer', p: [-0.3, 0, 0.18], r: 0.15 }, { id: 'dancer', label: 'Dancer', p: [0.3, 0, 0.36], r: 0.14 }, { id: 'bowl', label: 'Shared supper', p: [0.0, 0, 0.0], r: 0.2 }] }
+const lat = (p: P2[], seg = 8): Geo => { const g = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0001), y)), seg); g.deleteAttribute('uv'); return g }
+const rod = (a: P3, b: P3, r0: number, r1 = r0, seg = 5): Geo => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), g = new THREE.CylinderGeometry(r1, r0, A.distanceTo(B), seg, 1, true); g.deleteAttribute('uv'); return g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2) }
+const gem = (r: number): Geo => { const g = mergeVertices(new THREE.OctahedronGeometry(r, 0).deleteAttribute('uv').deleteAttribute('normal')); g.computeVertexNormals(); return g }
+interface Folk { skin: string; top: string; low: string; hair: string; skirt?: boolean; sit?: boolean; bun?: boolean; hat?: string; shoes?: string; lean?: number; l?: [P3, P3]; r?: [P3, P3]; with?: () => void }
+/** A small person, 0.17 tall at s = 1. Arms are given as [elbow, hand]. */
+const folk = (k: Kit, x: number, y: number, z: number, ry: number, s: number, o: Folk) => k.in({ x, y, z, ry, s }, () => {
+  const m = (color: string): M => ({ color, grain: 0.1, vary: 0, anim: 'people' }), sk = m(o.skin), dy = o.sit ? -0.022 : 0
+  if (o.skirt && !o.sit) k.add(lat([[0.045, 0.022], [0.037, 0.05], [0.025, 0.08]], 9), m(o.low))
+  for (const e of [-1, 1]) {
+    if (o.sit) { k.add(rod([e * 0.015, 0.058, -0.004], [e * 0.018, 0.057, 0.05], 0.0165, 0.014), m(o.low)); k.add(rod([e * 0.018, 0.06, 0.047], [e * 0.018, 0.004, 0.052], 0.013, 0.0105), o.skirt ? sk : m(o.low)) } else k.add(rod([e * 0.0155, 0.004, 0], [e * 0.0155, 0.076, 0], 0.0115, 0.0148), o.skirt ? sk : m(o.low))
+    k.add(gem(0.0125), m(o.shoes ?? '#2a1c18'), { x: e * (o.sit ? 0.018 : 0.0155), y: 0.006, z: o.sit ? 0.059 : 0.007, sz: 1.55, sy: 0.62 })
+  }
+  k.in({ y: dy, rx: o.lean ?? 0 }, () => {
+    k.add(lat([[0.029, 0.066], [0.033, 0.088], [0.03, 0.117], [0.012, 0.131]], 9), m(o.top)); k.add(k.sphere(0.0232, 9, 7), sk, { y: 0.13 }); if (o.hat) { k.add(lat([[0.0268, -0.004], [0.0262, 0.01], [0.017, 0.022], [0, 0.0275]], 9), m(o.hat), { y: 0.156, rx: -0.12 }) } else k.add(k.dome(0.0268, 1, 9), m(o.hair), { y: 0.1535, z: -0.0015, rx: -0.42 }); if (o.bun) k.add(k.sphere(0.0135, 6, 5), m(o.hair), { y: 0.164, z: -0.018 })
+    for (const e of [-1, 1]) { k.add(gem(0.0028), m('#150d0c'), { x: e * 0.0085, y: 0.1555, z: 0.0222 }); const [el, h] = (e < 0 ? o.l : o.r) ?? [[e * 0.046, 0.094, 0.004], [e * 0.041, 0.066, 0.014]] as [P3, P3]; k.add(rod([e * 0.026, 0.119, 0], el, 0.0095, 0.0088), m(o.top)); k.add(rod(el, h, 0.0088, 0.0072), m(o.top)); k.add(gem(0.0098), sk, { x: h[0], y: h[1], z: h[2] }) }
+    k.add(gem(0.0038), m('#8e2f34'), { y: 0.1455, z: 0.0218, sx: 1.7, sy: 0.6 }); o.with?.()
+  })
+})
+export function build(k: Kit) {
+  const LEAF = ['#3f8f3a', '#4fa043', '#2f7a34', '#6aae48', '#7fae3e'], BAMBOO = { color: '#c9a552', grain: 0.3, vary: 0.08 }, ROPE = { color: '#b08a55', grain: 0.6 }
+  /** One palm branch laid from a to b: a bent rib with leaflets on both sides, tips hanging. side is the direction the leaflets spread. */
+  const branch = (a: P3, b: P3, side: P3, w: number, n: number, droop = 0.03, sag = 0.02) => {
+    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), S = new THREE.Vector3(...side).normalize(), l: P3[] = [], D = B.clone().sub(A).normalize(), at = (t: number) => { const p = A.clone().lerp(B, t); p.y -= sag * 4 * t * (1 - t) * 0.5 + droop * t * t; return p }
+    for (let i = 0; i < n; i++) for (const s of [-1, 1]) { const t = (i + (s > 0 ? 0.5 : 0)) / n, p = at(t), q = at(Math.min(1, t + 0.75 / n)), len = w * (0.55 + 0.6 * Math.sin(Math.PI * (0.15 + 0.75 * t))) * k.rnd(0.85, 1.15), e = p.clone().addScaledVector(S, s * len * 0.86).addScaledVector(D, len * k.rnd(0.45, 0.8)); e.y -= droop * k.rnd(0.4, 1.4) + len * 0.1; l.push(p.toArray() as P3, q.toArray() as P3, e.toArray() as P3) }
+    const m = { color: k.pick(LEAF), grain: 0.25, vary: 0.16, anim: 'sway' as const }; k.add(k.soup(l), m); k.add(rod(a, at(0.97).toArray() as P3, 0.0055, 0.002, 3), { ...m, color: '#8fae4a' })
+  }
+  const X = 0.47, Z0 = -0.4, Z1 = 0.2, HF = 0.66, HB = 0.58
+  // bare red earth, trodden smooth
+  { const n = 26, m = 11, pos: number[] = [], col: number[] = [], ix: number[] = []; for (let i = 0; i <= m; i++) for (let j = 0; j < n; j++) { const a = (j / n) * 6.2832, r = (i / m) * (0.86 + 0.05 * k.noise(Math.cos(a) * 2, Math.sin(a) * 2)), x = Math.sin(a) * r, z = Math.cos(a) * r; pos.push(x, 0.007 * (1 - (i / m) ** 4) + 0.003 * k.noise(x * 9, z * 9) - (i === m ? 0.012 : 0), z); const c = new THREE.Color('#b0542e').lerp(new THREE.Color('#8f4326'), 0.5 + 0.5 * k.noise(x * 6, z * 6)); col.push(c.r, c.g, c.b); if (i < m) { const p = i * n + j, q = i * n + ((j + 1) % n); ix.push(p, p + n, q, q, p + n, q + n) } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals(); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); k.add(g, { color: '#ffffff', grain: 0.5, vary: 0 }) }
+  // bamboo frame tied with rope
+  const pole = (a: P3, b: P3, r = 0.014) => { k.add(rod(a, b, r, r * 0.9, 7), BAMBOO); const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), n = Math.max(2, Math.round(A.distanceTo(B) / 0.14)); for (let i = 1; i < n; i++) { const p = A.clone().lerp(B, i / n), d = B.clone().sub(A).normalize().multiplyScalar(0.004); k.add(rod(p.clone().sub(d).toArray() as P3, p.clone().add(d).toArray() as P3, r * 1.18, r * 1.18, 7), { ...BAMBOO, color: '#a5853c' }) } }
+  for (const s of [-1, 1]) { pole([s * X, 0, Z1], [s * (X + 0.012), HF + 0.05, Z1 + 0.01], 0.0165); pole([s * X, 0, Z0], [s * X, HB + 0.04, Z0], 0.0165); pole([s * X, HF, Z1 + 0.03], [s * X, HB, Z0 - 0.04]); pole([s * X, 0.3, Z1], [s * X, 0.28, Z0], 0.01); for (const [y, z] of [[HF, Z1], [HB, Z0], [0.3, Z1]] as const) k.add(k.at(k.torus(0.019, 0.006, 8), { rx: Math.PI / 2 }), ROPE, { x: s * X, y: y - 0.004, z }) }
+  pole([-X - 0.07, HF, Z1], [X + 0.07, HF + 0.008, Z1]); pole([-X - 0.05, HB, Z0], [X + 0.05, HB, Z0]); pole([-X, 0.3, Z0], [X, 0.29, Z0], 0.01); pole([-X, HF - 0.03, -0.1], [X, HF - 0.03, -0.1], 0.01)
+  // roof: branches from back to front, tips hanging over the doorway like a fringe; a second layer across
+  for (let i = 0; i < 12; i++) { const x = -0.53 + i * 0.0965 + k.rnd(-0.015, 0.015); branch([x + k.rnd(-0.03, 0.03), HB + 0.035 + k.rnd(0.02), Z0 - 0.05], [x + k.rnd(-0.04, 0.04), HF + 0.03 + k.rnd(0.02), Z1 + 0.11], [1, 0.1, 0], 0.1, 15, 0.075, -0.05) }
+  for (let i = 0; i < 4; i++) for (const s of [-1, 1]) branch([-s * 0.1, HB + 0.075 + i * 0.022, Z0 + 0.06 + i * 0.15], [s * 0.66, HB + 0.03 + i * 0.022, Z0 + 0.06 + i * 0.15], [0, 0.1, 1], 0.095, 12, 0.07, -0.03)
+  for (let i = 0; i < 9; i++) { const x = -0.48 + i * 0.12; branch([x, HF + 0.035, Z1 + 0.02], [x + k.rnd(-0.03, 0.03), HF - 0.1 - k.rnd(0.05), Z1 + 0.09], [1, 0, 0], 0.06, 6, 0.02, 0) }
+  // three woven sides, with gaps that let the light out
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const z = Z0 + 0.03 + i * 0.104; branch([s * (X + 0.012 * (i % 2 ? 1 : -0.6)), 0.02, z], [s * (X + 0.012 * (i % 2 ? -0.4 : 1)), HB + 0.03, z + k.rnd(-0.03, 0.03)], [0, 0.15, 1], 0.075, 12, 0, 0) }
+  for (let i = 0; i < 9; i++) { const x = -0.43 + i * 0.1075; branch([x, 0.02, Z0 + (i % 2) * 0.014], [x + k.rnd(-0.03, 0.03), HB + 0.03, Z0 + ((i + 1) % 2) * 0.014], [1, 0.15, 0], 0.08, 12, 0, 0) }
+  // coloured bulbs round the doorway, a lantern under the roof
+  const cs = ['#ffb000', '#ff4d5e', '#1fcf7a', '#3fa0ff'], bulb = (x: number, y: number, z: number, i: number) => k.add(gem(0.0145), { color: cs[i % 4], emit: 0.95, anim: 'twinkle', vary: 0 }, { x, y, z }); let bi = 0
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) bulb(s * (X + 0.004 + 0.014 * Math.sin(i * 2.2)), 0.1 + i * 0.095, Z1 + 0.035, bi++); for (let j = 0; j < 3; j++) { const x0 = -X + (j * 2 * X) / 3, wire: P3[] = []; for (let i = 0; i <= 6; i++) { const t = i / 6, p: P3 = [x0 + (t * 2 * X) / 3, HF - 0.03 - 0.075 * 4 * t * (1 - t), Z1 + 0.12]; wire.push(p); if (i < 6) bulb(p[0] + 0.02, p[1] - 0.012, p[2], bi++) } for (let i = 0; i < 6; i += 2) k.add(rod(wire[i], wire[i + 2], 0.0022, 0.0022, 3), '#20242b') }
+  for (const [x, y, c] of [[-0.42, 0.48, '#ff8a5a'], [0.42, 0.48, '#5fdc9a'], [-0.18, 0.52, '#ffb84a'], [0.18, 0.52, '#ff7a7a']] as const) k.lamp(x, y, Z1 + 0.16, { color: c, power: 0.4, reach: 0.22 })
+  k.add(rod([0, HF - 0.03, -0.1], [0, 0.545, -0.1], 0.002, 0.002, 3), '#20242b'); k.add(lat([[0.024, 0], [0.032, 0.012], [0.032, 0.052], [0.02, 0.066]], 8), { color: '#ffc560', emit: 0.95, anim: 'flicker' }, { y: 0.475, z: -0.1 }); k.add(lat([[0.034, 0], [0.034, 0.008], [0.012, 0.028], [0, 0.03]], 8), { color: '#3a4048', metal: 0.5 }, { y: 0.537, z: -0.1 }); k.add(lat([[0.0, 0], [0.034, 0.002], [0.034, 0.01]], 8), { color: '#3a4048', metal: 0.5 }, { y: 0.466, z: -0.1 })
+  k.lamp(0, 0.47, -0.06, { color: '#ffb85a', power: 2.1, reach: 0.5 }); k.lamp(0, 0.33, 0.14, { color: '#ffc27a', power: 0.7, reach: 0.34 }); k.mist(0, 0.4, -0.08, 0.4, 0.1, '#ffb54a')
+
+  // ---- six children: a mat, stools, a bowl of rice, biscuits, a drum, a dance
+  for (let i = 0; i < 11; i++) k.add(k.box(0.05, 0.005, 0.36, 0), { color: i % 3 === 1 ? '#c8432f' : i % 3 ? '#e3c179' : '#d9ae5a', grain: 0.4 }, { x: -0.25 + i * 0.05, y: 0.008, z: -0.08 })
+  k.add(lat([[0.028, 0], [0.05, 0.012], [0.064, 0.036], [0.058, 0.036], [0.046, 0.02]], 14), { color: '#2f7fb8', grain: 0.1, metal: 0.2 }, { x: -0.03, y: 0.013, z: 0.0 }); k.add(k.dome(0.054, 0.5, 11), { color: '#e8823a', grain: 0.8 }, { x: -0.03, y: 0.038, z: 0.0 }); for (let i = 0; i < 9; i++) k.add(gem(0.0065), { color: i % 3 ? '#f0a04a' : '#4f9a3a' }, { x: -0.03 + k.rnd(-0.035, 0.035), y: 0.061, z: k.rnd(-0.03, 0.03) })
+  k.add(lat([[0.03, 0], [0.056, 0.008], [0.053, 0.01], [0, 0.005]], 12), { color: '#f2ead8', grain: 0.1 }, { x: 0.11, y: 0.013, z: 0.04 }); for (let i = 0; i < 6; i++) k.add(k.cyl(0.013, 0.013, 0.007, 7), { color: '#d99a4a', grain: 0.5 }, { x: 0.11 + Math.cos(i * 1.2) * 0.024, y: 0.02 + (i % 2) * 0.005, z: 0.04 + Math.sin(i * 1.2) * 0.024 })
+  const stool = (x: number, z: number, ry: number) => k.in({ x, z, ry }, () => { k.add(k.box(0.1, 0.014, 0.065, 0), { color: '#8a5230', grain: 0.4 }, { y: 0.054 }); k.add(k.box(0.05, 0.04, 0.035, 0), { color: '#6f4024', grain: 0.4 }, { y: 0.014 }); k.add(k.box(0.09, 0.013, 0.06, 0), { color: '#8a5230', grain: 0.4 }) })
+  const reach = (e: number): [P3, P3] => [[e * 0.044, 0.1, 0.024], [e * 0.024, 0.086, 0.054]], SK = ['#5a3521', '#6b4028', '#4a2b1c', '#7a4a2e']
+  const kid = (x: number, z: number, ry: number, s: number, o: Omit<Folk, 'sit' | 'shoes' | 'hair'>) => { stool(x, z, ry); folk(k, x, 0.004, z, ry, s, { ...o, sit: true, hair: '#17100e', shoes: '#c9803a' }) }
+  kid(-0.24, -0.16, 0.75, 1.5, { skin: SK[0], top: '#f2b52e', low: '#2f6fb0', r: reach(1) }); kid(0.0, -0.23, 0, 1.45, { skin: SK[1], top: '#e2465a', low: '#e2465a', skirt: true, bun: true, l: reach(-1) }); kid(0.24, -0.15, -0.7, 1.5, { skin: SK[2], top: '#35a37a', low: '#7a4a2a', l: reach(-1), r: [[0.05, 0.11, 0.02], [0.02, 0.135, 0.032]] })
+  folk(k, 0.27, 0.006, 0.09, -1.45, 1.35, { skin: SK[3], top: '#ff8a3a', low: '#2f8a8f', hair: '#17100e', sit: true, shoes: '#c9803a', bun: true, l: [[-0.044, 0.1, 0.02], [-0.016, 0.1, 0.046]] })
+  // the drummer stands at a waist-high drum with a skin top
+  k.in({ x: -0.3, y: 0.006, z: 0.24 }, () => { k.add(lat([[0.036, 0], [0.03, 0.02], [0.034, 0.05], [0.055, 0.1], [0.054, 0.14]], 12), { color: '#9a4a28', grain: 0.4 }); k.add(lat([[0.056, 0], [0.056, 0.006], [0, 0.009]], 12), { color: '#eedcb4', grain: 0.2 }, { y: 0.138 }); for (let i = 0; i < 8; i++) { const a = i * 0.785; k.add(rod([Math.sin(a) * 0.057, 0.138, Math.cos(a) * 0.057], [Math.sin(a) * 0.052, 0.088, Math.cos(a) * 0.052], 0.004, 0.003, 3), '#f0c050') } for (let i = 0; i < 6; i++) k.add(gem(0.009), { color: i % 2 ? '#ffb000' : '#1fae7a' }, { x: Math.sin(i * 1.047) * 0.046, y: 0.07, z: Math.cos(i * 1.047) * 0.046 }) })
+  folk(k, -0.41, 0.006, 0.2, 1.25, 1.6, { skin: SK[1], top: '#3f8fd8', low: '#e9d8b0', hair: '#17100e', shoes: '#c9803a', l: [[-0.046, 0.11, 0.03], [-0.016, 0.112, 0.066]], r: [[0.048, 0.118, 0.024], [0.022, 0.138, 0.056]], lean: 0.12 })
+  folk(k, 0.29, 0.02, 0.38, -0.5, 1.6, { skin: SK[0], top: '#ffd23a', low: '#e0366a', skirt: true, hair: '#17100e', bun: true, shoes: '#c9803a', l: [[-0.056, 0.128, 0.006], [-0.05, 0.172, 0.018]], r: [[0.058, 0.108, 0.01], [0.092, 0.13, 0.016]] })
+  // a palm tree beside the hut, tufts at its foot, sandals left at the mat
+  k.tree('palm', 0.62, -0.42, 0.84, 0, { leaf: '#3b8a42' }); k.foliage(22, i => { const a = 1.9 + (i / 22) * 2.6 + k.rnd(-0.1, 0.1), r = k.rnd(0.62, 0.8); return [Math.sin(a) * r, Math.cos(a) * r, 0, k.rnd(0.08, 0.15)] }, { kinds: ['tuft', 'bush', 'fern', 'flower'], leaf: ['#3a7a34', '#4f9040', '#6a9a3a'], blossom: ['#ff6a4a', '#ffd24a'] })
+  for (const [x, z, a] of [[0.07, 0.17, 0.3], [0.1, 0.175, 0.1], [-0.1, 0.18, -0.4], [-0.07, 0.19, -0.2]] as const) k.add(k.box(0.016, 0.006, 0.038, 0), { color: '#c9803a' }, { x, y: 0.008, z, ry: a })
+  k.lamp(0.36, 0.4, 0.62, { color: '#ffbe78', power: 0.6, reach: 0.36 }); k.lamp(-0.42, 0.4, 0.55, { color: '#ffbe78', power: 0.6, reach: 0.36 })
+}

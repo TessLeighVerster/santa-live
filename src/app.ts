@@ -4,7 +4,7 @@ import { Post } from './world/post'
 import { World, SLEIGH } from './world/world'
 import { DIVE_MS, Place, RISE_END } from './world/place'
 import { moonDir, sunDir } from './world/astro'
-import { ROUTE, VIAS, FLYPAST_MS, type RoutePoint } from './clock/clock'
+import { ROUTE, VIAS, FLYPAST_MS, santaAt, type RoutePoint } from './clock/clock'
 import { firstGuess, judge, TIERS, type Quality, type Tier } from './world/quality'
 
 /** Owns the canvas and the frame loop. Everything else hangs off onFrame. */
@@ -26,7 +26,7 @@ export class App {
     this.world.light.uDirect.value = q.post ? 0 : 1; this.renderer.setPixelRatio(Math.min(devicePixelRatio, q.dpr)); document.documentElement.dataset.quality = tier
     if (this.world.globe) this.applyWorld(); this.resize()
   }
-  private applyWorld() { this.world.globe.uniforms.uDetail.value = this.quality.detail; this.world.wantTiles = this.quality.tiles }
+  private applyWorld() { this.world.globe.uniforms.uDetail.value = this.quality.detail; if (this.tiled) this.world.wantTiles = this.quality.tiles }
   /** Set while filming: a 9:16 picture in the middle of the screen. */
   private box: { w: number; h: number } | null = null; private shoot: { via: RoutePoint; from: number; speed: number; start: number; done: () => void; each?: () => void } | null = null
   /** The landmark to film: the one he is passing, else the last one he passed, else the first. */
@@ -40,7 +40,11 @@ export class App {
   resize() {
     const w = this.box?.w ?? innerWidth, h = this.box?.h ?? innerHeight, p = this.renderer.getPixelRatio(), st = this.canvas.style; st.width = this.box ? `${w}px` : ''; st.height = this.box ? `${h}px` : ''; st.margin = this.box ? 'auto' : ''; this.renderer.setSize(w, h, false); this.post?.setSize(Math.round(w * p), Math.round(h * p)); this.world.cam.aspect = w / h; this.world.cam.updateProjectionMatrix(); if (this.world.globe) this.world.setPixels(h * p)
   }
-  async start() { await this.world.start(); this.world.globe.uniforms.uDetail.value = this.quality.detail; this.resize(); this.renderer.compile(this.world.scene, this.world.cam); requestAnimationFrame(this.loop); await this.world.sharper(); this.world.wantTiles = this.quality.tiles }
+  async start() { await this.world.start(); this.world.globe.uniforms.uDetail.value = this.quality.detail; this.resize(); this.renderer.compile(this.world.scene, this.world.cam); requestAnimationFrame(this.loop); if (!this.onGround()) await this.detail() }
+  private onGround() { const s = santaAt(this.time.now()); return !!s.stop && s.stopMs < 240000 }
+  private detailed = false; private tiled = false
+  /** The sharp Earth. Somebody who arrives during a stop gets the stop first, and this when he is about to leave. */
+  private async detail() { if (this.detailed) return; this.detailed = true; await this.world.sharper(); const s = santaAt(this.time.now()); if (s.next?.type === 'STOP' && s.nextMs < 180000) await new Promise(r => setTimeout(r, 25000)); this.tiled = true; this.world.wantTiles = this.quality.tiles }
   /** Loads a stop's scene ahead of time. Resolves to null when there is none (the globe view is then used). */
   loadPlace(p: RoutePoint): Promise<Place | null> {
     let q = this.places.get(p.id); if (!q) { const pl = new Place(p, import.meta.env.BASE_URL); q = pl.load().then(() => pl).catch(() => null); this.places.set(p.id, q); for (const [id, old] of this.places) if (this.places.size > 3 && id !== p.id && id !== this.place?.id) { this.places.delete(id); void old.then(o => o?.dispose()); break } } return q
@@ -49,7 +53,7 @@ export class App {
   /** Decides what is on screen from the time alone: globe, dive, or stop. */
   private direct(ms: number, dt: number) {
     const w = this.world, s = w.frame.state, i = s.from.index, ahead = s.stop ?? ROUTE.slice(i + 1).find(p => p.type === 'STOP')
-    if (ahead && (s.stop || ahead.t - ms < 25 * 60000) && this.asked !== ahead.id && document.body.dataset.sharp) { this.asked = ahead.id; this.wanted = null; void this.loadPlace(ahead).then(p => { if (this.asked === ahead.id) this.wanted = p }) }
+    if (ahead && (s.stop || ahead.t - ms < (this.t > 25 ? 12 : 3) * 60000) && this.asked !== ahead.id && document.body.dataset.sharp) { this.asked = ahead.id; this.wanted = null; void this.loadPlace(ahead).then(p => { if (this.asked === ahead.id) this.wanted = p }) }
     const pl = s.stop && this.wanted?.id === s.stop.id && !this.world.film && !this.world.cueing && this.time.speed() < 12 ? this.wanted : null
     let veil = 0, show = false; w.orbit = 0
     if (pl && s.stopMs < 299500) {
@@ -81,6 +85,7 @@ export class App {
     requestAnimationFrame(this.loop); if (this.hidden || document.hidden) { this.last = now; return }
     const raw = now - this.last; this.last = now; const dt = Math.min(0.1, raw / 1000); this.t += dt; let ms = this.time.now(); const sh = this.shoot
     if (sh) { if (!sh.start && (this.world.landmarkOf(sh.via) || (this.waited += dt) > 6)) { sh.start = now; this.waited = 0 } ms = sh.from + (sh.start ? (now - sh.start) * sh.speed : 0) }
+    if (!this.detailed && (this.frames & 63) === 63 && !this.onGround()) void this.detail()
     this.world.fast = !sh && this.time.speed() > 12; this.world.update(ms, dt, this.t); this.direct(ms, dt); for (const f of this.onFrame) f(ms, dt, this.t); this.render()
     if (sh?.start) { sh.each?.(); if (now - sh.start > 10000) sh.done() }
     // the first 60 smooth-running frames choose the picture quality

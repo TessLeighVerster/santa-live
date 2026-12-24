@@ -136,6 +136,11 @@ function scene(k: Kit) {
     k.lamp(-0.28, 0.08, 0.42, { power: 0.9, reach: 0.45, color: '#ffd9a8' }); k.lamp(0.28, 0.08, 0.42, { power: 0.9, reach: 0.45, color: '#ffd9a8' })
   })
 
+  // ---------- ivy, fig and pomegranate bushes on the slopes, under the walls and in the yards between the houses
+  const green = { leaf: ['#3f5f38', '#587543', '#2f5236', '#74804a'], blossom: ['#c8483a', '#e0a040', '#d890a8'] }
+  k.foliage(460, () => { const x = k.rnd(-3.7, 3.7), z = k.rnd(-0.95, 0.16), y = G(x, z); return Math.hypot(x, z) > 4 || y < 0.3 || y > crest(x) * 0.97 || k.noise(x * 2.2 + 1, z * 2.2) < -0.08 ? null : [x, z, y - 0.02, k.rnd(0.1, 0.22)] }, { ...green, kinds: ['bush', 'bush', 'tuft', 'tree'] })
+  k.foliage(420, () => { const x = k.rnd(-3.6, 3.6), z = k.rnd(0.2, 3.35), y = G(x, z); return Math.hypot(x, z) > 4 || y < 0.07 || Math.abs(x - 0.05) < 0.3 || (Math.abs(x + 1.4) < 0.95 && z > 1.4 && z < 3.0) || taken.some(t => Math.abs(t[0] - x) < t[2] / 2 + 0.04 && Math.abs(t[1] - z) < 0.24) || k.noise(x * 1.9, z * 1.9, 4) < -0.25 ? null : [x, z, y - 0.02, k.rnd(0.12, 0.24)] }, { ...green, kinds: ['bush', 'flower', 'tuft', 'tree'] })
+  k.foliage(70, () => { const x = k.rnd(-3.2, 3.2), z = k.rnd(3.0, 3.36); return G(x, z) < 0.05 || k.noise(x * 2.5, 3) < -0.1 ? null : [x, z, G(x, z) - 0.01, k.rnd(0.12, 0.22)] }, { ...green, kinds: ['bush', 'tuft', 'fern'] })
   // ---------- cypresses and bare winter trees, stairs with lanterns, and the cable car
   const cypress = (x: number, z: number, s: number) => k.add(k.lathe([[0.03, 0], [0.12, 0.12], [0.155, 0.5], [0.1, 1.0], [0.0, 1.45]], 6), { color: k.pick(['#2a5038', '#274a34', '#33583a']), grain: 1, anim: 'sway' }, { x, y: G(x, z) - 0.03, z, s, ry: k.rnd(6) })
   for (const [x, z, s] of [[-2.0, -0.42, 0.34], [-1.85, -0.38, 0.28], [-0.05, -0.36, 0.33], [0.1, -0.42, 0.26], [0.88, -0.3, 0.36], [1.75, -0.45, 0.32], [1.9, -0.38, 0.26], [-2.85, -0.1, 0.38], [2.85, -0.3, 0.36], [-0.38, 1.95, 0.36], [-0.3, 2.45, 0.3], [-0.34, 2.85, 0.28], [2.95, 1.9, 0.36], [-2.95, 1.9, 0.32]]) cypress(x, z, s)

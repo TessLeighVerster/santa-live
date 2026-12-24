@@ -74,14 +74,14 @@ function tower(k: Kit, w: number) {
     for (let i = 0; i < 7; i++) k.add(sheets(k, [strip([(i - 3) * 0.085, 2.4, z2 + 0.03], [(i - 3) * 0.085, 2.49, z2 + 0.03], 0.035, [0, 0, 1])]), PALE)
     k.add(k.extrude([[-0.13, 0], [0.13, 0], [0, 0.26]], 0.05), { color: '#7f8f9c', grain: 0.3, metal: 0.35 }, { y: h3 + 0.05, z: z2 - 0.03 }); k.add(k.soup([[-0.05, 0.03, 0.026], [0.05, 0.03, 0.026], [0, 0.15, 0.026]]), DARK, { y: h3 + 0.05, z: z2 - 0.03 })
     k.add(k.cone(0.045, 0.2, 4), { color: '#7f8f9c', metal: 0.35 }, { x: z2 - 0.01, y: h3 + 0.05, z: z2 - 0.01, ry: 0.785 })
-    k.lamp(0, 1.68, z + 0.2, { power: 0.75, reach: 0.42, color: '#ffb868' })
+    k.lamp(0, 1.68, z + 0.2, { power: 1.0, reach: 0.46, color: '#ffb868' })
   })
   band(k, w + 0.09, w + 0.09, h3, 0.055)
   // plated eight-sided spire, a cross on top
   const r = (w / 2) * 0.93, sp = 1.55
   k.add(k.cyl(0.012, r, sp, 8, true), { color: '#8797a5', grain: 0.25, metal: 0.4 }, { y: h3 + 0.05, ry: Math.PI / 8 }); for (let i = 1; i < 5; i++) { const t = i / 5.4; k.add(k.cyl(lerp(r, 0.012, t) + 0.004, lerp(r, 0.012, t) + 0.01, 0.014, 8, true), { color: '#667684', metal: 0.4 }, { y: h3 + 0.05 + sp * t, ry: Math.PI / 8 }) }
   const t = h3 + 0.05 + sp; k.add(beam(k, [0, t - 0.03, 0], [0, t + 0.3, 0], 0.026), { color: '#d8c9a0', metal: 0.3 }); k.add(beam(k, [-0.085, t + 0.19, 0], [0.085, t + 0.19, 0], 0.024), { color: '#d8c9a0', metal: 0.3 })
-  k.lamp(0, h3 + 0.18, w / 2 + 0.2, { power: 0.5, reach: 0.4, color: '#ffd09a' })
+  k.lamp(0, h3 + 0.18, w / 2 + 0.2, { power: 0.8, reach: 0.42, color: '#ffd09a' })
 }
 
 function square(k: Kit) {
@@ -93,7 +93,7 @@ function square(k: Kit) {
     return inChurch(x, z, 0.35) ? mix('#9b8a72', '#b19f84', n) : r > 2.9 && Math.abs(x) > 1.5 ? '#7a7064' : mix('#3d4048', '#4c4e54', n)
   } })
   // floodlights in the paving, low and close to the brick
-  for (const s of [-1, 1]) { k.lamp(s * 0.76, 0.16, 1.92, { power: 2, reach: 0.72, color: '#ffb35a' }); k.lamp(s * 1.5, 0.2, 0.7, { power: 1.5, reach: 0.62, color: '#ffb35a' }); for (const z of [-0.1, -1.7]) k.lamp(s * 1.45, 0.2, z, { power: 1.2, reach: 0.6, color: '#ffac55' }); k.lamp(s * 0.62, 1.95, 1.42, { power: 0.0, reach: 0.4 }) }
+  for (const s of [-1, 1]) { k.lamp(s * 0.76, 0.16, 1.92, { power: 2, reach: 0.72, color: '#ffb35a' }); k.lamp(s * 1.5, 0.2, 0.7, { power: 1.5, reach: 0.62, color: '#ffb35a' }); for (const z of [-0.1, -1.7]) k.lamp(s * 1.45, 0.2, z, { power: 1.2, reach: 0.6, color: '#ffac55' }) }
   k.lamp(0, 0.3, 1.95, { power: 1.6, reach: 0.65, color: '#ffbd6a' }); k.lamp(0, 1.02, 1.62, { power: 0.8, reach: 0.4, color: '#ffc070' }); k.lamp(0, 0.4, -3.1, { power: 1.2, reach: 0.6, color: '#ffac55' })
   // the garden: hedge ring, flower beds and the pale statue on its plinth
   for (let i = 0; i < 26; i++) { const a = (i / 26) * 6.283; if (Math.abs(Math.sin(a)) > 0.16) k.add(blob(k, 0.085, 0, 0.75), { color: '#2f6136', grain: 0.8, vary: 0.15 }, { x: Math.sin(a) * 1.0, y: 0.13, z: gz + Math.cos(a) * 0.8 }) }
@@ -115,6 +115,11 @@ function square(k: Kit) {
     if (z < 1.8 && Math.abs(x) < 1.35 || Math.hypot(x, z) > 4.1) continue; scooter(k, x, z, dir, i % 5 === 0)
   }
   for (const s of [-1, 1]) for (let i = 0; i < 6; i++) scooter(k, s * (2.42 + (i % 2) * 0.16), 1.5 - i * 0.7 + k.rnd(-0.12, 0.12), i % 2 ? 0 : Math.PI, i % 4 === 0)
+  // planted beds: ferns and ixora under the trees and along the walls, more flowers round the statue
+  const LEAF = ['#2f6a3a', '#3f7a3e', '#4f8a46', '#5d8a42'], BLOOM = ['#e8465a', '#f0b03e', '#e27aa8', '#f0e0c8']
+  k.foliage(112, () => { const s = k.pick([-1, 1]), z = k.rnd(-3.2, 2.9), x = s * (2.02 + k.rnd(-0.17, 0.17)); return Math.hypot(x, z) > 4 || k.noise(x, z * 1.9 + 3) < -0.25 ? null : [x, z, 0.04, k.rnd(0.12, 0.23)] }, { kinds: ['fern', 'bush', 'fern', 'flower', 'tuft'], leaf: LEAF, blossom: BLOOM })
+  k.foliage(56, () => { const s = k.pick([-1, 1]), z = k.rnd(-2.9, 1.15), x = s * k.rnd(1.37, 1.5); return k.noise(x * 3, z * 2.2) < -0.2 ? null : [x, z, 0.05, k.rnd(0.1, 0.17)] }, { kinds: ['flower', 'bush', 'fern'], leaf: LEAF, blossom: BLOOM })
+  k.foliage(40, () => { const a = k.rnd(6.283), q = k.rnd(0.32, 0.85); return [Math.sin(a) * q, gz + Math.cos(a) * q * 0.78, 0.08, k.rnd(0.08, 0.14)] }, { kinds: ['flower', 'tuft', 'flower'], leaf: LEAF, blossom: BLOOM })
   for (const s of [-1, 1]) { for (let i = 0; i < 5; i++) post(k, s * 2.28, 1.95 - i * 1.05, 0.06, 0.42, 0.55); post(k, s * 1.22, 3.45, 0.06, 0.4, 0.55); post(k, s * 0.5, 3.75, 0.06, 0.4, 0.5) }
 }
 
