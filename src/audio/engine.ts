@@ -1,7 +1,7 @@
 /** The sound machine. Loaded and built only after the visitor asks for sound. Works the same on a live or an offline context. */
 import type { Shot } from '../scenes/types'
 import { AMBIENCE, bed, voices, type Bed, type Kind } from './ambience'
-import { ambienceFor, recordingFor } from './credits'
+import { ambienceFor, recordingFor, takesOf } from './credits'
 import { ceiling, clamp, fadeAt, levelGain, room, type Rnd } from './dsp'
 import { Fader, Kit } from './kit'
 import { bar, BAR, nextDoor, type Note, type Voice } from './score'
@@ -13,6 +13,8 @@ const AHEAD = 1.1, SOFT = 0.5, THEME = 1.4, LOOP_IN = 0.5, LOOP_OUT = 3, LOOP_RE
 /** The limiter turns quiet sounds up by a fixed 1.465; this takes that back out. */
 const TRIM = 1 / 1.465
 const wait = () => new Promise<void>(r => setTimeout(r))
+/** Null when it is missing or cannot be read: then our own sound is used instead. */
+async function load(ctx: BaseAudioContext, url: string, signal?: AbortSignal): Promise<AudioBuffer | null> { try { const r = await fetch(url, { signal }); if (!r.ok) return null; return await ctx.decodeAudioData(await r.arrayBuffer()) } catch { return null } }
 
 /** Plays the tune, one bar at a time, a little ahead of the clock. */
 class Theme {
@@ -56,7 +58,7 @@ class Stop {
   }
   level(v: number, ms: number) { this.out.to(v, ms); this.wet.to(v, ms) }
   private synth(kind: Kind, v: number) { if (!this.dead) this.beds.push(bed(this.k, kind, this.air, this.haze, this.id, v)) }
-  private async load(file: string): Promise<AudioBuffer | null> { try { const r = await fetch(this.base + file, { signal: this.quit.signal }); if (!r.ok) return null; return await this.k.ctx.decodeAudioData(await r.arrayBuffer()) } catch { return null } }
+  private load(file: string) { return load(this.k.ctx, this.base + file, this.quit.signal) }
   /** A real recording of a place, overlapping itself for three seconds at each join. */
   private recorded(b: AudioBuffer, v: number): Bed {
     const vol = v * levelGain([b.getChannelData(0)], b.sampleRate, 0.02), lap = Math.min(3, b.duration / 3); let at = 0
@@ -88,7 +90,7 @@ class Stop {
 }
 
 export class Engine {
-  private kit: Kit; private master: Fader; private theme: Theme; private sum: GainNode; private shots: GainNode; private stop: Stop | null = null; private old: Stop[] = []; private id: string | null | undefined; private last = new Map<Shot, number>(); private busy = 0; private making: [Shot, Generator<void, Float32Array>] | null = null
+  private kit: Kit; private master: Fader; private theme: Theme; private sum: GainNode; private shots: GainNode; private stop: Stop | null = null; private old: Stop[] = []; private id: string | null | undefined; private last = new Map<Shot, number>(); private busy = 0; private making: [Shot, Generator<void, Float32Array>] | null = null; private laughs: AudioBuffer[] = []; private lastLaugh = -1; private hush: (() => void) | null = null
   constructor(private ctx: BaseAudioContext, private base: string, private layers: number[], rnd: Rnd = Math.random) {
     // everything -> master volume -> limiter -> ceiling -> speakers
     const top = ctx.createWaveShaper(); top.curve = ceiling(); top.connect(ctx.destination); const trim = ctx.createGain(); trim.gain.value = TRIM; trim.connect(top)
@@ -96,7 +98,10 @@ export class Engine {
     this.master = new Fader(ctx, lim, 1); this.sum = ctx.createGain(); this.sum.connect(this.master.node)
     const verb = ctx.createConvolver(), ir = room(ctx.sampleRate, 1.4), b = ctx.createBuffer(2, ir[0].length, ctx.sampleRate); b.getChannelData(0).set(ir[0]); b.getChannelData(1).set(ir[1]); verb.normalize = false; verb.buffer = b; const back = ctx.createGain(); back.gain.value = 0.5; verb.connect(back); back.connect(this.sum)
     this.kit = new Kit(ctx, verb, rnd); this.theme = new Theme(this.kit, this.sum); this.shots = this.kit.gain(1, this.sum); this.shots.connect(this.kit.gain(0.22, verb))
+    void this.record()
   }
+  /** Santa's laugh, spoken by a real person. One take after another, so that the music comes first; until one is here, the laugh made by code is used. */
+  private async record() { for (const c of takesOf('hoho')) { const b = await load(this.ctx, this.base + c.file); if (b) this.laughs.push(b) } }
   /** Gets the first notes ready in small steps, so that the picture does not stutter. */
   async ready() { for (let i = 0; i < 40 && this.theme.warm(1); i++) await wait() }
   level(v: number, ms: number) { this.master.to(v, ms) }
@@ -109,8 +114,15 @@ export class Engine {
   layer(i: number) { queueMicrotask(() => this.stop?.layer(i)) }
   /** o.pitch: 1 is normal, 1.2 higher, 0.8 lower. o.gain: 1 is normal. */
   shot(name: Shot, o: { pitch?: number; gain?: number } = {}) {
-    const now = this.ctx.currentTime; if (this.busy > 9 || now - (this.last.get(name) ?? -1) < 0.05) return; this.last.set(name, now); this.busy++
+    const now = this.ctx.currentTime; if (this.busy > 9 || now - (this.last.get(name) ?? -1) < 0.05) return; this.last.set(name, now); this.busy++; if (name === 'hoho') return this.laugh(o, now)
     const s = this.kit.play(this.wave(name), now, clamp(o.gain ?? 1, 0, 1.5), this.shots, clamp(o.pitch ?? 1, 0.4, 2.5) * (0.985 + this.kit.rnd() * 0.03)), done = s.onended; s.onended = e => { this.busy--; done?.call(s, e) }
+  }
+  /** Never the same take twice running, a little higher or lower each time, and never two at once: a new laugh takes over from the old one. */
+  private laugh(o: { pitch?: number; gain?: number }, now: number) {
+    const k = this.kit, n = this.laughs.length; let i = n ? Math.floor(k.rnd() * n) % n : -1; if (n > 1 && i === this.lastLaugh) i = (i + 1) % n; this.lastLaugh = i
+    this.hush?.(); const g = k.gain(1, this.shots), s = k.play(n ? this.laughs[i] : this.wave('hoho'), now, clamp(o.gain ?? 1, 0, 1.5), g, clamp(o.pitch ?? 1, 0.4, 2.5) * (0.97 + k.rnd() * 0.06)), done = s.onended
+    const hush = (this.hush = () => { g.gain.setTargetAtTime(0, this.ctx.currentTime, 0.04); s.stop(this.ctx.currentTime + 0.25) })
+    s.onended = e => { this.busy--; if (this.hush === hush) this.hush = null; done?.call(s, e); g.disconnect() }
   }
   private wave(name: Shot) {
     const key = 'shot-' + name, sr = shotRate(name, this.ctx.sampleRate); if (this.kit.has(key)) return this.kit.wave(key, () => new Float32Array(1))
@@ -120,7 +132,7 @@ export class Engine {
   private prepare() {
     for (const h of ['pink', 'brown'] as const) if (!this.kit.has(h)) return void this.kit.hiss(h)
     if (!this.kit.has('murmur') && this.kit.has('shot-bells')) return void voices(this.kit)
-    if (!this.making) { const n = SHOTS.find(x => !this.kit.has('shot-' + x)); if (!n) return; this.making = [n, shotSteps(n, shotRate(n, this.ctx.sampleRate))] }
+    if (!this.making) { const n = SHOTS.find(x => !this.kit.has('shot-' + x) && !(x === 'hoho' && this.laughs.length)); if (!n) return; this.making = [n, shotSteps(n, shotRate(n, this.ctx.sampleRate))] }
     const [name, g] = this.making, r = g.next(); if (r.done) { this.making = null; this.kit.keep('shot-' + name, this.kit.buffer(r.value, shotRate(name, this.ctx.sampleRate))) }
   }
   /** Call several times a second. */

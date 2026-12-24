@@ -40,6 +40,18 @@ export class App {
   get filming() { return !!this.shoot }
   /** Another moment to look at while the whole globe is open. His real position and the clock carry on. */
   at: number | null = null; private shown: number | null = null; private flash = 0
+  /** A city somebody is looking round, whether he has been there or not. Nobody pretends he is there: the scene is shown without him, and his real position carries on. */
+  visit: RoutePoint | null = null; private since0 = 0
+  private lookRound(p: RoutePoint, dt: number) {
+    const w = this.world; w.orbit = 0; if (this.asked !== 'v' + p.id) { this.asked = 'v' + p.id; this.wanted = null; this.since0 = 0; void this.loadPlace(p).then(q => { if (this.asked === 'v' + p.id) this.wanted = q }) }
+    const pl = this.wanted?.id === p.id && !w.film ? this.wanted : null; if (pl && !this.since0) this.since0 = performance.now(); const since = pl ? performance.now() - this.since0 : 0, cut = this.calm ? 250 : 750, show = !!pl && since > cut
+    if (show !== this.inPlace || (show && this.place !== pl)) { this.inPlace = show; this.place = show ? pl : null; w.scene.add(w.team.group); w.rig.reset(); w.rig.hand = null; if (pl) { pl.light.uSantaCol.value.setScalar(0); pl.light.uNoseCol.value.setScalar(0) } for (const f of this.onPlace) f(this.place) }
+    if (this.veil) this.veil.style.opacity = String(pl ? Math.min(1, Math.max(0, 1 - Math.abs(since - cut) / 700) * 1.2) : 0); if (!show || !pl) return
+    const ms = p.t + 60000; pl.setSky(moonDir(ms), sunDir(ms)); pl.pose(w.rig, 100000, this.t, w.cam.aspect, this.calm); const c = w.cam, near = this.calm ? 1 : 1 + 0.5 * Math.pow(1 - Math.min(1, (since - cut) / 2600), 3)
+    c.position.copy(pl.cam.pos).sub(pl.cam.look).multiplyScalar(near).add(pl.cam.look); c.up.set(0, 1, 0); c.lookAt(pl.cam.look); c.fov = pl.cam.fov; c.near = 0.05; c.updateProjectionMatrix(); c.updateMatrixWorld(); pl.light.uDirect.value = w.light.uDirect.value; pl.update(this.t, dt, c); w.focusDist = pl.cam.dist; w.focusK = 0.035
+  }
+  /** Go into a city, or with null come back out to the globe. */
+  goInto(p: RoutePoint | null) { if (this.visit === p) return; this.visit = p; this.asked = ''; this.wanted = null; this.entered = -1; this.since0 = 0; if (!p && this.inPlace) { this.flash = 1; this.inPlace = false; this.place = null; this.world.scene.add(this.world.team.group); this.world.team.group.scale.setScalar(SLEIGH); this.world.team.light = this.world.light; this.world.team.relight(); this.world.rig.reset(); for (const f of this.onPlace) f(null) } }
   resize() {
     const w = this.box?.w ?? innerWidth, h = this.box?.h ?? innerHeight, p = this.renderer.getPixelRatio(), st = this.canvas.style; st.width = this.box ? `${w}px` : ''; st.height = this.box ? `${h}px` : ''; st.margin = this.box ? 'auto' : ''; this.renderer.setSize(w, h, false); this.post?.setSize(Math.round(w * p), Math.round(h * p)); this.world.cam.aspect = w / h; this.world.cam.updateProjectionMatrix(); if (this.world.globe) this.world.setPixels(h * p)
   }
@@ -56,6 +68,7 @@ export class App {
   private wanted: Place | null = null; private asked = ''
   /** Decides what is on screen from the time alone: globe, dive, or stop. */
   private direct(ms: number, dt: number) {
+    if (this.visit) return this.lookRound(this.visit, dt)
     const w = this.world, s = w.frame.state, i = s.from.index, ahead = s.stop ?? ROUTE.slice(i + 1).find(p => p.type === 'STOP')
     if (ahead && !w.tour.on && (s.stop || ahead.t - ms < (this.t > 25 ? 12 : 3) * 60000) && this.asked !== ahead.id && document.body.dataset.sharp) { this.asked = ahead.id; this.wanted = null; void this.loadPlace(ahead).then(p => { if (this.asked === ahead.id) this.wanted = p }) }
     const pl = s.stop && this.wanted?.id === s.stop.id && !this.world.film && !this.world.cueing && !w.tour.on && w.tour.k < 0.02 && this.time.speed() < 12 ? this.wanted : null

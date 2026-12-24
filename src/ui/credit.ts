@@ -1,5 +1,5 @@
 /** Who made what. creditFor() is the short line shown at a stop while its recording plays; allCredits() is the full list. */
-import { CREDITS, isAmbience, recordingFor, type Credit } from '../audio/credits'
+import { CREDITS, isAmbience, isTake, recordingFor, type Credit } from '../audio/credits'
 import { ROUTE } from '../clock/clock'
 import { h } from './sheet'
 
@@ -9,7 +9,7 @@ const stopped = (t: string) => (/[.!?]$/.test(t.trim()) ? t.trim() : `${t.trim()
 /** Public domain needs no permission, but it still gets its link. */
 const licence = (c: Credit) => link(c.licenceUrl, c.licence, 'license')
 const line = (c: Credit, full = false) => {
-  const e = h('p', { class: 'credit' }, isAmbience(c) || PLACE.test(c.title) ? 'Sound: ' : 'Music: ', h('cite', {}, c.title.replace(PLACE, '')), ` by ${c.performer}`)
+  const e = h('p', { class: 'credit' }, isAmbience(c) || isTake(c) || PLACE.test(c.title) ? 'Sound: ' : 'Music: ', h('cite', {}, c.title.replace(PLACE, '')), ` by ${c.performer}`)
   if (full && c.place) e.append(`, ${c.place}`)
   e.append('. ', licence(c), '. ', link(c.source, 'Source'), '.'); if (c.changes) e.append(full ? ` Changes: ${stopped(c.changes)}` : ' Shortened.')
   return e

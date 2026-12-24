@@ -418,5 +418,47 @@
     "songRights": "No song: waves, insects and herons in the evening.",
     "changes": "Excerpt made into a loop, mono, levels matched, low rumble reduced",
     "checked": "2026-12-24"
+  },
+  {
+    "stop": "all",
+    "file": "audio/hoho.m4a",
+    "title": "Santa Claus, Oh Oh Oh #1",
+    "performer": "Joseph Sardin, BigSoundBank",
+    "place": "recorded in a studio",
+    "year": "2020",
+    "source": "https://bigsoundbank.com/santa-claus-oh-oh-oh-1-s2074.html",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "songRights": "A man's laugh, \"ho ho ho\", with no song or music in it.",
+    "changes": "Trimmed, breath and high notes raised slightly, level matched",
+    "checked": "2026-12-24"
+  },
+  {
+    "stop": "all",
+    "file": "audio/hoho-2.m4a",
+    "title": "Santa Claus, Oh Oh Oh #2",
+    "performer": "Joseph Sardin, BigSoundBank",
+    "place": "recorded in a studio",
+    "year": "2020",
+    "source": "https://bigsoundbank.com/santa-claus-oh-oh-oh-2-s2075.html",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "songRights": "A man's laugh, \"ho ho ho\", with no song or music in it.",
+    "changes": "Excerpt, breath and high notes raised slightly, level matched",
+    "checked": "2026-12-24"
+  },
+  {
+    "stop": "all",
+    "file": "audio/hoho-3.m4a",
+    "title": "Santa Claus, Oh Oh Oh #3",
+    "performer": "Joseph Sardin, BigSoundBank",
+    "place": "recorded in a studio",
+    "year": "2020",
+    "source": "https://bigsoundbank.com/santa-claus-oh-oh-oh-3-s2076.html",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "songRights": "A man's laugh, \"ho ho ho\", with no song or music in it.",
+    "changes": "Excerpt, breath and high notes raised slightly, level matched",
+    "checked": "2026-12-24"
   }
 ]

@@ -1,5 +1,6 @@
 import { LANDED_MS, TAKEOFF_MS, type RoutePoint, type SantaState } from './clock'
 import { overAt, overNext } from './over'
+import { clockBelow, offsetBelow, stateAt } from './below'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -32,8 +33,13 @@ export const withThe = (p: RoutePoint) => (p.the ? 'the ' : '') + p.name
 export const fullName = (p: RoutePoint) => (p.country ? `${p.name}, ${p.country}` : p.name)
 
 /** third: a small extra, such as the local time or the next country. */
-export interface Status { line: string; detail: string; third?: string }
+export interface Status { line: string; detail: string; third?: string; /** The clock below him while he flies. */ clock?: string }
 const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
+
+/** "Kerala, India", or only the country or sea where a province would say nothing. */
+export function placeAt(ms: number): string { const over = overAt(ms), st = stateAt(ms); return st && !over.includes(st) && !/^the .*(Sea|Ocean|Bay|Gulf|Strait|Channel)/i.test(over) ? `${st}, ${over}` : over }
+/** The time on the clocks below him. He travels with midnight, so it says when that is near. */
+export function clockWords(ms: number): string { const m = ((((ms / 60000 + offsetBelow(ms)) % 1440) + 1440) % 1440); return `Local time ${clockBelow(ms)}${m >= 1380 ? ', nearly midnight' : m < 1 ? ', exactly midnight' : m < 60 ? ', just past midnight' : ''}` }
 
 /** The status line. The same words feed the screen reader description. */
 export function statusWords(s: SantaState): Status {
@@ -46,9 +52,9 @@ export function statusWords(s: SantaState): Status {
     if (s.stopMs < TAKEOFF_MS) return { line: `Santa has landed in ${s.stop.name}`, detail: `Takes off in ${countdown(TAKEOFF_MS - s.stopMs)} ${to}`, third }
     return { line: `Santa is taking off from ${s.stop.name}`, detail: end ? 'Next, home to the North Pole' : `Next, ${fullName(s.next!)} in ${countdown(s.nextMs)}`, third }
   }
-  const over = overAt(now), n = overNext(now), third = n && n.t < s.next!.t ? `${cap(n.name)} in ${countdown(n.t - now)}` : undefined, lands = end ? `Home in ${countdown(s.nextMs)}` : `Lands in ${fullName(s.next!)} in ${countdown(s.nextMs)}`
-  if (s.passing) return { line: `Passing ${withThe(s.passing)}`, detail: lands, third: `Over ${over}` }
-  return { line: `Santa is flying ${end ? 'home ' : ''}over ${over}`, detail: lands, third }
+  const over = overAt(now), place = placeAt(now), clock = clockWords(now), n = overNext(now), third = n && n.t < s.next!.t ? `${cap(n.name)} in ${countdown(n.t - now)}` : undefined, lands = end ? `Home in ${countdown(s.nextMs)}` : `Lands in ${fullName(s.next!)} in ${countdown(s.nextMs)}`
+  if (s.passing) return { line: `Passing ${withThe(s.passing)}`, detail: lands, third: `Over ${over}`, clock }
+  return { line: `Santa is flying ${end ? 'home ' : ''}over ${place}`, detail: lands, third, clock }
 }
 
 const OCEANS = (lat: number, lon: number) => `${Math.abs(lat).toFixed(0)}° ${lat < 0 ? 'south' : 'north'}, ${Math.abs(lon).toFixed(0)}° ${lon < 0 ? 'west' : 'east'}`

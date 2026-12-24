@@ -1,12 +1,12 @@
 import * as THREE from 'three'
-import { ROUTE, FLYPAST_MS, HOME, STOP_MS, type RoutePoint } from '../clock/clock'
+import { ROUTE, FLYPAST_MS, HOME, STOP_MS, latLonToVec, type RoutePoint } from '../clock/clock'
 import { fetchMini, makeLight, makeMini, TONE, type Mini } from './mini'
 import { Globe, R } from './globe'
 import { frameAt, makeTrail, type Frame } from './path'
 import { sunDir, moonDir } from './astro'
 import { Team } from './team'
 import { Rig } from './rig'
-import { makeBorders } from './borders-mesh'
+import { makeBorders, makeLines } from './borders-mesh'
 
 const ease = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c) }
 export const SLEIGH = 0.52
@@ -23,7 +23,7 @@ export class World {
   orbit = 0; flypast = 0; private step = 0; focusDist = 6; focusK = 0.05; wantTiles = 0
   /** The whole globe: where we stand above it, how high, and how far we have moved out there (0 to 1). */
   tour = { on: false, follow: true, moving: false, v: new THREE.Vector3(0, 0, 1), to: new THREE.Vector3(0, 0, 1), alt: 300, toAlt: 300, k: 0 }
-  borders: THREE.Mesh | null = null
+  borders: THREE.Mesh | null = null; states: THREE.Mesh | null = null; midnight: THREE.Mesh | null = null
   /** Lets the "film" button and the test page force a view. */
   film = false
   /** The replay runs too fast for fly-pasts and stops: he only flies. */
@@ -37,6 +37,16 @@ export class World {
     this.globe = new Globe(this.light, T, { day: d, night: n, cloud: c }); this.scene.add(this.globe.group)
   }
   async lines() { if (this.borders) return; this.borders = await makeBorders(this.base + 'tex/borders.bin', this.light); this.scene.add(this.borders) }
+  /** Provinces and states, finer than the countries, and the line where it is midnight. */
+  async regions() {
+    if (this.states) return; const m = (this.states = await makeBorders(this.base + 'tex/states.bin', this.light)), u = (m.material as THREE.ShaderMaterial).uniforms; u.uWide.value = 0.85; u.uCol.value.setRGB(1.5, 1.7, 2); this.scene.add(m)
+    this.midnight = makeLines(new Float32Array(156 * 6), this.light); const v = (this.midnight.material as THREE.ShaderMaterial).uniforms; v.uWide.value = 1.7; v.uCol.value.setRGB(1.5, 1.75, 2.3); this.midnight.visible = false; this.scene.add(this.midnight)
+  }
+  private midLon = 999
+  private midnightAt(ms: number, show: number) {
+    const m = this.midnight; if (!m) return; m.visible = show > 0.01; if (!m.visible) return; const u = (m.material as THREE.ShaderMaterial).uniforms; u.uShow.value = show; u.uHigh.value = 1; u.uLift.value = 1.003; (u.uSize.value as THREE.Vector2).set(innerWidth, innerHeight)
+    const lon = (24 - (ms / 3600000) % 24) * 15; if (Math.abs(lon - this.midLon) < 0.05) return; this.midLon = lon; const b = (m.geometry.getAttribute('aA') as THREE.InterleavedBufferAttribute).data, a = b.array as Float32Array; for (let i = 0; i < 156; i++) for (const e of [0, 1]) { const p = latLonToVec(-78 + i + e, lon); for (let k = 0; k < 3; k++) a[i * 6 + e * 3 + k] = p[k] * R } b.needsUpdate = true
+  }
   async sharper() { const T = this.base + 'tex/', [d, n] = await Promise.all([tex(T + 'day-4k.webp', true), tex(T + 'night-4k.webp', false)]); const o = this.globe.uniforms, od = o.uDay.value, on = o.uNight.value; this.globe.setBase(d, n); od.dispose(); on.dispose() }
   /** Landmarks: the last one, this one and the next two. The nearest in time comes first; the others wait until the page has settled, so the first visit stays light. */
   private wantLandmarks(ms: number) {
@@ -107,7 +117,9 @@ export class World {
     }
     if (this.cue) { const c = this.cue; c.t += dt; const e = ease(c.t / 1.6) * ease((6.5 - c.t) / 1.6), n = new THREE.Vector3(0, 1, 0).addScaledVector(c.v, -c.v.y).normalize(), o = c.v.clone().multiplyScalar(R + 24).addScaledVector(n, -22), a = pos.clone().normalize(), b = o.clone().normalize(), q = a.lerp(b, e).normalize(), hop = Math.sin(Math.PI * Math.min(1, e)) * Math.min(120, a.distanceTo(b) * 60 + pos.distanceTo(o) * 0.35); pos.copy(q).multiplyScalar(THREE.MathUtils.lerp(pos.length(), o.length(), e) + (e < 1 ? hop : 0)); look.lerp(c.v.clone().multiplyScalar(R), e); upv.lerp(n, e).normalize(); if (c.t > 6.5) this.cue = null }
     this.cam.position.copy(pos); this.cam.up.copy(upv); this.cam.lookAt(look); this.cam.fov = fov; const dc = pos.length() - R; this.cam.near = Math.max(0.12, Math.min(20, dc * 0.04)); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld()
-    if (this.borders) { const b = (this.borders.material as THREE.ShaderMaterial).uniforms, hi = ease((dc - 26) / 70); b.uHigh.value = hi; b.uLift.value = 1.0004 + hi * 0.0016; b.uShow.value = Math.min(1, b.uShow.value + dt * 0.6); (b.uSize.value as THREE.Vector2).set(innerWidth, innerHeight); this.borders.visible = !this.film }
+    if (this.borders) { const b = (this.borders.material as THREE.ShaderMaterial).uniforms, hi = ease((dc - 26) / 70); b.uHigh.value = hi; b.uLift.value = 1.0004 + hi * 0.0016; b.uShow.value = Math.min(1, b.uShow.value + dt * 0.6); (b.uSize.value as THREE.Vector2).set(innerWidth, innerHeight); this.borders.visible = !this.film
+      if (this.states) { const c = (this.states.material as THREE.ShaderMaterial).uniforms, near = 1 - ease((dc - 40) / 60); c.uHigh.value = hi; c.uLift.value = b.uLift.value; c.uSize.value.copy(b.uSize.value); c.uShow.value += (near * 0.8 - c.uShow.value) * Math.min(1, dt * 2); this.states.visible = !this.film && c.uShow.value > 0.02 } }
+    this.midnightAt(ms, this.film ? 0 : tk)
     this.focusDist = pos.distanceTo(T.position); g.uClear.value = Math.max(0, 1 - dc / 60); this.firstView = false
     if (this.wantTiles && this.orbit < 0.2) this.globe.sharpen(f.up, this.wantTiles, tileTex)
   }
@@ -118,7 +130,7 @@ export class World {
   setNoseGlow(k: number) { (this.puffs.material as THREE.ShaderMaterial).uniforms.uRed.value = k; if (k > 0) this.light.uNoseCol.value.multiplyScalar(1 + k * 6) }
   /** Sets up the picture behind a city card: the city in the middle, the golden trail, and the sleigh large enough to see. */
   poseCard(ms: number, city: [number, number, number], aspect: number) {
-    const tk0 = this.tour.k, on0 = this.tour.on; this.tour.k = 0; this.tour.on = false; this.update(ms, 0, this.light.uTime.value); this.tour.k = tk0; this.tour.on = on0; if (this.borders) this.borders.visible = false; const f = this.frame, v = new THREE.Vector3(...city), s = f.up.clone(), ang = v.angleTo(s), tall = aspect < 0.8, sq = !tall && aspect < 1.2
+    const tk0 = this.tour.k, on0 = this.tour.on; this.tour.k = 0; this.tour.on = false; this.update(ms, 0, this.light.uTime.value); this.tour.k = tk0; this.tour.on = on0; for (const m of [this.borders, this.states, this.midnight]) if (m) m.visible = false; const f = this.frame, v = new THREE.Vector3(...city), s = f.up.clone(), ang = v.angleTo(s), tall = aspect < 0.8, sq = !tall && aspect < 1.2
     // at his closest the city is straight out to one side: stand behind it and look across at him
     const lm = ang < 0.02 && !this.bare ? this.landmarkOf(f.state.stop ?? f.state.passing ?? f.state.from) : undefined, side = lm ? lm.view.clone() : ang < 0.004 ? f.right.clone() : v.clone().addScaledVector(s, -v.dot(s)).normalize(); side.addScaledVector(s, -side.dot(s)).normalize()
     const gap = ang * R, back = (tall ? 21 : sq ? 18 : 16) + gap * 0.35, a = (gap + back) / R, cu = s.clone().multiplyScalar(Math.cos(a)).addScaledVector(side, Math.sin(a)), high = 5.2 + gap * 0.3 + back * (sq ? 0.24 : tall ? 0.18 : 0.12)

@@ -33,6 +33,7 @@ export class Play {
   // ---------- taps
   tap(x: number, y: number) {
     this.idle = 0; const near = (p: THREE.Vector3, r: number) => { const s = this.screen(p); return s.ok && Math.hypot(s.x - x, s.y - y) < r }, big = Math.max(34, 1.1 * this.unit() * innerHeight / (2 * this.cam.position.distanceTo(this.T.group.position) * Math.tan(this.cam.fov * Math.PI / 360)))
+    if (this.app.visit) { const id = this.app.inPlace && this.app.place?.pick(x, y, this.cam); if (id) this.hot(id); return }
     if (this.app.inPlace && this.app.place) { const id = this.app.place.pick(x, y, this.cam); const s = this.screen(this.at(0, 1, 0)); if (id && Math.hypot(s.x - x, s.y - y) > big * 0.5) { this.hot(id); return } }
     if (this.penguin && near(this.at(0, 0.7, -1.35), big * 0.4) && this.behind()) { this.flap = 1; this.sound.api.shot('chime', { pitch: 1.6 }); this.say('A penguin is riding on the back of the sleigh.'); return }
     if (near(this.at(0, 0.95, 0), big)) { this.santa(); return }
@@ -104,6 +105,7 @@ export class Play {
     if (this.bubbleT > 0 && (this.bubbleT -= dt) <= 0) this.bubble.className = ''
     // waving, and nodding off
     this.wave = Math.max(0, this.wave - dt); T.setArm(ease(this.wave / 0.5) * ease((2.4 - this.wave) / 0.35), calm ? 0 : t); this.idle += dt; const flying = !this.app.inPlace
+    if (this.app.visit) { this.idle = 0; this.asleep = 0; this.wave = 0; this.bubble.className = '' }
     if (this.idle > 30 && this.asleep === 0 && !document.querySelector('dialog')) { this.asleep = 0.001; this.sound.api.shot('snore') }
     if (this.asleep > 0) { this.asleep += dt; if (this.asleep > 8 && this.asleep - dt <= 8) { this.react(1, 'nudge', false); this.sound.api.shot('bells') } if (this.asleep > 9) { this.asleep = 0; this.idle = -45; this.wave = 1.6; this.speak(this.at(0, 2.2, 0), 'Oh! Ho ho!') } else if (Math.floor(this.asleep / 2.6) !== Math.floor((this.asleep - dt) / 2.6)) this.speak(this.at(0.1, 1.8, 0), 'z z z') }
     const doze = this.asleep > 0 ? ease(this.asleep / 2) : 0; T.santa.rotation.x += ((doze * 0.42 + (calm ? 0 : Math.sin(t * 1.3) * 0.02)) - T.santa.rotation.x) * Math.min(1, dt * 4); void flying
@@ -121,10 +123,10 @@ export class Play {
     for (const b of this.balls) { b.t += dt / (b.back ? 0.75 : 0.62); const e = Math.min(1, b.t); if (b.back) b.to.copy(this.cam.position); b.m.position.copy(b.from).lerp(b.to, e).addScaledVector(this.up(), Math.sin(Math.PI * e) * this.unit() * 0.9); if (b.t >= 1) { b.m.removeFromParent(); (b.m.material as THREE.Material).dispose(); if (b.back) this.splat(); else { this.burst.fire(b.to, this.up(), { colors: ['#dfe9f2', '#b8cfe2'], speed: this.unit() * 1.6, size: this.unit() * 0.07, n: 30, life: 0.8, bright: 0.7 }); this.sound.api.shot('splat', { gain: 0.6 }); if (b.hit) { this.wave = 1.2; setTimeout(() => { const m = b.m.clone(); m.material = (b.m.material as THREE.ShaderMaterial).clone(); (m.material as THREE.ShaderMaterial).uniforms.uDirect = this.app.world.light.uDirect; m.position.copy(this.at(-0.3, 1.3, 0.2)); this.scene.add(m); this.balls.push({ m, from: m.position.clone(), to: this.cam.position.clone(), t: 0, back: true, hit: false }); this.speak(this.at(0, 2.2, 0), 'Got you!'); this.say('Santa throws a snowball back. Splat, right on your screen.') }, 420) } } } } this.balls = this.balls.filter(b => b.t < 1)
     // snow, wherever you are
     if (this.snowing > 0) { this.snowing -= dt; if (!this.snow) { this.snow = makeFlakes(this.app.inPlace && this.app.place ? this.app.place.light : this.app.world.light, 5, 1500, 2.3); this.scene.add(this.snow) } const S = this.snow; (S.material as THREE.ShaderMaterial).uniforms.uAmount.value = ease(this.snowing / 2) * ease((14 - this.snowing) / 1.5); const up = this.up(); S.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up); S.position.copy(this.cam.position).addScaledVector(up, -2.8); (S.material as THREE.ShaderMaterial).uniforms.uPx.value = this.app.renderer.domElement.height / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); if (this.snowing <= 0) { S.removeFromParent(); this.snow = null } }
-    this.code?.update?.(dt, t, this.app.world.frame.state.stopMs); void ms
+    this.code?.update?.(dt, t, this.app.visit ? 60000 + (t * 1000) % 200000 : this.app.world.frame.state.stopMs); void ms
     // wheels down, and up again
     const st = this.app.world.frame.state, now = st.stop ? st.stopMs : -1, was = this.before; this.before = now; const past = (at: number) => was >= 0 && was < at && now >= at && now - was < 2500
-    if (this.app.inPlace && st.stop) {
+    if (this.app.inPlace && st.stop && !this.app.visit) {
       if (past(LANDED_MS)) { for (const z of [-0.6, 1.4, 3.6]) this.burst.fire(this.at(0, 0.05, z), this.up(), { colors: ['#fff3d6', '#ffd58a', '#cfe3f7'], speed: this.unit() * 1.7, size: this.unit() * 0.055, n: 34, life: 1.5, fall: this.unit() * 0.7, bright: 1.6 }); this.wave = 2.4; this.speak(this.at(0, 2.2, 0), 'Ho ho ho!'); this.say(`Touchdown in ${st.stop.name}!`); this.sound.api.shot('bells'); setTimeout(() => this.sound.api.shot('hoho'), 500) }
       if (past(TAKEOFF_MS)) { this.say(st.next?.type === 'END' ? 'Up, up and home to the North Pole!' : `Up, up and away to ${fullName(st.next!)}!`); this.sound.api.shot('bells'); this.sound.api.shot('whoosh') }
     }
