@@ -1,0 +1,110 @@
+{
+  "id": "port-moresby",
+  "facts": [
+    {
+      "text": "In Port Moresby, people gather on warm December evenings to sing Christmas carols by candlelight.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "City residents flock to attend Ela Beach carols",
+          "publisher": "The National (Papua New Guinea)",
+          "url": "https://www.thenational.com.pg/city-residents-flock-to-attend-ela-beach-carols/",
+          "quote": "CHRISTMAS Carols by Candlelight at Ela Beach on Sunday night was a big successes, with a large crowd turning up for the event",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Events & Happenings in Port Moresby (December 2026)",
+          "publisher": "National Capital District Commission",
+          "url": "https://www.ncdc.gov.pg/events",
+          "quote": "Join us at the Crown Hotel Lobby for a magical evening of Carols by Candlelight.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Candles light up Christmas in POM's Unagi Park",
+          "publisher": "The National (Papua New Guinea)",
+          "url": "https://www.thenational.com.pg/?p=4210",
+          "quote": "NCD residents flocked to the oval in a show of the true spirit of Christmas to share in the night’s celebrations",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "At Christmas time, the city council decorates Port Moresby, the capital of Papua New Guinea, with bright Christmas lights.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "POM's Christmas decorations wow crowds",
+          "publisher": "The National (Papua New Guinea)",
+          "url": "https://www.thenational.com.pg/?p=3790",
+          "quote": "CHILDREN and parents packed the Unagi Park in Port Moresby last Friday evening to witness the launching of this year’s Christmas lights show.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas Lights (public notice)",
+          "publisher": "National Capital District Commission",
+          "url": "https://www.ncdc.gov.pg/notices/christmas-lights.html",
+          "quote": "National Capital District Commission is decorating Port Moresby with beautiful Christmas lights!",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Meri Krismas",
+    "language": "Tok Pisin",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Papua Niugini Tok Pisin Language Guide 2026",
+        "publisher": "New Zealand Ministry for Pacific Peoples",
+        "url": "https://www.mpp.govt.nz/assets/2026-pacific-language-week-assets/Papua-New-Guinea-Pidgin-Language-Week/2026-MPP-Pacific-Language-Guide-PNG-Tok-Pisin.pdf",
+        "quote": "Meri Krismas",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Meri Krismas",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFB13D",
+    "#FF4F5E",
+    "#23C4A8"
+  ],
+  "scene": {
+    "ground": "beach",
+    "season": "tropical",
+    "houses": "tin-roof",
+    "houseColours": [
+      "#C9B48E",
+      "#7FA8A3",
+      "#D98E5F",
+      "#E8E0CB",
+      "#8FA3B5"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "candles",
+      "string-lights"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Candlelight choir on the beach",
+      "describe": "A group of 20 to 30 people of all ages standing and sitting in loose half-circles on pale sand, facing a small choir in matching bright shirts (red, yellow and green). Nearly everyone holds one slim white candle, about 20 cm long, pushed through a round paper collar that glows like a tiny lampshade and catches the drips. The flames make a carpet of small warm dots at chest height and light faces from below. A few children sit in front on woven string bags and mats. Behind them is calm, dark sea with long gold reflections, and at the end of the beach a cluster of small houses with corrugated tin roofs standing on thin wooden stilts over the water, joined by plank walkways, with a few lit windows. Tall coconut palms frame the scene, one wound with coloured fairy lights."
+    }
+  },
+  "ambience": [
+    "sea",
+    "crowd",
+    "crickets"
+  ]
+}

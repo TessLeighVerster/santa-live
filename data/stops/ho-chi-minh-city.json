@@ -1,0 +1,132 @@
+{
+  "id": "ho-chi-minh-city",
+  "facts": [
+    {
+      "text": "On Phạm Thế Hiển Street, many Catholic families build a model of the Christmas stable in a cave outside their home and light it with coloured lights.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Giáng sinh ở xóm đạo lớn nhất TP.HCM",
+          "publisher": "Znews",
+          "url": "https://znews.vn/giang-sinh-o-xom-dao-lon-nhat-tphcm-post1450614.html",
+          "quote": "khu vực đường Phạm Thế Hiển luôn rực rỡ vì các gia đình theo đạo không tiếc công sức trang trí hang đá, đèn đủ sắc màu trước nhà",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Đón Giáng sinh trong hẻm Sài Gòn",
+          "publisher": "VnExpress",
+          "url": "https://vnexpress.net/don-giang-sinh-trong-hem-sai-gon-4210466.html",
+          "quote": "việc trang trí đèn, làm hang đá là hoạt động thường niên của giáo dân tại đây để đón Giáng sinh và năm mới",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Vietnamese flock to streets to celebrate Christmas",
+          "publisher": "VnExpress International",
+          "url": "https://e.vnexpress.net/photo/news/vietnamese-flock-to-streets-to-celebrate-christmas-4831656.html",
+          "quote": "Along Pham The Hien Street, many households decorate their homes with nativity scenes, attracting visitors for photo opportunities.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Christmas Eve, many families here ride into the city centre on motorbikes to see the lights, and the streets around the cathedral fill up.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Hanoi and Ho Chi Minh City glow in Christmas colors",
+          "publisher": "VietNamNet Global",
+          "url": "https://vietnamnet.vn/en/hanoi-and-ho-chi-minh-city-glow-in-christmas-colors-2475763.html",
+          "quote": "motorbikes stood bumper to bumper as people tried to reach the city’s most iconic Christmas destination",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "People fill streets to celebrate Christmas Eve in downtown Ho Chi Minh City",
+          "publisher": "Tuoi Tre News",
+          "url": "https://tuoitrenews.vn/news/lifestyle/20191225/people-fill-streets-to-celebrate-christmas-eve-in-downtown-ho-chi-minh-city/52327.html",
+          "quote": "A man carries his family members on a motorbike to celebrate Christmas Eve in downtown Ho Chi Minh City",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "This Christmas the city's old brick cathedral is covered in about 1,000 kilometres of coloured lights, over its roof and up its two bell towers.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Saigon Notre-Dame Cathedral lights up for Christmas with 1,000km of LEDs",
+          "publisher": "VietNamNet Global",
+          "url": "https://vietnamnet.vn/en/saigon-notre-dame-cathedral-lights-up-for-christmas-with-1-000km-of-leds-2584329.html",
+          "quote": "The total length of LED light strings installed around the building is approximately 1,000km, similar to last year's display.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nhà thờ Đức Bà mấy giờ lên đèn? Lịch bật đèn Giáng sinh 2026",
+          "publisher": "Sforum (CellphoneS)",
+          "url": "https://cellphones.com.vn/sforum/nha-tho-duc-ba-may-gio-len-den",
+          "quote": "Nhà thờ Đức Bà Sài Gòn được trang hoàng bằng gần 1.000 km dây đèn LED đa sắc",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Chúc mừng Giáng Sinh",
+    "language": "Vietnamese",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas In Different Languages",
+        "publisher": "WhyChristmas.com",
+        "url": "https://www.whychristmas.com/customs/languages",
+        "quote": "Chúc mừng Giáng Sinh",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in Different Languages",
+        "publisher": "QuillBot",
+        "url": "https://quillbot.com/blog/wishes-and-expressions/merry-christmas-in-different-languages/",
+        "quote": "Vietnamese: Chúc Mừng Giáng Sinh",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#3D8BFF",
+    "#FF3FA0",
+    "#FFC93C"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "tropical",
+    "houses": "flat-roof",
+    "houseColours": [
+      "#F0DFA8",
+      "#A8D0C4",
+      "#F2B8A2",
+      "#DDE3E6",
+      "#B4C3E0"
+    ],
+    "trees": "broadleaf",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "paper-stars",
+      "traffic"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "A family's homemade Christmas cave",
+      "describe": "A handmade cave about 2 m wide and 1.8 m high, filling the front step of a very narrow, three-storey, pastel-painted house. The rock is stiff paper crumpled and draped over a wire frame, then painted in patches of grey, brown and moss green with a dusting of white, so it looks rough and craggy but light. Inside the arched opening are straw, small painted figures of a mother, father and baby, an ox, a donkey and sheep, all simple and calm. A narrow ribbon of real water trickles down one side into a pool the size of a washing-up bowl. Warm yellow bulbs are hidden inside the cave so it glows from within, strings of pink, blue and green lights outline the rocks, and a five-pointed star lantern as wide as a dinner tray hangs above. The narrow lane is roofed with criss-crossed fairy lights and more star lanterns, and a parked motorbike, with a parent and two children in red Santa hats, has stopped in front to look."
+    }
+  },
+  "ambience": [
+    "traffic",
+    "crowd",
+    "bells"
+  ]
+}

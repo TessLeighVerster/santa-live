@@ -1,0 +1,137 @@
+{
+  "id": "kiritimati",
+  "facts": [
+    {
+      "text": "At Christmas, dance groups on Kiritimati stretch out their arms like seabirds' wings while others beat time together on one big wooden box.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Celebrating The Holidays On Christmas Island",
+          "publisher": "Islands magazine",
+          "url": "https://www.islands.com/celebrating-holidays-christmas-island/",
+          "quote": "Chanting men pounded a large, square drum box. The tempo intensified as the dancers extended their arms like wings, their feet, heads and eyes moving swiftly in unison.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Time Travel and how to be Vegan on Kiritimati, Kiribati (Christmas Island)",
+          "publisher": "Messy Vegan Cook (first-hand travel account)",
+          "url": "https://www.messyvegancook.com/?p=8878",
+          "quote": "Boxing Day dancing performed by the Protestant churches from across Kiritimati, with beats created by striking a large wooden box",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "POP Cultures: Kiribati - Guampedia",
+          "publisher": "Guampedia",
+          "url": "https://www.guampedia.com/pop-cultures-kiribati/",
+          "quote": "The movement of the feet, hands and the whole body imitates the movement of the frigate birds while walking and flying.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Captain Cook reached this island on Christmas Eve 1777 and named it Christmas Island. Kiritimati is that same word in the local spelling, where 'ti' sounds like 's'.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas Island",
+          "publisher": "University of Copenhagen, Department of Nordic Studies and Linguistics",
+          "url": "https://names.ku.dk/selectednames/christmas-island/",
+          "quote": "It was simply given this name because it was discovered on Christmas Eve.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Time Travel and how to be Vegan on Kiritimati, Kiribati (Christmas Island)",
+          "publisher": "Messy Vegan Cook (first-hand travel account)",
+          "url": "https://www.messyvegancook.com/?p=8878",
+          "quote": "Named Christmas Island by Captain James Cook after his arrival on Christmas Eve in 1777, the word Kiritimati is a phonetic respelling of the Christian holiday in the local Kiribati language (the ti letter combination is pronounced like the English s).",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kiritimati",
+          "publisher": "Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Kiritimati",
+          "quote": "The island got its names from its discovery by Captain Cook on Christmas Eve in 1777.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Kiritimati is one of the first places on Earth to reach Christmas Day. In 1995 Kiribati moved the date line so that all its islands could share the same date.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Who celebrates the new year first and last? It's complicated.",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line",
+          "quote": "The first land masses to greet the new year are Kiritimati Island and a string of 10 other mostly uninhabited atolls in the central Pacific Ocean.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Recent Adjustments to the International Date Line",
+          "publisher": "Utrecht University",
+          "url": "https://webspace.science.uu.nl/~gent0113/idl/idl_recent.htm",
+          "quote": "on 1 January 1995 the International Date Line would henceforth run along the many-cornered eastern boundary of the republic",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Tekeraoi n te Kiritimati",
+    "language": "Gilbertese (te taetae ni Kiribati)",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Kiribati Language Guide 2026",
+        "publisher": "New Zealand Ministry for Pacific Peoples",
+        "url": "https://www.mpp.govt.nz/assets/2026-pacific-language-week-assets/Kiribati-Language-Week-2026/2026-MPP-Pacific-Language-Guide-Kiribati.pdf",
+        "quote": "Tekeraoi n te Kiritimati",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "We wish you a Mere Kiritimiti",
+        "publisher": "Pacific Media Network",
+        "url": "https://pmn.co.nz/read/summer/summer-xmas-day-we-wish-you-a-mere-kiritimiti",
+        "quote": "Kiribati: Tekeraoi n te Kiritimati",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFB347",
+    "#1FD1C1",
+    "#FF5E7E"
+  ],
+  "scene": {
+    "ground": "beach",
+    "season": "tropical",
+    "houses": "open-walled",
+    "houseColours": [
+      "#8A6B45",
+      "#B79A6B",
+      "#E9E1CF",
+      "#6FB6B0",
+      "#A8B0B2"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "The big box drum in the meeting house",
+      "describe": "A flat, square, hollow box of pale plywood, about 1.5 m along each side and only 15 cm thick, with a row of small round vent holes along its edges. It lies on woven mats on the floor. Six to eight seated singers sit shoulder to shoulder around all four sides, slapping the top with flat hands. Behind them stand two rows of dancers with arms stretched straight out to the sides like a seabird's wings: women in knee-length skirts of shredded palm frond, men in stiff, light-brown wrap-around mats woven from pandanus leaf, all with leaf-and-flower crowns and shell necklaces. The group is under a maneaba, an open-sided meeting house: a very big, steep, grey-brown thatched roof that comes down low, held up by short thick posts, with no walls, on white coral sand. Warm yellow bulbs strung under the ridge light the thatch from inside so the whole roof glows like a lampshade against a dark lagoon and leaning coconut palms."
+    }
+  },
+  "ambience": [
+    "sea",
+    "wind",
+    "crowd"
+  ]
+}

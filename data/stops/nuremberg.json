@@ -1,0 +1,137 @@
+{
+  "id": "nuremberg",
+  "facts": [
+    {
+      "text": "In Nuremberg, a traditional Christmas tree is topped with a golden angel. She is folded from paper or thin metal foil, and her robe and wings shimmer.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Our tip: gold foil angel",
+          "publisher": "Tourism Nuremberg",
+          "url": "https://tourismus.nuernberg.de/en/experience/events/festivals-markets/our-tip-gold-foil-angel",
+          "quote": "on the top of the Christmas tree. It is folded from paper or metal foil",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nürnberg's Christmas Market: Nutcracker Sweet",
+          "publisher": "Rick Steves' Europe",
+          "url": "https://www.ricksteves.com/watch-read-listen/read/articles/celebrating-with-the-christkind",
+          "quote": "For locals, there's no better way to cap their home's Christmas tree than with a miniature version of this angel.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Christmas Eve afternoon, a hall in Nuremberg's main railway station becomes a church for a while, and the golden-robed Christkind comes along too.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Nürnberg: Ökumenischer Weihnachtsgottesdienst mit Christkind im Hauptbahnhof",
+          "publisher": "Sonntagsblatt / epd",
+          "url": "https://www.sonntagsblatt.de/artikel/epd/nuernberg-oekumenischer-weihnachtsgottesdienst-mit-christkind-im-hauptbahnhof",
+          "quote": "An Heiligabend wird die Mittelhalle des Nürnberger Hauptbahnhofs wieder zur Kirche auf Zeit.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Heiligabend und die Feiertage",
+          "publisher": "City of Nuremberg",
+          "url": "https://www.nuernberg.de/internet/stadtportal/heiligabend.html",
+          "quote": "14 Uhr Weihnachtsgottesdienst im Hauptbahnhof mit dem Christkind (ökumenisch)",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nuremberg Christkind",
+          "publisher": "City of Nuremberg",
+          "url": "https://www.nuernberg.de/internet/kommunikation_stadtmarketing_en/christmas_angel.html",
+          "quote": "with a crown on her head and wearing a golden robe",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Nuremberg's famous Christmas market shuts at 2pm on Christmas Eve, so at night its wooden stalls with red-and-white striped roofs are closed.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Nürnberger Christkindlesmarkt 2026: Daten und Fakten",
+          "publisher": "City of Nuremberg press office",
+          "url": "https://www.nuernberg.de/imperia/md/kommunikation_stadtmarketing/dokumente/internet/ckm/26_ckm_details.pdf",
+          "quote": "Am Schlusstag, Donnerstag, 24. Dezember, endet der Markt bereits um 14 Uhr.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nürnberger Christkindlesmarkt: alle Infos",
+          "publisher": "inFranken.de",
+          "url": "https://www.infranken.de/lk/nuernberg/ausflug/nuernberger-christkindlesmarkt-2025-oeffnungszeiten-preise-anreise-kinderweihnacht-art-6282188",
+          "quote": "Heiligabend: 24. Dezember 2026, 10 bis 14 Uhr",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nuremberg Christmas Market",
+          "publisher": "Tourism Nuremberg",
+          "url": "https://tourismus.nuernberg.de/en/discover/places-of-interest/location/nuernberger-christkindlesmarkt/",
+          "quote": "wooden booths which are tradtionally decorated with red-and-white-striped cloth roofs",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Frohe Weihnachten",
+    "language": "German",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Frohe Weihnachten",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "How to say 'Merry Christmas' in different languages",
+        "publisher": "Fox News",
+        "url": "https://www.foxnews.com/world/how-say-merry-christmas-different-languages",
+        "quote": "\"Frohe Weihnachten!\" means \"Merry Christmas\" in German.",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFC43A",
+    "#F0372E",
+    "#FF8A33"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "cold",
+    "houses": "timber",
+    "houseColours": [
+      "#B5624A",
+      "#F1E3C6",
+      "#E4B87A",
+      "#C98A5E",
+      "#D9C7A6"
+    ],
+    "trees": "pine",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "candles"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "The golden foil angel",
+      "describe": "A fir tree about 4 m tall, dressed only with small warm-white lights, standing on dark wet cobbles. On its tip is an angel about 60 cm tall, large enough to read from a distance. Her body is a stiff cone-shaped robe of finely pleated gold foil, like a folded fan, widening to a scalloped hem. Two smaller pleated fans make her raised wings. Her arms are folded in front under a coloured bodice in deep red. She has a small round painted face, golden curls and a tall gold crown with points. The foil is thin, bright and slightly crumpled, so it throws small moving glints; light it from below in warm gold. Around the tree stand five or six closed wooden market stalls, about 2.5 m wide, with red-and-white striped cloth roofs and their shutters down. They are unlit, with one or two lanterns left on nearby."
+    }
+  },
+  "ambience": [
+    "bells",
+    "wind"
+  ]
+}

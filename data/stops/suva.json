@@ -1,0 +1,139 @@
+{
+  "id": "suva",
+  "facts": [
+    {
+      "text": "Early on Christmas morning, smoke rises over Fiji as many families cook a feast in a lovo, an oven dug into the ground.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "BYUH students say Christmas is about gathering with family, enjoying traditions and including others",
+          "publisher": "Ke Alaka'i, Brigham Young University-Hawaii",
+          "url": "https://kealakai.byuh.edu/byuh-student-says-christ-is-what-gathers-his-family-together-whether-or-not-all-of-them-are-christians",
+          "quote": "You know it’s Christmas in Fiji when you see smoke everywhere early in the morning because everyone is cooking their Christmas lunch in the lovo",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Fijians celebrate Christmas with family lovo feasts",
+          "publisher": "FBC News (Fijian Broadcasting Corporation)",
+          "url": "https://www.fbcnews.com.fj/?p=599358",
+          "quote": "Families woke up early to prepare lovo, ensuring a timely and delightful lunch.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "All About Lovo",
+          "publisher": "Tourism Fiji",
+          "url": "https://www.fiji.travel/things-to-do/local-eats/all-about-lovo",
+          "quote": "A lovo kicks off with digging a pit in the ground to create a natural oven.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "At Christmas, some Fijian families dress to match, in clothes cut from the same bright, patterned cloth. The custom is called kalavata.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas in Fiji: A Tropical Celebration of Love and Togetherness",
+          "publisher": "The Coconet TV",
+          "url": "https://www.thecoconet.tv/coco-talanoa/pacific-blog/christmas-in-fiji-a-tropical-celebration/",
+          "quote": "a custom where the entire family wears matching outfits made from the same material",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas Traditions of Polynesia",
+          "publisher": "Polynesian Cultural Center",
+          "url": "https://www.polynesia.com/blog/christmas-traditions-of-polynesia",
+          "quote": "Often, families wear their unique matching attire.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "BYUH students say Christmas is about gathering with family, enjoying traditions and including others",
+          "publisher": "Ke Alaka'i, Brigham Young University-Hawaii",
+          "url": "https://kealakai.byuh.edu/byuh-student-says-christ-is-what-gathers-his-family-together-whether-or-not-all-of-them-are-christians",
+          "quote": "to make it easier for them to identify each other during big gatherings",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "In recent years, families have come to Suva's sea front after dark in December to see the Christmas lights and visit the food stalls.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Suva Foreshore to light up for Christmas tonight",
+          "publisher": "FBC News (Fijian Broadcasting Corporation)",
+          "url": "https://www.fbcnews.com.fj/?p=595201",
+          "quote": "The event will begin at 4pm this afternoon, with the lighting around 7.30pm followed by entertainment until 10 tonight.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Nasese Buses transport Nausori and Tailevu families to Suva foreshore to witness Christmas lights",
+          "publisher": "fijivillage",
+          "url": "https://www.fijivillage.com/news/Nasese-Buses-transport-Nausori-and-Tailevu-families-to-Suva-foreshore-to-witness-Christmas-lights-48fx5r/",
+          "quote": "Many families from Tailevu, Nausori and Suva got a chance to enjoy and experience the lights, stalls and Christmas spirit at the Suva foreshore",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Me nomuni na marau ni siga ni sucu",
+    "language": "Fijian (iTaukei)",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Me Nomuni na marau ni siga ni sucu",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Christmas In The South Pacific",
+        "publisher": "World Methodist Evangelism",
+        "url": "https://worldmethodist.org/christmas-in-the-south-pacific/",
+        "quote": "Me nomuni na marau ni siganisucu",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF7A2F",
+    "#FFD24A",
+    "#19C3B2"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "tropical",
+    "houses": "tin-roof",
+    "houseColours": [
+      "#F3EFE2",
+      "#A9D6CF",
+      "#F2C6A0",
+      "#9FC1DE",
+      "#E8DE9B"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "bonfires",
+      "string-lights",
+      "light-tree"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "A family lovo, the oven in the ground",
+      "describe": "A round pit about 1.2 m across and knee-deep, dug in dark brown earth on a lawn beside a small wooden house with a corrugated tin roof. It is filled with fist-to-head-sized rounded river stones, heated until they glow dull orange and white at the edges, with a few burning logs and low flames between them and a thin column of pale blue smoke rising straight up. Beside the pit: a stack of wide, shiny green banana leaves, flat baskets woven from green coconut frond, parcels wrapped in leaves, and a heap of brown, hairy taro roots. A few family members of different ages stand and sit well back from the pit, all wearing clothes cut from one matching cloth, bright turquoise with big white hibiscus flowers. The pit is the main light: strong orange from below on faces, leaves and palm trunks, fading to blue night, with the string lights of the sea front far behind."
+    }
+  },
+  "ambience": [
+    "sea",
+    "fire",
+    "frogs"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "nuuk",
+  "facts": [
+    {
+      "text": "In Nuuk, orange Christmas stars glow in the windows through the darkest weeks of winter. By tradition they stay up until 6 January.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas in Greenland",
+          "publisher": "Visit Greenland",
+          "url": "https://visitgreenland.com/activities/christmas/",
+          "quote": "Frozen icicles, powdery snow, and the ever-present orange Christmas stars make Nuuk a winter wonderland during the holiday season.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A White Christmas in the Land of Icebergs",
+          "publisher": "Greenland Travel",
+          "url": "https://www.greenland-travel.com/trips/a-white-christmas-in-the-land-of-icebergs/",
+          "quote": "the iconic orange Christmas stars brighten the windows of almost every home throughout Greenland",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas in Greenland",
+          "publisher": "WhyChristmas.com",
+          "url": "https://www.whychristmas.com/cultures/greenland",
+          "quote": "Another traditional and popular decoration is to put an illuminated star in windows.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On the morning of 24 December, Santa traditionally lands by Nuuk's hospital in a red helicopter. He greets the children, then visits the patients inside.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Julemanden lander ved Dronning Ingrids Hospital 24. december kl. 11",
+          "publisher": "Naalakkersuisut (Government of Greenland)",
+          "url": "https://naalakkersuisut.gl/Nyheder/2026/12/1812_julemanden?sc_lang=da",
+          "quote": "Vi glæder os hvert år til at tage imod julemanden, når han lander ved Dronning Ingrids Hospital i sin røde helikopter.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Around the World with the Real Santa Claus",
+          "publisher": "Greenland Travel",
+          "url": "https://www.greenland-travel.com/inspiration/articles/around-the-world-with-the-real-santa-claus/",
+          "quote": "He gets on the chopper with the very last presents and flies to Sana, Queen Ingrid’s Hospital in the middle of Nuuk",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Father Christmas in Greenland",
+          "publisher": "The International",
+          "url": "https://www.the-intl.com/post/father-christmas-in-greenland",
+          "quote": "Santa Claus visits Nuuk on the 24th of December",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Juullimi pilluarit",
+    "language": "Greenlandic (Kalaallisut)",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Juullimi Pilluarit (sg)",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Christmas in Greenland",
+        "publisher": "Visit Greenland",
+        "url": "https://visitgreenland.com/activities/christmas/",
+        "quote": "the phrase ‘Juullimi Pilluarit’—meaning ‘Merry Christmas’—is heard everywhere",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF6A1F",
+    "#35E6A0",
+    "#4FC3FF"
+  ],
+  "scene": {
+    "ground": "fjord",
+    "season": "snow",
+    "houses": "wooden",
+    "houseColours": [
+      "#B5302A",
+      "#E3B02F",
+      "#2E6FA3",
+      "#3E7D4F",
+      "#7A3B2E"
+    ],
+    "trees": "none",
+    "treeAccent": null,
+    "glow": [
+      "paper-stars",
+      "candles"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "The orange star in the window",
+      "describe": "A three-dimensional paper star about 60 cm across, hanging by a thin cord in the middle of a square, white-framed window. It has many long, sharp, four-sided points spreading in every direction from a small round centre, like a spiky ball, with crisp folded edges. The paper is thin and strong orange, turning red-orange towards the tips, and one bulb inside makes the whole star glow evenly, brightest at the heart. The window belongs to a small wooden house with a steep roof and red-painted boards, standing on bare grey rock above a dark fjord. Snow lies on the roof and the sill, and the star throws a soft orange patch onto it. More houses in yellow, blue and green climb the slope behind, each with a smaller orange star in a window. Two pale icebergs float on the black water beyond."
+    }
+  },
+  "ambience": [
+    "wind",
+    "snow-hush",
+    "water"
+  ]
+}

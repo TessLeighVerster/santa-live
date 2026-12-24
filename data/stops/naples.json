@@ -1,0 +1,132 @@
+{
+  "id": "naples",
+  "facts": [
+    {
+      "text": "Many families in Naples build a nativity scene called a presepe. The manger stays empty until Christmas night, when the figure of baby Jesus is added.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Presepe napoletano, storia e origini della tradizione",
+          "publisher": "Napolike",
+          "url": "https://www.napolike.it/presepe-napoletano-storia-origini",
+          "quote": "Ancora oggi molte famiglie napoletane preparano il presepe l’8 dicembre, giorno dell’Immacolata, e aggiungono il Bambinello la notte di Natale.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "I piccoli riti regionali di Natale e Capodanno da riscoprire con i figli",
+          "publisher": "Nostrofiglio.it (Mondadori Digital)",
+          "url": "https://www.nostrofiglio.it/feste/natale/i-piccoli-riti-regionali-di-natale-e-capodanno-da-riscoprire-con-i-figli",
+          "quote": "la mangiatoia rimane vuota fino alla mezzanotte che separa il 24 dal 25 dicembre, quando viene sistemata la figura di Gesù Bambino",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Via San Gregorio Armeno in Naples, workshops make clay nativity figures by hand. Next to the shepherds you can find footballers, singers and tennis stars.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "I più bei presepi di Napoli e della Campania",
+          "publisher": "Italia.it (Italian national tourism site)",
+          "url": "https://www.italia.it/it/campania/cosa-fare/presepi-piu-belli-di-napoli-e-della-campania",
+          "quote": "potete scoprire tanti personaggi, dai più tradizionali a quelli legati all'attualità come i più richiesti Jannik Sinner",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "L'appello del Papa sul presepe fa felice San Gregorio Armeno",
+          "publisher": "AGI",
+          "url": "https://www.agi.it/cronaca/news/2019-12-02/papa_natale_presepe_san_gregorio_armeno_ferrigno-6662757/",
+          "quote": "fanno bella mostra nelle botteghe statuine di calciatori, politici e personaggi noti",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Vanoni e Sinner le statuine più gettonate dei presepi a Napoli",
+          "publisher": "askanews, on Libero.it",
+          "url": "https://www.libero.it/tv/vanoni-e-sinner-le-statuine-piu-gettonate-dei-presepi-a-napoli_bc6386609128112",
+          "quote": "I personaggi che hanno fatto emozionare gli italiani durante l'anno che sta per concludersi animano le botteghe artigiane dei presepi di Via San Gregorio Armeno",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "At Christmas you may hear zampognari in the old streets of Naples. They play in pairs, one on a kind of bagpipe and one on a reedy wooden pipe.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Naples during the Christmas festivities: you could meet the zampognari!",
+          "publisher": "visitnaples.eu",
+          "url": "https://www.visitnaples.eu/en/neapolitanity/walk-naples/naples-during-the-christmas-festivities-you-could-meet-the-zampognari",
+          "quote": "the zampognari perform in pairs: one plays the zampogna and the other the plays the “ciaramella”",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Napoli senza zampognari",
+          "publisher": "RSI Radiotelevisione svizzera",
+          "url": "https://www.rsi.ch/info/oltre-la-news/Napoli-senza-zampognari--1239208.html",
+          "quote": "una musica che per molti napoletani è il sinonimo stesso del Natale",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Buon Natale",
+    "language": "Italian",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Buon Natale!",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "How to say 'Merry Christmas' in different languages",
+        "publisher": "Fox News",
+        "url": "https://www.foxnews.com/world/how-say-merry-christmas-different-languages",
+        "quote": "\"Buon Natale!\" is how you say \"Merry Christmas\" in Italian.",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFB340",
+    "#FF5533",
+    "#2E9BE6"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "mild",
+    "houses": "mediterranean",
+    "houseColours": [
+      "#E2A45C",
+      "#D9785B",
+      "#C2503C",
+      "#F0D9A8",
+      "#B9B09A"
+    ],
+    "trees": "pine",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "candles",
+      "boats"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "The presepe with its empty manger",
+      "describe": "A table-top nativity landscape about 1.5 m wide and 1 m high, standing on a plain wooden table in an open workshop doorway. It is a steep little hillside of rough brown cork bark with patches of green moss, stepped paths and four or five tiny cork houses with ochre and pink walls. Ten painted clay figures 12 to 15 cm tall stand on the steps in 18th-century village clothes: a sleeping shepherd, a fruit seller with a basket, a washerwoman, and two pipers in cream sheepskin waistcoats. At the bottom centre is a shallow cave with two simple kneeling figures, an ox and a donkey beside a small manger filled with yellow straw and nothing else, because the baby is not added until midnight. Pin-head amber lights glow in the house windows and one soft golden light fills the cave. Treat it gently and respectfully: no jokes and nothing landing on it."
+    }
+  },
+  "ambience": [
+    "bells",
+    "sea",
+    "crowd"
+  ]
+}

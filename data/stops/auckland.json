@@ -1,0 +1,103 @@
+{
+  "id": "auckland",
+  "facts": [
+    {
+      "text": "Around Christmas, pōhutukawa trees in Auckland are covered in blazing red flowers. People call the pōhutukawa New Zealand's Christmas tree.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Pōhutukawa",
+          "publisher": "Department of Conservation, New Zealand",
+          "url": "https://www.doc.govt.nz/nature/native-plants/pohutukawa/",
+          "quote": "The blazing red flowers of pōhutukawa around Christmas time have earned this tree the title of New Zealand's Christmas tree.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pōhutukawa to bloom brighter than ever this summer",
+          "publisher": "1News (TVNZ)",
+          "url": "https://www.1news.co.nz/2023/12/10/pohutukawa-to-bloom-brighter-than-ever-this-summer/",
+          "quote": "Pōhutukawa are already beginning to blossom around Auckland, well ahead of the Christmas peak.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Auckland's Franklin Road, neighbours have dressed their houses in Christmas lights for more than 30 years. The show runs until Christmas Eve.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Franklin Road Christmas Lights 2026",
+          "publisher": "Discover Auckland (Tātaki Auckland Unlimited)",
+          "url": "https://www.aucklandnz.com/events/all-events/franklin-road-christmas-lights-2026",
+          "quote": "Every fairy light, inflatable reindeer, twinkling star, and quirky Christmas scene is dreamed up and created by the people who live right here.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Auckland's Franklin Road Christmas Lights return with a number of new changes",
+          "publisher": "Newstalk ZB",
+          "url": "https://www.newstalkzb.co.nz/news/national/auckland-s-franklin-road-christmas-lights-return-with-a-number-of-new-changes",
+          "quote": "Residents have been decorating their homes with lights and festive characters for more than 30 years.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Meri Kirihimete",
+    "language": "Māori",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Meri Kirihimete",
+        "publisher": "Te Aka Māori Dictionary",
+        "url": "https://maoridictionary.co.nz/word/4042",
+        "quote": "(loan) (noun) Merry Christmas.",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Meri Kirihimete",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF2E4C",
+    "#FFC25C",
+    "#2FB7A6"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "mild",
+    "houses": "verandah",
+    "houseColours": [
+      "#F4F1E8",
+      "#E3D9C3",
+      "#BFD0CF",
+      "#9DB2BD",
+      "#D9B9A0"
+    ],
+    "trees": "flowering",
+    "treeAccent": "#D3202F",
+    "glow": [
+      "string-lights",
+      "light-tree"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "A pōhutukawa in full flower by the water",
+      "describe": "A broad old coastal tree, wider than it is tall (about 8 m high and 12 m across), with several thick, twisted grey-brown trunks that lean out over a low rocky bank above the harbour. The crown is a low dome of small, leathery, dark olive-green leaves with silvery undersides, and at least half of it is hidden by flowers. Each flower is a round brush about 6 cm wide made only of thin crimson threads with tiny gold tips, no flat petals, packed in clusters like red pom-poms. Fallen threads make a soft red carpet on the grass and float on the dark water. Warm fairy lights from a white wooden villa with a deep front verandah and lacy timber trim, just behind the tree, light the flowers from one side; cool moonlight picks out the leaves on the other. It is a warm summer night, with no snow."
+    }
+  },
+  "ambience": [
+    "sea",
+    "crickets",
+    "wind"
+  ]
+}

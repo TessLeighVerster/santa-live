@@ -1,0 +1,110 @@
+{
+  "id": "caracas",
+  "facts": [
+    {
+      "text": "Caracas has an old Christmas custom called patinatas. Friends roller-skate through the streets at night, then go to church before dawn.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "The best holiday tradition you’ve never heard of: Venezuelans roller skating to Christmas Mass at sunrise",
+          "publisher": "America Magazine",
+          "url": "https://americamagazine.org/faith/2021/11/18/catholic-christmas-venezuela-roller-skating-241863",
+          "quote": "You go skating all night, and then to what is called Misa de gallo —the cockerel’s Mass, because it’s at 5 or 6 o’clock in the morning.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Las tradiciones navideñas más curiosas",
+          "publisher": "El Diario",
+          "url": "https://eldiario.com/2026/12/01/las-tradiciones-navidenas-mas-curiosas/",
+          "quote": "Originadas en Caracas a mediados del siglo XX, las patinatas combinaban el desplazamiento sobre ruedas con la música de aguinaldos, el sonido de los furrucos, la venta de ponche crema, tizana y hallacas, y la asistencia posterior a las Misas de Aguinaldo a las 5:00 am",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Au Venezuela, la messe de minuit en patins à roulettes",
+          "publisher": "Le Temps",
+          "url": "https://www.letemps.ch/monde/ameriques/venezuela-messe-minuit-patins-roulettes",
+          "quote": "on se rend à la messe en patins à roulettes",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "A giant cross made of lights stands on El Ávila, the mountain beside Caracas. When it is switched on, many people say Christmas has begun.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Las seis festividades populares de la tradición navideña en Venezuela",
+          "publisher": "BBVA",
+          "url": "https://www.bbva.com/es/las-seis-festividades-religiosas-y-populares-que-marcan-la-tradicion-navidena-en-venezuela/",
+          "quote": "los caraqueños dan inicio oficial a las festividades navideñas con el encendido de la Cruz del Ávila",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "¡La hallaca no es un tamal!",
+          "publisher": "Meer",
+          "url": "https://www.meer.com/es/64163-la-hallaca-no-es-un-tamal",
+          "quote": "Desde 1963, es tradición que, comenzando diciembre, se encienda «la cruz del Ávila», icono caraqueño que indica el comienzo de la navidad.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "¡Feliz Navidad!",
+    "language": "Spanish",
+    "meaning": "Happy Christmas",
+    "sources": [
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "Spanish ¡Feliz Navidad!",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ffb13d",
+    "#ff4f7b",
+    "#35c8ff"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "mild",
+    "houses": "flat-roof",
+    "houseColours": [
+      "#c4623a",
+      "#e8b04a",
+      "#4fa3a5",
+      "#d9776b",
+      "#f0dfc0"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "traffic"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "A chain of roller-skaters",
+      "describe": "Five friends in a curving line, each about 1.5 m tall, holding hands as they roll down a smooth grey street. They wear bright jumpers and jeans, and old-style quad skates: a leather boot in red, blue or white with four chunky cream wheels, two at the front and two at the back. Strings of warm yellow bulbs cross the street just above their heads and shine on the road. Far behind, high on the long dark mountain, a tall thin cross of white lights glows, small in the distance."
+    }
+  },
+  "ambience": [
+    "crickets",
+    "crowd",
+    "bells"
+  ]
+}

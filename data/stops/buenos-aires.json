@@ -1,0 +1,133 @@
+{
+  "id": "buenos-aires",
+  "facts": [
+    {
+      "text": "December is summer in Buenos Aires, so many families eat a late Christmas Eve dinner outside, on terraces and in gardens, and raise a toast at midnight.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas in the sun? Bring it on!",
+          "publisher": "Buenos Aires City tourism board",
+          "url": "https://turismo.buenosaires.gob.ar/en/article/christmas-sun-bring-it",
+          "quote": "we celebrate this Christmas Eve dinner at home in the garden or on the terrace or balcony with family and friends",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "6 tradiciones navideñas que tenés que vivir sí o sí en Argentina",
+          "publisher": "Visit Argentina (national tourism institute)",
+          "url": "https://www.argentina.travel/novedades/6-tradiciones-navidenas-que-tenes-que-vivir-si-o-si-en-argentina",
+          "quote": "se festeja en los jardines, se disfruta de la noche",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmastime in Argentina",
+          "publisher": "SpanishDictionary.com",
+          "url": "https://www.spanishdict.com/guide/christmastime-in-argentina",
+          "quote": "lasts at least until 12 am, when it’s time to brindar ( to toast )",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "The city of Buenos Aires has banned noisy fireworks. One reason is that the bangs upset dogs and cats, whose hearing is much sharper than ours.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Resolución 369/APRA/25",
+          "publisher": "Official Gazette of the City of Buenos Aires",
+          "url": "https://boletinoficial.buenosaires.gob.ar/normativaba/norma/830210",
+          "quote": "Que las mascotas -en especial, gatos y perros- cuentan con un sentido auditivo más desarrollado y sensible",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Menos ruido, más respeto",
+          "publisher": "La Nación",
+          "url": "https://www.lanacion.com.ar/editoriales/menos-ruido-mas-respeto-nid30122025/",
+          "quote": "El gobierno de la ciudad de Buenos Aires prohibió el uso de artículos de pirotecnia con efecto audible en todo el territorio porteño.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "In Argentina, some families light a white paper balloon at Christmas and watch it float up into the night sky, carrying their wishes with it.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "6 tradiciones navideñas que tenés que vivir sí o sí en Argentina",
+          "publisher": "Visit Argentina (national tourism institute)",
+          "url": "https://www.argentina.travel/novedades/6-tradiciones-navidenas-que-tenes-que-vivir-si-o-si-en-argentina",
+          "quote": "en Navidad es un clásico prender un globo blanco que se adentra en el cielo cargado de aspiraciones de cada uno de los invitados",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas in Argentina",
+          "publisher": "WhyChristmas.com",
+          "url": "https://www.whychristmas.com/cultures/argentina",
+          "quote": "Another Christmas Eve night tradition are 'globos', paper decorations with a light inside that float into the sky",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Feliz Navidad",
+    "language": "Spanish",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "¡Feliz Navidad!",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "6 tradiciones navideñas que tenés que vivir sí o sí en Argentina",
+        "publisher": "Visit Argentina (national tourism institute)",
+        "url": "https://www.argentina.travel/novedades/6-tradiciones-navidenas-que-tenes-que-vivir-si-o-si-en-argentina",
+        "quote": "suenan los brindis y se desea el tan esperado: ¡Feliz Navidad!",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#4DB8FF",
+    "#FFB13D",
+    "#FF4D8D"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "mild",
+    "houses": "flat-roof",
+    "houseColours": [
+      "#F0E6D2",
+      "#E8C27A",
+      "#D98C6A",
+      "#C9D3D6",
+      "#B5574A"
+    ],
+    "trees": "broadleaf",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "lanterns",
+      "fireworks",
+      "traffic"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Midnight dinner on the terrace",
+      "describe": "A flat city rooftop about 8 m by 5 m, with a red-tiled floor, a low white parapet and big clay pots of leafy green plants. In the middle is a long table for ten under a white cloth: cold summer dishes on oval plates, a round domed sweet bread, a bowl of cherries and slim glasses of pale golden cider held up for a toast. The chairs do not match, as if borrowed from neighbours. In one corner stands a whitewashed brick grill about 1.5 m wide with a sloping metal grate over glowing orange embers and a thin curl of smoke. Two strings of round amber bulbs cross overhead between poles. Above the table one white tissue-paper balloon, about 70 cm tall and shaped like a rounded lantern, drifts upwards with a small warm light inside, and a few more are pale dots high in the sky. Behind are dark apartment blocks with lit balconies. People wear summer clothes. Any fireworks are distant, soft and silent."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "crickets",
+    "fire"
+  ]
+}

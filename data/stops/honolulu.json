@@ -1,0 +1,102 @@
+{
+  "id": "honolulu",
+  "facts": [
+    {
+      "text": "By the fountain at Honolulu's city hall sits a statue of Santa over six metres tall, with his boots off and Tūtū Mele, Mrs Claus, beside him.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Shaka Santa, Tutu Mele arrive at Honolulu Hale",
+          "publisher": "Hawaii News Now",
+          "url": "https://hawaiinewsnow.com/2026/11/21/shaka-santa-tutu-mele-arrive-honolulu-hale",
+          "quote": "City crews installed the 21-foot statues of the Christmas couple in their customary spot on the fountain at Honolulu Hale.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Honolulu City Lights",
+          "publisher": "Hawaii.com",
+          "url": "https://hawaii.com/blog/honolulu-city-lights-at-honolulu-hale",
+          "quote": "Shaka Santa has slipped off his snow boots while Mrs. Claus, also known as Tūtū Mele, is dressed in her favorite muʻumuʻu",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Early in December, Santa visits Waikīkī Beach by outrigger canoe instead of sleigh, with a crew of paddlers to bring him through the waves.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Santa arrives by canoe in Waikiki for 21st annual holiday tradition",
+          "publisher": "Hawaii News Now",
+          "url": "https://www.hawaiinewsnow.com/2026/12/06/santa-arrives-by-canoe-waikiki-21st-annual-holiday-tradition/",
+          "quote": "Santa Claus traded his sleigh for an outrigger canoe Saturday morning, making his annual arrival on Waikiki Beach to kick off the holiday season.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Only in Hawaii: Santa arrives by outrigger canoe to Waikiki",
+          "publisher": "HAWAIʻI Magazine",
+          "url": "https://www.hawaiimagazine.com/?p=26569",
+          "quote": "Santa Claus traded in his trusty sled and reindeer for a crew of paddlers",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Mele Kalikimaka!",
+    "language": "Hawaiian",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Mele Kalikimaka! How To Say \"Merry Christmas\" In Hawaiian",
+        "publisher": "JSTOR Daily",
+        "url": "https://daily.jstor.org/mele-kalikimaka-say-merry-christmas-hawaiian",
+        "quote": "“Mele Kalikimaka” is indeed how the phrase “Merry Christmas” was borrowed into Hawaiian.",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "Hawaiian Mele Kalikimaka",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ff4d5e",
+    "#ffcf4a",
+    "#27d3e6"
+  ],
+  "scene": {
+    "ground": "beach",
+    "season": "tropical",
+    "houses": "mediterranean",
+    "houseColours": [
+      "#f3e6cc",
+      "#e9cfa4",
+      "#c9744a",
+      "#f7f1e3"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "light-tree"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Shaka Santa and Tūtū Mele",
+      "describe": "Two giant smiling statues sit side by side on the rim of a round stone fountain, each about 6.4 m tall. Santa has a white beard, a red hat and rolled-up red trousers, and his big bare feet dangle over the water with his black boots left beside him. He holds up one hand in a shaka, with thumb and little finger out and the three middle fingers curled. Tūtū Mele, with white hair in a bun, wears a long loose flowered dress, a muʻumuʻu, and a bracelet. They look smooth and painted, like huge toys. Floodlights in the fountain shine up through the water and ripple over them. Behind are palm trees and a tall pine wrapped in coloured lights."
+    }
+  },
+  "ambience": [
+    "sea",
+    "water",
+    "wind"
+  ]
+}

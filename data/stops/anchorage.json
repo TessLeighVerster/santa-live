@@ -1,0 +1,108 @@
+{
+  "id": "anchorage",
+  "facts": [
+    {
+      "text": "Each winter a star of lights about 90 metres wide shines from a mountain above Anchorage, until the last sled-dog team finishes the Iditarod race.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "The Star on the Mountain: An Anchorage Holiday Tradition",
+          "publisher": "Visit Anchorage",
+          "url": "https://anchorage.net/blog/post/the-star-on-the-mountain-an-anchorage-holiday-tradition/",
+          "quote": "The star is on the side of a mountain and stretches 300 feet across the slopes of the Chugach",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Anchorage's beloved holiday star will be switched on remotely for first time ever",
+          "publisher": "Alaska Public Media",
+          "url": "https://alaskapublic.org/news/2022-11-21/anchorages-beloved-holiday-star-will-be-switched-on-remotely-for-first-time-ever",
+          "quote": "It’ll be turned off when the last Iditarod musher crosses the finish line in March.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Lights return to Anchorage’s holiday star after avalanche damages bulbs",
+          "publisher": "Anchorage Daily News",
+          "url": "https://www.adn.com/alaska-news/anchorage/2021/12/01/lights-return-to-jber-holiday-star-after-avalanche-damaged-bulbs/",
+          "quote": "The 300-foot star that sits on the Chugach mountainside east of Anchorage is traditionally lit the day after Thanksgiving",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Moose wander through Anchorage's neighbourhoods. Now and then one gets tangled in Christmas lights, so people are asked to tidy them away.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Anchorage biologist warns of moose entanglements during mating season",
+          "publisher": "Alaska Public Media",
+          "url": "https://alaskapublic.org/news/anchorage/2025-09-23/anchorage-biologist-warns-of-moose-entanglements-during-mating-season",
+          "quote": "The Alaska Department of Fish and Game is asking residents to be mindful of objects that could tangle up the animals, like nets, extension chords and Christmas lights.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Moose entangled in Christmas lights spotted in Anchorage neighborhood",
+          "publisher": "Alaska's News Source",
+          "url": "https://www.alaskasnewssource.com/2025/01/23/moose-entangled-christmas-lights-spotted-anchorage-neighborhood/?outputType=amp",
+          "quote": "the moose freed himself from the Christmas lights",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Merry Christmas!",
+    "language": "English",
+    "meaning": "A wish for a happy Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas",
+        "publisher": "Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/merry-christmas",
+        "quote": "said at Christmas to mean that you hope someone has a pleasant Christmas period",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "Merry Christmas remains the most common way to express Christmas greetings in the United States.",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ffe08a",
+    "#5ce6a8",
+    "#5aa8ff"
+  ],
+  "scene": {
+    "ground": "mountain",
+    "season": "snow",
+    "houses": "wooden",
+    "houseColours": [
+      "#7a4b32",
+      "#4f6b7a",
+      "#a33b32",
+      "#c9b48a",
+      "#5b6f55"
+    ],
+    "trees": "pine",
+    "treeAccent": null,
+    "glow": [
+      "string-lights"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "The star on the mountain",
+      "describe": "A huge five-pointed star, about 90 m from tip to tip, lying flat against the steep snowy side of a dark mountain. Only its outline is drawn, as one line of warm white lights that zigzags in and out round the five points, with nothing in the middle, so it looks like a star drawn by hand on the snow. The light spills a soft gold glow on the snow around it. Far below, small wooden houses with snow on their roofs and yellow windows sit among thin dark spruce trees. In front, a bull moose about 2 m tall at the shoulder, dark brown with long pale legs and wide flat antlers, stands calmly in the snow looking up."
+    }
+  },
+  "ambience": [
+    "snow-hush",
+    "wind"
+  ]
+}

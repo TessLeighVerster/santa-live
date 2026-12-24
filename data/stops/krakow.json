@@ -1,0 +1,131 @@
+{
+  "id": "krakow",
+  "facts": [
+    {
+      "text": "Kraków's szopka is a nativity scene that looks like a sparkling palace. Makers copy the city's own towers and cover them in shiny coloured foil.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Nativity scene (szopka) tradition in Krakow",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "url": "https://ich.unesco.org/en/RL/nativity-scene-tradition-01362",
+          "quote": "The szopka is a lightweight construction featuring the nativity scene surrounded by representations of houses and monuments of Krakow, all transformed by the individual maker.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Szopki Krakowskie | Kraków's Idiosyncratic Nativity Scenes",
+          "publisher": "In Your Pocket",
+          "url": "https://www.inyourpocket.com/poland/krakow/articles/szopki-krakowskie-krakows-quirky-nativity-scenes",
+          "quote": "Using a variety of lightweight materials and covering them with coloured foil, ribbon and other shiny bits",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "At Christmas Eve supper in Poland, many families set one extra place at the table, in case an unexpected guest comes to the door.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Carp in the bath, hay on the table and Home Alone: the most unusual Polish Christmas traditions",
+          "publisher": "Notes from Poland",
+          "url": "https://notesfrompoland.com/2024/12/18/carp-in-the-bath-hay-on-the-table-and-home-alone-the-most-unusual-polish-christmas-traditions/",
+          "quote": "the host traditionally sets an extra place at the table and leaves one chair empty throughout the whole evening",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How to celebrate Christmas, Polish style",
+          "publisher": "National Geographic Traveller (UK)",
+          "url": "https://www.nationalgeographic.com/travel/article/how-to-celebrate-christmas-polish-style",
+          "quote": "the table is traditionally set with an empty space for the ‘unknown guest’",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Christmas Eve in 2025, more than three million people in Poland watched the film Home Alone on television. It is shown there almost every Christmas.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Święta należały do Polsatu – rekordowe wyniki i miliony widzów przed telewizorami!",
+          "publisher": "Polsat News",
+          "url": "https://www.polsatnews.pl/wiadomosc/2025-12-29/swieta-nalezaly-do-polsatu-rekordowe-wyniki-i-miliony-widzow-przed-telewizorami/",
+          "quote": "Tegoroczna emisja ponownie przyciągnęła przed telewizory ponad 3,1 mln widzów",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "\"Kevin sam w domu\" powróci do Polsatu w Wigilię",
+          "publisher": "ESKA.pl",
+          "url": "https://www.eska.pl/news/kevin-sam-w-domu-powroci-do-polsatu-w-wigilie-to-film-o-ktory-widzowie-musieli-kiedys-walczyc-aa-dDvv-mYMj-9LEn.html",
+          "quote": "W Wigilię 2025 roku przed telewizorami zasiadło średnio 3,1 miliona osób.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Carp in the bath, hay on the table and Home Alone: the most unusual Polish Christmas traditions",
+          "publisher": "Notes from Poland",
+          "url": "https://notesfrompoland.com/2024/12/18/carp-in-the-bath-hay-on-the-table-and-home-alone-the-most-unusual-polish-christmas-traditions/",
+          "quote": "Annual data shared by Polsat – the broadcaster that has shown Home Alone in Poland for more than 20 years",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Wesołych Świąt",
+    "language": "Polish",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Wesołych świąt",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "How to say 'Merry Christmas' in different languages",
+        "publisher": "Fox News",
+        "url": "https://www.foxnews.com/world/how-say-merry-christmas-different-languages",
+        "quote": "In Polish, \"Wesołych Świąt!\" means \"Merry Christmas.\"",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF2F5B",
+    "#FFC533",
+    "#2F7BFF"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "cold",
+    "houses": "gabled",
+    "houseColours": [
+      "#E8D5A3",
+      "#D9A77A",
+      "#C98F72",
+      "#B8C4A8",
+      "#EFE3CF"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "candles"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "A glittering szopka",
+      "describe": "A miniature fairy-tale palace about 1.4 m tall, 1 m wide and 40 cm deep, standing on a low stone step in the main square. It is perfectly symmetrical, in three storeys. Two tall side towers copy St Mary's Basilica: slim, many-sided spires, one taller than the other, each ringed with small pointed turrets and a gold crown-shaped band. Between them sits a rounded golden dome like the one on Wawel Cathedral. Every surface is thin crinkled metal foil in ruby, emerald, sapphire, violet and gold, cut into tiny diamonds, rosettes and lattice strips that catch the light. Pointed-arch windows of coloured cellophane are lit from inside. On the middle storey an open arched stage holds a very small, simple nativity group, and tiny figures in striped Kraków folk costume stand below. Light it from within in warm gold, with one soft lamp in front so the foil sparkles as the camera moves. No flashing."
+    }
+  },
+  "ambience": [
+    "bells",
+    "wind",
+    "crowd"
+  ]
+}

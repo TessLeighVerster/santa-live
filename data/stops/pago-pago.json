@@ -1,0 +1,103 @@
+{
+  "id": "pago-pago",
+  "facts": [
+    {
+      "text": "Samoa is only about 160 kilometres away, but a whole day ahead. When it is Christmas Eve in Pago Pago, it is already Christmas Day there.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Where is the new year celebrated first?",
+          "publisher": "CNN",
+          "url": "https://amp.cnn.com/cnn/travel/article/where-new-year-celebrated-first",
+          "quote": "Samoa and American Samoa are separated by just 101 miles (163 kilometers) – and by an entire year for a full day!",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Samoa’s calendar drops Friday, December 30, 2011",
+          "publisher": "EarthSky",
+          "url": "https://earthsky.org/?p=117271",
+          "quote": "has a 24-hour difference between her and the east side of the chain which includes American Samoa",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "In December, choirs from churches and schools in American Samoa take turns to sing Christmas songs at a big event held each year.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Successful 48th Holiday Music Festival",
+          "publisher": "Talanei",
+          "url": "https://www.talanei.com/?p=132639",
+          "quote": "Participating groups from around the island included Alofa Tunoa Pentecostal Church, Pava’ia’i Catholic Church, Leone Midkiff Elementary School Faculty and Staff, the Fagatogo Blues Rugby Club, and many others",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Latter-day Saint Choir Performs for American Samoan Governor and First Lady",
+          "publisher": "The Church of Jesus Christ of Latter-day Saints, Pacific Newsroom",
+          "url": "https://news-pacific.churchofjesuschrist.org/article/latter-day-saint-choir-performs-for-american-samoan-governor-and-first-lady",
+          "quote": "the choir, along with nine other choirs from various denominations and schools, each performed two Christmas songs.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "‘Ia manuia le Kerisimasi!",
+    "language": "Samoan",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "A brief guide to using the Samoan language",
+        "publisher": "New Zealand Ministry for Pacific Peoples",
+        "url": "https://mpia.govt.nz/assets/2026-pacific-language-week-assets/Samoa-Language-Week-2026/0107-Language-Card-Refresh-2026-Samoa.pdf",
+        "quote": "Merry Christmas ‘Ia manuia le Kerisimasi",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "Samoan Ia manuia le Kerisimasi",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ffc23c",
+    "#ff5470",
+    "#2fd9b0"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "tropical",
+    "houses": "open-walled",
+    "houseColours": [
+      "#8a5a3a",
+      "#c79a62",
+      "#e9dcc0",
+      "#3f8f8a",
+      "#d9624f"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "boats"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Carol singers in an open-walled fale",
+      "describe": "A Samoan fale about 8 m long: an oval floor of pale stone raised two steps off the grass, a ring of smooth brown wooden posts with no walls between them, and a high rounded roof like an upturned boat. Under the roof stand twelve singers in two curved rows, some grown-ups and some children, the women in long matching teal dresses with white flower patterns, the men in teal shirts and dark wrap skirts called lavalava. Strings of warm yellow and red bulbs run round the edge of the roof, so the whole fale glows like a lantern. Behind it is the dark, still harbour with a few small boat lights, and very steep green mountains rising straight from the water."
+    }
+  },
+  "ambience": [
+    "sea",
+    "frogs",
+    "crowd"
+  ]
+}

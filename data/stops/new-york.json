@@ -1,0 +1,111 @@
+{
+  "id": "new-york",
+  "facts": [
+    {
+      "text": "In Dyker Heights, Brooklyn, some families cover their homes in Christmas lights. One garden is famous for toy soldiers as tall as a house.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "PHOTOS: Visit Brooklyn's winter wonderland, started by a sausage purveyor in the '80s",
+          "publisher": "The National Desk / KOMO News",
+          "url": "https://komonews.com/news/offbeat/photos-visit-brooklyns-winter-wonderland-started-by-a-sausage-purveyor-in-the-80s",
+          "quote": "Across the street, the Polizzottos' 29-foot-tall toy soldiers",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "See this year’s completely outrageous Dyker Heights Christmas lights",
+          "publisher": "6sqft",
+          "url": "https://www.6sqft.com/?p=60432",
+          "quote": "is famous for its 25-foot toy soldiers flanking a two-story Santa that speaks!",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "NYC Dyker Heights Christmas Lights 2022: A Look at the Extreme Decorations",
+          "publisher": "NBC New York",
+          "url": "https://www.nbcnewyork.com/entertainment/holidays/dyker-heights-christmas-lights-illuminate-decked-out-homes/3978157/",
+          "quote": "The elaborate decorating started in 1986 by Bensonhurst native, Lucy Spata, and her husband, Angelo.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Just before Christmas, people walk with lanterns in upper Manhattan to remember the poet of 'Twas the Night Before Christmas. It began in 1911.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Church of the Intercession",
+          "publisher": "St. Nicholas Center",
+          "url": "https://www.stnicholascenter.org/events/189",
+          "quote": "followed by a lantern procession along Broadway",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "So You Think You Know Santa?",
+          "publisher": "Trinity Church",
+          "url": "https://trinitychurchnyc.org/stories-news/so-you-think-you-know-santa",
+          "quote": "In 1911, the adjacent Church of the Intercession — at the time a Trinity chapel — began hosting a festive reading of “A Visit from St. Nicholas” on Christmas Eve.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Merry Christmas!",
+    "language": "English",
+    "meaning": "A wish for a happy Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas",
+        "publisher": "Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/merry-christmas",
+        "quote": "said at Christmas to mean that you hope someone has a pleasant Christmas period",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "Merry Christmas remains the most common way to express Christmas greetings in the United States.",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ff3b3b",
+    "#ffd166",
+    "#3ba7ff"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "cold",
+    "houses": "stone",
+    "houseColours": [
+      "#9c4a34",
+      "#c9b79c",
+      "#7a3b2e",
+      "#e6dccb",
+      "#5d6670"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "light-tree",
+      "lanterns"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "Giant toy soldiers of Dyker Heights",
+      "describe": "Two toy soldiers, each about 8 m tall, stand either side of the front steps of a two-storey brick house, their hats level with the roof. They look like painted wooden toys: tall black hats, round pink cheeks, red coats with gold buttons and white crossed belts, blue trousers and shiny black boots. The house behind is outlined in thousands of tiny warm white bulbs along the roof, windows and railings, and the bare trees in the garden are wrapped in red and green lights. Small floodlights on the lawn shine up at the soldiers. Families in coats look up from the pavement."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "traffic",
+    "bells"
+  ]
+}

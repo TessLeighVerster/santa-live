@@ -1,0 +1,139 @@
+{
+  "id": "san-fernando",
+  "facts": [
+    {
+      "text": "Neighbourhood teams in San Fernando build Christmas lanterns about 6 metres tall. Behind each one, people turn big metal drums by hand to make the lights dance.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Giant lanterns light up Christmas in Catholic Philippines",
+          "publisher": "AFP, in The Philippine Star",
+          "url": "https://www.philstar.com/headlines/2025/12/20/2495681/giant-lanterns-light-christmas-catholic-philippines",
+          "quote": "teams of people turned large metal barrels called rotors by hand to produce a kaleidoscopic effect",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Barangay Bulaon wins 117th Giant Lantern Festival in Pampanga",
+          "publisher": "GMA Regional TV",
+          "url": "https://www.gmanetwork.com/regionaltv/community/111947/barangay-bulaon-wins-117th-giant-lantern-festival-in-pampanga/story",
+          "quote": "showcasing giant lanterns measuring about 20 feet in diameter, all powered by traditional rotor systems",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Barangay Bulaon wins 2025 GLF competition",
+          "publisher": "SunStar Pampanga",
+          "url": "https://www.sunstar.com.ph/pampanga/local-news/barangay-bulaon-wins-2025-glf-competition",
+          "quote": "a team of 15 rotor operators and the strong support from the community",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "In towns near San Fernando, neighbours carry glowing lanterns through the streets on the nine days before Christmas. The procession is called lubenas.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Lanterns lead Pampanga's dawn devotion",
+          "publisher": "Daily Tribune",
+          "url": "https://tribune.net.ph/2025/12/25/lanterns-lead-pampangas-dawn-devotion",
+          "quote": "Lubenas is held on the eve of each Simbang Gabi from 16 to 24 December",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Magalang streets shine with grand Lubenas procession",
+          "publisher": "GMA Regional TV",
+          "url": "https://www.gmanetwork.com/regionaltv/features/111993/magalang-streets-shine-with-grand-lubenas-procession/story",
+          "quote": "After the opening procession, the lanterns will tour their respective barangays for nine days",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Pampanga's 'Lubenas ning Pasku'",
+          "publisher": "ABS-CBN News",
+          "url": "https://www.abs-cbn.com/news/regions/2024/12/19/pampanga-s-lubenas-ning-pasku-2034",
+          "quote": "The annual procession showcases Pampanga’s colorful and intricately designed lanterns",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "San Fernando's giant lanterns put on a light show set to music. One recent festival mixed Christmas carols with Filipino rap.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Giant lanterns light up Christmas in Catholic Philippines",
+          "publisher": "AFP, in The Philippine Star",
+          "url": "https://www.philstar.com/headlines/2025/12/20/2495681/giant-lanterns-light-christmas-catholic-philippines",
+          "quote": "accompanied by religious and festive imagery and soundtracked by Filipino rap and Christmas carols",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Giant lanterns illuminate San Fernando City",
+          "publisher": "Daily Tribune",
+          "url": "https://tribune.net.ph/2024/12/23/giant-lanterns-illuminate-san-fernando-city",
+          "quote": "frenetic bursts of colors and lights that “danced” to music at this year’s Ligligan Parul",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Maligayang Pasko",
+    "language": "Filipino (Tagalog)",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Maligayang Pasko",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas In Different Languages",
+        "publisher": "WhyChristmas.com",
+        "url": "https://www.whychristmas.com/customs/languages",
+        "quote": "Maligayang Pasko",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF2D6F",
+    "#FFC52E",
+    "#29E07A"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "tropical",
+    "houses": "tin-roof",
+    "houseColours": [
+      "#E9DCC0",
+      "#C7836A",
+      "#9DB9A3",
+      "#E3B95F",
+      "#B9B6AE"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "lanterns",
+      "paper-stars",
+      "string-lights"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "A giant San Fernando lantern",
+      "describe": "A huge, upright, flat-fronted disc 6 m across (more than three times an adult's height) and about 1 m deep, standing on the bed of a parked lorry. The front is a kaleidoscope star: a round centre, then eight to twelve petals, then rings of smaller diamonds and circles out to a scalloped edge. Every shape is a separate little box of card walls covered with coloured translucent sheet in red, magenta, yellow, green, blue and white, with bulbs inside, thousands in all, so each cell lights up alone like stained glass. Patterns swirl outwards from the centre, spin like a wheel and fold back again, changing smoothly and never strobing. Seen from the side, the back is open: a steel frame, bundles of wires, and a row of metal drums the size of oil barrels lying on their sides, each turned with a crank by a person in a team T-shirt. Around the lorry a crowd looks up, faces washed with changing colour, and small star-shaped paper lanterns with two tassels hang from house eaves and wires along the street."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "crickets",
+    "bells"
+  ]
+}

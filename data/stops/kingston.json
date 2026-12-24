@@ -1,0 +1,103 @@
+{
+  "id": "kingston",
+  "facts": [
+    {
+      "text": "On Christmas Eve, towns across Jamaica hold Grand Market. Music and stalls fill the streets, and it can go on into Christmas morning.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas Ja",
+          "publisher": "National Library of Jamaica",
+          "url": "https://nlj.gov.jm/?p=46079",
+          "quote": "Grand Market, also called Christmas Market, begins early Christmas Eve morning leading into early Christmas morning",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "History of Grand Market: A tradition of festivity, culture, and commerce",
+          "publisher": "Jamaica Observer",
+          "url": "https://www.jamaicaobserver.com/2024/12/24/history-grand-market-tradition-festivity-culture-commerce",
+          "quote": "The streets are filled with music, and market stalls are overflowed with seasonal provisions like sweet yam and sorrel",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Each Boxing Day, the day after Christmas, a big new pantomime full of songs and dancing opens at the Little Theatre in Kingston.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Pantomime season opens with ‘Big Yaad Vibes’",
+          "publisher": "The Gleaner",
+          "url": "https://jamaica-gleaner.com/article/entertainment/20251229/pantomime-season-opens-big-yaad-vibes",
+          "quote": "The 84th season of pantomime, Big Yaad Vibes, opened on Boxing Day at the Little Theatre, in Kingston.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Jamaica's pantomime: upstaging tradition",
+          "publisher": "Caribbean Beat",
+          "url": "https://www.caribbean-beat.com/issue-76/upstaging-tradition",
+          "quote": "Beginning on Boxing Day, the day after Christmas, all roads lead to Kingston’s Tom Redcam Avenue, where the Little Theatre Movement hosts its National Pantomime.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Merri Crissmuss!",
+    "language": "Jamaican Patois",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Useful phrases in Jamaican",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/jamaican.htm",
+        "quote": "Merri crissmuss",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Christmas in Jamaica",
+        "publisher": "WhyChristmas.com",
+        "url": "https://www.whychristmas.com/cultures/jamaica",
+        "quote": "In Jamaican Creole/Patois, Happy/Merry Christmas is 'Merri Crissmuss'.",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ffd23f",
+    "#ff3d5a",
+    "#2ee07f"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "tropical",
+    "houses": "tin-roof",
+    "houseColours": [
+      "#f2b632",
+      "#2f9e8f",
+      "#e4572e",
+      "#f3e3c3",
+      "#5b8def"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "market-stalls",
+      "string-lights"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "A Grand Market stall",
+      "describe": "A wooden market table about 2 m wide under a blue tarpaulin roof held up on four poles. The table is piled with knobbly brown yams, bunches of deep red sorrel flowers, and green gungo peas in baskets. Next to it, a second tarpaulin is spread flat on the pavement and covered with toys, folded clothes and shoes in rows. Red, green and gold bulbs are looped along the front edge of the roof, and one bare white bulb hangs in the middle, so the stall glows like a lit box in the dark street. A tall black loudspeaker stands at one side."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "crickets",
+    "traffic"
+  ]
+}

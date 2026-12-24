@@ -1,0 +1,111 @@
+{
+  "id": "salvador",
+  "facts": [
+    {
+      "text": "In Salvador's old town this Christmas, families can stroll through a tunnel of lights about 400 metres long, between grand old buildings on Rua Chile.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Natal de Salvador abre com desfile inédito e valorização da cultura baiana",
+          "publisher": "A Tarde",
+          "url": "https://atarde.com.br/salvador/natal-de-salvador-abre-com-desfile-inedito-e-valorizacao-da-cultura-baiana-1412337",
+          "quote": "Mais de 400 metros de iluminação, um desfile inspirado na cultura baiana",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Natal de Salvador terá túnel de luz de 400 metros na Rua Chile e cortejos no Centro Histórico",
+          "publisher": "Muita Informação",
+          "url": "https://muitainformacao.com.br/cultura/natal-de-salvador-2026-tunel-de-luz-centro-historico/",
+          "quote": "O túnel da Rua Chile vai combinar som e iluminação ao longo de cerca de 400 metros",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Prefeitura abre programação do Natal de Salvador com estreia de cortejo e luzes",
+          "publisher": "Correio 24 Horas",
+          "url": "https://www.correio24horas.com.br/salvador/prefeitura-abre-programacao-do-natal-de-salvador-com-estreia-de-cortejo-e-luzes-1226",
+          "quote": "Com mais de 400 metros de corredor iluminado, a decoração ganhou ainda mais vida com a passagem do cortejo",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Christmas in Salvador goes on until 6 January, Three Kings' Day. Around then, groups in sparkling costumes parade with music through the Lapinha district.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Desfile dos Ternos de Reis na Lapinha marca despedida do Natal",
+          "publisher": "Correio 24 Horas",
+          "url": "https://www.correio24horas.com.br/salvador/desfile-dos-ternos-de-reis-na-lapinha-marca-despedida-do-natal-veja-fotos-0117",
+          "quote": "com roupas festivas, paetês, flores e alegorias, levaram para as ruas do bairro a representação dos três reis magos",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Dia de Reis na Lapinha reúne fé, cultura e tradição em Salvador nesta terça-feira",
+          "publisher": "Muita Informação",
+          "url": "https://muitainformacao.com.br/cidades/dia-de-reis-na-lapinha-reune-fe-cultura-e-tradicao-em-salvador-nesta-terca-feira/",
+          "quote": "combinando ritos católicos, música, dança e a presença dos Ternos de Reis, que percorrem as ruas",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Feliz Natal",
+    "language": "Portuguese",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Feliz Natal",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "How to say 'Merry Christmas' in different languages",
+        "publisher": "Fox News",
+        "url": "https://www.foxnews.com/world/how-say-merry-christmas-different-languages",
+        "quote": "In Portuguese, \"Feliz Natal!\" is how you say \"Merry Christmas.\"",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF3FA0",
+    "#FFC02E",
+    "#17C8D4"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "tropical",
+    "houses": "colonial",
+    "houseColours": [
+      "#F2B134",
+      "#E8698C",
+      "#4FB3C8",
+      "#7CC08A",
+      "#F7F0E0",
+      "#D95B43"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "light-tree"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "The tunnel of lights on Rua Chile",
+      "describe": "A walk-through tunnel made of a row of tall round-topped arches, each about 6 m high and 6 m wide and set 1.5 m apart, running straight down a gently curving old street. Show ten to twelve arches, shrinking into the distance. Every arch is a slim dark frame wrapped in thousands of pin-point LED bulbs, with finer strings of bulbs draped between arches so the roof reads as a glowing net. Colours drift slowly along the tunnel from gold to pink to turquoise, never flashing. On both sides stand three- and four-storey colonial and early 20th-century buildings with tall shuttered windows, white plaster mouldings and small iron balconies, in yellow, pink, blue and cream. The paving is smooth dark stone that reflects the lights. At the far end stands a cone-shaped tree of lights 18 m tall. Families in light summer clothes walk underneath, some with children on their shoulders."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "sea",
+    "crickets"
+  ]
+}

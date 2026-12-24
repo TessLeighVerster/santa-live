@@ -1,0 +1,104 @@
+{
+  "id": "san-juan",
+  "facts": [
+    {
+      "text": "In Puerto Rico, friends may turn up at your door late at night with guitars and a scraped gourd called a güiro, and sing. It is a parranda.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas in Puerto Rico: Traditions, Food, Parrandas & Three Kings",
+          "publisher": "Welcome to Puerto Rico",
+          "url": "https://welcome.topuertorico.org/culture/christmas.shtml",
+          "quote": "A group of friends and relatives arrives unexpectedly at someone's home, often late at night, playing instruments and singing aguinaldos and other Christmas songs.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Sabías que…¡Parranda! Esta tradición es una de las costumbres navideñas más antiguas que se tiene récord en Puerto Rico",
+          "publisher": "El Nuevo Día",
+          "url": "https://www.elnuevodia.com/noticias/locales/notas/sabias-queparranda-esta-tradicion-es-una-de-las-costumbres-navidenas-mas-antiguas-de-la-que-se-tiene-record-en-puerto-rico/",
+          "quote": "El güiro es uno de los instrumentos tipicos utilizados en las parrandas, junto a la guitarra, el cuatro puertorriqueño, las maracas y el bongó.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Christmas starts early here. In 2026, Old San Juan switched on its lights at La Fortaleza, the governor's house, on 13 November.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "“La Trulla Más Grande del Mundo” arranca con encendido navideño de La Fortaleza",
+          "publisher": "El Nuevo Día",
+          "url": "https://www.elnuevodia.com/entretenimiento/farandula/notas/la-trulla-mas-grande-del-mundo-arranca-con-encendido-navideno-de-la-fortaleza/",
+          "quote": "comenzará este viernes, 13 de noviembre, con el tradicional Encendido de la Navidad en La Fortaleza y el Paseo de la Princesa, en el Viejo San Juan.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Encienden La Fortaleza y el Paseo de la Princesa para recibir la Navidad",
+          "publisher": "Metro Puerto Rico",
+          "url": "https://www.metro.pr/noticias/2026/11/14/encienden-la-fortaleza-y-el-paseo-de-la-princesa-para-recibir-la-navidad",
+          "quote": "Encendimos La Fortaleza y, junto a nuestro pueblo, recorrimos e iluminamos el Paseo de la Princesa, dando la bienvenida a las Navidades más largas del mundo",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "¡Feliz Navidad!",
+    "language": "Spanish",
+    "meaning": "Happy Christmas",
+    "sources": [
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "Spanish ¡Feliz Navidad!",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ffc53d",
+    "#ff5d6c",
+    "#2fd6c3"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "tropical",
+    "houses": "colonial",
+    "houseColours": [
+      "#3f8fd2",
+      "#f4c542",
+      "#f0785a",
+      "#7fcfae",
+      "#e98fb0",
+      "#fbeedb"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "lanterns"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Parranda singers at the door",
+      "describe": "Six singers crowd round a tall wooden double door in a bright blue colonial house with white trim and a small iron balcony above. One plays a cuatro, a small guitar with a violin-shaped body in honey-coloured wood. One scrapes a güiro, a long hollow brown gourd about 35 cm long with rows of grooves, using a thin wire fork. Others shake round maracas and strum a guitar. They wear light summer clothes and straw hats. A yellow wall lantern lights their faces from the side, and strings of coloured bulbs hang from the balcony."
+    }
+  },
+  "ambience": [
+    "frogs",
+    "sea",
+    "crowd"
+  ]
+}

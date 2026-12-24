@@ -1,0 +1,118 @@
+{
+  "id": "tokyo",
+  "facts": [
+    {
+      "text": "The best-loved Christmas cake in Tokyo is soft sponge with whipped cream and bright red strawberries. In December, cake shops are full of them.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Move over fruitcake: Japanese Christmas cake is one for this year's menu",
+          "publisher": "SBS Food",
+          "url": "https://www.sbs.com.au/food/article/move-over-fruitcake-heres-the-japanese-christmas-cake/hgsx0kjnt",
+          "quote": "The ubiquitous layered strawberry shortcake made with a light sponge, fresh strawberries and whipped cream is the centrepiece of Japanese Christmas.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The best Christmas cakes in Tokyo",
+          "publisher": "Time Out Tokyo",
+          "url": "https://www.timeout.com/tokyo/shopping/best-christmas-cakes-in-tokyo",
+          "quote": "Strawberry shortcakes are by far the most popular cakes to get in December",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas in Japan: 5 Fun Facts!",
+          "publisher": "Japan National Tourism Organization",
+          "url": "https://www.japan.travel/en/uk/inspiration/christmas-in-japan-5-fun-facts/",
+          "quote": "it's a sponge cake-based strawberry shortcake with enough whipped cream to feed 10,000!",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Fried chicken is another Christmas favourite in Japan. The idea took off after 1974, when a restaurant chain began selling it for Christmas parties.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "'That really stuck': Here's how a 1970s campaign to sell Kentucky Fried Chicken with a bottle of wine became a Japanese Christmas tradition",
+          "publisher": "Fortune",
+          "url": "https://fortune.com/2025/12/22/christmas-traditions-kfc-japan-since-1970s/",
+          "quote": "The chain launched its first Christmas campaign in December 1974, and has continued to do so every year at all its outlets nationwide.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas in Japan: 5 Fun Facts!",
+          "publisher": "Japan National Tourism Organization",
+          "url": "https://www.japan.travel/en/uk/inspiration/christmas-in-japan-5-fun-facts/",
+          "quote": "The rumours are indeed true - eating fried chicken at Christmas is actually a thing in Japan!",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How “Kentucky for Christmas” began in Japan",
+          "publisher": "KFC",
+          "url": "https://global.kfc.com/stories/how-kentucky-for-christmas-began-in-japan/",
+          "quote": "The campaign was a hit, and Kentucky for Christmas quickly became a tradition across Japan that lives on to this day.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "メリークリスマス (Merī Kurisumasu)",
+    "language": "Japanese",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "メリークリスマス (merī kurisumasu)",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas In Different Languages",
+        "publisher": "WhyChristmas.com",
+        "url": "https://www.whychristmas.com/customs/languages",
+        "quote": "Meri Kurisumasu",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF3B5C",
+    "#5AC8FF",
+    "#FFC861"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "cold",
+    "houses": "tower-block",
+    "houseColours": [
+      "#C9CCD1",
+      "#8E959E",
+      "#B08D74",
+      "#E4E0D8",
+      "#5F6B78"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "light-tree",
+      "traffic"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "The strawberry Christmas cake",
+      "describe": "A round, two-layer cake, built oversized like a small stage (about 1.5 m across in the scene). Two layers of pale golden sponge are separated by a band of white cream with sliced strawberries showing their red-and-white insides at the edge. The outside is smooth, thick white whipped cream with a piped ring of soft swirls round the top. On each swirl sits a whole, glossy, pointed red strawberry with tiny gold seeds; in the middle are a small sugar Santa, a green holly leaf and a plain chocolate plaque with no writing. It stands on a silver card disc inside a brightly lit glass bakery case, beside a stack of white cake boxes tied with red ribbon. The case throws clean, warm white light onto the wet pavement, bare street trees wrapped in tiny gold lights stand on both sides, and people in winter coats carry cake boxes home very carefully, held flat."
+    }
+  },
+  "ambience": [
+    "traffic",
+    "crowd",
+    "wind"
+  ]
+}

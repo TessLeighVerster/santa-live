@@ -1,0 +1,104 @@
+{
+  "id": "sydney",
+  "facts": [
+    {
+      "text": "Before Christmas, fishmongers at Sydney's fish market trade for 36 hours in a row, right through the night, so people can stock up on prawns and oysters.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Sydney Fish Market 36-Hour Seafood Marathon is back",
+          "publisher": "Time Out Sydney",
+          "url": "https://www.timeout.com/sydney/shopping/sydney-fish-market-36-hour-seafood-marathon-1",
+          "quote": "From 5am on Wednesday December 23 to 5pm on Christmas Eve, six of Sydney’s most beloved fishmongers will trade for the full 36 hours",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Thousands flock to Sydney Fish Markets",
+          "publisher": "SBS News",
+          "url": "https://www.sbs.com.au/news/article/thousands-flock-to-sydney-fish-markets/nph4nbt5c",
+          "quote": "Retailers worked throughout the night on Saturday, with shoppers making the most of the 36-hour trading marathon",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Sydney has its own Christmas bush. As its small creamy flowers fade, the leafy stars around them grow and turn bright red.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "What are the natural signs of Christmas in Australia?",
+          "publisher": "SBS News",
+          "url": "https://www.sbs.com.au/news/article/from-beetles-to-blooming-flowers-these-are-natures-signs-christmas-is-coming-in-australia/ws86e6ac8",
+          "quote": "The plant known as the NSW Christmas bush (Ceratopetalum gummiferum) gets its red colour not from its flowers but from the bracts, or leafy material that encases the petals of the flower.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ceratopetalum gummiferum - Growing Native Plants",
+          "publisher": "Australian National Botanic Gardens",
+          "url": "https://anbg.gov.au/gnp/gnp3/ceratopetalum-gummiferum.html",
+          "quote": "as each one dies its calyx enlarges and turns red and papery, looking like four or five petals",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Merry Christmas",
+    "language": "English",
+    "meaning": "A wish for a happy Christmas",
+    "sources": [
+      {
+        "title": "merry Christmas!",
+        "publisher": "Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/merry-christmas",
+        "quote": "said at Christmas to mean that you hope someone has a pleasant Christmas period",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "merry",
+        "publisher": "Oxford Learner's Dictionaries",
+        "url": "https://www.oxfordlearnersdictionaries.com/definition/english/merry",
+        "quote": "used at Christmas to say that you hope that somebody has a pleasant holiday",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF6B4A",
+    "#36B8FF",
+    "#FFD36B"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "mild",
+    "houses": "verandah",
+    "houseColours": [
+      "#D9B98A",
+      "#F1E9DA",
+      "#C98F6B",
+      "#9FB4B8",
+      "#E6CFC2"
+    ],
+    "trees": "flowering",
+    "treeAccent": "#E0394F",
+    "glow": [
+      "market-stalls",
+      "string-lights",
+      "boats"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "A fishmonger's stall piled with prawns",
+      "describe": "A long, waist-high, stainless-steel counter about 4 m wide, sloping towards the shopper and heaped with crushed white ice. On the ice: a big mound of cooked prawns, curled, bright orange-pink with darker stripes and long thin feelers; rows of open oyster shells, grey and frilly outside, pearly white inside; and two whole silver-pink snapper. Halved lemons and sprigs of red Christmas bush are tucked between them. Small white price cards on sticks have no readable words. Behind the counter stand two fishmongers in white rubber aprons and white boots, one wearing a Santa hat, passing over a full paper parcel; a blue picnic cool box with a white lid waits on the ground. Strong, cool white lamps hang low above the ice and make it sparkle and glow blue-white, with strings of warm bulbs along the awning. Behind it, dark harbour water carries the reflections and small wooden fishing boats are tied up."
+    }
+  },
+  "ambience": [
+    "sea",
+    "crowd",
+    "birds"
+  ]
+}

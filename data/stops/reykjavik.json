@@ -1,0 +1,109 @@
+{
+  "id": "reykjavik",
+  "facts": [
+    {
+      "text": "Many children in Iceland leave a shoe in the window for the thirteen Yule Lads, who come one each night. The last, Candle Beggar, arrives on 24 December.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Meet the Icelandic yule troll family",
+          "publisher": "Visit Iceland",
+          "url": "https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/",
+          "quote": "many Icelandic children leave a shoe in the window. A different Yule Lad comes down from the mountains each night and leaves a small gift.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Know Your Yule Lad Basics",
+          "publisher": "The Reykjavík Grapevine",
+          "url": "https://grapevine.is/mag/2025/12/08/know-your-yule-lad-basics-we-keep-getting-older-yule-lads-stay-the-same-age/",
+          "quote": "Kertasníkir (Candle Beggar) comes on Christmas Eve, December 24.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Thirteen Footsteps in the Snow: The Story of Iceland's Yule Lads",
+          "publisher": "Visit Reykjavík",
+          "url": "https://visitreykjavik.is/thirteen-footsteps-snow-story-icelands-yule-lads",
+          "quote": "Traditionally, children place a shoe on the windowsill.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "So many new books come out before Christmas in Iceland that people call it the Christmas Book Flood. On Christmas Eve, many curl up with a new one.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Iceland's Christmas Book Flood (Jólabókaflóð)",
+          "publisher": "Visit Iceland",
+          "url": "https://visiticeland.com/article/book-flood",
+          "quote": "The books are traditionally exchanged on Christmas Eve, 24 December, and many people spend part of the evening reading their new gifts.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A Guide to Jolabokaflod (Icelandic Christmas Book Flood)",
+          "publisher": "Penguin Books UK",
+          "url": "https://www.penguin.co.uk/discover/articles/jolabokaflod-icelandic-christmas-book-flood",
+          "quote": "People then tend to sit down with their new book and read into the night",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Gleðileg jól",
+    "language": "Icelandic",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Gleðileg jól",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "How to say 'Merry Christmas' in different languages",
+        "publisher": "Fox News",
+        "url": "https://www.foxnews.com/world/how-say-merry-christmas-different-languages",
+        "quote": "In Icelandic, \"Gleðileg Jól!\" is how you say \"Merry Christmas.\"",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFB03B",
+    "#38E08C",
+    "#FF4F3D"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "cold",
+    "houses": "wooden",
+    "houseColours": [
+      "#B8322F",
+      "#2F5D8A",
+      "#F2EFE6",
+      "#3F7A5A",
+      "#E0B23C"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "candles",
+      "string-lights"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "The shoe on the windowsill and Candle Beggar",
+      "describe": "A close-up of one window in a small old Reykjavík house. The wall is painted corrugated iron in deep red with fine vertical ridges, and the window has a chunky white wooden frame with four panes and a deep sill at about chest height. On the sill stands one child's brown leather winter boot, 20 cm tall, laces loose, with a small parcel in plain paper and string poking out of the top. Beside it a stubby cream candle burns with a steady flame in a brass holder. Peeping over the edge of the sill, only from the nose up plus eight fingertips, is Candle Beggar: a small, round-nosed old fellow with a bushy grey beard, a patched woollen farm jumper and a drooping knitted cap, gazing hopefully at the candle. He is funny, not scary. Warm candlelight falls on his face and the boot, with cool blue night around them and a trail of small footprints in a thin dusting of snow below."
+    }
+  },
+  "ambience": [
+    "wind",
+    "sea"
+  ]
+}

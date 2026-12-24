@@ -1,0 +1,111 @@
+{
+  "id": "seoul",
+  "facts": [
+    {
+      "text": "A department store in the middle of Seoul turns its front wall into a giant Christmas film. The screen is bigger than three basketball courts.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Shinsegae festive spectacle returns to Myeong-dong with immersive media façade and holiday themes",
+          "publisher": "The Moodie Davitt Report",
+          "url": "https://moodiedavittreport.com/shinsegae-festive-spectacle-returns-to-myeong-dong-with-immersive-media-facade-and-holiday-experiences",
+          "quote": "now totalling 1,353.64sq m, larger than three basketball courts",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Merry Early Christmas at Korea's Department Stores!",
+          "publisher": "VISITKOREA (Korea Tourism Organization)",
+          "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=251106",
+          "quote": "A massive LED screen covering the building’s front façade plays a three-minute video",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Myeongdong Transforms at Dusk as Shinsegae and Lotte Wage a 'War of Lights'",
+          "publisher": "NEWSTOP Korea",
+          "url": "https://www.newstopkorea.com/en-us/articles/49465",
+          "quote": "the nearby Shinsegae Department Store media facade, which covers 1,353.6 square meters",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Until 1982, people in Seoul had to be indoors late at night, except on a few nights such as Christmas Eve. For many it is still a big night for going out.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "[WHY] 'Valentine's Day, with Santa': How Christmas became a couples' holiday in Korea",
+          "publisher": "Korea JoongAng Daily",
+          "url": "https://www.koreajoongangdaily.com/news/2024-12-21/why/WHY-Valentines-Day-with-Santa-How-Christmas-became-a-couples-holiday-in-Korea/2205575",
+          "quote": "Korea had a nationwide nighttime curfew from 1945 to 1982 with Christmas Eve being one of the few days that had an exception, allowing people to freely roam the streets at night",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How Christmas evolved into a day for merrymaking in Korea",
+          "publisher": "The Korea Herald, via Asia News Network",
+          "url": "https://asianews.network/?p=77070",
+          "quote": "Since then, Christmas Eve has been synonymous with a night out on the town for young people",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "메리 크리스마스 (Meri Keuriseumaseu)",
+    "language": "Korean",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "메리 크리스마스 (meri keuriseumaseu)",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas In Different Languages",
+        "publisher": "WhyChristmas.com",
+        "url": "https://www.whychristmas.com/customs/languages",
+        "quote": "'Meri krismas' (메리 크리스마스)",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF4FA3",
+    "#4FD8FF",
+    "#FFD166"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "cold",
+    "houses": "tower-block",
+    "houseColours": [
+      "#D8D3C8",
+      "#A7ADB5",
+      "#6D7682",
+      "#C4B7A6",
+      "#8C5A48"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "light-tree",
+      "traffic",
+      "market-stalls"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "The department store that becomes a Christmas film",
+      "describe": "A wide, six-storey city building on a street corner, with a gently curved front. The whole front above the ground floor is one seamless, glowing screen, about twice as wide as it is tall, framed by a thin border of warm gold bulbs with a few green garlands and red bows along the bottom edge. The picture moves slowly: a snowy night forest, a big golden Christmas tree, drifting ornaments and soft golden sparkles, all our own simple artwork with no logos or words, and no quick flashing. The screen is by far the brightest thing in the scene and washes the street in slowly changing pink, blue and gold. Opposite, a crowd of 30 or so people in long padded winter coats stands behind a low railing, looking up, many holding up phones with tiny glowing screens; some carry small cake boxes tied with red ribbon. Bare street trees wrapped in white fairy lights line the kerb, and red tail-lights of cars and a blue city bus pass between."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "traffic"
+  ]
+}

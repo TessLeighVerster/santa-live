@@ -1,0 +1,110 @@
+{
+  "id": "santa-fe",
+  "facts": [
+    {
+      "text": "On Christmas Eve, people in Santa Fe stroll along Canyon Road past thousands of farolitos: paper bags with sand and a glowing candle inside.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Luminarias & Farolitos in New Mexico",
+          "publisher": "New Mexico Tourism",
+          "url": "https://www.newmexico.org/holidays/luminaria-vs-farolito/",
+          "quote": "Residents and visitors walk Canyon Road beneath thousands of farolitos that illuminate galleries, adobe homes, and garden walls.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Luminaria Traditions",
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/articles/000/luminaria-traditions.htm",
+          "quote": "These decorative winter holiday lanterns are made with brown paper bags, which are filled partway with sand and a lit tea candle or small votive.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Little Luminaries",
+          "publisher": "Santa Fe Reporter",
+          "url": "https://www.sfreporter.com/arts/2013/12/05/little-luminaries/",
+          "quote": "Every Christmas Eve, Santa Feans and tourists alike flock to Canyon Road for its famed Farolito Walk",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "Some of New Mexico's paper-bag lanterns are now electric and can be used again, but some people still like the glow of a real candle best.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "Luminaria Traditions",
+          "publisher": "US National Park Service",
+          "url": "https://www.nps.gov/articles/000/luminaria-traditions.htm",
+          "quote": "Although some purists will argue the electric lanterns are no substitute for the warm glow of a real flame",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Farolito Power: Wicks or Watts?",
+          "publisher": "Santa Fe Reporter",
+          "url": "https://www.sfreporter.com/news/40years/2014/12/02/farolito-power-wicks-or-watts/",
+          "quote": "The wax-coated bags give the candles a luminous glow.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "¡Feliz Navidad!",
+    "language": "Spanish",
+    "meaning": "Happy Christmas",
+    "sources": [
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "Spanish ¡Feliz Navidad!",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ffab40",
+    "#ff6a2b",
+    "#38c6d9"
+  ],
+  "scene": {
+    "ground": "desert",
+    "season": "cold",
+    "houses": "adobe",
+    "houseColours": [
+      "#b9784f",
+      "#c98d62",
+      "#a8653f",
+      "#d8a67c"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "paper-bag-lanterns",
+      "bonfires",
+      "candles"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "Farolitos on an adobe wall",
+      "describe": "A low, rounded adobe wall the colour of baked earth, with a flat-roofed adobe house behind it, wooden beam ends poking out near the roof and a turquoise door. Along the top of the wall, the roof edge and both sides of the lane stand rows of farolitos, about 50 cm apart. Each is a plain brown paper bag about 28 cm tall and 15 cm wide, open at the top with the edge folded over once, with a little sand in the bottom and one small candle. The flame makes the whole bag glow amber, brightest low down. At the corner of the lane burns a small square stack of split pine logs, knee high, where a few people in coats and scarves warm their hands."
+    }
+  },
+  "ambience": [
+    "fire",
+    "crowd",
+    "snow-hush"
+  ]
+}

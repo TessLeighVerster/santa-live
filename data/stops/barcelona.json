@@ -1,0 +1,102 @@
+{
+  "id": "barcelona",
+  "facts": [
+    {
+      "text": "In Barcelona, many children feed a smiling log called Tió and keep him warm under a blanket. On Christmas Eve they sing, tap him with a stick, and he poos out sweets!",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas traditions",
+          "publisher": "Barcelona City Council",
+          "url": "https://www.barcelona.cat/nadal/en/traditions/christmas-traditions",
+          "quote": "we have to start feeding the Christmas Tió, a magic log that poos presents on Christmas Eve",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Under the blanket of the tió",
+          "publisher": "Diari ARA",
+          "url": "https://en.ara.cat/misc/under-the-blanket-of-the-tio_130_5938029.html",
+          "quote": "Once at home, they offer it food and cover it with a blanket so it does not get cold.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Christmas morning, hundreds of people jump into Barcelona's harbour for a 200-metre swimming race. Some of them swim dressed as Santa.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "117th Christmas Swimming Cup",
+          "publisher": "Barcelona City Council guide",
+          "url": "https://guia.barcelona.cat/en/detall/116a-edicio-de-la-copa-nadal-de-natacio-amb-sortida-del-portal-de-la-pau_1344180846.html",
+          "quote": "the course is 200 metres long, with a turn around a buoy at the 100-metre mark",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "La Copa Nadal al Port de Barcelona bat el seu rècord de participants",
+          "publisher": "Nació Digital",
+          "url": "https://naciodigital.cat/societat/la-copa-nadal-al-port-de-barcelona-bat-el-seu-record-de-participants.html",
+          "quote": "fins a 427 persones inscrites en les diferents categories. La sèrie popular ha sumat 299 dels participants, entre els quals han destacat un any més els nedadors vestits de Pare Noel.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Bon Nadal",
+    "language": "Catalan",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "Bon Nadal",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "‘Merry Christmas’ in European languages",
+        "publisher": "Jakub Marian",
+        "url": "https://jakubmarian.com/merry-christmas-in-european-languages-map/",
+        "quote": "Catalan: Bon Nadal",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF3B3B",
+    "#FFB52E",
+    "#18B8C9"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "mild",
+    "houses": "mediterranean",
+    "houseColours": [
+      "#E3B778",
+      "#D98E5F",
+      "#F0DDB5",
+      "#C9705A",
+      "#A9B59A"
+    ],
+    "trees": "palm",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "boats"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "Tió de Nadal, the smiling log",
+      "describe": "A real wooden log lying at a slight tilt, about 80 cm long and 25 cm thick, with rough brown bark. The front end is sawn flat, and on that pale round face are two big round eyes, a small stub of a nose and a wide friendly painted smile. Two short stick legs prop up the front; the back end rests on the ground. He wears a floppy red knitted cap, the Catalan barretina, with a black band. A red-and-cream checked wool blanket covers the back two thirds of his body. In front is a plate with orange peel and biscuit crumbs, and two or three plain wooden sticks lean against him. From under the blanket peep a few small sweets and nougat bars in shiny gold and red wrappers. Place him on a patterned tiled step in front of a warm open doorway, lit softly from the side by amber light and one string of small bulbs. He should look happy and cosy."
+    }
+  },
+  "ambience": [
+    "sea",
+    "bells"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "kochi",
+  "facts": [
+    {
+      "text": "Every December, stars glow outside homes in Kochi and across Kerala. The older kind are thin bamboo and coloured paper, and many new ones use tiny LED lights.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "When The Stars Come Out",
+          "publisher": "Outlook Traveller",
+          "url": "https://www.outlooktraveller.com/destinations/india/when-the-stars-come-out",
+          "quote": "Once, they were fragile skeletons of split bamboo wrapped in coloured tissue paper; now, they are geometric bursts of LEDs that can be seen from the next junction.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Celebrating a Green Christmas and New Year!",
+          "publisher": "Kerala Tourism",
+          "url": "https://keralatourism.org/kerala-article/2021/celebrating-green-christmas-new-year/1042",
+          "quote": "No Christmas or New Year is complete without that vibrant, colourful star hung in front of homes",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Christmas in Keralam: How Portugal tried to govern a church with deep roots in India",
+          "publisher": "The Conversation",
+          "url": "https://theconversation.com/christmas-in-keralam-how-portugal-tried-to-govern-a-church-with-deep-roots-in-india-287662",
+          "quote": "stars light up homes and shops",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "In Fort Kochi, local people cover an 80-foot rain tree in lights, stars and clay bells. This year it is switched on at 7 o'clock on Christmas Day evening.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "This rain tree transforms into a Christmas tree every year in Fort Kochi: What to expect this year",
+          "publisher": "Onmanorama",
+          "url": "https://www.onmanorama.com/travel/kerala/2026/12/06/fort-kochi-natural-christmas-tree.html",
+          "quote": "It will be officially lit on Christmas Day, December 25th, at 7 pm.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Cochin Carnival Expands with Citywide New Year Celebrations",
+          "publisher": "Channel IAM",
+          "url": "https://en.channeliam.com/2026/12/10/cochin-carnival-kochi-fiesta-fort-kochi-christmas-tree/",
+          "quote": "It has since developed into a major festive attraction, featuring terracotta bells, LED stars and thousands of decorative lights.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Kochi's 80-Foot-Tall Natural Christmas Tree Decks Up For Year-End Light Show",
+          "publisher": "The Free Press Journal",
+          "url": "https://www.freepressjournal.in/viral/kochis-80-foot-tall-natural-christmas-tree-decks-up-for-year-end-light-show-spectacular-visuals-inside",
+          "quote": "its iconic 80-foot-tall natural Christmas tree was illuminated on December 25, drawing thousands of visitors to the Veli Ground",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "ക്രിസ്തുമസ് ആശംസകൾ (Kristumas ashamsakal)",
+    "language": "Malayalam",
+    "meaning": "Christmas wishes",
+    "sources": [
+      {
+        "title": "പ്രധാനമന്ത്രി എല്ലാവർക്കും ക്രിസ്തുമസ് ആശംസകൾ നേർന്നു",
+        "publisher": "Prime Minister's Office, India (Malayalam)",
+        "url": "https://www.pmindia.gov.in/?p=16344448",
+        "quote": "എല്ലാവർക്കും ക്രിസ്തുമസ് ആശംസകൾ നേർന്നു",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://www.omniglot.com/language/phrases/christmas.htm",
+        "quote": "ക്രിസ്തുമസ് ആശംസകല് (kariistumasu aashamsakal)",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FF3D3D",
+    "#FFB800",
+    "#22C98B"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "tropical",
+    "houses": "colonial",
+    "houseColours": [
+      "#F2E8D0",
+      "#E2B65C",
+      "#C9674A",
+      "#A9C4B0",
+      "#DCD6CC"
+    ],
+    "trees": "broadleaf",
+    "treeAccent": null,
+    "glow": [
+      "paper-stars",
+      "string-lights"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Bamboo-and-paper star lanterns under the eaves",
+      "describe": "A cluster of seven to nine hanging star lanterns, the biggest about 1 m from point to point and the smallest 40 cm. Each is a puffed-up, five-pointed star: two flat star frames of thin split-bamboo sticks tied at the tips and pushed apart in the middle, so it is thick at the centre and sharp at the points. Coloured tissue paper is glued over the sticks in red, yellow, green, white and pink, some with patterns of small cut-out holes, and the bamboo shows as fine dark lines. One bulb inside each star makes the paper glow evenly, brightest in the middle. They hang on cords at different heights from the deep, red-tiled eaves of an old, cream-washed, single-storey bungalow with a pillared verandah and tall wooden shutters, and more stars hang from the branches of a wide, umbrella-shaped rain tree over the lane. One newer star nearby is an open burst of tiny white and blue lights. The stars turn slowly in the warm sea breeze and throw patches of colour on the wall; in the distance the big fishing nets stand as dark shapes against the harbour."
+    }
+  },
+  "ambience": [
+    "sea",
+    "bells",
+    "crickets"
+  ]
+}

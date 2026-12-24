@@ -1,0 +1,140 @@
+{
+  "id": "oaxaca",
+  "facts": [
+    {
+      "text": "On 24 December, church groups parade round Oaxaca's main square with glowing lanterns on poles, music and giant dancing paper figures.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "December in Oaxaca",
+          "publisher": "MexConnect",
+          "url": "https://mexconnect.com/?p=9340",
+          "quote": "On December 24, the Good Night, the processions form in churchyards throughout the city, march through the streets, eventually circling the Zócalo several times",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Calendas de Oaxaca",
+          "publisher": "Guide du Routard",
+          "url": "https://www.routard.com/fr/agenda/a/calendas-de-oaxaca",
+          "quote": "les processions de tous les quartiers de Oaxaca se rassemblent au centre-ville",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On 23 December, Oaxaca holds the Night of the Radishes. Artists carve giant radishes into tiny figures and whole scenes. It became official in 1897.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Noche de Rábanos: 129 años de arte, tradición y resistencia",
+          "publisher": "Excélsior",
+          "url": "https://www.excelsior.com.mx/cultura/noche-rabanos-129-anos-arte-tradicion-y-resistencia",
+          "quote": "alcanzan hasta 77 centímetros de largo y cinco kilos de peso",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Night of the Radishes (Oaxaca, Mexico)",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/nutrition-and-dietetics/night-radishes-oaxaca-mexico",
+          "quote": "In 1897 the mayor of Oaxaca, Francisco Vasconcelos Flores, declared the exhibition a formal, annual event to be held at the zócalo",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Oaxaca alista la 129ª edición de la Noche de Rábanos",
+          "publisher": "Milenio",
+          "url": "https://amp.milenio.com/estados/oaxaca-alista-129-edicion-noche-rabanos",
+          "quote": "miércoles 23 de diciembre se celebre en la capital del estado la 129ª edición de la Noche de Rábanos",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "From 16 to 24 December, many families in Mexico hold evening parties called posadas. They often end with breaking a piñata full of treats.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "December in Oaxaca",
+          "publisher": "MexConnect",
+          "url": "https://mexconnect.com/?p=9340",
+          "quote": "finishing with the breaking of a treat-filled piñata",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Posadas in Mexico: a traditional Christmas celebration",
+          "publisher": "El Universal",
+          "url": "https://eluniversal.com.mx/english/posadas-mexico-traditional-christmas-celebration",
+          "quote": "During the posadas , children and adults hit and break the piñata",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Una Navidad en Oaxaca con alma de alebrije y palma",
+          "publisher": "Excélsior",
+          "url": "https://www.excelsior.com.mx/cultura/navidad-oaxaca-con-alma-alebrije-y-palma",
+          "quote": "decenas de piñatas elaboradas de manera artesanal están inspiradas en los 16 grupos indígenas",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "¡Feliz Navidad!",
+    "language": "Spanish",
+    "meaning": "Happy Christmas",
+    "sources": [
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "Spanish ¡Feliz Navidad!",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ff4fa3",
+    "#ffb627",
+    "#22d3c5"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "mild",
+    "houses": "colonial",
+    "houseColours": [
+      "#d98e32",
+      "#b5452c",
+      "#2f6fb0",
+      "#e26d8f",
+      "#8fae7a",
+      "#f3e2bd"
+    ],
+    "trees": "broadleaf",
+    "treeAccent": null,
+    "glow": [
+      "lanterns",
+      "string-lights",
+      "market-stalls"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "Glowing paper globe and dancing giants",
+      "describe": "A calenda procession in a square of pale green stone arches. In front, one person carries a marmota: a round globe about 1.5 m across, made of thin white cloth or paper stretched over a cane frame, painted with flowers and a star, on a 2.5 m pole. A lamp inside makes the whole ball glow warm cream. Beside it dance two giants about 3.5 m tall, a woman with black plaits, a pink blouse and a wide flowered skirt, and a man in a straw hat and white shirt. They have big smiling papier-mâché heads and loose stuffed arms that swing as they spin; a person's feet show underneath. Above them hang rows of papel picado, thin paper flags about 40 cm wide in pink, orange, turquoise, purple and yellow with lacy cut-out patterns. From a rope at the side hangs a star piñata, a ball about 60 cm across with seven paper cones, covered in fringed tissue in bright stripes with streamers on each tip."
+    }
+  },
+  "ambience": [
+    "crowd",
+    "bells",
+    "crickets"
+  ]
+}

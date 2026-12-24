@@ -1,0 +1,110 @@
+{
+  "id": "new-orleans",
+  "facts": [
+    {
+      "text": "On Christmas Eve in St James Parish, about 40 miles up the river from New Orleans, tall log bonfires are lit to guide Papa Noël.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "The Christmas Eve bonfire tradition that almost wasn't",
+          "publisher": "PBS News",
+          "url": "https://www.pbs.org/newshour/health/after-a-three-month-burn-ban-christmas-eve-bonfires-can-light-up-the-mississippi",
+          "quote": "about 40 miles upriver from New Orleans",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Bonfires on the Levee, 1930s",
+          "publisher": "64 Parishes",
+          "url": "https://64parishes.org/bonfires-on-the-levee-1930s",
+          "quote": "Local lore holds that the bonfires are to light the way for Papa",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "St. James Parish prepares to light Papa Noel's way with traditional levee bonfires",
+          "publisher": "WBRZ",
+          "url": "https://www.wbrz.com/news/st-james-parish-prepares-to-light-papa-noel-s-way-with-traditional-levee-bonfires",
+          "quote": "huge bonfires appear on the levees of St. James Parish, between Convent and Gramercy.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "New Orleans has its own Christmas snowman, Mr Bingle. He has holly leaves for wings and an ice-cream cone for a hat.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "For Decades, Mr. Bingle Ruled the Holidays on Canal Street",
+          "publisher": "The Historic New Orleans Collection",
+          "url": "https://www.hnoc.org/publications/first-draft/decades-mr-bingle-ruled-holidays-canal-street",
+          "quote": "A snowman with holly leaves for wings, Mr. Bingle wore an upside-down ice cream cone for a hat and carried a candy cane wand.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Meet Mr. Bingle",
+          "publisher": "Library of Congress",
+          "url": "https://blogs.loc.gov/inside_adams/2017/11/meet-mr-bingle/",
+          "quote": "the snowman with the ice cream cone for a hat, holly shaped leaves for wings, a candy cane, and blue ornaments for eyes",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Joyeux Noël!",
+    "language": "French",
+    "meaning": "Merry Christmas",
+    "sources": [
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "The French for Merry Christmas is Joyeux Noël",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "French Joyeux Noël",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ff7a1a",
+    "#ffd447",
+    "#8a5cff"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "mild",
+    "houses": "verandah",
+    "houseColours": [
+      "#f2e8d5",
+      "#8fb8a8",
+      "#e2a15b",
+      "#7f9ccb",
+      "#c9665a"
+    ],
+    "trees": "broadleaf",
+    "treeAccent": null,
+    "glow": [
+      "bonfires",
+      "string-lights"
+    ],
+    "crowd": "busy",
+    "hero": {
+      "name": "Levee bonfire for Papa Noël",
+      "describe": "A bonfire built like a tall, thin tepee, about 4.5 m high. One thick log stands upright in the middle, and long straight logs lean in against it on every side to make a neat cone, with shorter logs stacked across them like the rungs of a ladder. It stands on top of a long grassy bank, the levee, with the wide dark Mississippi River behind. Orange and yellow flames climb the inside and shine out between the logs, sparks drift up, and the water holds a long orange reflection. More bonfires, small in the distance, run in a line along the bank. This is upriver in St James Parish, not in the city."
+    }
+  },
+  "ambience": [
+    "fire",
+    "water",
+    "crowd"
+  ]
+}

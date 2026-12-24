@@ -1,0 +1,101 @@
+{
+  "id": "london",
+  "facts": [
+    {
+      "text": "The giant Christmas tree in Trafalgar Square is a gift from Norway. One has come every year since 1947, to say thank you for Britain's help in the war.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Christmas at Trafalgar Square",
+          "publisher": "London City Hall",
+          "url": "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas",
+          "quote": "Every year, since 1947, the people of Norway have given the people of London a Christmas tree.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "The Trafalgar Square Christmas tree",
+          "publisher": "City of Oslo",
+          "url": "https://www.oslo.kommune.no/english/politics/the-city-council/the-mayor/the-trafalgar-square-christmas-tree/",
+          "quote": "Since 1947, Oslo has gifted a Christmas tree to London as a token of gratitude for the support Britain gave Norway during World War II.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "London's Tube trains finish early on Christmas Eve. On Christmas Day the whole Underground takes a rest, and no trains run at all.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "London travel disruption Christmas and New Year 2026",
+          "publisher": "Time Out London",
+          "url": "https://www.timeout.com/london/news/tube-train-tfl-closures-christmas-new-year-2026-elizabeth-line-paddington-122226",
+          "quote": "The whole TfL network is shut on Friday December 25",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Majority of TfL services running over Christmas and New Year",
+          "publisher": "Transport for London press office",
+          "url": "https://tfl-newsroom.prgloo.com/news/majority-of-tfl-services-running-over-christmas-and-new-year-to-help-customers-make-the-most-of-london-this-festive-season",
+          "quote": "As usual, there will be no service on the majority of public transport on Christmas Day",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Happy Christmas",
+    "language": "English",
+    "meaning": "The usual British way to say Merry Christmas",
+    "sources": [
+      {
+        "title": "Christmas Greetings Around The World",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/articles/christmas-greetings-around-the-world",
+        "quote": "British English: Happy Christmas",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "‘Merry Christmas’ in European languages",
+        "publisher": "Jakub Marian",
+        "url": "https://jakubmarian.com/merry-christmas-in-european-languages-map/",
+        "quote": "English: Merry Christmas or Happy Christmas",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#FFC45A",
+    "#FF3A2F",
+    "#3C7DFF"
+  ],
+  "scene": {
+    "ground": "city",
+    "season": "cold",
+    "houses": "stone",
+    "houseColours": [
+      "#E9E4D8",
+      "#C9A66B",
+      "#9C4A36",
+      "#7B6A5A"
+    ],
+    "trees": "bare",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "traffic"
+    ],
+    "crowd": "quiet",
+    "hero": {
+      "name": "The Trafalgar Square tree",
+      "describe": "A real Norwegian spruce more than 20 m tall, about four times the height of a double-decker bus, slim and slightly uneven like a forest tree rather than a perfect cone. Dark blue-green needles, with branches that droop a little at the ends. Its only decoration is strings of small white lights hung straight down from tip to base in vertical lines, not wound round, so at night it reads as a tall fountain of fine bright lines. It stands on a wide pale-stone square with a low railing at its foot. Beside it is a round stone fountain basin with still water that mirrors the lights, and behind it a low flight of steps and a columned pale-stone building in shadow. Light comes from the tree itself, with a faint warm glow from old street lamps."
+    }
+  },
+  "ambience": [
+    "bells",
+    "traffic"
+  ]
+}

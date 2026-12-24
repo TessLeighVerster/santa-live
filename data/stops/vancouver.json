@@ -1,0 +1,110 @@
+{
+  "id": "vancouver",
+  "facts": [
+    {
+      "text": "Ships used to bring boxes of Christmas oranges from Japan to Vancouver each winter. Many children in Canada still find one in their stocking.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Sweet treats from far away—anticipating Japanese “Christmas oranges”",
+          "publisher": "Library and Archives Canada Blog",
+          "url": "https://thediscoverblog.com/2019/12/19/sweet-treats-from-far-away-anticipating-japanese-christmas-oranges/",
+          "quote": "This Christmas, many children will find a mandarin orange in the toe of their stocking.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "How did Oranges become a winter staple?",
+          "publisher": "Prince Albert Daily Herald",
+          "url": "https://paherald.sk.ca/how-did-oranges-become-a-winter-staple/",
+          "quote": "Many remember finding an orange in the toe of their Christmas stocking. Do you remember how the arrival of the first shipment of ”Japanese oranges” at the Vancouver docks was an annual news item on CBC television?",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "A holiday tradition: Japanese mandarin oranges",
+          "publisher": "Oppy",
+          "url": "https://oppy.com/?p=7714",
+          "quote": "At that time, oranges arrived in Vancouver, British Columbia",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "On Grouse Mountain, high above Vancouver, visitors can meet reindeer and skate on a mountaintop pond. In 2026 it runs until 24 December.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "The Peak of Christmas",
+          "publisher": "Grouse Mountain",
+          "url": "https://www.grousemountain.com/peak-of-christmas",
+          "quote": "Visit Vixen one of Santa's actual reindeer, in their habitat behind the Skate Pond.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Peak of Christmas at Grouse",
+          "publisher": "Vancouver's Best Places",
+          "url": "https://vancouversbestplaces.com/lower-mainland-ski-hills/grouse-mountain/peak-of-christmas/",
+          "quote": "the place to find sleigh rides, skating, gingerbread houses, Santa Claus, reindeer, and more.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "Merry Christmas!",
+    "language": "English",
+    "meaning": "A wish for a happy Christmas",
+    "sources": [
+      {
+        "title": "Merry Christmas",
+        "publisher": "Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/merry-christmas",
+        "quote": "said at Christmas to mean that you hope someone has a pleasant Christmas period",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "Merry Christmas remains the most common way to express Christmas greetings in the United States.",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ff9a2e",
+    "#35d07f",
+    "#4cb8ff"
+  ],
+  "scene": {
+    "ground": "harbour",
+    "season": "cold",
+    "houses": "tower-block",
+    "houseColours": [
+      "#6f8fa3",
+      "#a9bcc6",
+      "#4d6675",
+      "#c7b8a0",
+      "#87a08c"
+    ],
+    "trees": "pine",
+    "treeAccent": null,
+    "glow": [
+      "string-lights",
+      "boats"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Crates of Christmas oranges on the dock",
+      "describe": "A stack of nine small wooden crates on a wet wooden dock. Each crate is about 45 cm long, 30 cm wide and 15 cm deep, made of thin pale pine slats with a paper label on the end. The top crate is open and full of little round mandarins, bright orange, some still wrapped in twists of soft green tissue paper. A few have rolled on to the planks. A warm dock lamp shines down on them so the oranges almost glow. Behind is the dark side of a cargo ship with a row of round yellow portholes, and across the water stand glass towers with lit windows and dark, snow-topped mountains."
+    }
+  },
+  "ambience": [
+    "water",
+    "sea",
+    "wind"
+  ]
+}

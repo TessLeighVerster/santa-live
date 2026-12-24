@@ -1,0 +1,138 @@
+{
+  "id": "bogota",
+  "facts": [
+    {
+      "text": "On 7 December, the Night of the Little Candles, families in Bogotá and across Colombia light rows of candles and paper lanterns outside their homes.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "Origen de la celebración del Día de Velitas Bogotá 2025",
+          "publisher": "Alcaldía de Bogotá",
+          "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/origen-de-la-celebracion-del-dia-de-velitas-bogota-2025",
+          "quote": "La tradicional 'Noche de Velitas', que se celebra hoy 7 de diciembre, es una de las festividades más queridas por la ciudadanía.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "¿Por qué se celebra Día de Velitas Colombia? Vea la historia",
+          "publisher": "Telemedellín",
+          "url": "https://telemedellin.tv/por-que-se-celebra-dia-de-las-velitas-en-colombia/",
+          "quote": "Familias y vecinos salen a los andenes, balcones y parques para encender velas de colores y faroles artesanales",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Día de las Velitas en Colombia: lo que debe saber sobre la fecha",
+          "publisher": "El Universal (Colombia)",
+          "url": "https://www.eluniversal.com.co/colombia/2026/12/02/dia-de-las-velitas-en-colombia-lo-que-debe-saber-sobre-la-fecha/",
+          "quote": "Encendido de velas y faroles: se ubican en andenes, ventanas, balcones y fachadas de las viviendas.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "From 16 to 24 December, many families in Colombia meet each evening to sing by the nativity scene, shaking maracas and tambourines.",
+      "kind": "tradition",
+      "sources": [
+        {
+          "title": "¿Cómo y por qué se celebra la Novena de Aguinaldos en Colombia?",
+          "publisher": "Voz de América",
+          "url": "https://www.vozdeamerica.com/a/como-celebra-novena-aguinaldos-colombia-/6883132.html",
+          "quote": "unos gozos que se acompañan con canto y maracas y panderetas",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Novena de Aguinaldos: el encuentro que une a los hogares colombianos hoy",
+          "publisher": "Diario del Sur",
+          "url": "https://diariodelsur.com.co/noticias/novena-de-aguinaldos-el-encuentro-que-une-a-los-hogares-colombianos-hoy",
+          "quote": "los panderos, las maracas artesanales y hasta tapas de gaseosa aplastadas acompañan los tradicionales villancicos",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Novena de aguinaldos 2024: día, oraciones y gozos 24 de diciembre",
+          "publisher": "Radio Nacional de Colombia",
+          "url": "https://radionacional.co/cultura/tradiciones/novena-de-aguinaldos-2024-dia-oraciones-y-gozos-24-de-diciembre",
+          "quote": "comienza el 16 de diciembre y termina el 24 de diciembre, fecha en que las familias celebran la Navidad.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    },
+    {
+      "text": "One night in December 2026, Bogotá closed 91 kilometres of road to cars, so people could cycle, skate and walk there until midnight.",
+      "kind": "modern",
+      "sources": [
+        {
+          "title": "En imágenes edición 50 de la Ciclovía Nocturna diciembre 2026 Bogotá",
+          "publisher": "Alcaldía de Bogotá",
+          "url": "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/2026-12/en-imagenes-edicion-50-de-la-ciclovia-nocturna-diciembre-2026-bogota",
+          "quote": "La jornada registró 1.718.048 trayectos durante seis horas de deporte, recreación y actividad física, en 91 kilómetros de vías habilitadas.",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Ciclovía Nocturna 10 de diciembre en Bogotá: horario y tramos habilitados",
+          "publisher": "Publimetro Colombia",
+          "url": "https://www.publimetro.co/bogota/2026/12/03/bogota-tendra-una-nueva-jornada-de-ciclovia-nocturna-agendese-y-prepare-la-bici/",
+          "quote": "Serán 91 kilómetros de vías abiertas para ciclistas, patinadores, caminantes y familias, entre las 6:00 p. m. y la medianoche.",
+          "checked": "2026-12-24"
+        }
+      ],
+      "verified": null
+    }
+  ],
+  "greeting": {
+    "text": "¡Feliz Navidad!",
+    "language": "Spanish",
+    "meaning": "Happy Christmas",
+    "sources": [
+      {
+        "title": "Christmas greetings around the world",
+        "publisher": "Dictionary.com",
+        "url": "https://www.dictionary.com/e/christmas-greetings-around-the-world/",
+        "quote": "The most common Christmas greeting in Spanish is Feliz Navidad",
+        "checked": "2026-12-24"
+      },
+      {
+        "title": "Merry Christmas in many languages",
+        "publisher": "Omniglot",
+        "url": "https://omniglot.com/language/phrases/christmas.htm",
+        "quote": "Spanish ¡Feliz Navidad!",
+        "checked": "2026-12-24"
+      }
+    ],
+    "verified": null
+  },
+  "otherDate": null,
+  "palette": [
+    "#ffb02e",
+    "#ff5a3c",
+    "#7c5cff"
+  ],
+  "scene": {
+    "ground": "mountain",
+    "season": "cold",
+    "houses": "colonial",
+    "houseColours": [
+      "#f5efe2",
+      "#b5532f",
+      "#d9a441",
+      "#3f7f8c",
+      "#8d3b32"
+    ],
+    "trees": "pine",
+    "treeAccent": null,
+    "glow": [
+      "candles",
+      "lanterns"
+    ],
+    "crowd": "some",
+    "hero": {
+      "name": "Rows of little candles and paper lanterns",
+      "describe": "A stone kerb in front of a white-walled house with a green wooden balcony. Along the kerb stand about thirty thin candles, each 12 cm tall, in red, yellow, blue, green, pink and white, stuck upright on a long wooden board in two neat rows, every one with a small gold flame. Between them sit six paper lanterns, square boxes about 25 cm high, folded from bright paper with cut-out stars on the sides and a candle glowing inside. The light is low and warm, coming up from the ground on to the wall and the faces of two children crouching beside it. No snow: a cool, clear mountain night."
+    }
+  },
+  "ambience": [
+    "fire",
+    "crowd",
+    "bells"
+  ]
+}
