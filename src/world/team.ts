@@ -20,9 +20,9 @@ function follow(g: THREE.BufferGeometry) {
     if (an === 14 || an === 15 || an >= 30) { part.set([0, 1, 1, 0], i * 4); continue }
     const fore = z > -0.05, J = fore ? FRONT : BACK
     const near = fore ? Math.min(bar(X, y, z, [0.078, 0.86, 0.2], [0.098, 0.705, 0.285], 0.055, 0.08), bar(X, y, z, [0.098, 0.705, 0.285], [0.092, 0.575, 0.235], 0.075, 0.056)) : Math.min(bar(X, y, z, [0.068, 0.815, -0.315], [0.1, 0.605, -0.215], 0.11, 0.078), bar(X, y, z, [0.085, 0.74, -0.4], [0.094, 0.56, -0.325], 0.075, 0.045))
-    const leg = Math.max((1 - soft(0, 0.1, near)) * ((fore ? 0.2 : 0.7) + (fore ? 0.8 : 0.3) * soft(0, 0.055, X)), 1 - soft(fore ? 0.47 : 0.54, fore ? 0.545 : 0.61, y))
+    const leg = Math.max((1 - soft(0, 0.1, near)) * ((fore ? 0.2 : 0.7) + (fore ? 0.8 : 0.3) * soft(0, 0.055, X)) * (fore ? 1 : 1 - soft(-0.17, -0.06, z)), 1 - soft(fore ? 0.47 : 0.54, fore ? 0.545 : 0.61, y))
     const across = (j: number, dy: number, dz: number, h: number) => soft(-h, h, (y - J[j][0]) * dy + (z - J[j][1]) * dz)
-    if (leg > 0.002) bend.set(fore ? [leg * (1 - soft(0.63, 0.93, y)), leg * across(1, -1, 0, 0.085), across(2, -1, 0, 0.06), across(3, -1, 0, 0.03)] : [leg * (1 - soft(0.66, 0.96, y)), leg * across(1, -0.92, -0.39, 0.125), across(2, -0.955, -0.296, 0.056), across(3, -1, 0, 0.03)], i * 4)
+    if (leg > 0.002) bend.set(fore ? [leg * (1 - soft(0.63, 0.93, y)), leg * across(1, -1, 0, 0.085), across(2, -1, 0, 0.06), across(3, -1, 0, 0.03)] : [leg * (1 - soft(0.66, 0.96, y)), leg * across(1, -0.99, 0.13, 0.105), across(2, -0.955, -0.296, 0.056), across(3, -1, 0, 0.03)], i * 4)
     const up = ((y - NECK[0]) * 0.836 + (z - NECK[1]) * 0.548) / 0.347
     part.set([(fore ? 0 : 2) + (x > 0 ? 1 : 0), z > 0 ? soft(-0.15, 0.8, up) : 0, z > 0.3 ? soft(-0.055, 0.06, (y - POLL[0]) * 0.285 + (z - POLL[1]) * 0.96) * soft(0.96, 1.05, y) : 0, soft(0, 0.055, X)], i * 4)
   }
@@ -32,8 +32,8 @@ function follow(g: THREE.BufferGeometry) {
  * One stride in eight moments, in radians: shoulder, elbow, knee, fetlock, and hip, stifle, hock, fetlock. Minus swings forward, plus swings back.
  * It starts with the front legs reaching out and the back legs stretched behind.
  */
-const REACH = [[-0.6, -0.42, 0.08, 0.2], [-0.52, -0.2, 0.02, -0.02], [-0.22, -0.04, 0, -0.1], [0.14, 0.04, 0.06, 0.05], [0.32, 0, 0.45, 0.5], [0.18, -0.24, 1.2, 0.85], [-0.18, -0.52, 1.5, 0.8], [-0.48, -0.56, 0.8, 0.5]]
-const PUSH = [[0.6, -0.28, 0.4, 0.4], [0.5, 0.16, -0.08, 0.6], [0.14, 0.58, -0.62, 0.65], [-0.3, 0.6, -0.72, 0.4], [-0.56, 0.32, -0.42, 0.08], [-0.44, 0, -0.03, -0.08], [-0.05, -0.12, 0.08, -0.08], [0.38, -0.24, 0.28, 0.12]]
+const REACH = [[-0.6, -0.42, 0.08, 0.2], [-0.52, -0.2, 0.02, -0.02], [-0.22, -0.04, 0, -0.1], [0.14, 0.04, 0.06, 0.05], [0.3, -0.04, 0.42, 0.5], [0.1, -0.34, 1.06, 0.8], [-0.26, -0.58, 1.34, 0.74], [-0.5, -0.56, 0.74, 0.46]]
+const PUSH = [[0.6, -0.3, 0.34, 0.4], [0.52, 0.08, -0.02, 0.55], [0.2, 0.42, -0.46, 0.6], [-0.24, 0.52, -0.62, 0.4], [-0.54, 0.3, -0.4, 0.08], [-0.45, 0, -0.03, -0.08], [-0.05, -0.12, 0.08, -0.08], [0.38, -0.24, 0.26, 0.12]]
 /** A smooth closed curve through the eight moments. */
 function stride(K: number[][], f: number, out: Float32Array, at: number, k: number) {
   const u = (((f / (Math.PI * 2)) % 1) + 1) % 1 * 8, i = Math.floor(u), t = u - i, a = K[(i + 7) & 7], b = K[i & 7], c = K[(i + 1) & 7], d = K[(i + 2) & 7]
@@ -59,7 +59,9 @@ const POSE = /* glsl */ `
   p+=n*b1.w*.0035*smoothstep(.5,.68,p.y)*smoothstep(-.42,-.2,p.z)*(1.-aPart.y);
   if(an==14.||an==15.){ float s=an>14.5?1.:-1.,a=(s>0.?b2.z:b2.y); vec3 o=vec3(.058*s,1.212,.537); float c=cos(a),d=sin(a); vec3 r=p-o; p=o+vec3(c*r.x+d*r.z,r.y,-d*r.x+c*r.z); n=vec3(c*n.x+d*n.z,n.y,-d*n.x+c*n.z); }
   p.x+=b2.w*smoothstep(-.48,-.56,p.z)*.06*step(.78,p.y);
-  if(aBend.x>0.){ int L=int(aPart.x+.5); vec4 a=uLeg[me*4+L]; bool fore=L<2; a.x=mix((a.x+uLeg[me*4+(L^1)].x)*.5,a.x,aPart.w); float hip=a.x; a*=aBend; float side=fract(aPart.x*.5)>.25?1.:-1.;
+  if(aBend.x>0.){ int L=int(aPart.x+.5); vec4 a=uLeg[me*4+L]; bool fore=L<2; a.x=mix((a.x+uLeg[me*4+(L^1)].x)*.5,a.x,aPart.w); float hip=a.x;
+    if(!fore) p.z-=smoothstep(.44,.56,p.y)*(1.-smoothstep(.58,.8,p.y))*smoothstep(-.26,-.38,p.z)*(.07*max(0.,a.y)+.05*max(0.,hip)); // the muscle behind the thigh fills the bend
+    a*=aBend; float side=fract(aPart.x*.5)>.25?1.:-1.;
     turn(p,n,fore?${v2(FRONT[3])}:${v2(BACK[3])},a.w); turn(p,n,fore?${v2(FRONT[2])}:${v2(BACK[2])},a.z); turn(p,n,fore?${v2(FRONT[1])}:${v2(BACK[1])},a.y); turn(p,n,fore?${v2(FRONT[0])}:${v2(BACK[0])},a.x);
     if(!fore) p.x+=side*.13*max(0.,-hip)*aBend.y; // back feet pass outside the front ones
     ahead=mix(ahead,fore?${FRONT[0][1]}:${BACK[0][1]},aBend.x); }
@@ -97,12 +99,13 @@ export class Team {
     mat.fragmentShader = mat.fragmentShader.replace('varying vec3 vMat;', 'varying vec3 vMat; varying float vNose;').replace('float fd=length(', 'col=mix(col,vec3(9.,.55,.28)*max(1.,vNose),min(vNose,1.)); float fd=length(')
     this.deer = new THREE.InstancedMesh(g, mat, 9); this.deer.frustumCulled = false
     this.deer.onBeforeRender = () => { const u = mat.uniforms; gallop(this.uStep.value, this.uRun.value, u.uTime.value, info, u.uLeg.value, u.uBody.value); mat.uniformsNeedUpdate = true }
-    const m = new THREE.Matrix4(); this.slots.forEach((p, i) => { const s = i === 8 ? 1.02 : 0.95 + ((i * 7) % 5) * 0.022; m.makeScale(s, s, s).setPosition(p); this.deer.setMatrixAt(i, m) }); this.group.add(this.deer)
+    const m = new THREE.Matrix4(), size = (i: number) => (i === 8 ? 1.02 : 0.95 + ((i * 7) % 5) * 0.022); this.slots.forEach((p, i) => { const s = size(i); m.makeScale(s, s, s).setPosition(p); this.deer.setMatrixAt(i, m) }); this.group.add(this.deer)
     // reins: one thin rope each side with bells, following the same wave
     const pts: number[] = [], nor: number[] = [], idx: number[] = []
-    const rope = (path: THREE.Vector3[], r: number) => { const t = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), path.length * 5, r, 4), b = pts.length / 3; pts.push(...(t.getAttribute('position').array as Float32Array)); nor.push(...(t.getAttribute('normal').array as Float32Array)); idx.push(...Array.from(t.index!.array, i => i + b)) }
+    const rope = (path: THREE.Vector3[], r: number, fine = 5) => { const t = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), path.length * fine, r, 4), b = pts.length / 3; pts.push(...(t.getAttribute('position').array as Float32Array)); nor.push(...(t.getAttribute('normal').array as Float32Array)); idx.push(...Array.from(t.index!.array, i => i + b)) }
     const z = this.slots.map(s => s.z)
-    for (const s of [-1, 1]) { rope([new THREE.Vector3(s * 0.12, 0.66, 0.34), new THREE.Vector3(s * 0.16, 0.92, 0.9), ...[z[0], z[2], z[4], z[6]].map(q => new THREE.Vector3(s * 0.13, 0.96, q)), new THREE.Vector3(s * 0.12, 1.0, z[8] - 0.2), new THREE.Vector3(s * 0.06, 0.98, z[8] + 0.5)], 0.011); rope([new THREE.Vector3(s * 0.3, 0.42, 0.95), ...[z[0], z[2], z[4], z[6]].map(q => new THREE.Vector3(s * 0.155, 0.74, q)), new THREE.Vector3(s * 0.17, 0.78, z[8])], 0.013) }
+    for (const s of [-1, 1]) { rope([new THREE.Vector3(s * 0.12, 0.66, 0.34), new THREE.Vector3(s * 0.16, 0.92, 0.9), ...[z[0], z[2], z[4], z[6]].map(q => new THREE.Vector3(s * 0.13, 0.96, q)), new THREE.Vector3(s * 0.12, 1.0, z[8] - 0.2), new THREE.Vector3(s * 0.06, 0.98, z[8] + 0.5)], 0.011); // the traces run past the brass ring on the harness of every reindeer and end at Rudolph's
+      const ring = (i: number) => new THREE.Vector3(s * (i === 8 ? 0.187 * size(i) : 0.36 - 0.187 * size(i)), 0.775 * size(i) + 0.012, z[i] + 0.045); rope([new THREE.Vector3(s * 0.356, 0.455, 0.965), new THREE.Vector3(s * 0.22, 0.6, 1.36), ...[0, 2, 4, 6].flatMap(i => [new THREE.Vector3(s * 0.16, i ? 0.745 : 0.706, z[i] - 0.42), ring(i + (s > 0 ? 1 : 0)), new THREE.Vector3(s * 0.158, 0.75, z[i] + 0.52)]), ring(8)], 0.013) }
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); rg.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); rg.setIndex(idx)
     const nv = pts.length / 3, fill = (r: number, g: number, b: number, a: number) => { const u = new Uint8Array(nv * 4); for (let i = 0; i < nv; i++) u.set([r, g, b, a], i * 4); return new THREE.BufferAttribute(u, 4, true) }
     rg.setAttribute('aCol', fill(190, 120, 60, 230)); rg.setAttribute('aWarm', fill(70, 48, 26, 0)); rg.setAttribute('aMat', fill(40, 0, 90, 0)); rg.setAttribute('aPhase', new THREE.Float32BufferAttribute(new Float32Array(nv), 1))

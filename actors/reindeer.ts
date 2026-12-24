@@ -60,14 +60,15 @@ function legFront(X: number, y: number, z: number) {
 function legBack(X: number, y: number, z: number) {
   let d = limb(X, y, z, BACK[0], BACK[1], 0.112, 0.078)
   d = melt(d, limb(X, y, z, [0.085, 0.74, -0.4], [0.094, 0.56, -0.325], 0.075, 0.045), 0.07) // back of the thigh
-  let l = limb(X, y, z, BACK[1], BACK[2], 0.07, 0.027)
-  l = melt(l, limb(X, y, z, [0.092, 0.374, -0.424], [0.092, 0.325, -0.402], 0.0185, 0.025), 0.025) // point of the hock
+  d = melt(d, limb(X, y, z, [0.05, 0.715, -0.05], [0.094, 0.635, -0.19], 0.04, 0.066), 0.08) // flank: the fold of skin from the belly to the stifle
+  let l = limb(X, y, z, BACK[1], BACK[2], 0.07, 0.028)
+  l = melt(l, limb(X, y, z, [0.092, 0.372, -0.42], [0.092, 0.322, -0.402], 0.0205, 0.025), 0.03) // point of the hock
   l = melt(l, limb(X, y, z, BACK[2], BACK[3], 0.0265, 0.022), 0.02)
   l = melt(l, egg(X, y, z, 0.09, 0.102, -0.382, 0.027, 0.03, 0.029), 0.02)
   l = melt(l, limb(X, y, z, BACK[3], BACK[4], 0.0235, 0.029), 0.015)
   return melt(d, l, 0.05)
 }
-const tail = (x: number, y: number, z: number) => melt(limb(x, y, z, [0, 0.87, -0.43], [0, 0.888, -0.502], 0.028, 0.034), limb(x, y, z, [0, 0.888, -0.502], [0, 0.808, -0.55], 0.036, 0.015), 0.03)
+const tail = (x: number, y: number, z: number) => melt(limb(x, y, z, [0, 0.872, -0.43], [0, 0.884, -0.492], 0.03, 0.036), limb(x * 0.92, y, z, [0, 0.878, -0.5], [0, 0.816, -0.53], 0.04, 0.024), 0.04)
 export function coat(x: number, y: number, z: number) {
   let d = torso(x, y, z)
   d = melt(d, neck(x, y, z), 0.07)
@@ -89,11 +90,11 @@ function wanted(p: THREE.Vector3): { l: number; u: THREE.Vector3 | null; s: numb
   if (p.y < 0.56) {
     const B = p.z > -0.05 ? FRONT : BACK; let best = 9, u = V(0, 1, 0), near = 9
     for (let i = p.z > -0.05 ? 2 : 1; i < B.length - 1; i++) { const d = limb(X, p.y, p.z, B[i], B[i + 1], 0, 0); if (d < best) { best = d; u = V((B[i + 1][0] - B[i][0]) * Math.sign(p.x), B[i + 1][1] - B[i][1], B[i + 1][2] - B[i][2]).normalize() } if (i > (p.z > -0.05 ? 2 : 1)) near = Math.min(near, Math.abs(p.y - B[i][1])) }
-    const bend = st(0.1, 0.04, near); return { l: Math.max(0.016, Math.min(0.034, best * 0.8)), u, s: 0.42 + 0.78 * bend }
+    const bend = st(0.1, 0.04, near); return { l: Math.max(0.016, Math.min(0.034, best * (0.8 - 0.09 * bend))), u, s: 0.42 + 0.72 * bend }
   }
   if (p.z > 0.44 && p.y > 1.0) return { l: p.z > 0.55 ? 0.0225 : 0.028, u: null, s: 1 }
-  if (p.z < -0.44 && X < 0.06) return { l: p.z < -0.485 ? 0.02 : 0.028, u: null, s: 1 }
-  return { l: 0.04 + 0.014 * st(0.05, 0.16, Math.min(Math.abs(p.z - 0.24), Math.abs(p.z + 0.28))), u: null, s: 1 }
+  if (p.z < -0.44 && X < 0.06) return { l: p.z < -0.485 ? 0.0185 : 0.028, u: null, s: 1 }
+  return { l: p.z < -0.3 ? 0.045 : 0.043 + 0.014 * st(0.05, 0.16, Math.min(Math.abs(p.z - 0.24), Math.abs(p.z + 0.28))), u: null, s: 1 }
 }
 function skin(): { P: THREE.Vector3[]; F: number[][] } {
   // a first rough cover: one point in every small cube that the surface passes through
@@ -158,8 +159,8 @@ function paint(p: THREE.Vector3, n: THREE.Vector3): THREE.Color {
   const X = Math.abs(p.x), c = FUR.clone(), wob = 0.012 * Math.sin(p.x * 41 + p.z * 23) + 0.01 * Math.sin(p.y * 47 - p.z * 31)
   c.lerp(BACKFUR, 0.75 * st(0.86, 0.95, p.y + wob) * st(0.4, 0.2, p.z)) // darker along the spine
   c.lerp(PALE, 0.55 * st(0.66, 0.59, p.y + wob) * st(0.1, 0.04, X) * st(0.52, 0.56, p.y)) // belly
-  c.lerp(PALE, 0.5 * st(0.08, 0.03, Math.hypot(X, (p.y - 0.8) * 0.6) + wob * 0.7) * st(-0.4, -0.44, p.z) * st(0.9, 0.86, p.y)) // rump patch
-  if (p.z < -0.485 + 0.25 * Math.max(0, 0.84 - p.y) - 0.5 * Math.max(0, 0.87 - p.y) * 0.5 && p.y > 0.785) { c.lerp(CREAM, Math.max(st(0.1, -0.4, n.y - n.z * 0.4), st(0.6, 0.85, Math.abs(n.x)))) } // the tail is pale below and at its edges
+  c.lerp(CREAM, 0.8 * st(0.098, 0.05, Math.hypot(X, (p.y - 0.8) * 0.68) + wob * 0.6) * st(-0.385, -0.425, p.z) * st(0.9, 0.86, p.y)) // rump patch
+  if (p.z < -0.45 && tail(p.x, p.y, p.z) < 0.006) c.lerp(CREAM, st(-0.462, -0.482, p.z) * (1 - 0.85 * st(0.02, 0.008, X + wob * 0.4) * st(0.3, 0.75, n.y))) // the tail is white, with a brown line along the top
   if (p.y < 0.6) { c.lerp(SHIN, 0.8 * st(0.42, 0.22, p.y + wob)); c.lerp(CREAM, 0.95 * st(0.15, 0.115, p.y + wob * 0.6)); c.lerp(DARK, st(0.07, 0.06, p.y)) } // stockings
   // neck and mane
   const along = (p.y - 0.86) * 0.80 + (p.z - 0.33) * 0.6, front = st(0.34, 0.43, p.z - Math.max(0, 0.8 - p.y) * 0.25 + wob), m = Math.max(front * st(0.6, 0.68, p.y), st(-0.02, 0.08, along + wob)); c.lerp(PALE, 0.95 * m)
@@ -171,7 +172,7 @@ function paint(p: THREE.Vector3, n: THREE.Vector3): THREE.Color {
 export function build(k: Kit) {
   const tris = (F: number[][], P: THREE.Vector3[], N: THREE.Vector3[], col?: THREE.Color[]) => { const g = new THREE.BufferGeometry(), a: number[] = [], b: number[] = [], c: number[] = []; for (const f of F) for (const v of f) { a.push(...P[v].toArray()); b.push(...N[v].toArray()); if (col) c.push(col[v].r, col[v].g, col[v].b) } g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b, 3)); if (col) g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g }
   const start = k.tris.length, said = (what: string) => { if (process.argv.includes('--say')) console.log(what.padEnd(9), k.tris.length - start) }
-  const s = skin(), N = s.P.map(p => slope(p, 0.005).normalize()); k.add(tris(s.F, s.P, N, s.P.map((p, i) => paint(p, N[i]))), { color: '#ffffff', grain: 0.42, vary: 0 }); said('coat')
+  const s = skin(), N = s.P.map(p => slope(p, 0.005).normalize()); k.add(tris(s.F, s.P, N, s.P.map((p, i) => paint(p, N[i]))), { color: '#ffffff', grain: 0.36, vary: 0 }); said('coat')
   const brass = { color: '#d9a441', metal: 0.9, grain: 0.1, vary: 0 }, red = { color: '#8e1f2c', grain: 0.4, vary: 0 }, bright = { color: '#a3202f', grain: 0.4, vary: 0 }
   /** A tube that gets thinner, closed at the tip. */
   const horn = (pts: P3[], r: [number, number], seg: number, steps: number, flat = 1) => {
@@ -192,9 +193,9 @@ export function build(k: Kit) {
   // eyes, mouth, nose
   for (const q of [-1, 1]) {
     const e = V(q * 0.0565, 1.178, 0.628)
-    k.add(new THREE.SphereGeometry(0.021, 12, 9), { color: '#0b0705', grain: 0, metal: 0.16, anim: 30, vary: 0 }, { x: e.x, y: e.y, z: e.z })
-    k.add(new THREE.SphereGeometry(0.0046, 6, 4), { color: '#ffffff', grain: 0, emit: 0.16, anim: 30, vary: 0 }, { x: e.x + q * 0.0155, y: e.y + 0.0085, z: e.z + 0.0085 })
-    k.add(k.at(new THREE.SphereGeometry(0.0238, 10, 3, 0, 6.28319, 0, 1.02), { rz: -q * 0.3, rx: -0.3 }), { color: '#6a452c', grain: 0.3, anim: 30, vary: 0 }, { x: e.x, y: e.y, z: e.z }) // lid
+    k.add(new THREE.SphereGeometry(0.0232, 12, 9), { color: '#0b0705', grain: 0, metal: 0.16, anim: 30, vary: 0 }, { x: e.x, y: e.y, z: e.z })
+    k.add(new THREE.SphereGeometry(0.0052, 6, 4), { color: '#ffffff', grain: 0, emit: 0.16, anim: 30, vary: 0 }, { x: e.x + q * 0.0168, y: e.y + 0.0092, z: e.z + 0.0102 })
+    k.add(k.at(new THREE.SphereGeometry(0.0256, 10, 3, 0, 6.28319, 0, 0.93), { rz: -q * 0.18, rx: -0.42 }), { color: '#6a452c', grain: 0.3, anim: 30, vary: 0 }, { x: e.x, y: e.y, z: e.z }) // lid
     const mouth: P3[] = [[0.004, 1.043, 0.822], [0.026, 1.052, 0.812], [0.047, 1.066, 0.783], [0.049, 1.081, 0.748]].map(([a, b, c]) => { const p = settle(V(a * q, b, c), 4); return [p.x, p.y, p.z] as P3 }); k.add(horn(mouth, [0.0034, 0.0022], 4, 6), { ...dark, anim: 30 })
     // ears: a cupped leaf, pale inside
     const L = 5, W = 4, base = V(q * 0.058, 1.212, 0.537), out = V(q * 0.86, 0.34, -0.38).normalize(), face = V(q * 0.28, 0.12, 0.95), side = V(0, 0, 0).crossVectors(out, face).normalize(), fwd = V(0, 0, 0).crossVectors(side, out).normalize()
@@ -225,10 +226,14 @@ export function build(k: Kit) {
   const loop = (o: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3, m: number) => Array.from({ length: m }, (_, i) => { const t = (i / m) * 6.28319; return out(o, a.clone().multiplyScalar(Math.cos(t)).addScaledVector(b, Math.sin(t))) })
   const collar = loop(V(0, 0.875, 0.345), V(1, 0, 0), V(0, 0.62, -0.785).normalize(), 28), girth = loop(V(0, 0.775, 0.045), V(1, 0, 0), V(0, 1, 0.05).normalize(), 26)
   k.add(strap(collar, 0.036, 0.013, true), bright); k.add(strap(girth, 0.03, 0.01, true), red)
-  const line = (p: P3[], m: number, up?: boolean) => { const c = new THREE.CatmullRomCurve3(p.map(q => V(...q))); return Array.from({ length: m }, (_, i) => { const q = c.getPoint(i / (m - 1)); return up ? out(V(0, 0.8, q.z), V(q.x, q.y - 0.8, 0).normalize()) : out(V(0, q.y, q.z), V(Math.sign(q.x), 0, 0)) }) }
-  for (const q of [-1, 1]) k.add(strap(q < 0 ? line([[q, 0.878, 0.35], [q, 0.8, 0.18], [q, 0.775, 0.045], [q, 0.785, -0.1]], 9) : line([[q, 0.785, -0.1], [q, 0.775, 0.045], [q, 0.8, 0.18], [q, 0.878, 0.35]], 9), 0.022, 0.009, false), red)
-  k.add(strap(loop(V(0, 0.79, -0.1), V(1, 0, 0), V(0, 1, -0.3).normalize(), 26), 0.026, 0.01, true), red)
-  k.add(strap(line([[0, 1, 0.2], [0, 1, 0.05], [0, 1, -0.15]], 7, true), 0.11, 0.013, false), bright)
+  const line = (p: P3[], m: number) => { const c = new THREE.CatmullRomCurve3(p.map(q => V(...q))); return Array.from({ length: m }, (_, i) => { const q = c.getPoint(i / (m - 1)); return out(V(0, q.y, q.z), V(Math.sign(q.x), 0, 0)) }) }
+  for (const q of [-1, 1]) k.add(strap(q < 0 ? line([[q, 0.878, 0.35], [q, 0.8, 0.18], [q, 0.775, 0.045], [q, 0.785, -0.083]], 9) : line([[q, 0.785, -0.083], [q, 0.775, 0.045], [q, 0.8, 0.18], [q, 0.878, 0.35]], 9), 0.022, 0.009, false), red)
+  k.add(strap(loop(V(0, 0.79, -0.082), V(1, 0, 0), V(0, 1, -0.3).normalize(), 26), 0.026, 0.01, true), red)
+  { // the back pad: a small blanket that lies on the back and is closed on every side
+    const P: THREE.Vector3[] = [], n: THREE.Vector3[] = [], F: number[][] = [], across = [[-1, -0.004], [-1, 0.007], [-0.8, 0.013], [-0.4, 0.013], [0, 0.013], [0.4, 0.013], [0.8, 0.013], [1, 0.007], [1, -0.004]], down = [[0.205, -0.004], [0.205, 0.008], [0.185, 0.013], [0.12, 0.013], [0.05, 0.013], [-0.02, 0.013], [-0.08, 0.013], [-0.122, 0.013], [-0.138, 0.008], [-0.138, -0.004]]
+    for (const [z, h] of down) for (const [u, g] of across) { const a = u * 0.42, d = V(Math.sin(a), Math.cos(a), 0), q = out(V(0, 0.79, z), d), m = slope(q, 0.02).normalize(); P.push(q.addScaledVector(m, Math.min(h, g))); n.push(m.clone().add(V(Math.abs(u) > 0.9 ? Math.sign(u) * 0.8 : 0, 0, z > 0.2 ? 0.8 : z < -0.13 ? -0.8 : 0)).normalize()) }
+    const w = across.length; for (let i = 0; i < down.length - 1; i++) for (let j = 0; j < w - 1; j++) { const a = i * w + j, b = a + 1, c = a + w, d = c + 1, t = [[a, b, d], [a, d, c]], f = b0(P, t[0]).dot(n[a].clone().add(n[d])) < 0; F.push(...(f ? t.map(v => [v[0], v[2], v[1]]) : t)) } k.add(tris(F, P, n), bright)
+  }
   const on = (p: THREE.Vector3, off: number) => p.clone().addScaledVector(slope(p, 0.01).normalize(), off), bell = (p: THREE.Vector3, r: number) => k.add(new THREE.SphereGeometry(r, 7, 5), brass, { x: p.x, y: p.y, z: p.z })
   for (const i of [18, 19.5, 21, 22.5, 24]) { const a = collar[Math.floor(i)], b = collar[Math.ceil(i)]; bell(on(a.clone().add(b).multiplyScalar(0.5), 0.022), i === 21 ? 0.031 : 0.02) }
   for (const q of [-1, 1]) { for (const z of [0.115, -0.03]) bell(on(out(V(0, 0.752, z), V(q, 0, 0)), 0.014), 0.018); const r = on(out(V(0, 0.775, 0.045), V(q, 0, 0)), 0.014); k.add(new THREE.TorusGeometry(0.021, 0.006, 5, 10), brass, { x: r.x, y: r.y, z: r.z, ry: Math.PI / 2 }) }

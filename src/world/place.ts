@@ -58,7 +58,9 @@ export class Place {
       if (t < LEAVE) { const e = (t - LAND_END) / 1000; return calm || e > 1.6 ? L.clone() : L.clone().setY(L.y + 0.075 * Math.exp(-3 * e) * Math.abs(Math.sin(e * 6.5))) } // the runners touch, bounce and settle
       const e = (t - LEAVE) / (RISE_END - LEAVE); return L.clone().addScaledVector(head, 26 * e * e * e + 3 * e * e).setY(L.y + 13 * Math.pow(Math.max(0, e - 0.12), 2))
     }
-    const p = path(ms), q = path(ms + 60), f = q.clone().sub(p); const still = f.length() < 0.0006; if (still) f.set(Math.sin(m.land[3]), 0, Math.cos(m.land[3])); f.normalize()
+    const p = path(ms), f = path(ms + 350).sub(path(ms - 350)); // the way he is heading, smoothed over most of a second
+    const still = f.length() < 0.0006; if (still) f.set(Math.sin(m.land[3]), 0, Math.cos(m.land[3])); f.normalize()
+    if (ms < LEAVE) f.lerp(new THREE.Vector3(Math.sin(m.land[3]), 0, Math.cos(m.land[3])), smooth((ms - LAND_END + 1900) / 1800)).normalize() // level for the touchdown: the little bounce must not tip the sleigh
     const run = ms < CIRCLE_END ? 1 : ms < LAND_END ? smooth((LAND_END - ms) / 3500) : ms < LEAVE ? 0 : smooth((ms - LEAVE + 1500) / 1500), bank = ms < CIRCLE_END ? (calm ? 0.12 : 0.36) : ms < LAND_END ? 0.36 * (1 - smooth((ms - CIRCLE_END) / 5000)) : 0
     return { p, f, run, bank }
   }
